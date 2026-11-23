@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1011</title>
+<title>י.ב אחזקות — v1013</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -568,8 +568,8 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1011
-Deployed: 21/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1013
+Deployed: 23/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (Version 364)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
@@ -579,6 +579,15 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1013 · 23/11/2026 · AS v236
+• ניהול עבודות → עריכת עבודה: מעבר סטטוס ל"בוצע" מעביר גם את "יצאה חשבונית" ל"להוציא חש" (רק אם השדה ריק; "הופקה" לא נדרס).
+• חזרה מ"בוצע" לסטטוס אחר מחזירה את השדה לריק — רק אם הוא הוגדר אוטומטית ולא שונה ידנית.
+• השינוי רק בטופס; נשמר כרגיל בלחיצה על שמור. ללא שינוי ב-Apps Script.
+
+v1012 · 22/11/2026 · AS v237
+• תדריך להצעת מחיר: כלים "מעבודות אחרונות" נלקחים רק מסיכומי סיום פרויקט (כלים שבאמת שימשו), לא מתדריכים ישנים — שם הכלים היו מסומנים מראש ולכן שיקפו את הרשימה הישנה.
+• Apps Script v237 (בנפרד): היסטוריית הלקוח נקראת מהחדש לישן, כלים מתדריכים לא נחשבים ראיה, והפרומפט גוזר כלים קודם מהשורות. + תיקון דוח התנועות (מעבר עמודים, לא נעצר ב-50).
+
 v1011 · 21/11/2026 · AS v236
 • תדריך להצעת מחיר: הכלים המוצעים כבר לא נלקחים מרשימת הכלים שנצברה לקטגוריה ומארגז הכלים. הם נגזרים משורות ההצעה החדשה (תשובת ה-AI) ומכלים שנעשה בהם שימוש בעבודות הדומות האחרונות של הלקוח (החדשות ביותר קודם).
 • אם ה-AI לא החזיר כלים — מוצגים רק כלים מעבודות אחרונות של אותו לקוח/קטגוריה, ולא רשימה כללית קבועה.
@@ -1882,7 +1891,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1011</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1013</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4433,6 +4442,19 @@ function mjOpenEdit(i) {
     _mjGrp('הערות') +
     '<div style="margin-bottom:4px;"><textarea id="mj_notes" style="width:100%;min-height:64px;resize:vertical;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:14.5px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;">'+(j.notes||'')+'</textarea></div>';
   _tagsInjectPicker(j);
+  // v1013: status → בוצע also sets "יצאה חשבונית" = להוציא חש (only when empty); undoing the status clears it only if WE set it.
+  _mjAutoInv = false;
+  var _stSel = document.getElementById('mj_status'), _invSel = document.getElementById('mj_invoice');
+  if (_stSel && _invSel) {
+    _stSel.addEventListener('change', function() {
+      if (_stSel.value === 'בוצע') {
+        if (!_invSel.value) { _invSel.value = 'להוציא חש'; _mjAutoInv = true; showToast('🧾 חשבונית: להוציא חש'); }
+      } else if (_mjAutoInv && _invSel.value === 'להוציא חש') {
+        _invSel.value = ''; _mjAutoInv = false;
+      }
+    });
+    _invSel.addEventListener('change', function() { _mjAutoInv = false; });   // a manual choice is never undone automatically
+  }
   document.getElementById('mjEditOverlay').style.display = 'flex';
 }
 function mjCloseEdit() { document.getElementById('mjEditOverlay').style.display = 'none'; }
@@ -4658,6 +4680,7 @@ function mjSave() {
     mjRenderList();
   }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
 }
+var _mjAutoInv = false;
 var _mjSelected = {};
 var _mjLongPressTimer = null;
 var _mjLongPressFired = false;
@@ -11800,7 +11823,7 @@ function _recentToolsForQuote(client, cat, maxJobs, maxTools) {
   maxJobs = maxJobs || 3; maxTools = maxTools || 8;
   var rows = [];
   try { JSON.parse(localStorage.getItem('projectSurveys') || '[]').forEach(function(x){ rows.push({client:x.client, cat:x.cat, tools:x.toolsUsed}); }); } catch(e) {}
-  try { JSON.parse(localStorage.getItem('preProjectSurveys') || '[]').forEach(function(x){ rows.push({client:x.client, cat:x.cat, tools:x.tools}); }); } catch(e) {}
+  // v1012: briefings are NOT a source — their tool lists were pre-ticked suggestions, not tools actually used.
   rows.reverse();                                   // newest first
   var cl = String(client||'').trim().toLowerCase();
   function pick(filter) {

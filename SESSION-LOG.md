@@ -6,6 +6,23 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-23 — v1013: edit job — status בוצע sets invoice להוציא חש
+SHIPPED:
+- HTML v1013 (form-only; saved via existing updateJobFull). Playwright: empty→set, הופקה kept, manual choice never auto-cleared, undo clears only auto-set.
+PREFERENCE:
+- 2026-11-23 | "ask me before fixing" → use AskUserQuestion first. Note "בית יצחק 5700" in his message was a typo, not a data fix.
+OPEN:
+- AS v237 still awaiting paste + New version (Yaniv).
+
+## 2026-11-22 — v1012 + AS v237 prepared
+SHIPPED:
+- HTML v1012 (briefing tools from closed-job records only). AS v237 prepared (not deployed): txlog pagination + analyzeQuotationLines fix. v236 mirrored.
+FACT:
+- 2026-11-22 | Live Code.gs header = v236, 107 actions; v235 added Lessons Learned to analyzeQuotationLines; briefing rows saved the pre-ticked tools → loop | evidence: Drive export of the script project | conf:0.9
+- 2026-11-22 | Control_Chrome execute_javascript fails with "Chrome is not running" (Apple-Events JS off) and the Claude extension was not connected; terminal pbpaste route failed twice (clipboard held the command). Drive MCP script export worked.
+OPEN:
+- Yaniv: paste Code_v237 into the GAS editor + New version; then POST-probe. Delete stray index_3.html.
+
 ## 2026-11-21 — v1011: quotation-briefing tools fix · txlog finding
 SHIPPED:
 - **HTML v1011** — briefing tools = AI result (from quotation lines) + tools of the client's newest similar jobs; stale `categoryTools`/toolbox fallback removed. Acorn OK; Playwright test (AI answered / no tools / failed) OK.
