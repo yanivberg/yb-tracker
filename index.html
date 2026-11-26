@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1014</title>
+<title>י.ב אחזקות — v1015</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -568,8 +568,8 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1014
-Deployed: 24/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1015
+Deployed: 26/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (Version 364)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
@@ -579,6 +579,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1015 · 26/11/2026 · AS v237
+• ניהול עבודות → עריכת עבודה: מעבר סטטוס ל"בוצע" בודק את תאריך ההתחלה ותאריך הסיום. שדה ריק מתמלא בתאריך של היום (שדה שכבר מלא לא משתנה, גם אם רק אחד מהם ריק).
+• המילוי מופיע בטופס מיד, אפשר לערוך לפני שמירה. חזרה מ"בוצע" לסטטוס אחר מרוקנת רק תאריכים שמולאו אוטומטית ולא נערכו ידנית.
+• ללא שינוי ב-Apps Script.
+
 v1014 · 24/11/2026 · AS v237
 • ייבוא הזמנות רכש (PO): בדיקה אוטומטית של Gmail כל שעה (07:00–19:00, ראשון–חמישי) בצד Apps Script. ההתראה: באנר בראש מסך היום — "נמצאו N הזמנות רכש" עם רשימת כל ההזמנות שנמצאו (מספר, לקוח, פריטים, סכום), והחדשות מסומנות.
 • הבדיקה האוטומטית לא כותבת לשום גיליון ולא מסמנת מיילים. הזנת ההזמנות לגיליון רק בלחיצה על "פתח ייבוא" (אותו מסך ייבוא ובחירה כמו היום) — ✕ מסתיר את הבאנר עד שמגיעה הזמנה חדשה.
@@ -1896,7 +1901,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1014</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1015</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4452,11 +4457,23 @@ function mjOpenEdit(i) {
   _mjAutoInv = false;
   var _stSel = document.getElementById('mj_status'), _invSel = document.getElementById('mj_invoice');
   if (_stSel && _invSel) {
+    var _dS = document.getElementById('mj_dateStart'), _dE = document.getElementById('mj_dateEnd');
+    _mjAutoDates = { s: false, e: false };
+    // v1015: also fill an EMPTY start/end date with today's date (a filled one is never touched); undo clears only what we filled.
+    if (_dS) _dS.addEventListener('input', function() { _mjAutoDates.s = false; });
+    if (_dE) _dE.addEventListener('input', function() { _mjAutoDates.e = false; });
     _stSel.addEventListener('change', function() {
+      var today = new Date().toLocaleDateString('he-IL');
       if (_stSel.value === 'בוצע') {
         if (!_invSel.value) { _invSel.value = 'להוציא חש'; _mjAutoInv = true; showToast('🧾 חשבונית: להוציא חש'); }
-      } else if (_mjAutoInv && _invSel.value === 'להוציא חש') {
-        _invSel.value = ''; _mjAutoInv = false;
+        var filled = [];
+        if (_dS && !String(_dS.value).trim()) { _dS.value = today; _mjAutoDates.s = true; filled.push('התחלה'); }
+        if (_dE && !String(_dE.value).trim()) { _dE.value = today; _mjAutoDates.e = true; filled.push('סיום'); }
+        if (filled.length) showToast('📅 תאריך ' + filled.join(' ו') + ' מולא להיום');
+      } else {
+        if (_mjAutoInv && _invSel.value === 'להוציא חש') { _invSel.value = ''; _mjAutoInv = false; }
+        if (_dS && _mjAutoDates.s) { _dS.value = ''; _mjAutoDates.s = false; }
+        if (_dE && _mjAutoDates.e) { _dE.value = ''; _mjAutoDates.e = false; }
       }
     });
     _invSel.addEventListener('change', function() { _mjAutoInv = false; });   // a manual choice is never undone automatically
@@ -4687,6 +4704,7 @@ function mjSave() {
   }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
 }
 var _mjAutoInv = false;
+var _mjAutoDates = { s: false, e: false };
 var _mjSelected = {};
 var _mjLongPressTimer = null;
 var _mjLongPressFired = false;

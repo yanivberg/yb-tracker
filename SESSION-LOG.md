@@ -6,6 +6,14 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-26 — v1015: edit job — status בוצע fills empty dates
+SHIPPED:
+- HTML v1015 (form-only). Chosen by Yaniv: fill only the empty date(s), in the form at the moment of the status change, undo clears only auto-filled. Playwright OK.
+FACT:
+- 2026-11-26 | POHOURLYCHECK trigger installed (Triggers page); POHOURLYCHECK_NOW ran → "no change". An old trigger `checkForPurchaseOrderEmails` shows 100% error rate (suggested deleting; not confirmed).
+OPEN:
+- Confirm AS v237 New version deployed + v1014/v1015 uploaded.
+
 ## 2026-11-24 — v1014 + AS v237: hourly PO watch
 SHIPPED:
 - AS v237 (still unpasted) now also has POHOURLYCHECK + getPOAlert; HTML v1014 banner. Mock-tested (hours window, no-change, new, cleared) + Playwright (banner, dismiss, re-show on new PO, open import, hide).
