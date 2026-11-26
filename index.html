@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1013</title>
+<title>י.ב אחזקות — v1014</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -568,8 +568,8 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1013
-Deployed: 23/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1014
+Deployed: 24/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (Version 364)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
@@ -579,6 +579,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1014 · 24/11/2026 · AS v237
+• ייבוא הזמנות רכש (PO): בדיקה אוטומטית של Gmail כל שעה (07:00–19:00, ראשון–חמישי) בצד Apps Script. ההתראה: באנר בראש מסך היום — "נמצאו N הזמנות רכש" עם רשימת כל ההזמנות שנמצאו (מספר, לקוח, פריטים, סכום), והחדשות מסומנות.
+• הבדיקה האוטומטית לא כותבת לשום גיליון ולא מסמנת מיילים. הזנת ההזמנות לגיליון רק בלחיצה על "פתח ייבוא" (אותו מסך ייבוא ובחירה כמו היום) — ✕ מסתיר את הבאנר עד שמגיעה הזמנה חדשה.
+• נדרש Apps Script v237 + טריגר שעתי (חד-פעמי): Triggers → Add Trigger → POHOURLYCHECK → Time-driven → Hour timer → Every hour.
+
 v1013 · 23/11/2026 · AS v236
 • ניהול עבודות → עריכת עבודה: מעבר סטטוס ל"בוצע" מעביר גם את "יצאה חשבונית" ל"להוציא חש" (רק אם השדה ריק; "הופקה" לא נדרס).
 • חזרה מ"בוצע" לסטטוס אחר מחזירה את השדה לריק — רק אם הוא הוגדר אוטומטית ולא שונה ידנית.
@@ -1891,7 +1896,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1013</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1014</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -1930,6 +1935,7 @@ SHEET SYNC
       <span class="status-label">Now:</span>
       <span class="status-value" id="statusValue"><span class="status-dot"></span>Setup</span>
     </div>
+    <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="voiceFeedback" style="display:none"></div>
     <div class="projects-label">Projects — tap to start/stop</div>
     <div class="project-btns" id="projectBtns"></div>
@@ -5387,7 +5393,53 @@ function saveLocationToSheet(project) { if (!currentLocation || !SHEETS_URL || !
 function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.setItem('yb_projects', JSON.stringify(projects)); } catch(e) {} }
 
 // ── Main loop ─────────────────────────────────────────
-function startMainLoop() { if (window.__ybIsDuplicate) return; if (mainInterval) clearInterval(mainInterval); mainInterval = setInterval(tick, 500); }
+// ── v1014: PO watch banner (notification only — nothing is imported until the button is pressed) ──
+var _poAlertTimer = null, _poAlertLast = null;
+function _poAlertInit() {
+  if (_poAlertTimer || !SHEETS_URL) return;
+  _poAlertPoll();
+  _poAlertTimer = setInterval(_poAlertPoll, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) _poAlertPoll(); });
+}
+function _poAlertPoll() {
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=getPOAlert&_t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(a){ _poAlertLast = a || {}; _poAlertRender(); })
+    .catch(function(){});
+}
+function _poAlertRender() {
+  var el = document.getElementById('poAlertBanner'); if (!el) return;
+  var a = _poAlertLast || {}, pos = a.pos || [];
+  var dismissed = ''; try { dismissed = localStorage.getItem('yb_poAlertDismissed') || ''; } catch(e) {}
+  if (!pos.length || (a.sig && a.sig === dismissed)) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  var esc = function(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var nNew = pos.filter(function(p){ return p.isNew; }).length;
+  var title = pos.length === 1 ? 'נמצאה הזמנת רכש' : ('נמצאו ' + pos.length + ' הזמנות רכש');
+  var rows = pos.map(function(p) {
+    var unread = (p.poNumber === '?' || !p.poNumber);
+    return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px solid #ffe0b2;">' +
+      '<span style="font-weight:800;">' + (unread ? 'מייל PO שלא נקרא — לבדוק' : esc(p.poNumber)) + (p.isNew ? ' <span style="background:#e53935;color:#fff;border-radius:6px;padding:0 5px;font-size:10px;">חדש</span>' : '') + '</span>' +
+      '<span style="color:#666;">' + (unread ? '' : esc(p.client || '') + (p.items ? ' · ' + p.items + ' פריטים' : '') + (p.total ? ' · ₪' + Math.round(p.total).toLocaleString('he-IL') : '')) + '</span></div>';
+  }).join('');
+  el.innerHTML = '<div style="background:#fff3e0;border:1.5px solid #ffb74d;border-radius:12px;padding:10px 12px;direction:rtl;font-family:Heebo,sans-serif;">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+      '<div style="font-size:14px;font-weight:900;color:#e65100;">📧 ' + title + (nNew ? ' · ' + nNew + ' חדשות' : '') + '</div>' +
+      '<button onclick="_poAlertDismiss()" style="background:none;border:none;font-size:18px;color:#999;cursor:pointer;padding:0 4px;" aria-label="הסתר">✕</button></div>' +
+    rows +
+    '<button onclick="_poAlertOpen()" style="width:100%;margin-top:8px;padding:10px;background:#e65100;border:none;border-radius:10px;font-size:13px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">פתח ייבוא ←</button>' +
+    '</div>';
+  el.style.display = 'block';
+}
+function _poAlertDismiss() {
+  var a = _poAlertLast || {};
+  try { localStorage.setItem('yb_poAlertDismissed', a.sig || ''); } catch(e) {}
+  _poAlertRender();
+}
+function _poAlertOpen() { runPOImportScan(); }   // the existing scan → per-item choice → Confirm flow; nothing is written before Confirm
+function _poAlertHide() { _poAlertLast = {}; _poAlertRender(); }
+
+function startMainLoop() { if (window.__ybIsDuplicate) return; if (mainInterval) clearInterval(mainInterval); mainInterval = setInterval(tick, 500); try { _poAlertInit(); } catch(e) {} }
 
 function tick() {
   const now = Date.now();
@@ -7553,6 +7605,7 @@ function confirmPOAttach() {
       }
       document.getElementById('poAttachOverlay').style.display = 'none';
       showToast('✓ ' + done + ' item' + (done !== 1 ? 's' : '') + ' processed');
+      try { _poAlertHide(); } catch(e) {}   // v1014: the server clears the alert when threads are labelled
       btn.textContent = '✓ Confirm'; btn.disabled = false;
       return;
     }

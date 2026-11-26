@@ -6,6 +6,14 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-24 — v1014 + AS v237: hourly PO watch
+SHIPPED:
+- AS v237 (still unpasted) now also has POHOURLYCHECK + getPOAlert; HTML v1014 banner. Mock-tested (hours window, no-change, new, cleared) + Playwright (banner, dismiss, re-show on new PO, open import, hide).
+PREFERENCE:
+- 2026-11-24 | Notification = in-app banner only; the automatic check must never write; import only on button. "Ask me" → AskUserQuestion first.
+OPEN:
+- Yaniv: paste Code.gs v237, New version, add the hourly trigger, run POHOURLYCHECK_NOW once to authorize/test.
+
 ## 2026-11-23 — v1013: edit job — status בוצע sets invoice להוציא חש
 SHIPPED:
 - HTML v1013 (form-only; saved via existing updateJobFull). Playwright: empty→set, הופקה kept, manual choice never auto-cleared, undo clears only auto-set.
