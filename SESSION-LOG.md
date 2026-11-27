@@ -6,6 +6,12 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-27 — v1016: new job with status בוצע → invoice להוציא חש
+SHIPPED:
+- HTML v1016 (no AS change; reuses setInvoiceStatus, sequenced after setJobTags because the server handles one request at a time). Chosen: every use of the form, silent + toast, warning toast on failure (job stays saved). Playwright: Done→call made; other statuses→none; bad addJob reply→warning; network failure→warning.
+NOTE:
+- AS addJob already writes start/end date for status בוצע; it does not set invoice (that is why the client call exists).
+
 ## 2026-11-26 — v1015: edit job — status בוצע fills empty dates
 SHIPPED:
 - HTML v1015 (form-only). Chosen by Yaniv: fill only the empty date(s), in the form at the moment of the status change, undo clears only auto-filled. Playwright OK.
