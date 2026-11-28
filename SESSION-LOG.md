@@ -6,6 +6,10 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-28 (g) — Reset All confirmation (HTML v1024, HTML only)
+SHIPPED:
+- `hardReset()` (drawer "Reset All", wipes ALL localStorage + the on-screen day state, never the sheet) now asks `confirm()` first (English + Hebrew text). Cancel = nothing changes and the drawer stays open; OK = closes the drawer and resets. The drawer item's onclick no longer closes the drawer before asking. Tested: cancel keeps localStorage, OK clears it.
+
 ## 2026-11-28 (f) — "AI" drawer group (HTML v1023, HTML only)
 SHIPPED:
 - Main drawer: Weekly Planning and AI Business Advisor moved out of the top level into a new collapsible group "AI" (teal #00838f, header id `aiHeader`, body `aiBody`, `_aiToggle`, remembered in localStorage `yb_ai_open`), placed after Account Manager. Reset All stays last. Handlers unchanged (`_openWeeklyPlanningDrawer`, `openAIAdvisor`).

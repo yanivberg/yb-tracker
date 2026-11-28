@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1023</title>
+<title>י.ב אחזקות — v1024</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -554,7 +554,7 @@ input[id^="progSlider-"]::-moz-range-track {
       <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
       </div>
-      <div onclick="closeSetupDrawer();hardReset();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="hardReset();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗑</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ccc;">Reset All</span></div>
     </div>
     <div style="position:sticky;bottom:0;padding:12px 16px max(env(safe-area-inset-bottom,16px),16px);background:#fff;">
@@ -580,7 +580,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1023
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1024
 Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v240)
@@ -591,6 +591,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1024 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
+• מגירה ראשית: Reset All מבקש עכשיו אישור לפני שהוא מוחק. ההודעה מסבירה שנמחק כל מה ששמור במכשיר (טיימרים, הערות יום, הגדרות, התחברות) ושהגיליון לא נפגע. ביטול = לא קורה כלום והמגירה נשארת פתוחה.
+
 v1023 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
 • מגירה ראשית: Weekly Planning ו-AI Business Advisor עברו לסוף המגירה, תחת קטגוריה חדשה בשם AI (טורקיז, נפתחת/נסגרת כמו שאר הקטגוריות ונזכרת). Reset All נשאר אחרון.
 
@@ -1949,7 +1952,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1023</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1024</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7155,6 +7158,9 @@ function formatMs(ms) { const t = Math.floor(ms / 1000); return `${pad(Math.floo
 
 function addProjectDuringDay() { var inp = document.getElementById('dayProjectInput'); var clientInp = document.getElementById('dayClientInput'); if (!inp) return; var name = inp.value.trim(); var client = clientInp ? clientInp.value.trim() : ''; if (!name) return; if (projects.find(function(p) { return p.name === name; })) { showToast('Project already exists'); return; } projects.push({ name, client, totalMs: 0, active: false, activeStart: null, done: false, notes: [], noteOpen: false, editOpen: false }); saveClient(client); saveState(); inp.value = ''; if (clientInp) clientInp.value = ''; renderProjectBtns(); showToast('✓ Project added'); silentSaveProjectsShortcut(); }
 function hardReset() {
+  /* v1024: one tap used to wipe every timer, note, setting and the saved login with no question. Cancel leaves the drawer open and changes nothing. */
+  if (!confirm('Reset All?\n\nThis clears EVERYTHING stored on this device: running timers, day notes, settings and your login.\nThe Google Sheet is not touched.\n\nמחיקת כל המידע השמור במכשיר — הגיליון לא נפגע. להמשיך?')) return;
+  closeSetupDrawer();
   if (mainInterval) { clearInterval(mainInterval); mainInterval = null; }
   localStorage.clear();
   projects = []; dayStartTime = null; arrangementMs = 0; arrangementStart = null; drivingMs = 0; drivingStart = null; drivingManualOverride = false; dayEnded = false;
