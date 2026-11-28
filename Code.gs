@@ -1,4 +1,11 @@
-// Apps Script – v240
+// Apps Script – v241
+// v241: PROFILE · SECURITY · EDITABLE HOURLY GOAL (28/11/2026). New actions getProfile, saveProfile, changeAdminPassword, twofaStart,
+//       twofaConfirm, twofaDisable. Profile data is stored in the 'Profile' sheet (key/value). Login: password may now live as a salted
+//       hash (ADMIN_PASS_HASH, set by changeAdminPassword); optional 2-step verification (Google Authenticator TOTP or an e-mail code);
+//       session tokens are now HMAC-signed so the Profile actions can verify them. The hourly goal (target / minimum) is read from the
+//       profile — a current goal plus an optional next goal with a start date (e.g. 500 now, 550 from 28/11/2027) — instead of the
+//       fixed 500/350; with no goal saved everything behaves exactly as v240. Pricing prompts and the AI context use the saved goal.
+//       Nothing else changed.
 // v240: QUICK TIMER / NEW-ROW REPAIR (analysis 28/11/2026). (1) New rows now get the sheet's NATIVE formulas — income / gross profit /
 //       expected profit-per-hour AND the two the app never created, actual profit-per-hour (K) and time deviation (Y), plus the
 //       computed-client cell — copied from the first data row that carries them (relative refs shift, so row 3 becomes row 828).
@@ -450,7 +457,7 @@ function isSystemSheet(name) {
   var lower = name.toLowerCase();
   return ['sheet 1','projects list','בקשות הצעה','golmat הצעות','clients',
           'מיקום נוכחי','יומן','לוג עבודה','caspit documents','caspit log',
-          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors'].indexOf(lower) !== -1;
+          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile'].indexOf(lower) !== -1;
 }
 
 
@@ -1616,7 +1623,7 @@ if (action === 'getYoman') {
 
       var gemUrl2 = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + gemKey2;
       var gemBody2 = {
-        contents: [{parts: [{text: prompt2 + ybAIContext()}]}],
+        contents: [{parts: [{text: ybGoalSwap(prompt2) + ybAIContext()}]}],
         tools: [{google_search: {}}],
         generationConfig: {temperature: 0.2, maxOutputTokens: 1500, thinkingConfig: { thinkingBudget: 0 }}
       };
@@ -1690,7 +1697,7 @@ if (action === 'getYoman') {
 
       var gemUrlR = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + gemKeyR;
       var gemBodyR = {
-        contents: [{parts: [{text: promptR + ybAIContext()}]}],
+        contents: [{parts: [{text: ybGoalSwap(promptR) + ybAIContext()}]}],
         tools: [{google_search: {}}],
         generationConfig: {temperature: 0.2, maxOutputTokens: 1200, thinkingConfig: { thinkingBudget: 0 }}
       };
@@ -2700,7 +2707,7 @@ if (action === 'scanPOEmails') {
       'Do not list jobs unless explicitly asked to list them; then at most 8, one line each, as: jobId — short description — ₪figure. ' +
       'No markdown, no asterisks, no bullets, no tables. Only go longer when explicitly asked to analyse or explain, and even then stay under 150 words.';
     var akPrompt = akRules +
-      '\n\nTODAY: ' + akToday +
+      '\n\nTODAY: ' + akToday + ybProfileLine() +
       (akCtx ? '\nWHERE THE USER IS IN THE APP RIGHT NOW: ' + akCtx : '') +
       '\n\n' + akDump.text +
       '\n\n' + ybAIContext('aiAsk') +
@@ -3567,20 +3574,128 @@ if (action === 'scanPOEmails') {
   }
 
 
+  // ── v241: Profile / Security actions. Every one needs a valid signed session token (see ybRequireAuth). ──
+  if (action === 'getProfile') {
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v241p = PropertiesService.getScriptProperties();
+    return ybJson({ ok: true, profile: ybProfileGet(true), targets: ybTargets(),
+      security: { method: v241p.getProperty('ADMIN_2FA') || 'off', ownPassword: !!v241p.getProperty('ADMIN_PASS_HASH') },
+      loginEmail: String(v241p.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim() });
+  }
+
+  if (action === 'saveProfile') {
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v241raw = null;
+    try { v241raw = JSON.parse(e.parameter.data || '{}'); } catch (e241a) { return ybJson({ ok: false, error: 'Bad data' }); }
+    var v241cl = ybProfileClean(v241raw);
+    if (v241cl.error) return ybJson({ ok: false, error: v241cl.error });
+    var v241sv = ybProfileSave(v241cl.clean);
+    if (v241sv.error) return ybJson({ ok: false, error: v241sv.error });
+    return ybJson({ ok: true, profile: v241sv.profile, targets: ybTargets() });
+  }
+
+  if (action === 'changeAdminPassword') {
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v241pr = PropertiesService.getScriptProperties();
+    var v241old = String(e.parameter.oldPass || ''), v241new = String(e.parameter.newPass || '');
+    if (!ybPassOk(v241old)) return ybJson({ ok: false, error: 'Current password is wrong' });
+    if (v241new.length < 8) return ybJson({ ok: false, error: 'New password must be at least 8 characters' });
+    if (v241new === v241old) return ybJson({ ok: false, error: 'New password must be different' });
+    var v241salt = Utilities.getUuid();
+    v241pr.setProperty('ADMIN_PASS_HASH', v241salt + ':' + ybHashHex(v241salt + ':' + v241new));
+    v241pr.setProperty('ADMIN_PASSWORD', '(moved to ADMIN_PASS_HASH)');
+    v241pr.deleteProperty('AUTH_SECRET');                                   // every other signed-in device must sign in again
+    var v241tok = ybMakeToken(String(v241pr.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim(), e.parameter.remember === '1' ? 90 : 30);
+    return ybJson({ ok: true, token: v241tok });
+  }
+
+  if (action === 'twofaStart') {
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v241ps = PropertiesService.getScriptProperties(), v241ca = CacheService.getScriptCache();
+    var v241m = String(e.parameter.method || '');
+    var v241ae = String(v241ps.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim();
+    if (v241ps.getProperty('ADMIN_2FA')) return ybJson({ ok: false, error: 'Turn off the current 2-step verification first' });
+    if (v241m === 'totp') {
+      var v241sec = ybB32Encode(ybRandomBytes(20));
+      v241ca.put('YB_2FA_PENDING', JSON.stringify({ m: 'totp', s: v241sec, tries: 0 }), 900);
+      var v241uri = 'otpauth://totp/' + encodeURIComponent('YB Tracker:' + v241ae) + '?secret=' + v241sec + '&issuer=' + encodeURIComponent('YB Tracker') + '&algorithm=SHA1&digits=6&period=30';
+      return ybJson({ ok: true, secret: v241sec, uri: v241uri });
+    }
+    if (v241m === 'email') {
+      var v241sm = ybSend2faMail(v241ae);
+      if (v241sm.error) return ybJson({ ok: false, error: 'Could not send the email: ' + v241sm.error });
+      v241ca.put('YB_2FA_PENDING', JSON.stringify({ m: 'email', tries: 0 }), 900);
+      return ybJson({ ok: true, sentTo: ybMaskEmail(v241ae) });
+    }
+    return ybJson({ ok: false, error: 'Unknown method' });
+  }
+
+  if (action === 'twofaConfirm') {
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v241pc = PropertiesService.getScriptProperties(), v241cc = CacheService.getScriptCache();
+    var v241pend = null;
+    try { v241pend = JSON.parse(v241cc.get('YB_2FA_PENDING') || 'null'); } catch (e241b) { v241pend = null; }
+    if (!v241pend) return ybJson({ ok: false, error: 'Setup expired — start again' });
+    if (String(e.parameter.method || '') !== v241pend.m) return ybJson({ ok: false, error: 'Method mismatch — start again' });
+    if ((v241pend.tries || 0) >= 5) { v241cc.remove('YB_2FA_PENDING'); return ybJson({ ok: false, error: 'Too many wrong codes — start again' }); }
+    var v241ok = (v241pend.m === 'totp') ? ybTotpVerify(v241pend.s, e.parameter.code) : ybMailCodeOk(e.parameter.code);
+    if (!v241ok) { v241pend.tries = (v241pend.tries || 0) + 1; v241cc.put('YB_2FA_PENDING', JSON.stringify(v241pend), 900); return ybJson({ ok: false, error: 'Wrong code' }); }
+    if (v241pend.m === 'totp') v241pc.setProperty('ADMIN_TOTP_SECRET', v241pend.s);
+    v241pc.setProperty('ADMIN_2FA', v241pend.m);
+    v241cc.remove('YB_2FA_PENDING');
+    return ybJson({ ok: true, method: v241pend.m });
+  }
+
+  if (action === 'twofaDisable') {
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v241pd = PropertiesService.getScriptProperties(), v241cd = CacheService.getScriptCache();
+    var v241cur = v241pd.getProperty('ADMIN_2FA') || '';
+    if (!ybPassOk(e.parameter.pass)) return ybJson({ ok: false, error: 'Password is wrong' });
+    if (!v241cur) return ybJson({ ok: true, method: 'off' });
+    var v241cd_code = String(e.parameter.code || '').replace(/\s/g, '');
+    if (!v241cd_code) {
+      if (v241cur === 'email') { var v241s2 = ybSend2faMail(String(v241pd.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim()); if (v241s2.error) return ybJson({ ok: false, error: 'Could not send the email: ' + v241s2.error }); }
+      return ybJson({ ok: false, needCode: v241cur });
+    }
+    if (parseInt(v241cd.get('YB_2FA_FAILS') || '0', 10) >= 5) return ybJson({ ok: false, needCode: v241cur, error: 'Too many wrong codes. Wait 10 minutes.' });
+    var v241dok = (v241cur === 'totp') ? ybTotpVerify(v241pd.getProperty('ADMIN_TOTP_SECRET') || '', v241cd_code) : ybMailCodeOk(v241cd_code);
+    if (!v241dok) { v241cd.put('YB_2FA_FAILS', String(parseInt(v241cd.get('YB_2FA_FAILS') || '0', 10) + 1), 600); return ybJson({ ok: false, needCode: v241cur, error: 'Wrong code' }); }
+    v241cd.remove('YB_2FA_FAILS');
+    v241pd.deleteProperty('ADMIN_2FA');
+    v241pd.deleteProperty('ADMIN_TOTP_SECRET');
+    return ybJson({ ok: true, method: 'off' });
+  }
+
   if (action === 'adminLogin') {
     var email = (e.parameter.email || '').toLowerCase().trim();
     var pass  = (e.parameter.pass  || '');
-    var adminEmail = PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL') || '';
-    var adminPass  = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD') || '';
-    if (!adminEmail || !adminPass) {
+    var v241lp = PropertiesService.getScriptProperties();
+    var adminEmail = v241lp.getProperty('ADMIN_EMAIL') || '';
+    var adminPass  = v241lp.getProperty('ADMIN_PASSWORD') || '';
+    if (!adminEmail || (!adminPass && !v241lp.getProperty('ADMIN_PASS_HASH'))) {
       return ContentService.createTextOutput(JSON.stringify({ ok:false, error:'Admin credentials not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD in Script Properties.' })).setMimeType(ContentService.MimeType.JSON);
     }
-    if (email !== adminEmail.toLowerCase().trim() || pass !== adminPass) {
+    if (email !== adminEmail.toLowerCase().trim() || !ybPassOk(pass)) {
       return ContentService.createTextOutput(JSON.stringify({ ok:false, error:'Invalid email or password' })).setMimeType(ContentService.MimeType.JSON);
     }
-    // Generate simple session token
+    // v241: 2-step verification (only when switched on in Profile → Security). Password is checked first, so wrong codes can't be spammed by outsiders.
+    var v241tfa = v241lp.getProperty('ADMIN_2FA') || '';
+    if (v241tfa === 'totp' || v241tfa === 'email') {
+      var v241code = String(e.parameter.code || '').replace(/\s/g, ''), v241lc = CacheService.getScriptCache();
+      if (!v241code || e.parameter.resend === '1') {
+        if (v241tfa === 'email') {
+          var v241sm2 = ybSend2faMail(adminEmail.toLowerCase().trim());
+          if (v241sm2.error) return ybJson({ ok:false, error:'Could not send the email code: ' + v241sm2.error });
+        }
+        return ybJson({ ok:false, need2fa:v241tfa, masked: ybMaskEmail(adminEmail) });
+      }
+      if (parseInt(v241lc.get('YB_2FA_FAILS') || '0', 10) >= 5) return ybJson({ ok:false, need2fa:v241tfa, error:'Too many wrong codes. Wait 10 minutes.' });
+      var v241lok = (v241tfa === 'totp') ? ybTotpVerify(v241lp.getProperty('ADMIN_TOTP_SECRET') || '', v241code) : ybMailCodeOk(v241code);
+      if (!v241lok) { v241lc.put('YB_2FA_FAILS', String(parseInt(v241lc.get('YB_2FA_FAILS') || '0', 10) + 1), 600); return ybJson({ ok:false, need2fa:v241tfa, error:'Wrong code' }); }
+      v241lc.remove('YB_2FA_FAILS');
+    }
     var rememberMe = e.parameter.remember || '0';
-    var token = Utilities.base64Encode(email + ':' + new Date().getTime() + ':' + Math.random());
+    var token = ybMakeToken(email, rememberMe === '1' ? 90 : 30);       // v241: signed token (was random) — checked by the Profile actions
     return ContentService.createTextOutput(JSON.stringify({ ok:true, token:token, email:email, remember:rememberMe })).setMimeType(ContentService.MimeType.JSON);
   }
 
@@ -4913,10 +5028,231 @@ function _gpRowDate(row, cols) {
        0.1157h) reads as 109,767/hr and poisons every average. */
 var BUSINESS_TARGETS = { baseYear: 2026, targetPerHour: 500, minPerHour: 350, annualUplift: 0.03 };
 var YB_MIN_HOURS = 0.25;
+// ══ v241 — PROFILE · SECURITY (password, 2-step verification) · EDITABLE HOURLY GOAL ══════════════════════════════
+// Profile data lives in the 'Profile' sheet (key / value). It never holds a password or a 2FA secret — those stay in Script Properties.
+// Script Properties used: ADMIN_EMAIL, ADMIN_PASSWORD (old, plain), ADMIN_PASS_HASH (new, salted SHA-256, wins when present),
+//   ADMIN_2FA ('totp' | 'email' | absent), ADMIN_TOTP_SECRET, AUTH_SECRET (signs session tokens, created on first use).
+// BREAK-GLASS if you ever lock yourself out: Project Settings → Script Properties → delete ADMIN_2FA (turns 2-step off) and/or
+//   delete ADMIN_PASS_HASH and put a new plain password in ADMIN_PASSWORD (password login falls back to it).
+var YB_PROFILE_SHEET = 'Profile';
+var YB_MIN_RATIO = 0.7;   // minimum acceptable ₪/hr = 70% of the goal (the old fixed 350 / 500)
+var YB_PROFILE_FIELDS = {
+  userName: 's', mail: 's', country: 's', phone: 's',
+  bizTitle: 's', role: 's', bizWhat: 's', address: 's',
+  selfEmployed: 'b', workers: 'i', dailyHours: 'n', goalNow: 'n', goalNext: 'n', goalNextFrom: 'd'
+};
+function ybJson(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function ybHashHex(str) {
+  var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8), s = '', i;
+  for (i = 0; i < d.length; i++) s += ('0' + ((d[i] & 255).toString(16))).slice(-2);
+  return s;
+}
+function ybProfileGet(force) {
+  var cache = CacheService.getScriptCache();
+  if (!force) { try { var hit = cache.get('YB_PROFILE_V241'); if (hit) return JSON.parse(hit); } catch (e0) {} }
+  var out = {};
+  try {
+    var sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(YB_PROFILE_SHEET);
+    if (sh && sh.getLastRow() > 1) {
+      var v = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();
+      for (var i = 0; i < v.length; i++) {
+        var k = String(v[i][0] || '').trim();
+        if (!YB_PROFILE_FIELDS[k]) continue;
+        var val = v[i][1];
+        out[k] = (val instanceof Date) ? Utilities.formatDate(val, 'Asia/Jerusalem', 'yyyy-MM-dd') : String(val == null ? '' : val);
+      }
+    }
+  } catch (e1) {}
+  try { cache.put('YB_PROFILE_V241', JSON.stringify(out), 21600); } catch (e2) {}
+  return out;
+}
+function ybProfileClean(raw) {
+  var out = {}, k;
+  if (!raw || typeof raw !== 'object') return { error: 'No data' };
+  for (k in YB_PROFILE_FIELDS) {
+    if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+    var t = YB_PROFILE_FIELDS[k], v = raw[k];
+    if (t === 's') {
+      v = String(v == null ? '' : v).replace(/\r/g, '').trim();
+      if (v.length > 400) return { error: k + ' is too long' };
+      out[k] = v;
+    } else if (t === 'b') {
+      out[k] = (v === true || v === 'yes' || v === '1' || v === 1) ? 'yes' : 'no';
+    } else if (t === 'i' || t === 'n') {
+      if (v === '' || v == null) { out[k] = ''; continue; }
+      var n = parseFloat(v);
+      if (isNaN(n) || n < 0) return { error: k + ' must be a positive number' };
+      if (t === 'i') n = Math.round(n);
+      if (n > (k === 'dailyHours' ? 24 : (k === 'workers' ? 10000 : 100000))) return { error: k + ' is too large' };
+      out[k] = String(n);
+    } else if (t === 'd') {
+      v = String(v == null ? '' : v).trim();
+      if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return { error: k + ' must be a date' };
+      out[k] = v;
+    }
+  }
+  if (out.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(out.mail)) return { error: 'Mail is not a valid email address' };
+  return { clean: out };
+}
+function ybProfileSave(clean) {
+  var cur = ybProfileGet(true), merged = {}, k;
+  for (k in cur) merged[k] = cur[k];
+  for (k in clean) merged[k] = clean[k];
+  var gn = parseFloat(merged.goalNext), g0 = parseFloat(merged.goalNow);
+  if ((gn > 0 && !merged.goalNextFrom) || (!(gn > 0) && merged.goalNextFrom)) return { error: 'Set both the next goal and the date it starts' };
+  if (gn > 0 && !(g0 > 0)) return { error: 'Set the current goal first' };
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sh = ss.getSheetByName(YB_PROFILE_SHEET) || ss.insertSheet(YB_PROFILE_SHEET);
+  var keys = Object.keys(YB_PROFILE_FIELDS), rows = [], i;
+  var now = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd HH:mm');
+  for (i = 0; i < keys.length; i++) rows.push([keys[i], Object.prototype.hasOwnProperty.call(merged, keys[i]) ? String(merged[keys[i]]) : '', now]);
+  sh.getRange(1, 1, 1, 3).setValues([['Key', 'Value', 'Last saved']]);
+  sh.getRange(2, 2, rows.length, 1).setNumberFormat('@');          // text — keeps the leading 0 of a phone number
+  sh.getRange(2, 1, rows.length, 3).setValues(rows);
+  SpreadsheetApp.flush();
+  var cache = CacheService.getScriptCache();
+  try { cache.remove('YB_PROFILE_V241'); cache.remove('YB_AI_CTX_V217'); cache.remove('YB_FULL_DUMP_V230_man'); } catch (e3) {}
+  return { profile: ybProfileGet(true) };
+}
+function ybProfileLine() {
+  try {
+    var p = ybProfileGet(), t = ybTargets(), bits = [];
+    if (p.bizTitle) bits.push('business: ' + p.bizTitle);
+    if (p.bizWhat) bits.push('what it does: ' + p.bizWhat);
+    if (p.role) bits.push('owner role: ' + p.role);
+    if (p.workers) bits.push('number of workers: ' + p.workers);
+    if (p.dailyHours) bits.push('working hours per day: ' + p.dailyHours);
+    if (p.selfEmployed) bits.push('self-employed: ' + p.selfEmployed);
+    if (!bits.length) return '';
+    bits.push('hourly goal ₪' + t.target + ' (minimum ₪' + t.min + ')' + (t.goalNext ? ', rising to ₪' + t.goalNext + ' from ' + t.goalNextFrom : ''));
+    return '\nOWNER PROFILE (entered by the owner in the app): ' + bits.join('; ') + '\n';
+  } catch (e) { return ''; }
+}
+// The pricing prompts say "₪500". Once the owner has set a goal in Profile, say that number instead; untouched profile → text unchanged.
+function ybGoalSwap(s) {
+  try { var t = ybTargets(); if (t.source !== 'profile') return s; return String(s).split('₪500').join('₪' + Math.round(t.target)); } catch (e) { return s; }
+}
+// ── session token: signed, stateless. email|expiry signed with AUTH_SECRET (rotated when the password changes) ──
+function ybAuthSecret() {
+  var p = PropertiesService.getScriptProperties(), s = p.getProperty('AUTH_SECRET');
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('AUTH_SECRET', s); }
+  return s;
+}
+function ybMakeToken(email, days) {
+  var body = String(email).toLowerCase() + '|' + (new Date().getTime() + days * 86400000);
+  var sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(body, ybAuthSecret()));
+  return Utilities.base64EncodeWebSafe(body) + '.' + sig;
+}
+function ybTokenEmail(tok) {
+  try {
+    var parts = String(tok || '').split('.');
+    if (parts.length !== 2) return '';
+    var body = Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString();
+    var sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(body, ybAuthSecret()));
+    if (sig !== parts[1]) return '';
+    var bits = body.split('|');
+    if (bits.length !== 2 || !(parseInt(bits[1], 10) > new Date().getTime())) return '';
+    return bits[0];
+  } catch (e) { return ''; }
+}
+function ybRequireAuth(e) {
+  var em = ybTokenEmail(e && e.parameter && e.parameter.token);
+  var ae = String(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL') || '').toLowerCase().trim();
+  return !!(em && ae && em === ae);
+}
+function ybPassOk(pass) {
+  var p = PropertiesService.getScriptProperties(), h = p.getProperty('ADMIN_PASS_HASH');
+  pass = String(pass == null ? '' : pass);
+  if (h) { var bits = h.split(':'); return bits.length === 2 && ybHashHex(bits[0] + ':' + pass) === bits[1]; }
+  var plain = p.getProperty('ADMIN_PASSWORD') || '';
+  return !!plain && pass === plain;
+}
+// ── TOTP (RFC 6238, SHA-1, 6 digits, 30 s) — Google Authenticator compatible ──
+var YB_B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function ybB32Encode(bytes) {
+  var bits = '', out = '', i;
+  for (i = 0; i < bytes.length; i++) bits += ('00000000' + (bytes[i] & 255).toString(2)).slice(-8);
+  for (i = 0; i + 5 <= bits.length; i += 5) out += YB_B32.charAt(parseInt(bits.substr(i, 5), 2));
+  if (bits.length % 5) out += YB_B32.charAt(parseInt((bits.substr(i) + '00000').substr(0, 5), 2));
+  return out;
+}
+function ybB32Decode(s) {
+  s = String(s || '').replace(/=+$/, '').toUpperCase();
+  var bits = '', out = [], i, ix;
+  for (i = 0; i < s.length; i++) { ix = YB_B32.indexOf(s.charAt(i)); if (ix < 0) continue; bits += ('00000' + ix.toString(2)).slice(-5); }
+  for (i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.substr(i, 8), 2));
+  return out;
+}
+function ybSignedBytes(a) { var o = [], i; for (i = 0; i < a.length; i++) { var b = a[i] & 255; o.push(b > 127 ? b - 256 : b); } return o; }
+function ybHotp(keyBytes, counter) {
+  var msg = [0, 0, 0, 0, 0, 0, 0, 0], c = counter, i;
+  for (i = 7; i >= 0; i--) { msg[i] = c & 255; c = Math.floor(c / 256); }
+  var sig = Utilities.computeHmacSignature(Utilities.MacAlgorithm.HMAC_SHA_1, ybSignedBytes(msg), ybSignedBytes(keyBytes));
+  var off = sig[19] & 15;
+  var code = ((sig[off] & 127) << 24) | ((sig[off + 1] & 255) << 16) | ((sig[off + 2] & 255) << 8) | (sig[off + 3] & 255);
+  return ('000000' + (code % 1000000)).slice(-6);
+}
+function ybTotpVerify(secretB32, code) {
+  code = String(code || '').replace(/\s/g, '');
+  if (!/^\d{6}$/.test(code) || !secretB32) return false;
+  var key = ybB32Decode(secretB32), cache = CacheService.getScriptCache();
+  var step = Math.floor(new Date().getTime() / 30000), d;
+  for (d = -1; d <= 1; d++) {
+    if (ybHotp(key, step + d) === code) {
+      if (cache.get('YB_TOTP_USED_' + (step + d))) return false;          // a code works once
+      cache.put('YB_TOTP_USED_' + (step + d), '1', 180);
+      return true;
+    }
+  }
+  return false;
+}
+function ybRandomBytes(n) {
+  var out = [];
+  while (out.length < n) {
+    var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + ':' + Utilities.getUuid() + ':' + new Date().getTime() + ':' + Math.random());
+    for (var i = 0; i < d.length && out.length < n; i++) out.push(d[i] & 255);
+  }
+  return out;
+}
+// ── e-mail code (sent with GmailApp, which this project already uses) ──
+function ybSend2faMail(toEmail) {
+  var cache = CacheService.getScriptCache();
+  if (cache.get('YB_2FA_MAIL_LAST')) return { ok: true, reused: true };      // one mail per 30 s; the earlier code is still valid
+  var code = ('000000' + (parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16) % 1000000)).slice(-6);
+  var salt = Utilities.getUuid();
+  try {
+    GmailApp.sendEmail(toEmail, 'YB Tracker — verification code', 'Your YB Tracker verification code is ' + code + '\n\nIt is valid for 10 minutes and works once.\nIf you did not try to sign in, ignore this message and change your password.');
+  } catch (e) { return { error: String(e && e.message || e) }; }
+  cache.put('YB_2FA_MAIL', salt + ':' + ybHashHex(salt + ':' + code), 600);
+  cache.put('YB_2FA_MAIL_TRY', '0', 600);
+  cache.put('YB_2FA_MAIL_LAST', '1', 30);
+  return { ok: true };
+}
+function ybMailCodeOk(code) {
+  var cache = CacheService.getScriptCache(), v = cache.get('YB_2FA_MAIL');
+  code = String(code || '').replace(/\s/g, '');
+  if (!v || !/^\d{6}$/.test(code)) return false;
+  var tries = parseInt(cache.get('YB_2FA_MAIL_TRY') || '0', 10);
+  if (tries >= 5) return false;
+  cache.put('YB_2FA_MAIL_TRY', String(tries + 1), 600);
+  var bits = v.split(':');
+  if (bits.length === 2 && ybHashHex(bits[0] + ':' + code) === bits[1]) { cache.remove('YB_2FA_MAIL'); cache.remove('YB_2FA_MAIL_TRY'); return true; }
+  return false;
+}
+function ybMaskEmail(m) { m = String(m || ''); var i = m.indexOf('@'); return i > 1 ? m.charAt(0) + '***' + m.slice(i) : m; }
 function ybTargets(year) {
-  var y = year || (new Date()).getFullYear();
+  var now = new Date(), y = year || now.getFullYear(), p = {};
+  try { p = ybProfileGet(); } catch (e) { p = {}; }
+  var goal = parseFloat(p.goalNow);
+  if (goal > 0) {
+    var ref = year ? (year + '-12-31') : Utilities.formatDate(now, 'Asia/Jerusalem', 'yyyy-MM-dd');
+    var nxt = parseFloat(p.goalNext), t = goal;
+    if (nxt > 0 && p.goalNextFrom && String(p.goalNextFrom) <= ref) t = nxt;
+    return { year: y, target: Math.round(t * 100) / 100, min: Math.round(t * YB_MIN_RATIO * 100) / 100, source: 'profile',
+             goalNow: goal, goalNext: nxt > 0 ? nxt : null, goalNextFrom: nxt > 0 ? p.goalNextFrom : null };
+  }
   var f = Math.pow(1 + BUSINESS_TARGETS.annualUplift, Math.max(0, y - BUSINESS_TARGETS.baseYear));
-  return { year: y, target: Math.round(BUSINESS_TARGETS.targetPerHour * f * 100) / 100, min: Math.round(BUSINESS_TARGETS.minPerHour * f * 100) / 100 };
+  return { year: y, target: Math.round(BUSINESS_TARGETS.targetPerHour * f * 100) / 100, min: Math.round(BUSINESS_TARGETS.minPerHour * f * 100) / 100, source: 'default', goalNow: null, goalNext: null, goalNextFrom: null };
 }
 function ybColLetter(idx0) {
   var n = idx0 + 1, s = '';
@@ -5201,7 +5537,7 @@ function ybAIContext(action) {
       }).join('\n');
       base = '\n\n=== BUSINESS CONTEXT (authoritative — use these figures) ===\n' +
         'Owner targets for ' + t.year + ' (₪ per hour of TRUE margin = gross profit minus job expenses):\n' +
-        '- TARGET: ' + t.target + ' ₪/hr. MINIMUM ACCEPTABLE: ' + t.min + ' ₪/hr. Both rise 3%/yr (base 2026: 500/350).\n' +
+        '- TARGET: ' + t.target + ' ₪/hr. MINIMUM ACCEPTABLE: ' + t.min + ' ₪/hr. ' + (t.source === 'profile' ? 'Set by the owner in the app Profile' + (t.goalNext ? ' (next goal ₪' + t.goalNext + '/hr from ' + t.goalNextFrom + ')' : '') + '.' : 'Both rise 3%/yr (base 2026: 500/350).') + '\n' +
         'Method: ACTUAL logged hours. ' + counted + ' completed jobs counted; ' + skipped + ' excluded for unreliable time logs (<15 min or zero).\n' +
         'TRUE MARGIN BY CATEGORY:\n' + lines(byCat) + '\n' +
         'TRUE MARGIN BY CLIENT:\n' + lines(byClient) + '\n' +

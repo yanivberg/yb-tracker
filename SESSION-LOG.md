@@ -427,3 +427,20 @@ RETIRED:
 - (none this session)
 ```
 ```
+
+## v1025 (28/11/2026) — three AI options removed (HTML only, AS v240 unchanged)
+Removed from the app: (1) single-job "הצעת מחיר AI" button + result in the quotation form (functions _getAIPriceSuggestion, _applyAIPriceAll, _aiPriceSetW and the workers selector); (2) Quick Analysis card + runAIQuickAnalysis in AI Business Advisor; (3) Work Pattern Analysis button/result on the day-summary screen + openWorkPatternAI.
+Kept: Deep Analysis, Lessons Learned, per-line AI price (+ the "includes materials" toggle it depends on; the box is now titled "הצעת מחיר AI לשורות — הגדרות").
+Backend actions getAIPriceSuggestion, getAIAnalysis, getWorkPatternAnalysis are still in Code.gs v240 but nothing calls them (can be deleted in a later AS version if wanted).
+Tests: acorn OK; headless run — removed functions undefined, kept functions defined, Advisor shows Deep + Lessons only, quote form renders with materials toggle and per-line button, 0 page errors.
+
+## v1026 + Apps Script v241 (28/11/2026) — Profile group, real password change, 2-step verification, editable hourly goal
+SHIPPED (built + tested, NOT deployed): new drawer group "Profile" (above Reset All) with Personal Info, Business Info, Security, Accounts.
+- Data in new sheet 'Profile' (key/value; added to isSystemSheet). No password / secret ever in it.
+- Security: changeAdminPassword (stores salted SHA-256 in ADMIN_PASS_HASH; ADMIN_PASSWORD becomes a marker; AUTH_SECRET rotated so other devices must sign in again). 2FA: Google Authenticator (TOTP RFC 6238, QR drawn offline with inlined qrcode-generator 1.4.4) or email code via GmailApp. Enabling needs a correct code first. Login asks for the code after the password. 5 wrong codes -> 10 min block (only reachable after a correct password).
+- Session tokens are now HMAC-signed. Old tokens still open the app (the app only checks expiry locally) but cannot use Profile actions -> screen says "sign in once more".
+- Goal: Accounts has goal now + next goal with a start date. ybTargets reads it (min = 70%); AVG_PPH_TARGET in the app reads it; pricing prompts replace "₪500" with the goal; aiAsk gets an OWNER PROFILE line. No goal saved = exactly v240 behaviour (500/350, +3%/yr).
+FACT: the login is the ONLY gate. Every other Apps Script action is open to anyone who has the /exec URL; 2FA protects the sign-in screen and the Profile actions, not the rest of the API. Enforcing the token on every action is a separate (risky) job.
+FACT: break-glass if locked out — Script Properties: delete ADMIN_2FA (turn 2-step off); delete ADMIN_PASS_HASH and set ADMIN_PASSWORD to a plain password (password falls back).
+TESTS: backend simulation /tmp/sim241/t241.js 55/55 (RFC 6238 vectors, replay, window, throttle, tokens, password, break-glass, goal schedule); browser /tmp/ybw246/pw.js 26/26 against the real v241 code (QR on screen decodes to the otpauth URI). acorn OK; 120 actions (114 + 6); findColumns identical; isSystemSheet refs 20 = 20.
+OPEN: working-hours-per-day / workers / self-employed are stored and shown to the AI, but no other screen uses them yet. Deploy both files together; sign in once after deploy.
