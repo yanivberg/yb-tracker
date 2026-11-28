@@ -6,6 +6,10 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-28 (f) — "AI" drawer group (HTML v1023, HTML only)
+SHIPPED:
+- Main drawer: Weekly Planning and AI Business Advisor moved out of the top level into a new collapsible group "AI" (teal #00838f, header id `aiHeader`, body `aiBody`, `_aiToggle`, remembered in localStorage `yb_ai_open`), placed after Account Manager. Reset All stays last. Handlers unchanged (`_openWeeklyPlanningDrawer`, `openAIAdvisor`).
+
 ## 2026-11-28 (e) — Sub-drawer items in their group's colour (HTML v1022, HTML only)
 SHIPPED:
 - Main drawer: the items inside each group (Task Manager 6, Business Data 5, Tools 3, Account Manager 5) take the group's tint background, a 1px border and the group colour for the title. The Instant Timer item is restyled by `_updatePreTimerUI`, so its idle colours were changed there too (blue); while a timer runs it stays teal on purpose so an active timer stands out.

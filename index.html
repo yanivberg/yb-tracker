@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1022</title>
+<title>י.ב אחזקות — v1023</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -523,8 +523,6 @@ input[id^="progSlider-"]::-moz-range-track {
       <div onclick="closeSetupDrawer();openMyToolbox();" style="background:#fff3e0;border:1px solid #ef6c0099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🧰</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ef6c00;">My Toolbox</div><div style="font-size:11px;color:#888;margin-top:1px;">Manage your tools</div></div></div>
       </div>
-      <div onclick="closeSetupDrawer();_openWeeklyPlanningDrawer();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📅</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Weekly Planning</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי</div></div></div>
       <!-- v993: Account Manager — same accordion pattern as Task Manager / Business Data.
            Each child opens the Caspit overlay straight onto its own tab. -->
       <div id="amHeader" onclick="_amToggle()" style="background:#f3e5f5;border:1.5px solid #6a1b9a;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -544,8 +542,18 @@ input[id^="progSlider-"]::-moz-range-track {
       <div onclick="closeSetupDrawer();openCaspitOverlay('txlog');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">יומן תנועות</div><div style="font-size:11px;color:#888;margin-top:1px;">תנועות ושליחה לרואה חשבון</div></div></div>
       </div>
-      <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#0d47a1;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
+      <!-- v1023: AI — Weekly Planning + AI Business Advisor, same accordion pattern. -->
+      <div id="aiHeader" onclick="_aiToggle()" style="background:#e0f7fa;border:1.5px solid #00838f;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🤖</span>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי · יועץ עסקי</div></div>
+        <span id="aiChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
+      </div>
+      <div id="aiBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #00838f;">
+      <div onclick="closeSetupDrawer();_openWeeklyPlanningDrawer();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📅</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Weekly Planning</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי</div></div></div>
+      <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
+      </div>
       <div onclick="closeSetupDrawer();hardReset();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗑</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ccc;">Reset All</span></div>
     </div>
@@ -572,7 +580,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1022
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1023
 Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v240)
@@ -583,6 +591,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1023 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
+• מגירה ראשית: Weekly Planning ו-AI Business Advisor עברו לסוף המגירה, תחת קטגוריה חדשה בשם AI (טורקיז, נפתחת/נסגרת כמו שאר הקטגוריות ונזכרת). Reset All נשאר אחרון.
+
 v1022 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
 • מגירה ראשית: גם הפריטים שבתוך כל קטגוריה (תת-מגירה) באותו צבע של הקטגוריה — רקע, מסגרת וכותרת. Task Manager כחול, Business Data ירוק, Tools כתום, Account Manager סגול.
 
@@ -1938,7 +1949,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1022</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1023</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -14070,6 +14081,23 @@ try {
     var _bdB = document.getElementById('bdBody'), _bdC = document.getElementById('bdChevron');
     if (_bdB) _bdB.style.display = 'block';
     if (_bdC) _bdC.style.transform = 'rotate(90deg)';
+  }
+} catch (e) {}
+
+/* v1023: AI accordion (Weekly Planning + AI Business Advisor) — own remembered state. */
+function _aiToggle() {
+  var b = document.getElementById('aiBody'), c = document.getElementById('aiChevron');
+  if (!b) return;
+  var wasOpen = b.style.display !== 'none';
+  b.style.display = wasOpen ? 'none' : 'block';
+  if (c) c.style.transform = wasOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+  try { localStorage.setItem('yb_ai_open', wasOpen ? '0' : '1'); } catch (e) {}
+}
+try {
+  if (localStorage.getItem('yb_ai_open') === '1') {
+    var _aiB = document.getElementById('aiBody'), _aiC = document.getElementById('aiChevron');
+    if (_aiB) _aiB.style.display = 'block';
+    if (_aiC) _aiC.style.transform = 'rotate(90deg)';
   }
 } catch (e) {}
 
