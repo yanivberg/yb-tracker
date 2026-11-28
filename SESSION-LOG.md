@@ -6,6 +6,9 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-28 (b) — Suby Payments made read-only for "client paid" (HTML v1019)
+Yaniv: the client-paid status must change only via Invoice / Receipt (manual, after checking the bank) and be copied from there to the Suby page, never the other way. Done: removed the manual tick and undo from the Suby screen; waiting cards show a note; receipt prompt unchanged. AS v239 unchanged. Tests re-run (no manual buttons, no page errors).
+
 ## 2026-11-28 — Suby Payments screen (HTML v1018 + AS v239)
 REQUEST: in the main drawer under Task Manager, a "suby payments" item that reminds him to pay the subcontractor only after his client paid (receipt created).
 DECISIONS (AskUserQuestion): "client paid" = the receipt created in Account Manager → Invoice/Receipt; reminder = red badge + banner; screen = two sections (ready to pay / waiting for client).

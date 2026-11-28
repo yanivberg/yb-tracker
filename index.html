@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1018</title>
+<title>י.ב אחזקות — v1019</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -572,7 +572,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1018
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1019
 Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (Version 364)
@@ -583,6 +583,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1019 · 28/11/2026 · HTML בלבד (AS v239 ללא שינוי)
+• Suby Payments הפך למראה בלבד לגבי "הלקוח שילם": הוסרו הכפתורים "הלקוח שילם (סימון ידני)" ו-"↩ ביטול". סימון תשלום הלקוח נעשה אך ורק דרך Invoice / Receipt (יצירת קבלה → חלון "איזו עבודה עם קבלן הייתה בחשבונית?"), ומשם הוא מועתק לדף Suby. העבודות הממתינות מציגות "ממתין לקבלה ב-Invoice / Receipt". "✓ שילמתי לקבלן" נשאר (זה תשלום לקבלן, לא ללקוח).
+
 v1018 · 28/11/2026 · AS v239 (חובה לפרוס יחד)
 • מסך חדש "💸 Suby Payments" במגירה הראשית, בתוך Task Manager: תזכורת לשלם לקבלן המשנה רק אחרי שהלקוח שלך שילם. המסך מראה שני חלקים — "מוכנים לתשלום" (הלקוח שילם, הקבלן עוד לא) ו"ממתינים ללקוח" (העבודה בוצעה, הלקוח עוד לא שילם).
 • האינדיקציה ללקוח ששילם: יצירת קבלה במסך "Invoice / Receipt". מיד אחרי שהקבלה נוצרה, אם יש עבודות עם קבלן שממתינות לתשלום מהלקוח, נפתח חלון קצר "אילו עבודות היו בחשבונית?" — מסמנים ואישור (אם שם הלקוח תואם והעבודה אחת, היא כבר מסומנת). אפשר גם לסמן ידנית "הלקוח שילם" בכרטיס, ולבטל ("↩ ביטול").
@@ -1923,7 +1926,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1018</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1019</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2250,7 +2253,7 @@ SHEET SYNC
         <div style="font-weight:900;font-size:17px;color:#1a1a2e;">💸 Suby Payments</div>
         <button onclick="document.getElementById('subPayOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;line-height:1;">✕</button>
       </div>
-      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם (קבלה). הסכומים לפני מע"מ.</div>
+      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם. "הלקוח שילם" מסומן אך ורק דרך Invoice / Receipt — כאן זו מראה. הסכומים לפני מע"מ.</div>
     </div>
     <div id="subPayList" style="overflow-y:auto;flex:1;padding:12px 16px 16px;direction:rtl;"></div>
   </div>
@@ -5674,9 +5677,8 @@ function _spOpen() {
 function _spCard(r, ready) {
   var i = _spRows.indexOf(r), key = r.client + '|' + r.jobId, armed = (_spArmed === key);
   var btns = ready
-    ? '<button onclick="_spPay(' + i + ')" style="flex:2;padding:10px;border:none;border-radius:10px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;color:#fff;background:' + (armed ? '#c62828' : '#2e7d32') + ';">' + (armed ? 'לחץ שוב לאישור ✓' : '✓ שילמתי לקבלן') + '</button>' +
-      '<button onclick="_spClientPaid(' + i + ',0)" style="flex:1;padding:10px;border:none;border-radius:10px;font-size:12px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:#555;background:#eee;">↩ ביטול</button>'
-    : '<button onclick="_spClientPaid(' + i + ',1)" style="flex:1;padding:9px;border:1.5px solid #bbb;border-radius:10px;font-size:12px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:#555;background:#fff;">הלקוח שילם (סימון ידני)</button>';
+    ? '<button onclick="_spPay(' + i + ')" style="flex:1;padding:10px;border:none;border-radius:10px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;color:#fff;background:' + (armed ? '#c62828' : '#2e7d32') + ';">' + (armed ? 'לחץ שוב לאישור ✓' : '✓ שילמתי לקבלן') + '</button>'
+    : '<div style="flex:1;text-align:center;font-size:12px;color:#888;padding:6px 0;">ממתין לקבלה ב-Invoice / Receipt</div>';
   return '<div style="border:1.5px solid ' + (ready ? '#66bb6a' : '#e0e0e0') + ';background:' + (ready ? '#f4fbf4' : '#fafafa') + ';border-radius:12px;padding:11px 12px;margin-bottom:8px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
       '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#111;">' + _geEsc(r.name || 'קבלן') + '</div>' +
@@ -5706,15 +5708,6 @@ function _spPay(i) {
     .then(function(x) { return x.text(); })
     .then(function(res) {
       if (res === 'OK') { _spRows.splice(i, 1); showToast('✓ סומן שולם — ' + (r.name || 'קבלן')); _spRefreshUi(); _spFetch(); }
-      else showToast('⚠️ ' + res);
-    }).catch(function() { showToast('⚠️ השמירה נכשלה'); });
-}
-function _spClientPaid(i, on) {
-  var r = _spRows[i]; if (!r) return;
-  fetch(SHEETS_URL + '?action=setSubClientPaid&jobId=' + encodeURIComponent(r.jobId) + '&client=' + encodeURIComponent(r.client) + '&on=' + (on ? '1' : '0') + '&date=' + encodeURIComponent(_spToday()))
-    .then(function(x) { return x.text(); })
-    .then(function(res) {
-      if (res === 'OK') { r.clientPaid = on ? _spToday() : ''; _spRefreshUi(); showToast(on ? '💸 ' + (r.name || 'קבלן') + ' — מוכן לתשלום' : '↩ הוחזר להמתנה ללקוח'); }
       else showToast('⚠️ ' + res);
     }).catch(function() { showToast('⚠️ השמירה נכשלה'); });
 }
