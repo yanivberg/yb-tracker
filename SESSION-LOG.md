@@ -6,6 +6,12 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-28 — Suby Payments screen (HTML v1018 + AS v239)
+REQUEST: in the main drawer under Task Manager, a "suby payments" item that reminds him to pay the subcontractor only after his client paid (receipt created).
+DECISIONS (AskUserQuestion): "client paid" = the receipt created in Account Manager → Invoice/Receipt; reminder = red badge + banner; screen = two sections (ready to pay / waiting for client).
+SHIPPED (built, awaiting deploy): see HANDOFF "Suby Payments". Tests: fake-sheet harness (A–H pass), Playwright flows (badge, banner, drawer, screen, two-tap pay, manual tick/undo, dismiss, receipt prompt matched/fallback/none) — no page errors.
+OPEN: Yaniv deploys AS v239 + v1018 together; test with one real receipt. Invoices aren't linked to jobs → the prompt after the receipt is the link.
+
 ## 2026-11-27 — subcontractor jobs, stage 1 (HTML v1017 + AS v238)
 SHIPPED (built, awaiting deploy):
 - Brainstorm → decisions (project doc claude/yb-tracker-subcontractor-design.md): one job at full price; cost counts when job is בוצע; materials "varies" (keep existing switch + answer per quotation in the briefing); stage 1 only; one subcontractor per quotation; 🤝 line in הערות; prices before VAT.

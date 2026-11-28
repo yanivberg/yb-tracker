@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1017</title>
+<title>י.ב אחזקות — v1018</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -469,7 +469,8 @@ input[id^="progSlider-"]::-moz-range-track {
       <!-- v991: Task Manager — collapsible group for the job/quote entry points. -->
       <div id="tmHeader" onclick="_tmToggle()" style="background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗂️</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Task Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">טיימר · משימות · הצעות · ניהול עבודות · ייבוא רכש</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Task Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">טיימר · משימות · הצעות · ניהול עבודות · ייבוא רכש · תשלומי קבלנים</div></div>
+        <span id="subPayBadgeTm" style="display:none;min-width:20px;height:20px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box;flex-shrink:0;"></span>
         <span id="tmChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="tmBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:2px solid #f0f0f0;">
@@ -485,6 +486,9 @@ input[id^="progSlider-"]::-moz-range-track {
         <span style="font-size:24px;flex-shrink:0;">🗂️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">Manage Jobs</div><div style="font-size:11px;color:#888;margin-top:1px;">ניהול עבודות — ערוך/מחק</div></div></div>
       <div onclick="closeSetupDrawer();runPOImportScan();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📧</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Import PO Emails</span></div>
+      <div id="subPayDrawerItem" onclick="closeSetupDrawer();_spOpen();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">💸</span><div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c62828;">Suby Payments</div><div style="font-size:11px;color:#888;margin-top:1px;">תשלומי קבלני משנה — רק אחרי שהלקוח שילם</div></div>
+        <span id="subPayBadge" style="display:none;min-width:22px;height:22px;border-radius:11px;background:#e53935;color:#fff;font-size:13px;font-weight:900;align-items:center;justify-content:center;padding:0 7px;box-sizing:border-box;"></span></div>
       </div>
 
       <!-- v990: Business Data — one collapsible group for the five report screens. -->
@@ -568,8 +572,8 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1017
-Deployed: 27/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1018
+Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (Version 364)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
@@ -579,6 +583,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1018 · 28/11/2026 · AS v239 (חובה לפרוס יחד)
+• מסך חדש "💸 Suby Payments" במגירה הראשית, בתוך Task Manager: תזכורת לשלם לקבלן המשנה רק אחרי שהלקוח שלך שילם. המסך מראה שני חלקים — "מוכנים לתשלום" (הלקוח שילם, הקבלן עוד לא) ו"ממתינים ללקוח" (העבודה בוצעה, הלקוח עוד לא שילם).
+• האינדיקציה ללקוח ששילם: יצירת קבלה במסך "Invoice / Receipt". מיד אחרי שהקבלה נוצרה, אם יש עבודות עם קבלן שממתינות לתשלום מהלקוח, נפתח חלון קצר "אילו עבודות היו בחשבונית?" — מסמנים ואישור (אם שם הלקוח תואם והעבודה אחת, היא כבר מסומנת). אפשר גם לסמן ידנית "הלקוח שילם" בכרטיס, ולבטל ("↩ ביטול").
+• תזכורת: מספר אדום על הפריט במגירה (וגם על הכותרת Task Manager כשהיא סגורה) + באנר במסך הראשי כשיש קבלן מוכן לתשלום (✕ מסתיר עד שמשהו משתנה). בדיקה כל 10 דקות ובחזרה לאפליקציה.
+• "✓ שילמתי לקבלן" (לחיצה כפולה לאישור) מסמן "שולם" באותו שדה של בלוק הקבלן בעריכת עבודה, ומעדכן את שורת ה-🤝 בהערות.
+• בגיליון Subcontractors נוספת עמודה clientPaid (תאריך). AS v239: listSubPayments, setSubClientPaid, setSubPaid.
+
 v1017 · 27/11/2026 · AS v238 (חובה לפרוס יחד)
 • קבלן משנה (אופציונלי, שלב 1). בתדריך להצעת מחיר נוספה השאלה "מי מבצע את העבודה?" — אני בעצמי / עם קבלן משנה. כשנבחר קבלן: שם הקבלן (רשימת קבלנים קודמים) ומי קונה חומרים. ה-AI מנסח שלבים וכלים כפיקוח ותיאום, והתדריך מציג באנר 🤝.
 • עריכת עבודה: בלוק "🤝 קבלן משנה" — שם, עלות לפני מע"מ, שולם + תאריך, וסיכום "נשאר לי". כשהעבודה במצב "בוצע" עלות הקבלן נספרת ב"עלויות", ולכן "רווח גולמי" בגיליון הוא הרווח שלך. עבודה בלי קבלן לא משתנה.
@@ -1912,7 +1923,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1017</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1018</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -1952,6 +1963,7 @@ SHEET SYNC
       <span class="status-value" id="statusValue"><span class="status-dot"></span>Setup</span>
     </div>
     <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
+    <div id="subPayBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="voiceFeedback" style="display:none"></div>
     <div class="projects-label">Projects — tap to start/stop</div>
     <div class="project-btns" id="projectBtns"></div>
@@ -2231,6 +2243,21 @@ SHEET SYNC
 </div>
 
 <!-- Work Log Overlay -->
+<div id="subPayOverlay" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10012;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:92vh;display:flex;flex-direction:column;font-family:Heebo,sans-serif;">
+    <div style="padding:16px 20px 12px;border-bottom:1px solid #eee;flex-shrink:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-weight:900;font-size:17px;color:#1a1a2e;">💸 Suby Payments</div>
+        <button onclick="document.getElementById('subPayOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;line-height:1;">✕</button>
+      </div>
+      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם (קבלה). הסכומים לפני מע"מ.</div>
+    </div>
+    <div id="subPayList" style="overflow-y:auto;flex:1;padding:12px 16px 16px;direction:rtl;"></div>
+  </div>
+</div>
+<div id="subPayAsk" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10050;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;">
+  <div id="subPayAskBox" style="background:#fff;border-radius:18px;width:100%;max-width:400px;max-height:88vh;overflow-y:auto;font-family:Heebo,sans-serif;direction:rtl;padding:16px;box-sizing:border-box;"></div>
+</div>
 <div id="workLogOverlay" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10011;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:92vh;display:flex;flex-direction:column;font-family:Heebo,sans-serif;">
     <div style="padding:16px 20px 12px;border-bottom:1px solid #eee;flex-shrink:0;">
@@ -5585,7 +5612,164 @@ function _poAlertDismiss() {
 function _poAlertOpen() { runPOImportScan(); }   // the existing scan → per-item choice → Confirm flow; nothing is written before Confirm
 function _poAlertHide() { _poAlertLast = {}; _poAlertRender(); }
 
-function startMainLoop() { if (window.__ybIsDuplicate) return; if (mainInterval) clearInterval(mainInterval); mainInterval = setInterval(tick, 500); try { _poAlertInit(); } catch(e) {} }
+// ── v1018: Suby Payments — pay the subcontractor only AFTER the client paid (receipt created in the app) ──
+var _spRows = [], _spTimer = null, _spArmed = '', _spAsk = null;
+function _spInit() {
+  if (_spTimer || !SHEETS_URL) return;
+  _spFetch();
+  _spTimer = setInterval(_spFetch, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) _spFetch(); });
+}
+function _spFetch(cb) {
+  if (!SHEETS_URL) { if (cb) cb(); return; }
+  fetch(SHEETS_URL + '?action=listSubPayments&_t=' + Date.now())
+    .then(function(r) { return r.json(); })
+    .then(function(d) { _spRows = (d && d.rows) || []; _spRefreshUi(); if (cb) cb(); })
+    .catch(function() { if (cb) cb(); });
+}
+function _spReady()   { return _spRows.filter(function(r) { return r.clientPaid; }); }
+function _spWaiting() { return _spRows.filter(function(r) { return !r.clientPaid; }); }
+function _spMoney(n)  { return '₪' + Math.round(n || 0).toLocaleString('he-IL'); }
+function _spToday()   { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+function _spIso2dmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (m[3] + '/' + m[2] + '/' + m[1]) : _spToday(); }
+function _spRefreshUi() {
+  var n = _spReady().length;
+  ['subPayBadge', 'subPayBadgeTm'].forEach(function(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.textContent = n; el.style.display = n ? 'inline-flex' : 'none';
+  });
+  _spBannerRender();
+  var ov = document.getElementById('subPayOverlay');
+  if (ov && ov.style.display !== 'none') _spRender();
+}
+function _spSig() { return _spReady().map(function(r) { return r.client + '|' + r.jobId; }).sort().join(','); }
+function _spBannerRender() {
+  var el = document.getElementById('subPayBanner'); if (!el) return;
+  var ready = _spReady(), sig = _spSig(), dismissed = '';
+  try { dismissed = localStorage.getItem('yb_subPayDismissed') || ''; } catch (e) {}
+  if (!ready.length || sig === dismissed) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  var total = ready.reduce(function(a, r) { return a + (r.cost || 0); }, 0);
+  var rows = ready.slice(0, 3).map(function(r) {
+    return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px solid #c8e6c9;">' +
+      '<span style="font-weight:800;">' + _geEsc(r.name || 'קבלן') + '</span>' +
+      '<span style="color:#555;">' + _geEsc(r.client) + ' · ' + _geEsc(r.jobId) + ' · ' + _spMoney(r.cost) + '</span></div>';
+  }).join('') + (ready.length > 3 ? '<div style="font-size:11px;color:#777;padding-top:3px;">ועוד ' + (ready.length - 3) + '…</div>' : '');
+  el.innerHTML = '<div style="background:#e8f5e9;border:1.5px solid #66bb6a;border-radius:12px;padding:10px 12px;direction:rtl;font-family:Heebo,sans-serif;">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+      '<div style="font-size:14px;font-weight:900;color:#2e7d32;">💸 הלקוח שילם — לשלם לקבלן (' + _spMoney(total) + ')</div>' +
+      '<button onclick="_spBannerDismiss()" style="background:none;border:none;font-size:18px;color:#999;cursor:pointer;padding:0 4px;" aria-label="הסתר">✕</button></div>' +
+    rows +
+    '<button onclick="_spOpen()" style="width:100%;margin-top:8px;padding:10px;background:#2e7d32;border:none;border-radius:10px;font-size:13px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">פתח תשלומי קבלנים ←</button></div>';
+  el.style.display = 'block';
+}
+function _spBannerDismiss() { try { localStorage.setItem('yb_subPayDismissed', _spSig()); } catch (e) {} _spBannerRender(); }
+function _spOpen() {
+  var ov = document.getElementById('subPayOverlay'); if (!ov) return;
+  ov.style.display = 'flex';
+  var l = document.getElementById('subPayList');
+  if (l && !_spRows.length) l.innerHTML = '<div style="text-align:center;padding:28px;color:#aaa;"><div style="font-size:24px;">⏳</div>טוען…</div>';
+  _spRender();
+  _spFetch();
+}
+function _spCard(r, ready) {
+  var i = _spRows.indexOf(r), key = r.client + '|' + r.jobId, armed = (_spArmed === key);
+  var btns = ready
+    ? '<button onclick="_spPay(' + i + ')" style="flex:2;padding:10px;border:none;border-radius:10px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;color:#fff;background:' + (armed ? '#c62828' : '#2e7d32') + ';">' + (armed ? 'לחץ שוב לאישור ✓' : '✓ שילמתי לקבלן') + '</button>' +
+      '<button onclick="_spClientPaid(' + i + ',0)" style="flex:1;padding:10px;border:none;border-radius:10px;font-size:12px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:#555;background:#eee;">↩ ביטול</button>'
+    : '<button onclick="_spClientPaid(' + i + ',1)" style="flex:1;padding:9px;border:1.5px solid #bbb;border-radius:10px;font-size:12px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:#555;background:#fff;">הלקוח שילם (סימון ידני)</button>';
+  return '<div style="border:1.5px solid ' + (ready ? '#66bb6a' : '#e0e0e0') + ';background:' + (ready ? '#f4fbf4' : '#fafafa') + ';border-radius:12px;padding:11px 12px;margin-bottom:8px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+      '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#111;">' + _geEsc(r.name || 'קבלן') + '</div>' +
+      '<div style="font-size:11px;color:#777;margin-top:2px;">' + _geEsc(r.client) + ' · ' + _geEsc(r.jobId) + (r.desc ? ' · ' + _geEsc(String(r.desc).slice(0, 40)) : '') + '</div></div>' +
+      '<div style="text-align:left;"><div style="font-size:16px;font-weight:900;color:' + (ready ? '#2e7d32' : '#777') + ';">' + _spMoney(r.cost) + '</div>' +
+      (ready ? '<div style="font-size:10px;color:#2e7d32;">הלקוח שילם ' + _geEsc(r.clientPaid) + '</div>' : '<div style="font-size:10px;color:#aaa;">לפני מע"מ</div>') + '</div></div>' +
+    '<div style="display:flex;gap:8px;margin-top:9px;">' + btns + '</div></div>';
+}
+function _spRender() {
+  var l = document.getElementById('subPayList'); if (!l) return;
+  var ready = _spReady().sort(function(a, b) { return String(a.clientPaid).split('/').reverse().join('').localeCompare(String(b.clientPaid).split('/').reverse().join('')); });
+  var wait = _spWaiting().sort(function(a, b) { return String(a.client).localeCompare(String(b.client), 'he') || String(a.jobId).localeCompare(String(b.jobId)); });
+  if (!ready.length && !wait.length) { l.innerHTML = '<div style="text-align:center;padding:30px 10px;color:#aaa;font-size:14px;">אין קבלנים שמחכים לתשלום 👌</div>'; return; }
+  var tot = ready.reduce(function(a, r) { return a + (r.cost || 0); }, 0);
+  l.innerHTML =
+    '<div style="font-size:13px;font-weight:900;color:#2e7d32;margin:2px 0 8px;">✅ מוכנים לתשלום — הלקוח שילם (' + ready.length + (ready.length ? ' · ' + _spMoney(tot) : '') + ')</div>' +
+    (ready.length ? ready.map(function(r) { return _spCard(r, true); }).join('') : '<div style="font-size:12px;color:#aaa;padding:4px 0 12px;">אין כרגע</div>') +
+    '<div style="font-size:13px;font-weight:900;color:#777;margin:14px 0 8px;">⏳ ממתינים ללקוח — העבודה בוצעה, עוד אין קבלה (' + wait.length + ')</div>' +
+    (wait.length ? wait.map(function(r) { return _spCard(r, false); }).join('') : '<div style="font-size:12px;color:#aaa;">אין</div>');
+}
+function _spPay(i) {
+  var r = _spRows[i]; if (!r) return;
+  var key = r.client + '|' + r.jobId;
+  if (_spArmed !== key) { _spArmed = key; _spRender(); setTimeout(function() { if (_spArmed === key) { _spArmed = ''; _spRender(); } }, 4000); return; }
+  _spArmed = '';
+  fetch(SHEETS_URL + '?action=setSubPaid&jobId=' + encodeURIComponent(r.jobId) + '&client=' + encodeURIComponent(r.client) + '&paid=1&paidDate=' + encodeURIComponent(_spToday()))
+    .then(function(x) { return x.text(); })
+    .then(function(res) {
+      if (res === 'OK') { _spRows.splice(i, 1); showToast('✓ סומן שולם — ' + (r.name || 'קבלן')); _spRefreshUi(); _spFetch(); }
+      else showToast('⚠️ ' + res);
+    }).catch(function() { showToast('⚠️ השמירה נכשלה'); });
+}
+function _spClientPaid(i, on) {
+  var r = _spRows[i]; if (!r) return;
+  fetch(SHEETS_URL + '?action=setSubClientPaid&jobId=' + encodeURIComponent(r.jobId) + '&client=' + encodeURIComponent(r.client) + '&on=' + (on ? '1' : '0') + '&date=' + encodeURIComponent(_spToday()))
+    .then(function(x) { return x.text(); })
+    .then(function(res) {
+      if (res === 'OK') { r.clientPaid = on ? _spToday() : ''; _spRefreshUi(); showToast(on ? '💸 ' + (r.name || 'קבלן') + ' — מוכן לתשלום' : '↩ הוחזר להמתנה ללקוח'); }
+      else showToast('⚠️ ' + res);
+    }).catch(function() { showToast('⚠️ השמירה נכשלה'); });
+}
+// After a receipt is created: which subcontractor jobs did that invoice cover?
+function _spNorm(s) { return String(s || '').replace(/בע["״'’]?מ/g, '').replace(/[^0-9A-Za-z֐-׿]/g, '').toLowerCase(); }
+function _spAfterReceipt(inv, pdate, amt) {
+  _spFetch(function() {
+    var waiting = _spWaiting(); if (!waiting.length) return;
+    var cn = _spNorm(inv && inv.CustomerBusinessName);
+    var matched = cn ? waiting.filter(function(r) { var n = _spNorm(r.client); return n && (n.indexOf(cn) !== -1 || cn.indexOf(n) !== -1); }) : [];
+    _spAsk = { list: matched.length ? matched : waiting, fallback: !matched.length, date: _spIso2dmy(pdate), num: (inv && inv.Number) || '', amt: amt || 0, client: (inv && inv.CustomerBusinessName) || '' };
+    _spAskRender();
+  });
+}
+function _spAskRender() {
+  var a = _spAsk, box = document.getElementById('subPayAskBox'), wrap = document.getElementById('subPayAsk'); if (!a || !box || !wrap) return;
+  var pre = (a.list.length === 1 && !a.fallback);
+  box.innerHTML =
+    '<div style="font-size:16px;font-weight:900;color:#111;margin-bottom:2px;">🧾 הקבלה נוצרה</div>' +
+    '<div style="font-size:12px;color:#777;margin-bottom:10px;">' + _geEsc(a.client) + (a.num ? ' · חשבונית ' + _geEsc(a.num) : '') + ' · ' + _spMoney(a.amt) + '</div>' +
+    '<div style="font-size:13px;font-weight:800;color:#2e7d32;margin-bottom:6px;">איזו עבודה עם קבלן הייתה בחשבונית הזאת?</div>' +
+    (a.fallback ? '<div style="font-size:11px;color:#e65100;margin-bottom:6px;">לא נמצאה עבודה עם קבלן על שם הלקוח הזה — מוצגות כל העבודות שממתינות ללקוח.</div>' : '') +
+    a.list.map(function(r, k) {
+      return '<label style="display:flex;align-items:center;gap:10px;border:1.5px solid #e0e0e0;border-radius:11px;padding:10px 11px;margin-bottom:7px;cursor:pointer;">' +
+        '<input type="checkbox" id="spAsk_' + k + '"' + (pre ? ' checked' : '') + ' style="width:20px;height:20px;flex-shrink:0;">' +
+        '<span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:900;color:#111;">' + _geEsc(r.name || 'קבלן') + ' · ' + _spMoney(r.cost) + '</span>' +
+        '<span style="display:block;font-size:11px;color:#777;">' + _geEsc(r.client) + ' · ' + _geEsc(r.jobId) + (r.desc ? ' · ' + _geEsc(String(r.desc).slice(0, 40)) : '') + '</span></span></label>';
+    }).join('') +
+    '<div style="display:flex;gap:8px;margin-top:10px;">' +
+      '<button onclick="_spAskClose()" style="flex:1;padding:12px;background:#f0f0f0;color:#444;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">לא קשור</button>' +
+      '<button id="spAskOk" onclick="_spAskApply()" style="flex:2;padding:12px;background:#2e7d32;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">✓ הלקוח שילם — סמן</button>' +
+    '</div>';
+  wrap.style.display = 'flex';
+}
+function _spAskClose() { _spAsk = null; var w = document.getElementById('subPayAsk'); if (w) w.style.display = 'none'; }
+function _spAskApply() {
+  var a = _spAsk; if (!a) return;
+  var chosen = a.list.filter(function(r, k) { var c = document.getElementById('spAsk_' + k); return c && c.checked; });
+  if (!chosen.length) { showToast('לא סומנה עבודה'); return; }
+  var b = document.getElementById('spAskOk'); if (b) { b.disabled = true; b.textContent = '⏳'; }
+  var p = Promise.resolve(), ok = 0;
+  chosen.forEach(function(r) {
+    p = p.then(function() {
+      return fetch(SHEETS_URL + '?action=setSubClientPaid&jobId=' + encodeURIComponent(r.jobId) + '&client=' + encodeURIComponent(r.client) + '&on=1&date=' + encodeURIComponent(a.date))
+        .then(function(x) { return x.text(); }).then(function(t) { if (t === 'OK') ok++; });
+    });
+  });
+  p.then(function() {
+    _spAskClose();
+    showToast(ok ? ('💸 ' + ok + ' קבלן/ים מוכנים לתשלום') : '⚠️ לא נשמר');
+    _spFetch();
+  }).catch(function() { _spAskClose(); showToast('⚠️ השמירה נכשלה'); });
+}
+
+function startMainLoop() { if (window.__ybIsDuplicate) return; if (mainInterval) clearInterval(mainInterval); mainInterval = setInterval(tick, 500); try { _poAlertInit(); } catch(e) {} try { _spInit(); } catch(e) {} }
 
 function tick() {
   const now = Date.now();
@@ -8488,6 +8672,7 @@ function _createReceiptForInvoice() {
     if (result && (result.number || result.DocumentNumber || result.documentId || result.Id) && result.status !== 'error') {
       showToast('✓ קבלה נוצרה: ' + (result.number || ''));
       _fetchOpenInvoices(); // refresh — the paid invoice should drop off
+      try { _spAfterReceipt(inv, pdate, amt); } catch (_eSp) {}   // v1018: which subcontractor jobs did this invoice cover?
     } else {
       if (btn) { btn.textContent = '🧾 צור קבלה'; btn.disabled = false; }
       var rr = result.rawResponse || {};
