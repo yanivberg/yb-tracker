@@ -6,6 +6,35 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-28 (d) — Drawer category colours (HTML v1021, HTML only)
+SHIPPED:
+- Main drawer: the 4 accordion groups each get their own colour (tinted header + border + coloured title + coloured line beside the opened items): Task Manager blue #1565c0, Business Data green #2e7d32, Tools orange #ef6c00, Account Manager purple #6a1b9a. Weekly Planning / AI Business Advisor / Reset All are plain items and were left as they were.
+OPEN:
+- Yaniv may want Weekly Planning and AI Business Advisor coloured too.
+
+## 2026-11-28 (c) — Quick Timer deep analysis + fix (HTML v1020 + AS v240)
+SHIPPED:
+- AS v240: new rows get the sheet's NATIVE formulas (`ybNativeCopy`): income/gross profit, actual profit-per-hour K, time deviation Y, computed-client — copied from the first data row whose K cell holds a formula (relative refs shift). Rows appended at the bottom overwrite; reused placeholder rows only fill blanks. O (expected profit/hr) keeps the app's guarded formula (native J/Q = #DIV/0! until an estimate exists).
+- AS v240: `ybClearPlaceholderRow` wipes hoursActual/costs/invoice/quote/notes/progress/dates of a placeholder row before addJob / addJobsBulk claims it.
+- AS v240: `ybDateVal` — dates written as REAL dates (midnight Asia/Jerusalem) in addJob, addJobsBulk, updateJob, setStatus, updateJobFull; getClientJobs returns dd/MM/yyyy via `ybDateText`; addJob/bulk also stamp the start date for 'בתהליך ביצוע'.
+- AS v240: `ybWriteDerived` no longer overwrites a cell that already holds a formula (without force). Latent bug: it treated a formula with a blank result as empty — masked until now by the phantom 0.5 h.
+- HTML v1020: Quick Timer → New Project form asks client, description, category, status (ממתין להצעה default / ממתין לביצוע / בתהליך ביצוע / בוצע), tags (required, shared `_ajTags` state, `ptTagsBox`), requester (shown only for the 3 statuses; written to PO as just the name). Save flow: addJob(st, ca, po) → setJobTags → getJobHours/updateJob → if בוצע: setInvoiceStatus 'להוציא חש'.
+FACT:
+- 2026-11-28 | ROLLMAT has pre-numbered placeholder rows (R0077..R0338) with actual hours 0.5 and cost 0 pre-filled; addJob's reuse branch claimed R0077 and Quick Timer ADDED its 14 s to the 0.5 → 0.504 h | evidence: live row 55 read before/after; neighbours R0078/R0079 hold T=0.5 | conf:0.95
+- 2026-11-28 | GOLMAT has no placeholder rows; Quick Timer/Add Job append at the bottom (G0590 → row 828). Only formats + J/X/O formulas copied; K and Y never created (G0587/G0588/G0590 all empty) while native row 3 has both | evidence: live read of rows 3, 826-828 | conf:0.95
+- 2026-11-28 | Native GOLMAT X = IF(AC<>"",AC,IF(T="פאושל",V,IF(AND(H<>"",G<>""),H*G,AB))); K = IF(I>0,J/I,""); Y = IF(Q<>"",I-Q,""); O = J/Q; J = X-W. ROLLMAT layout differs (T actual hours, U direct cost, V profit/hr on ACTUAL hours, W time deviation, Y computed client) | evidence: live reads | conf:0.9
+- 2026-11-28 | G0588 held a JS date string ("Fri Nov 27 2026 00:00:00 GMT+0200…") — Manage Jobs round trip (getClientJobs String(date) → updateJobFull) | evidence: live row 827 | conf:0.9
+- No literal formula deletion occurs in the Quick Timer path itself; the "missing equations" are K/Y never created and the app's simplified J/O/X.
+PREFERENCE:
+- 2026-11-28 | Placeholder ("raw") rows must be completely empty before Quick Timer uses them. New Quick Timer asks category, tags, status, client, description, requester; requester goes in PO only for done / in progress / waiting for execution, as the bare name.
+OPEN:
+- Deploy AS v240 + HTML v1020 together; then run one live Quick Timer job on GOLMAT and one on ROLLMAT and read the rows (K/Y formulas, hours from 0, real dates, PO = requester name).
+- 17 older finished jobs lack 'להוציא חש'; older rows still have text/JS dates and missing K/Y — a one-time repair is not part of v240.
+- `recalcJobCosts(expensesOn='client')` still overwrites gross-profit J with a fixed number (8 old rows).
+- Other client sheets' placeholder rows not yet inspected for pre-filled hours (v240 clears them on claim anyway).
+RETIRED:
+- "Quick Timer deletes a formula when it saves" — not reproduced live (ROLLMAT + GOLMAT) nor in simulation; the cause is formulas that were never created.
+
 ## 2026-11-28 (b) — Suby Payments made read-only for "client paid" (HTML v1019)
 Yaniv: the client-paid status must change only via Invoice / Receipt (manual, after checking the bank) and be copied from there to the Suby page, never the other way. Done: removed the manual tick and undo from the Suby screen; waiting cards show a note; receipt prompt unchanged. AS v239 unchanged. Tests re-run (no manual buttons, no page errors).
 

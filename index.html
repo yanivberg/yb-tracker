@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1019</title>
+<title>י.ב אחזקות — v1021</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -467,13 +467,13 @@ input[id^="progSlider-"]::-moz-range-track {
     <div style="flex:1;overflow-y:auto;padding:12px 12px 0;">
 
       <!-- v991: Task Manager — collapsible group for the job/quote entry points. -->
-      <div id="tmHeader" onclick="_tmToggle()" style="background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div id="tmHeader" onclick="_tmToggle()" style="background:#e8f0fe;border:1.5px solid #1565c0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗂️</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Task Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">טיימר · משימות · הצעות · ניהול עבודות · ייבוא רכש · תשלומי קבלנים</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Task Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">טיימר · משימות · הצעות · ניהול עבודות · ייבוא רכש · תשלומי קבלנים</div></div>
         <span id="subPayBadgeTm" style="display:none;min-width:20px;height:20px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box;flex-shrink:0;"></span>
         <span id="tmChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
-      <div id="tmBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:2px solid #f0f0f0;">
+      <div id="tmBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #1565c0;">
       <div id="drawerPreTimerItem" onclick="closeSetupDrawer();openPreTimerPicker();" style="background:#f8f9fa;border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:flex-start;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <svg width="52" height="52" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="28" stroke="#111" stroke-width="5"/><line x1="40" y1="44" x2="40" y2="24" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="44" x2="54" y2="54" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="34" y1="8" x2="46" y2="8" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="16" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>
         <span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">Instant Timer — For Quotation</span>
@@ -492,12 +492,12 @@ input[id^="progSlider-"]::-moz-range-track {
       </div>
 
       <!-- v990: Business Data — one collapsible group for the five report screens. -->
-      <div id="bdHeader" onclick="_bdToggle()" style="background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div id="bdHeader" onclick="_bdToggle()" style="background:#e8f5e9;border:1.5px solid #2e7d32;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📊</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Business Data</div><div style="font-size:11px;color:#888;margin-top:1px;">רווח · מחיר בפועל · ₪/שעה · הוצאות</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Business Data</div><div style="font-size:11px;color:#888;margin-top:1px;">רווח · מחיר בפועל · ₪/שעה · הוצאות</div></div>
         <span id="bdChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
-      <div id="bdBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:2px solid #f0f0f0;">
+      <div id="bdBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #2e7d32;">
       <div onclick="closeSetupDrawer();fetchGrossProfitSummary();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💰</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Gross Profit — To Invoice</span></div>
       <div onclick="closeSetupDrawer();fetchActualPriceSummary();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -510,12 +510,12 @@ input[id^="progSlider-"]::-moz-range-track {
         <span style="font-size:24px;flex-shrink:0;">🧾</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c62828;">Monthly Expenses</div><div style="font-size:11px;color:#888;margin-top:1px;">דוח הוצאות חודשי ללקוח</div></div></div>
       </div>
       <!-- v994: Tools — day note, work log, toolbox. Same accordion pattern. -->
-      <div id="tlHeader" onclick="_tlToggle()" style="background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div id="tlHeader" onclick="_tlToggle()" style="background:#fff3e0;border:1.5px solid #ef6c00;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🧰</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Tools</div><div style="font-size:11px;color:#888;margin-top:1px;">הערת יום · יומן עבודה · ארגז כלים</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ef6c00;">Tools</div><div style="font-size:11px;color:#888;margin-top:1px;">הערת יום · יומן עבודה · ארגז כלים</div></div>
         <span id="tlChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
-      <div id="tlBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:2px solid #f0f0f0;">
+      <div id="tlBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #ef6c00;">
       <div onclick="closeSetupDrawer();openDayNote();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📝</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#0d47a1;">Day Note</div><div style="font-size:11px;color:#888;margin-top:1px;">הוסף הערת יום ליומן</div></div></div>
       <div onclick="closeSetupDrawer();openWorkLog();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -527,12 +527,12 @@ input[id^="progSlider-"]::-moz-range-track {
         <span style="font-size:24px;flex-shrink:0;">📅</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Weekly Planning</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי</div></div></div>
       <!-- v993: Account Manager — same accordion pattern as Task Manager / Business Data.
            Each child opens the Caspit overlay straight onto its own tab. -->
-      <div id="amHeader" onclick="_amToggle()" style="background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div id="amHeader" onclick="_amToggle()" style="background:#f3e5f5;border:1.5px solid #6a1b9a;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🏦</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Account Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוחות · חשבוניות · הצעות · יומן תנועות</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Account Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוחות · חשבוניות · הצעות · יומן תנועות</div></div>
         <span id="amChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
-      <div id="amBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:2px solid #f0f0f0;">
+      <div id="amBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #6a1b9a;">
       <div onclick="closeSetupDrawer();openNewClientModal();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🏢</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Create New Client</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוח חדש — כספית + גיליון</div></div></div>
       <div onclick="closeSetupDrawer();openCaspitOverlay('invoice');" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -572,10 +572,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1019
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1021
 Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (Version 364)
+Apps Script: AKfycbxqbXK…exec (v240)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -583,6 +583,15 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1021 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
+• מגירה ראשית: כל קטגוריה בצבע משלה — Task Manager כחול, Business Data ירוק, Tools כתום, Account Manager סגול. הכותרת מקבלת רקע וקו בצבע הקטגוריה, והקו שליד הפריטים הפתוחים באותו צבע.
+
+v1020 · 28/11/2026 · AS v240 (חובה לפרוס יחד)
+• Quick Timer → New Project: הטופס שואל עכשיו לקוח, תיאור, קטגוריה, סטטוס, תגיות, ושם מי שביקש את העבודה. שם המבקש נכתב בעמודת מספר רכש (PO) רק כשהסטטוס הוא ממתין לביצוע / בתהליך ביצוע / בוצע. בסטטוס בוצע — מסומן אוטומטית "להוציא חש".
+• AS v240: שורות חדשות מקבלות את הנוסחאות המקוריות של הגיליון — כולל רווח לשעה בפועל (K) וסטיית זמן (Y) שלא נוצרו עד היום, ולקוח מחושב. שורה מוכנה-מראש (placeholder) מתרוקנת לגמרי לפני שעבודה תופסת אותה (נעלמו 0.5 שעות הפנטום ב-ROLLMAT).
+• AS v240: תאריכים נכתבים כתאריך אמיתי בפורמט אחד (לא טקסט בשלושה פורמטים); Manage Jobs מקבל dd/MM/yyyy ולא מחרוזת JS ארוכה; addJob מסמן תאריך התחלה גם בסטטוס בתהליך ביצוע.
+• תיקון: ybWriteDerived לא דורס יותר נוסחה קיימת שהתוצאה שלה ריקה.
+
 v1019 · 28/11/2026 · HTML בלבד (AS v239 ללא שינוי)
 • Suby Payments הפך למראה בלבד לגבי "הלקוח שילם": הוסרו הכפתורים "הלקוח שילם (סימון ידני)" ו-"↩ ביטול". סימון תשלום הלקוח נעשה אך ורק דרך Invoice / Receipt (יצירת קבלה → חלון "איזו עבודה עם קבלן הייתה בחשבונית?"), ומשם הוא מועתק לדף Suby. העבודות הממתינות מציגות "ממתין לקבלה ב-Invoice / Receipt". "✓ שילמתי לקבלן" נשאר (זה תשלום לקבלן, לא ללקוח).
 
@@ -1926,7 +1935,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1019</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1021</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4541,7 +4550,7 @@ function _cqLineText(i){ var rows=document.getElementById('caspitQuoteRows'); va
    'quote' = the quotation lines (_cqTags[i]) · 'job' = the job being added (_ajTags, one "line"). */
 var _tdMode = 'quote', _ajTags = [];
 function _tdCount(){ return _tdMode==='job' ? 1 : _cqLineCount(); }
-function _tdText(i){ if(_tdMode==='job'){ var d=((document.getElementById('addJobDesc')||{}).value||'').trim(); return d||'עבודה חדשה'; } return _cqLineText(i); }
+function _tdText(i){ if(_tdMode==='job'){ var d=((document.getElementById('addJobDesc')||{}).value||'').trim() || ((document.getElementById('ptNewTitle')||{}).value||'').trim(); return d||'עבודה חדשה'; } return _cqLineText(i); }
 function _tdSel(i){ if(_tdMode==='job') return _ajTags; return _cqTags[i]||[]; }
 function _tdAfterChange(){ if(_tdMode==='job') ajTagsRender(); else cqTagsRender(); _cqDrawerRender(); }
 function cqTagToggleAt(i, q){
@@ -4652,8 +4661,9 @@ function _cqDrawerRender(resetScroll){
 }
 
 // ── v1009: tags on Job Management → new job. Required (at least one) — Yaniv's choice. ──
-function ajTagsRender(){
-  var box=document.getElementById('ajTagsBox'); if(!box) return;
+function ajTagsRender(){ _ajTagsRenderInto(document.getElementById('ajTagsBox')); _ajTagsRenderInto(document.getElementById('ptTagsBox')); }   // v1020: Quick Timer form shares the same tag state
+function _ajTagsRenderInto(box){
+  if(!box) return;
   var has=_ajTags.length>0, warn=box.getAttribute('data-warn')==='1' && !has;
   var html='<div onclick="ajTagDrawerOpen()" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 11px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1.5px solid '+(warn?'#e53935':'#ddd')+';background:'+(warn?'#ffebee':'#fff')+';">';
   if(has) for(var q=0;q<_ajTags.length;q++) html+='<span style="display:inline-block;padding:4px 10px;border-radius:13px;font-size:12px;font-weight:700;background:#1565c0;color:#fff;">'+_cqEsc(_ajTags[q])+'</span>';
@@ -13275,24 +13285,29 @@ function _renderPreTimerPickerHome() {
     '</div>';
 }
 
+var _PT_CATS = ['אחר','איטום','אינסטלציה','אספקת חומרים','הובלות','הנדימן','מסגרות','נגרות','עיצוב','פיקוח','פיתוח מוצר','צבע','קבלנות'];
+var _PT_STATUSES = ['ממתין להצעה','ממתין לביצוע','בתהליך ביצוע','בוצע'];
+var _PT_REQ_STATUSES = ['ממתין לביצוע','בתהליך ביצוע','בוצע'];   // v1020: only these write the requester name into the PO column
+function _ptFieldLbl(t, extra) { return '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:6px;">' + t + (extra || '') + '</label>'; }
+var _PT_INPUT = 'width:100%;padding:11px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;background:#fff;box-sizing:border-box;direction:rtl;';
 function _renderPreTimerNewProject() {
   var el = document.getElementById('preTimerPickerContent');
   var clientOpts = '<option value="">— בחר לקוח —</option>';
   _preTimerClients.forEach(function(c) { clientOpts += '<option value="' + c + '">' + c + '</option>'; });
+  var catOpts = '<option value="">— בחר קטגוריה —</option>' + _PT_CATS.map(function(c){ return '<option value="' + c + '">' + c + '</option>'; }).join('');
+  var stOpts = _PT_STATUSES.map(function(s){ return '<option value="' + s + '">' + s + '</option>'; }).join('');
+  _ajTags = [];   // v1020: the tag drawer's "job" state is shared with the Add Job form — start clean
   el.innerHTML =
     '<button onclick="_renderPreTimerPickerHome()" style="background:none;border:none;font-size:13px;color:#888;cursor:pointer;padding:0 0 14px;font-family:Heebo,sans-serif;">← Back</button>' +
     '<div style="font-size:15px;font-weight:900;color:#1a1a2e;margin-bottom:16px;">➕ New Project</div>' +
-    '<div style="margin-bottom:12px;">' +
-      '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:6px;">לקוח</label>' +
-      '<select id="ptNewClient" style="width:100%;padding:11px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;background:#fff;">' +
-        clientOpts +
-      '</select>' +
-    '</div>' +
-    '<div style="margin-bottom:20px;">' +
-      '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:6px;">שם פרויקט</label>' +
-      '<input id="ptNewTitle" type="text" placeholder="תיאור הפרויקט…" style="width:100%;padding:11px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;" onfocus="this.style.borderColor=\'#00695c\'" onblur="this.style.borderColor=\'#ddd\'">' +
-    '</div>' +
+    '<div style="margin-bottom:12px;">' + _ptFieldLbl('לקוח') + '<select id="ptNewClient" style="' + _PT_INPUT + '">' + clientOpts + '</select></div>' +
+    '<div style="margin-bottom:12px;">' + _ptFieldLbl('שם פרויקט') + '<input id="ptNewTitle" type="text" placeholder="תיאור הפרויקט…" style="' + _PT_INPUT + '" onfocus="this.style.borderColor=\'#00695c\'" onblur="this.style.borderColor=\'#ddd\'"></div>' +
+    '<div style="margin-bottom:12px;">' + _ptFieldLbl('קטגוריה') + '<select id="ptNewCat" style="' + _PT_INPUT + '">' + catOpts + '</select></div>' +
+    '<div style="margin-bottom:12px;">' + _ptFieldLbl('סטטוס') + '<select id="ptNewStatus" onchange="_ptStatusChanged()" style="' + _PT_INPUT + '">' + stOpts + '</select></div>' +
+    '<div id="ptReqWrap" style="margin-bottom:12px;display:none;">' + _ptFieldLbl('מי ביקש את העבודה?', ' <span style="font-weight:400;color:#aaa;">(נכתב במספר רכש)</span>') + '<input id="ptNewReq" type="text" placeholder="שם המבקש…" maxlength="50" style="' + _PT_INPUT + '" onfocus="this.style.borderColor=\'#00695c\'" onblur="this.style.borderColor=\'#ddd\'"></div>' +
+    '<div style="margin-bottom:20px;">' + _ptFieldLbl('תגיות', ' <span style="color:#e53935;">*</span>') + '<div id="ptTagsBox"></div></div>' +
     '<button onclick="_confirmPreTimerNew()" style="width:100%;padding:14px;background:#00695c;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">▶ Start Timer</button>';
+  try { ajTagsRender(); } catch (_ePt) {}
   // Always fetch fresh client list — never gate on a previous (possibly empty/stale) cache,
   // and update the select the moment the fetch resolves instead of guessing with a fixed delay.
   if (SHEETS_URL) {
@@ -13307,16 +13322,32 @@ function _renderPreTimerNewProject() {
       if (prevVal && _preTimerClients.indexOf(prevVal) !== -1) i.value = prevVal;
     }).catch(function(){ showToast('⚠️ טעינת לקוחות נכשלה — בדוק חיבור'); });
   }
+  if (!_tagsAll.length) { try { tagsLoad(); } catch (_eTl) {} }   // warm the tag list so the drawer opens instantly
+}
+function _ptStatusChanged() {
+  var st = (document.getElementById('ptNewStatus') || {}).value;
+  var w = document.getElementById('ptReqWrap'); if (w) w.style.display = _PT_REQ_STATUSES.indexOf(st) !== -1 ? 'block' : 'none';
 }
 
 function _confirmPreTimerNew() {
   var client = document.getElementById('ptNewClient').value.trim();
   var title  = document.getElementById('ptNewTitle').value.trim();
+  var cat    = (document.getElementById('ptNewCat') || {}).value || '';
+  var st     = (document.getElementById('ptNewStatus') || {}).value || 'ממתין להצעה';
+  var req    = ((document.getElementById('ptNewReq') || {}).value || '').trim();
   if (!client) { showToast('בחר לקוח'); return; }
   if (!title)  { showToast('הזן שם פרויקט'); return; }
+  if (!cat)    { showToast('בחר קטגוריה'); return; }
+  if (!_ajTags.length) {
+    var _b = document.getElementById('ptTagsBox'); if (_b) { _b.setAttribute('data-warn', '1'); ajTagsRender(); _b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    showToast('🏷 בחר לפחות תגית אחת'); return;
+  }
   // Use a temp ID — real ID assigned on save
   var tempId = 'NEW_' + Date.now();
   startPreTimerForJob(tempId, client, title, true);
+  _preTimer.cat = cat; _preTimer.st = st; _preTimer.tags = _ajTags.slice();
+  _preTimer.req = (_PT_REQ_STATUSES.indexOf(st) !== -1) ? req : '';   // requester only for done / in progress / waiting for execution
+  _savePreTimer();
 }
 
 function _renderPreTimerExisting() {
@@ -13394,7 +13425,7 @@ function savePreTimerToSheet() {
   var btn = document.getElementById('preTimerSaveBtn');
   btn.textContent = '⏳ שומר…'; btn.disabled = true;
 
-  function doSaveHours(jobId, client) {
+  function doSaveHours(jobId, client, st) {
     fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client))
       .then(function(r) { return r.text(); })
       .then(function(existing) {
@@ -13407,6 +13438,7 @@ function savePreTimerToSheet() {
       .then(function() {
         btn.textContent = '✓ Saved!'; btn.disabled = false;
         showToast('✓ ' + _formatPreTimer(totalMs) + ' saved to ' + jobId);
+        if (st === 'בוצע') setTimeout(function() { setInvoiceStatusOnDone({ jobId: jobId, jobClient: client }); }, 400);   // v1020: new project saved as Done → 'להוציא חש'
         setTimeout(function() { btn.textContent = '💾 Save to Sheet'; }, 2000);
       })
       .catch(function() {
@@ -13417,9 +13449,12 @@ function savePreTimerToSheet() {
 
   if (_preTimer.isNew) {
     // Create the job first, then save hours
+    var _ptSt = _preTimer.st || 'ממתין להצעה';
     fetch(SHEETS_URL + '?action=addJob&client=' + encodeURIComponent(_preTimer.client) +
       '&desc=' + encodeURIComponent(_preTimer.desc) +
-      '&st=' + encodeURIComponent('ממתין להצעה'))
+      '&st=' + encodeURIComponent(_ptSt) +
+      '&ca=' + encodeURIComponent(_preTimer.cat || '') +
+      '&po=' + encodeURIComponent(_preTimer.req || ''))
       .then(function(r) { return r.text(); })
       .then(function(newId) {
         newId = newId.trim();
@@ -13428,14 +13463,17 @@ function savePreTimerToSheet() {
         _preTimer.isNew = false;
         _savePreTimer();
         _updatePreTimerUI();
-        doSaveHours(newId, _preTimer.client);
+        // v1020: tags first, then the hours — the server handles one request at a time
+        var _ptTags = (_preTimer.tags || []).slice();
+        var _ptTp = _ptTags.length ? fetch(SHEETS_URL + '?action=setJobTags&jobId=' + encodeURIComponent(newId) + '&client=' + encodeURIComponent(_preTimer.client) + '&tags=' + encodeURIComponent(_ptTags.join(','))).then(function(r) { _tagsByJob[newId] = _ptTags.slice(); return r; }).catch(function() { showToast('⚠️ שמירת התגיות נכשלה — הוסף אותן בעריכת העבודה'); }) : Promise.resolve();
+        _ptTp.then(function() { doSaveHours(newId, _preTimer.client, _ptSt); });
       })
       .catch(function(err) {
         btn.textContent = '💾 Save to Sheet'; btn.disabled = false;
         showToast('⚠️ Could not create project: ' + (err.message || ''));
       });
   } else {
-    doSaveHours(_preTimer.jobId, _preTimer.client);
+    doSaveHours(_preTimer.jobId, _preTimer.client, null);
   }
 }
 

@@ -1,4 +1,12 @@
-// Apps Script – v239
+// Apps Script – v240
+// v240: QUICK TIMER / NEW-ROW REPAIR (analysis 28/11/2026). (1) New rows now get the sheet's NATIVE formulas — income / gross profit /
+//       expected profit-per-hour AND the two the app never created, actual profit-per-hour (K) and time deviation (Y), plus the
+//       computed-client cell — copied from the first data row that carries them (relative refs shift, so row 3 becomes row 828).
+//       Rows appended at the bottom overwrite the app's simplified J/O/X; reused placeholder rows only fill cells that are blank.
+//       (2) A placeholder row is wiped before it is claimed (actual hours, costs, invoice, quote, notes, progress, end date) — the
+//       pre-numbered ROLLMAT rows carry 0.5 actual hours that Quick Timer used to ADD its time to. (3) Dates are written as REAL
+//       date values (ybDateVal) instead of text in three formats; getClientJobs returns dd/MM/yyyy so Manage Jobs no longer
+//       round-trips a JS date string. addJob / addJobsBulk now also stamp the start date for 'בתהליך ביצוע'.
 // v239: SUBY PAYMENTS (remind to pay the subcontractor only AFTER the client paid). Subcontractors sheet gets a 10th column
 //       `clientPaid` (dd/MM/yyyy, set when a receipt is created in the app for the invoice that covered the job, or by hand).
 //       New actions: listSubPayments (done jobs that have a subcontractor not yet paid, with their clientPaid date),
@@ -335,6 +343,93 @@ function fetchCurrentWeather(lat, lon) {
   } catch(e2) { return null; }
 }
 // ─────────────────────────────────────────────────────
+// v240 helpers ───────────────────────────────────────────────────────────
+function ybHeaderCols(data, headerRow) {
+  var out = { k: -1, y: -1, clientCalc: -1 };
+  var row = data[headerRow] || [];
+  for (var j = 0; j < row.length; j++) {
+    var v = String(row[j] || '').trim();
+    if (v.indexOf('רווח לשעה') !== -1 && v.indexOf('צפי') === -1) out.k = j;
+    if (v.indexOf('סטיית זמן') !== -1) out.y = j;
+    if (v.indexOf('לקוח (מחושב)') !== -1) out.clientCalc = j;
+  }
+  return out;
+}
+/* Copies the sheet's own native formulas onto a new row. Template = the first data row (below the header)
+   whose actual-profit-per-hour cell holds a formula. overwrite=true replaces whatever is there (rows the app
+   appends); overwrite=false only fills blank cells (reused placeholder rows keep the formulas they already have). */
+function ybNativeCopy(sheet, data, cols, rowNum, overwrite) {
+  try {
+    if (!sheet || !data || !cols || cols.headerRow === -1 || cols.jobId === -1) return 0;
+    var hc = ybHeaderCols(data, cols.headerRow);
+    var kc = (hc.k !== -1) ? hc.k : cols.profitPerHour;
+    if (kc == null || kc === -1) return 0;
+    var n = Math.min(400, data.length - (cols.headerRow + 1));
+    if (n <= 0) return 0;
+    var fs = sheet.getRange(cols.headerRow + 2, kc + 1, n, 1).getFormulas();
+    var tpl = -1;
+    for (var i = 0; i < n; i++) {
+      if (String(data[cols.headerRow + 1 + i][cols.jobId] || '').trim() && String(fs[i][0] || '') !== '') { tpl = cols.headerRow + 2 + i; break; }
+    }
+    if (tpl === -1 || tpl === rowNum) return 0;
+    // expected-profit-per-hour (O) keeps the app's guarded formula: the native J/Q shows #DIV/0! until an estimate exists, and a Quick Timer job never has one
+    var targets = [cols.income, cols.grossProfit, (cols.profitPerHour === hc.k ? cols.profitPerHour : -1), hc.k, hc.y, hc.clientCalc], seen = {}, done = 0;
+    targets.forEach(function (c) {
+      if (c == null || c === -1 || seen[c]) return;
+      seen[c] = 1;
+      var src = sheet.getRange(tpl, c + 1);
+      if (!String(src.getFormula() || '')) return;
+      var dest = sheet.getRange(rowNum, c + 1);
+      if (!overwrite) {
+        var dv = dest.getValue();
+        if (String(dest.getFormula() || '') !== '' || (dv !== '' && dv !== null)) return;
+      }
+      src.copyTo(dest, SpreadsheetApp.CopyPasteType.PASTE_FORMULA, false);
+      done++;
+    });
+    return done;
+  } catch (eNC) { Logger.log('ybNativeCopy: ' + eNC); return 0; }
+}
+/* A pre-numbered placeholder row must be EMPTY before a job claims it: any leftover (0.5 actual hours, a 0 in costs…)
+   would be kept and added to. Formula cells are never touched. */
+function ybClearPlaceholderRow(sheet, cols, rowNum) {
+  try {
+    [cols.hoursActual, cols.costs, cols.invoice, cols.invoiceQuote, cols.notes, cols.progress, cols.dateStart, cols.dateEnd].forEach(function (c) {
+      if (c == null || c === -1) return;
+      var cell = sheet.getRange(rowNum, c + 1);
+      if (String(cell.getFormula() || '') !== '') return;
+      var v = cell.getValue();
+      if (v === '' || v === null) return;
+      cell.clearContent();
+    });
+  } catch (eCP) { Logger.log('ybClearPlaceholderRow: ' + eCP); }
+}
+/* Always write REAL dates. Text like "28.11.2026", "28/11/2026" and JS date strings are normalised to a midnight
+   Asia/Jerusalem Date; anything that does not parse is passed through untouched. */
+function ybDateVal(v) {
+  if (v === null || typeof v === 'undefined' || v === '') return v;
+  try {
+    var d = null;
+    if (v instanceof Date) d = v;
+    else {
+      var s = String(v).replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+      var m = s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/);
+      if (m) {
+        var dd = parseInt(m[1], 10), mo = parseInt(m[2], 10), yy = parseInt(m[3], 10);
+        if (yy < 100) yy += 2000;
+        if (mo < 1 || mo > 12 || dd < 1 || dd > 31) return v;
+        return Utilities.parseDate((dd < 10 ? '0' : '') + dd + '/' + (mo < 10 ? '0' : '') + mo + '/' + yy, 'Asia/Jerusalem', 'dd/MM/yyyy');
+      }
+      d = ybPDate(s);
+    }
+    if (!d || isNaN(d.getTime())) return v;
+    return Utilities.parseDate(Utilities.formatDate(d, 'Asia/Jerusalem', 'dd/MM/yyyy'), 'Asia/Jerusalem', 'dd/MM/yyyy');
+  } catch (eDV) { return v; }
+}
+function ybDateText(v) {   // read side: a Date cell goes to the app as dd/MM/yyyy, never as a JS date string
+  if (v instanceof Date && !isNaN(v.getTime())) return Utilities.formatDate(v, 'Asia/Jerusalem', 'dd/MM/yyyy');
+  return String(v || '');
+}
 function copyProfitFormulasDown(sheet, cols, newRowNum) {
   // Copies the formula cells (income / grossProfit / profitPerHour) from the row
   // directly above into the new row. copyTo keeps relative references, so
@@ -1172,7 +1267,7 @@ if (action === 'getYoman') {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
         sheet.getRange(r + 1, cols.status + 1).setValue(status);
         if (status === 'בוצע' && cols.dateEnd !== -1)
-          sheet.getRange(r + 1, cols.dateEnd + 1).setValue(Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy'));
+          sheet.getRange(r + 1, cols.dateEnd + 1).setValue(ybDateVal(Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy')));
         try { _subSync(ss, client, jobId); } catch (_eSub) {}   // v238
         return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
       }
@@ -1191,8 +1286,8 @@ if (action === 'getYoman') {
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
         if (cols.hoursActual !== -1) sheet.getRange(r+1, cols.hoursActual+1).setValue(hours);
-        if (dateStart && cols.dateStart !== -1 && !data[r][cols.dateStart]) sheet.getRange(r+1, cols.dateStart+1).setValue(dateStart);
-        if (dateDone && cols.dateEnd !== -1) sheet.getRange(r+1, cols.dateEnd+1).setValue(dateDone);
+        if (dateStart && cols.dateStart !== -1 && !data[r][cols.dateStart]) sheet.getRange(r+1, cols.dateStart+1).setValue(ybDateVal(dateStart));
+        if (dateDone && cols.dateEnd !== -1) sheet.getRange(r+1, cols.dateEnd+1).setValue(ybDateVal(dateDone));
         return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
       }
     }
@@ -1354,7 +1449,7 @@ if (action === 'getYoman') {
     if (!sheet) return ContentService.createTextOutput('[]').setMimeType(ContentService.MimeType.JSON);
     var data = sheet.getDataRange().getValues(); var cols = findColumns(data);
     if (cols.headerRow === -1 || cols.jobId === -1) return ContentService.createTextOutput('[]').setMimeType(ContentService.MimeType.JSON);
-    var gv = function(row, key){ return cols[key] !== -1 ? String(data[row][cols[key]] || '') : ''; };
+    var gv = function(row, key){ if (cols[key] === -1) return ''; return (key === 'dateStart' || key === 'dateEnd') ? ybDateText(data[row][cols[key]]) : String(data[row][cols[key]] || ''); };
     var out = [];
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       var id = String(data[r][cols.jobId] || '').trim();
@@ -1383,7 +1478,7 @@ if (action === 'getYoman') {
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
         for (var k in textMap) {
-          if (typeof P[k] !== 'undefined' && cols[textMap[k]] !== -1) sheet.getRange(r+1, cols[textMap[k]]+1).setValue(P[k]);
+          if (typeof P[k] !== 'undefined' && cols[textMap[k]] !== -1) sheet.getRange(r+1, cols[textMap[k]]+1).setValue((k === 'dateStart' || k === 'dateEnd') ? ybDateVal(P[k]) : P[k]);
         }
         for (var k2 in numMap) {
           if (typeof P[k2] !== 'undefined' && cols[numMap[k2]] !== -1) {
@@ -2059,6 +2154,7 @@ if (action === 'getGrossProfitSummary') {
       var newId = prefix + String(maxNum).padStart(4, '0');
       newIds.push(newId);
       var targetRow = findFirstEmptyRow();
+      ybClearPlaceholderRow(sheet, cols, targetRow);   // v240
       // v198: cell-by-cell write (like addJob) — never blanks the whole row width,
       // so any pre-existing formula in a column we don't manage (e.g. רווח גולמי) survives.
       sheet.getRange(targetRow, cols.jobId+1).setValue(newId);
@@ -2072,11 +2168,12 @@ if (action === 'getGrossProfitSummary') {
       // v909: income/grossProfit/profitPerHour are live sheet formulas — never
       // write values into them; copy the formulas down from the row above instead.
       copyProfitFormulasDown(sheet, cols, targetRow);
+      try { ybNativeCopy(sheet, data, cols, targetRow, false); } catch (eNB) {}   // v240
       // v84: date logic based on status
-      if (cols.dateStart !== -1 && (row.st === 'במהלך ביצוע' || row.st === 'בוצע'))
-        sheet.getRange(targetRow, cols.dateStart+1).setValue(today);
+      if (cols.dateStart !== -1 && (row.st === 'במהלך ביצוע' || row.st === 'בתהליך ביצוע' || row.st === 'בוצע'))
+        sheet.getRange(targetRow, cols.dateStart+1).setValue(ybDateVal(today));
       if (cols.dateEnd !== -1 && row.st === 'בוצע')
-        sheet.getRange(targetRow, cols.dateEnd+1).setValue(today);
+        sheet.getRange(targetRow, cols.dateEnd+1).setValue(ybDateVal(today));
     });
 
 
@@ -2105,6 +2202,7 @@ if (action === 'getGrossProfitSummary') {
     if (cols.headerRow === -1) return ContentService.createTextOutput('Header not found').setMimeType(ContentService.MimeType.TEXT);
 
 
+   var _ybAppended = false;
    function writeFields(rowNum) {
       if (cols.desc     !== -1) sheet.getRange(rowNum, cols.desc+1).setValue(desc     || '');
       if (cols.status   !== -1) sheet.getRange(rowNum, cols.status+1).setValue(status  || '');
@@ -2120,11 +2218,13 @@ if (action === 'getGrossProfitSummary') {
       copyProfitFormulasDown(sheet, cols, rowNum);
       // v84: date logic based on status
       var _today = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy');
-      if (cols.dateStart !== -1 && (status === 'במהלך ביצוע' || status === 'בוצע'))
-        sheet.getRange(rowNum, cols.dateStart+1).setValue(_today);
+      if (cols.dateStart !== -1 && (status === 'במהלך ביצוע' || status === 'בתהליך ביצוע' || status === 'בוצע'))
+        sheet.getRange(rowNum, cols.dateStart+1).setValue(ybDateVal(_today));
       if (cols.dateEnd !== -1 && status === 'בוצע')
-        sheet.getRange(rowNum, cols.dateEnd+1).setValue(_today);
+        sheet.getRange(rowNum, cols.dateEnd+1).setValue(ybDateVal(_today));
       try { ybWriteDerived(sheet, cols, rowNum); } catch (eD) {}
+      // v240: the sheet's own native formulas (K / Y included) — overwrite on appended rows, fill blanks on reused ones
+      try { ybNativeCopy(sheet, data, cols, rowNum, _ybAppended); } catch (eN) {}
     }
     var targetRow = -1;
     for (var r = cols.headerRow + 1; r < data.length; r++) {
@@ -2139,6 +2239,7 @@ if (action === 'getGrossProfitSummary') {
     var newId;
     if (targetRow !== -1) {
       newId = String(data[targetRow][cols.jobId]).trim();
+      ybClearPlaceholderRow(sheet, cols, targetRow + 1);   // v240: placeholder must be empty before it is claimed
       writeFields(targetRow + 1);
     } else {
       var prefix = client.replace(/[^a-zA-Z]/g, '').substring(0, 2).toUpperCase();
@@ -2161,6 +2262,7 @@ if (action === 'getGrossProfitSummary') {
       var destRange = sheet.getRange(newRowNum,       1, 1, data[cols.headerRow].length);
       srcRange.copyTo(destRange, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
       sheet.getRange(newRowNum, cols.jobId + 1).setValue(newId);
+      _ybAppended = true;
       writeFields(newRowNum);
     }
     return ContentService.createTextOutput(newId).setMimeType(ContentService.MimeType.TEXT);
@@ -4834,8 +4936,12 @@ function ybWriteDerived(sheet, cols, rowNum, force) {
       if (ci == null) return false;
       var cell = sheet.getRange(R, ci + 1);
       var v = cell.getValue();
+      /* v240: a cell that already holds a formula is NEVER rewritten without force. The old order treated a formula
+         whose result was blank as "empty" and replaced the sheet's native formula with the app's — the 0.5 phantom
+         hours used to mask it on placeholder rows; once those rows are cleaned it would have fired. */
+      if (String(cell.getFormula() || '') !== '') return !!force && String(v) === '';
       if (v === '' || v === null) return true;
-      return !!force && String(cell.getFormula() || '') !== '' && String(v) === '';
+      return false;
     };
     var num = function (ci) { return 'IFERROR(VALUE(' + ybColLetter(ci) + R + '),0)'; };
     if (cols.income != null && cols.price != null && cols.qty != null && writable(cols.income)) {
@@ -5688,6 +5794,7 @@ if (action === 'addJobsBulk') {
       var newId = prefix + String(maxNum).padStart(4, '0');
       newIds.push(newId);
       var targetRow = findFirstEmptyRowPost();
+      ybClearPlaceholderRow(sheet, cols, targetRow);   // v240
       // v198: cell-by-cell write — never blanks the whole row width.
       sheet.getRange(targetRow, cols.jobId+1).setValue(newId);
       if (cols.desc   !== -1) sheet.getRange(targetRow, cols.desc+1).setValue(row.desc || '');
@@ -5699,11 +5806,12 @@ if (action === 'addJobsBulk') {
       // v909: income/grossProfit/profitPerHour are live sheet formulas — never
       // write into them; copy the formulas down from the row above instead.
       copyProfitFormulasDown(sheet, cols, targetRow);
+      try { ybNativeCopy(sheet, data, cols, targetRow, false); } catch (eNB) {}   // v240
       // v84: date logic based on status
-      if (cols.dateStart !== -1 && (row.st === 'במהלך ביצוע' || row.st === 'בוצע'))
-        sheet.getRange(targetRow, cols.dateStart+1).setValue(today);
+      if (cols.dateStart !== -1 && (row.st === 'במהלך ביצוע' || row.st === 'בתהליך ביצוע' || row.st === 'בוצע'))
+        sheet.getRange(targetRow, cols.dateStart+1).setValue(ybDateVal(today));
       if (cols.dateEnd !== -1 && row.st === 'בוצע')
-        sheet.getRange(targetRow, cols.dateEnd+1).setValue(today);
+        sheet.getRange(targetRow, cols.dateEnd+1).setValue(ybDateVal(today));
     });
     return ContentService.createTextOutput(JSON.stringify(newIds)).setMimeType(ContentService.MimeType.JSON);
   }
