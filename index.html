@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1021</title>
+<title>י.ב אחזקות — v1022</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -474,20 +474,20 @@ input[id^="progSlider-"]::-moz-range-track {
         <span id="tmChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="tmBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #1565c0;">
-      <div id="drawerPreTimerItem" onclick="closeSetupDrawer();openPreTimerPicker();" style="background:#f8f9fa;border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:flex-start;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div id="drawerPreTimerItem" onclick="closeSetupDrawer();openPreTimerPicker();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:flex-start;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <svg width="52" height="52" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="28" stroke="#111" stroke-width="5"/><line x1="40" y1="44" x2="40" y2="24" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="44" x2="54" y2="54" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="34" y1="8" x2="46" y2="8" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="16" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>
-        <span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">Instant Timer — For Quotation</span>
+        <span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Instant Timer — For Quotation</span>
       </div>
-      <div onclick="closeSetupDrawer();fetchOpenJobs();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📋</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a56db;">Pick from Open Tasks</span></div>
-      <div onclick="closeSetupDrawer();fetchPendingQuote();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📋</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#b07d00;">Pending Quote Projects</span></div>
-      <div onclick="closeSetupDrawer();openManageJobs();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">🗂️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">Manage Jobs</div><div style="font-size:11px;color:#888;margin-top:1px;">ניהול עבודות — ערוך/מחק</div></div></div>
-      <div onclick="closeSetupDrawer();runPOImportScan();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📧</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Import PO Emails</span></div>
-      <div id="subPayDrawerItem" onclick="closeSetupDrawer();_spOpen();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">💸</span><div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c62828;">Suby Payments</div><div style="font-size:11px;color:#888;margin-top:1px;">תשלומי קבלני משנה — רק אחרי שהלקוח שילם</div></div>
+      <div onclick="closeSetupDrawer();fetchOpenJobs();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📋</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Pick from Open Tasks</span></div>
+      <div onclick="closeSetupDrawer();fetchPendingQuote();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📋</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Pending Quote Projects</span></div>
+      <div onclick="closeSetupDrawer();openManageJobs();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🗂️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Manage Jobs</div><div style="font-size:11px;color:#888;margin-top:1px;">ניהול עבודות — ערוך/מחק</div></div></div>
+      <div onclick="closeSetupDrawer();runPOImportScan();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📧</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Import PO Emails</span></div>
+      <div id="subPayDrawerItem" onclick="closeSetupDrawer();_spOpen();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">💸</span><div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Suby Payments</div><div style="font-size:11px;color:#888;margin-top:1px;">תשלומי קבלני משנה — רק אחרי שהלקוח שילם</div></div>
         <span id="subPayBadge" style="display:none;min-width:22px;height:22px;border-radius:11px;background:#e53935;color:#fff;font-size:13px;font-weight:900;align-items:center;justify-content:center;padding:0 7px;box-sizing:border-box;"></span></div>
       </div>
 
@@ -498,16 +498,16 @@ input[id^="progSlider-"]::-moz-range-track {
         <span id="bdChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="bdBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #2e7d32;">
-      <div onclick="closeSetupDrawer();fetchGrossProfitSummary();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="closeSetupDrawer();fetchGrossProfitSummary();" style="background:#e8f5e9;border:1px solid #2e7d3299;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💰</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Gross Profit — To Invoice</span></div>
-      <div onclick="closeSetupDrawer();fetchActualPriceSummary();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">🧾</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Actual Price — To Invoice</span></div>
-      <div onclick="closeSetupDrawer();fetchAvgPph();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📈</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Average ₪/Hour</div><div style="font-size:11px;color:#888;margin-top:1px;">רווח ממוצע לשעה מול היעד</div></div></div>
-      <div id="geDrawerItem" onclick="closeSetupDrawer();_geOpen();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">💸</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ad1457;">General Expenses</div><div style="font-size:11px;color:#888;margin-top:1px;">הוצאות כלליות — לא משויכות לפרויקט</div></div></div>
-      <div onclick="closeSetupDrawer();openMonthlyExpenses();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">🧾</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c62828;">Monthly Expenses</div><div style="font-size:11px;color:#888;margin-top:1px;">דוח הוצאות חודשי ללקוח</div></div></div>
+      <div onclick="closeSetupDrawer();fetchActualPriceSummary();" style="background:#e8f5e9;border:1px solid #2e7d3299;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🧾</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Actual Price — To Invoice</span></div>
+      <div onclick="closeSetupDrawer();fetchAvgPph();" style="background:#e8f5e9;border:1px solid #2e7d3299;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📈</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Average ₪/Hour</div><div style="font-size:11px;color:#888;margin-top:1px;">רווח ממוצע לשעה מול היעד</div></div></div>
+      <div id="geDrawerItem" onclick="closeSetupDrawer();_geOpen();" style="background:#e8f5e9;border:1px solid #2e7d3299;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">💸</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">General Expenses</div><div style="font-size:11px;color:#888;margin-top:1px;">הוצאות כלליות — לא משויכות לפרויקט</div></div></div>
+      <div onclick="closeSetupDrawer();openMonthlyExpenses();" style="background:#e8f5e9;border:1px solid #2e7d3299;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🧾</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Monthly Expenses</div><div style="font-size:11px;color:#888;margin-top:1px;">דוח הוצאות חודשי ללקוח</div></div></div>
       </div>
       <!-- v994: Tools — day note, work log, toolbox. Same accordion pattern. -->
       <div id="tlHeader" onclick="_tlToggle()" style="background:#fff3e0;border:1.5px solid #ef6c00;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -516,12 +516,12 @@ input[id^="progSlider-"]::-moz-range-track {
         <span id="tlChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="tlBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #ef6c00;">
-      <div onclick="closeSetupDrawer();openDayNote();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📝</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#0d47a1;">Day Note</div><div style="font-size:11px;color:#888;margin-top:1px;">הוסף הערת יום ליומן</div></div></div>
-      <div onclick="closeSetupDrawer();openWorkLog();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📓</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1a1a2e;">Work Log</span></div>
-      <div onclick="closeSetupDrawer();openMyToolbox();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">🧰</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#333;">My Toolbox</div><div style="font-size:11px;color:#888;margin-top:1px;">Manage your tools</div></div></div>
+      <div onclick="closeSetupDrawer();openDayNote();" style="background:#fff3e0;border:1px solid #ef6c0099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📝</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ef6c00;">Day Note</div><div style="font-size:11px;color:#888;margin-top:1px;">הוסף הערת יום ליומן</div></div></div>
+      <div onclick="closeSetupDrawer();openWorkLog();" style="background:#fff3e0;border:1px solid #ef6c0099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📓</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ef6c00;">Work Log</span></div>
+      <div onclick="closeSetupDrawer();openMyToolbox();" style="background:#fff3e0;border:1px solid #ef6c0099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🧰</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ef6c00;">My Toolbox</div><div style="font-size:11px;color:#888;margin-top:1px;">Manage your tools</div></div></div>
       </div>
       <div onclick="closeSetupDrawer();_openWeeklyPlanningDrawer();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📅</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Weekly Planning</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי</div></div></div>
@@ -533,15 +533,15 @@ input[id^="progSlider-"]::-moz-range-track {
         <span id="amChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="amBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #6a1b9a;">
-      <div onclick="closeSetupDrawer();openNewClientModal();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">🏢</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#2e7d32;">Create New Client</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוח חדש — כספית + גיליון</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay('invoice');" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📄</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#0d47a1;">Invoice / Receipt</div><div style="font-size:11px;color:#888;margin-top:1px;">הפקת חשבונית / קבלה</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay();toggleCaspitAccordion('quote');" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">💬</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#b07d00;">Edit/New Quotation</div><div style="font-size:11px;color:#888;margin-top:1px;">הצעת מחיר — חדשה או עריכה</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay('invoicelist');" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📋</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Last Invoices</div><div style="font-size:11px;color:#888;margin-top:1px;">חשבוניות אחרונות</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay('txlog');" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="closeSetupDrawer();openNewClientModal();" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🏢</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Create New Client</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוח חדש — כספית + גיליון</div></div></div>
+      <div onclick="closeSetupDrawer();openCaspitOverlay('invoice');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📄</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Invoice / Receipt</div><div style="font-size:11px;color:#888;margin-top:1px;">הפקת חשבונית / קבלה</div></div></div>
+      <div onclick="closeSetupDrawer();openCaspitOverlay();toggleCaspitAccordion('quote');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">💬</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Edit/New Quotation</div><div style="font-size:11px;color:#888;margin-top:1px;">הצעת מחיר — חדשה או עריכה</div></div></div>
+      <div onclick="closeSetupDrawer();openCaspitOverlay('invoicelist');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">📋</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Last Invoices</div><div style="font-size:11px;color:#888;margin-top:1px;">חשבוניות אחרונות</div></div></div>
+      <div onclick="closeSetupDrawer();openCaspitOverlay('txlog');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">יומן תנועות</div><div style="font-size:11px;color:#888;margin-top:1px;">תנועות ושליחה לרואה חשבון</div></div></div>
       </div>
       <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -572,7 +572,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1021
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1022
 Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v240)
@@ -583,6 +583,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1022 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
+• מגירה ראשית: גם הפריטים שבתוך כל קטגוריה (תת-מגירה) באותו צבע של הקטגוריה — רקע, מסגרת וכותרת. Task Manager כחול, Business Data ירוק, Tools כתום, Account Manager סגול.
+
 v1021 · 28/11/2026 · HTML בלבד (AS v240 ללא שינוי)
 • מגירה ראשית: כל קטגוריה בצבע משלה — Task Manager כחול, Business Data ירוק, Tools כתום, Account Manager סגול. הכותרת מקבלת רקע וקו בצבע הקטגוריה, והקו שליד הפריטים הפתוחים באותו צבע.
 
@@ -1935,7 +1938,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1021</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1022</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -13218,9 +13221,9 @@ function _updatePreTimerUI() {
       drawerItem.style.background = '#e0f7fa';
       drawerItem.style.borderColor = '#4db6ac';
     } else {
-      drawerItem.innerHTML = svgHtml + '<span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">Instant Timer — For Quotation</span>';
-      drawerItem.style.background = '#f8f9fa';
-      drawerItem.style.borderColor = '#e0e0e0';
+      drawerItem.innerHTML = svgHtml + '<span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Instant Timer — For Quotation</span>';
+      drawerItem.style.background = '#e8f0fe';   // v1022: idle state takes the Task Manager colour (running state stays teal so an active timer stands out)
+      drawerItem.style.borderColor = '#1565c099';
     }
   }
 }

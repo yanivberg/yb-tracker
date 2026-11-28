@@ -6,6 +6,12 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-28 (e) — Sub-drawer items in their group's colour (HTML v1022, HTML only)
+SHIPPED:
+- Main drawer: the items inside each group (Task Manager 6, Business Data 5, Tools 3, Account Manager 5) take the group's tint background, a 1px border and the group colour for the title. The Instant Timer item is restyled by `_updatePreTimerUI`, so its idle colours were changed there too (blue); while a timer runs it stays teal on purpose so an active timer stands out.
+OPEN:
+- Weekly Planning / AI Business Advisor / Reset All remain uncoloured single items.
+
 ## 2026-11-28 (d) — Drawer category colours (HTML v1021, HTML only)
 SHIPPED:
 - Main drawer: the 4 accordion groups each get their own colour (tinted header + border + coloured title + coloured line beside the opened items): Task Manager blue #1565c0, Business Data green #2e7d32, Tools orange #ef6c00, Account Manager purple #6a1b9a. Weekly Planning / AI Business Advisor / Reset All are plain items and were left as they were.
