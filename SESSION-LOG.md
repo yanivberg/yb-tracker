@@ -6,6 +6,15 @@ This file was referenced by the bootstrap but did not exist until 13/07/2026 —
 
 ---
 
+## 2026-11-27 — subcontractor jobs, stage 1 (HTML v1017 + AS v238)
+SHIPPED (built, awaiting deploy):
+- Brainstorm → decisions (project doc claude/yb-tracker-subcontractor-design.md): one job at full price; cost counts when job is בוצע; materials "varies" (keep existing switch + answer per quotation in the briefing); stage 1 only; one subcontractor per quotation; 🤝 line in הערות; prices before VAT.
+- AS v238 = v237 (hourly PO watch, txlog paging, newest-first quotation history) + Subcontractors. Fake-spreadsheet harness: 13 scenarios pass (set/paid/cost change/expenses on me/on client/status back/remove/job without sub).
+- HTML v1017: Playwright flows pass (briefing choice + params + banner + Skip, edit block, save order updateJobFull→setJobSub, prefill from briefing, list tags, save-before-load guard).
+OPEN:
+- Yaniv: paste Code.gs v238, New version (existing deployment), upload v1017; the Subcontractors tab is created on the first save. Check one real job end to end.
+- Stage 2 (what I owe) and stage 3 (quote calculator) deferred.
+
 ## 2026-11-27 — v1016: new job with status בוצע → invoice להוציא חש
 SHIPPED:
 - HTML v1016 (no AS change; reuses setInvoiceStatus, sequenced after setJobTags because the server handles one request at a time). Chosen: every use of the form, silent + toast, warning toast on failure (job stays saved). Playwright: Done→call made; other statuses→none; bad addJob reply→warning; network failure→warning.

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1016</title>
+<title>י.ב אחזקות — v1017</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -568,7 +568,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1016
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1017
 Deployed: 27/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (Version 364)
@@ -579,6 +579,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1017 · 27/11/2026 · AS v238 (חובה לפרוס יחד)
+• קבלן משנה (אופציונלי, שלב 1). בתדריך להצעת מחיר נוספה השאלה "מי מבצע את העבודה?" — אני בעצמי / עם קבלן משנה. כשנבחר קבלן: שם הקבלן (רשימת קבלנים קודמים) ומי קונה חומרים. ה-AI מנסח שלבים וכלים כפיקוח ותיאום, והתדריך מציג באנר 🤝.
+• עריכת עבודה: בלוק "🤝 קבלן משנה" — שם, עלות לפני מע"מ, שולם + תאריך, וסיכום "נשאר לי". כשהעבודה במצב "בוצע" עלות הקבלן נספרת ב"עלויות", ולכן "רווח גולמי" בגיליון הוא הרווח שלך. עבודה בלי קבלן לא משתנה.
+• הנתונים נשמרים בלשונית חדשה "Subcontractors" ובשורת "🤝 …" בסוף תא ההערות של העבודה (ההערות שלך לא נוגעים). ברשימת העבודות מופיע תג 🤝.
+• אם התדריך סומן "עם קבלן" — בפתיחת עריכת העבודה הבלוק נפתח עם שם הקבלן, ורק צריך להוסיף מחיר.
+
 v1016 · 27/11/2026 · AS v237
 • עבודה חדשה (הטופס שנפתח מניהול עבודות ומשאר המקומות): שמירה בסטטוס "בוצע" מעדכנת אוטומטית גם "יצאה חשבונית" ל"להוציא חש" (הודעה קצרה לאחר השמירה). הקריאה רצה אחרי שמירת העבודה והתגיות, כדי שלא יתנגשו בשרת.
 • אם עדכון החשבונית נכשל — מוצגת אזהרה והעבודה נשארת שמורה (אפשר לתקן בעריכת עבודה).
@@ -1906,7 +1912,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1016</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1017</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4413,7 +4419,7 @@ function mjApplyFilter() {
       _check +
       '<div style="flex:1;min-width:0;"><div style="font-size:10px;font-weight:700;color:#90a4ae;">' + j.id + '</div>' +
       '<div style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (j.desc || '—') + '</div>' +
-      '<div style="font-size:11px;color:#78909c;margin-top:2px;">' + (j.category || '—') + ' · ₪' + (j.price || 0) + ' × ' + (j.qty || 0) + (j.dateStart ? (' · ' + j.dateStart) : '') + (j.invoice ? (' · ' + j.invoice) : '') + '</div></div>' +
+      '<div style="font-size:11px;color:#78909c;margin-top:2px;">' + (j.category || '—') + ' · ₪' + (j.price || 0) + ' × ' + (j.qty || 0) + (j.dateStart ? (' · ' + j.dateStart) : '') + (j.invoice ? (' · ' + j.invoice) : '') + _mjSubBadge(j) + '</div></div>' +
       _mjBadge(j.status) + (_selMode ? '' : '<span style="color:#cfd8dc;font-size:18px;flex-shrink:0;">‹</span>') + '</div>';
   });
   document.getElementById('mjCount').textContent = shown + ' מתוך ' + base;
@@ -4449,6 +4455,7 @@ function mjOpenEdit(i) {
     _mjRow(_mjInput('מחיר ליחידה','mj_price', j.price, 'number'), _mjInput('כמות','mj_qty', j.qty, 'number')) +
     _mjRow(_mjInput('הכנסה מתוכננת','mj_income', j.income, 'number'), _mjInput('עלויות','mj_costs', j.costs, 'number')) +
     _mjRow(_mjRO('רווח גולמי', '₪'+gross), _mjRO('רווח לשעה', pph ? ('₪'+pph) : '—')) +
+    _mjSubBoxHtml() +
     _mjGrp('שעות ותאריכים') +
     _mjRow(_mjInput('הערכת שעות','mj_hours', j.hours, 'number'), _mjInput('שעות בפועל','mj_hoursActual', j.hoursActual, 'number')) +
     _mjRow(_mjInput('תאריך התחלה','mj_dateStart', j.dateStart, 'text'), _mjInput('תאריך סיום','mj_dateEnd', j.dateEnd, 'text')) +
@@ -4458,6 +4465,7 @@ function mjOpenEdit(i) {
     _mjGrp('הערות') +
     '<div style="margin-bottom:4px;"><textarea id="mj_notes" style="width:100%;min-height:64px;resize:vertical;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:14.5px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;">'+(j.notes||'')+'</textarea></div>';
   _tagsInjectPicker(j);
+  try { _mjSubInit(j); } catch (_eSubI) {}   // v1017: subcontractor block
   // v1013: status → בוצע also sets "יצאה חשבונית" = להוציא חש (only when empty); undoing the status clears it only if WE set it.
   _mjAutoInv = false;
   var _stSel = document.getElementById('mj_status'), _invSel = document.getElementById('mj_invoice');
@@ -4468,6 +4476,7 @@ function mjOpenEdit(i) {
     if (_dS) _dS.addEventListener('input', function() { _mjAutoDates.s = false; });
     if (_dE) _dE.addEventListener('input', function() { _mjAutoDates.e = false; });
     _stSel.addEventListener('change', function() {
+      try { _mjSubCalc(); } catch (_eSubC) {}
       var today = new Date().toLocaleDateString('he-IL');
       if (_stSel.value === 'בוצע') {
         if (!_invSel.value) { _invSel.value = 'להוציא חש'; _mjAutoInv = true; showToast('🧾 חשבונית: להוציא חש'); }
@@ -4689,6 +4698,114 @@ function _tagsSaveFor(job){
     '&client=' + encodeURIComponent(job.client || _mjClient || '') +
     '&tags=' + encodeURIComponent(_tagSel.join(','))).catch(function(){});
 }
+// ── v1017: subcontractor block in Edit job (optional per job) ──────────────────────────
+var _mjSub = { on: false, has: false, loaded: false, counted: 0 };
+function _mjSubBoxHtml() {
+  var inp = 'width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;';
+  return '<div id="mjSubBox" style="border:1.5px solid #ffb74d;background:#fff8ee;border-radius:12px;padding:11px;margin:4px 0 13px;">' +
+    '<div onclick="_mjSubToggle()" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;">' +
+      '<span style="font-size:13px;font-weight:900;color:#e65100;">🤝 קבלן משנה <span style="font-size:11px;font-weight:500;color:#888;">(אופציונלי)</span></span>' +
+      '<span id="mjSubSw" style="width:40px;height:23px;border-radius:12px;background:#ccc;position:relative;display:inline-block;transition:background .15s;"><span id="mjSubKnob" style="position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:all .15s;"></span></span>' +
+    '</div>' +
+    '<div id="mjSubBody" style="display:none;margin-top:10px;direction:rtl;">' +
+      '<div style="display:flex;gap:8px;">' +
+        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="mj_subName" list="mjSubList" autocomplete="off" oninput="_mjSubCalc()" style="' + inp + '"><datalist id="mjSubList"></datalist></div>' +
+        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">עלות הקבלן (לפני מע"מ)</div><input id="mj_subCost" type="number" inputmode="decimal" oninput="_mjSubCalc()" style="' + inp + '"></div>' +
+      '</div>' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0 4px;cursor:pointer;"><input type="checkbox" id="mj_subPaid" onchange="_mjSubPaidChanged()" style="width:auto;"> שילמתי לקבלן <input id="mj_subPaidDate" placeholder="תאריך" style="flex:1;max-width:120px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;"></label>' +
+      '<div id="mjSubSum" style="background:#e8f5e9;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px;color:#2e7d32;font-weight:800;line-height:1.7;"></div>' +
+    '</div></div>';
+}
+function _mjSubRender() {
+  var sw = document.getElementById('mjSubSw'), kn = document.getElementById('mjSubKnob'), body = document.getElementById('mjSubBody');
+  if (!sw) return;
+  sw.style.background = _mjSub.on ? '#e65100' : '#ccc';
+  kn.style.right = _mjSub.on ? '3px' : '';
+  kn.style.left = _mjSub.on ? '' : '3px';
+  body.style.display = _mjSub.on ? 'block' : 'none';
+  _mjSubCalc();
+}
+function _mjSubToggle() {
+  if (!_mjSub.loaded) { showToast('⏳ טוען נתוני קבלן…'); return; }
+  _mjSub.on = !_mjSub.on; _mjSubRender();
+}
+function _mjSubPaidChanged() {
+  var cb = document.getElementById('mj_subPaid'), d = document.getElementById('mj_subPaidDate');
+  if (cb && d && cb.checked && !d.value.trim()) d.value = new Date().toLocaleDateString('en-GB');
+  if (cb && d && !cb.checked) d.value = '';
+}
+function _mjSubCalc() {
+  var el = document.getElementById('mjSubSum'); if (!el) return;
+  var v = function(id){ var e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; };
+  var income = v('mj_income') || (v('mj_price') * v('mj_qty'));
+  var sub = v('mj_subCost');
+  var own = Math.max(0, v('mj_costs') - (_mjSub.counted || 0));     // עלויות without the part we already added for the subcontractor
+  var left = income - sub - own;
+  var pct = income ? Math.round(left / income * 100) : 0;
+  var done = (document.getElementById('mj_status') || {}).value === 'בוצע';
+  var fmt = function(n){ return '₪' + Math.round(n).toLocaleString('he-IL'); };
+  el.innerHTML = 'הכנסה ' + fmt(income) + ' − קבלן ' + fmt(sub) + (own ? ' − הוצאות ' + fmt(own) : '') + '<br>נשאר לי ' + fmt(left) + (income ? ' · ' + pct + '%' : '') +
+    '<small style="display:block;color:#666;font-weight:500;font-size:11px;">' + (done ? 'העבודה "בוצע" — הקבלן נספר כעלות' : 'הקבלן ייספר כעלות כשהעבודה תהיה "בוצע"') + '</small>';
+}
+function _mjSubInit(j) {
+  _mjSub = { on: false, has: false, loaded: false, counted: 0 };
+  _mjSubRender();
+  var cl = j.client || _mjClient;
+  fetch(SHEETS_URL + '?action=getJobSub&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(cl) + '&_t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(d) {
+      if (_mjJobs[_mjIdx] !== j || !document.getElementById('mj_subName')) return;        // the form moved on
+      var setv = function(id, val){ var e = document.getElementById(id); if (e) e.value = val; };
+      if (d && d.has) {
+        _mjSub.has = true; _mjSub.on = true; _mjSub.counted = d.counted || 0;
+        setv('mj_subName', d.name || ''); setv('mj_subCost', d.cost || '');
+        var cb = document.getElementById('mj_subPaid'); if (cb) cb.checked = !!d.paid;
+        setv('mj_subPaidDate', d.paidDate || '');
+      } else {
+        var m = null; try { m = _briefingMatch(j.id, j.desc); } catch (e1) {}
+        if (m && m.s && m.s.sub) { _mjSub.on = true; setv('mj_subName', m.s.sub.name || ''); }   // the briefing said "with a subcontractor"
+      }
+      _mjSub.loaded = true; _mjSubRender();
+    })
+    .catch(function(){ _mjSub.loaded = false; });
+  fetch(SHEETS_URL + '?action=listSubNames&_t=' + Date.now()).then(function(r){ return r.json(); }).then(function(names) {
+    var dl = document.getElementById('mjSubList'); if (!dl) return;
+    dl.innerHTML = (names || []).map(function(n){ return '<option value="' + _mjEsc(n) + '">'; }).join('');
+  }).catch(function(){});
+}
+// Query-string tail for setJobSub, or null when nothing should be sent (never before the block finished loading).
+function _mjSubParams() {
+  if (!_mjSub.loaded) return null;
+  var g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
+  if (_mjSub.on) {
+    var cb = document.getElementById('mj_subPaid');
+    return '&on=1&name=' + encodeURIComponent(g('mj_subName')) + '&cost=' + encodeURIComponent(g('mj_subCost')) +
+      '&paid=' + ((cb && cb.checked) ? '1' : '0') + '&paidDate=' + encodeURIComponent(g('mj_subPaidDate'));
+  }
+  return _mjSub.has ? '&on=0' : null;
+}
+// A small 🤝 tag on the job card: the backend keeps a "🤝 …" line at the end of הערות; a briefing marked "with subcontractor" shows an outline tag until the price is entered.
+function _mjSubBadge(j) {
+  if (String(j.notes || '').indexOf('🤝') !== -1) return ' <span style="background:#fff3e0;color:#e65100;border-radius:7px;padding:0 6px;font-size:10px;font-weight:800;">🤝 קבלן</span>';
+  try { if (_mjBriefSubFor(j)) return ' <span style="border:1px solid #ffb74d;color:#e65100;border-radius:7px;padding:0 6px;font-size:10px;font-weight:800;">🤝 ללא מחיר</span>'; } catch (e) {}
+  return '';
+}
+// Only the (few) briefings marked "with a subcontractor" are scanned for the list tags; cached for 3 s so a long job list parses localStorage once.
+var _mjBriefSubCache = { t: 0, list: [] };
+function _mjBriefSubFor(j) {
+  if (Date.now() - _mjBriefSubCache.t > 3000) {
+    _mjBriefSubCache = { t: Date.now(), list: _briefingsAll().filter(function(x){ return x && x.sub; }) };
+  }
+  var jid = String(j.id || '').trim(), t = _efNorm(j.desc);
+  for (var i = _mjBriefSubCache.list.length - 1; i >= 0; i--) {
+    var b = _mjBriefSubCache.list[i];
+    if (Array.isArray(b.jobIds) && b.jobIds.indexOf(jid) !== -1) return b;
+    if (String(b.jobId || '').trim() === jid && jid) return b;
+    if (!(b.jobIds && b.jobIds.length) && t && ((Array.isArray(b.blines) && b.blines.some(function(l){ return _efNorm(l) === t; })) || (Array.isArray(b.lines) && b.lines.some(function(l){ return _efNorm(l) === t; })))) return b;
+  }
+  return null;
+}
+
 function mjSave() {
   var j = _mjJobs[_mjIdx]; if (!j) return;
   _tagsSaveFor(j);   // v965: persist tags alongside the field save
@@ -4702,11 +4819,17 @@ function mjSave() {
   };
   var qs = '?action=updateJobFull&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient);
   for (var k in params) qs += '&' + k + '=' + encodeURIComponent(params[k]);
+  var _subQs = null; try { _subQs = _mjSubParams(); } catch (_eSubP) {}   // v1017
   mjCloseEdit();
   fetch(SHEETS_URL + qs).then(function(r){ return r.text(); }).then(function(res){
     showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
-    mjRenderList();
-  }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
+    // v1017: the subcontractor is saved AFTER the job (the server handles one request at a time; its cost sync reads the new status)
+    if (res === 'OK' && _subQs) {
+      return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient) + _subQs)
+        .then(function(r){ return r.text(); })
+        .then(function(sr){ showToast(sr === 'OK' ? '💾 ' + j.id + ' — נשמר · 🤝' : '⚠️ הקבלן לא נשמר: ' + sr); });
+    }
+  }).then(function(){ mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
 }
 var _mjAutoInv = false;
 var _mjAutoDates = { s: false, e: false };
@@ -11754,6 +11877,60 @@ function submitPreProjectSurvey() {
   showToast('✓ Briefing saved — project added');
 }
 
+// ── v1017: "who does the work?" in the Pre-Quotation Briefing ──────────────────────────
+var _QS_MAT = { me: 'אני קונה ומקבל החזר מהלקוח', client: 'הלקוח קונה ישירות', incl: 'כלול במחיר הקבלן' };
+function _qsWhoHtml() {
+  var seg = 'flex:1;text-align:center;padding:10px 4px;border-radius:10px;border:2px solid #e0e0e0;background:#fff;color:#666;font-size:12.5px;font-weight:800;font-family:Heebo,sans-serif;line-height:1.35;cursor:pointer;';
+  return '<div style="direction:rtl;"><div style="font-size:11px;color:#888;margin-bottom:4px;">מי מבצע את העבודה? <span style="color:#e65100;font-weight:800;">— חשוב לרווח</span></div>' +
+    '<input type="hidden" id="qsWhoVal" value="self"><input type="hidden" id="qsMatVal" value="">' +
+    '<div style="display:flex;gap:6px;"><div id="qsWho_self" onclick="_qsSetWho(\'self\')" style="' + seg + '">👷 אני בעצמי</div><div id="qsWho_sub" onclick="_qsSetWho(\'sub\')" style="' + seg + '">🤝 עם קבלן משנה</div></div>' +
+    '<div id="qsSubPanel" style="display:none;background:#fff8ee;border:1.5px solid #ffb74d;border-radius:12px;padding:10px;margin-top:8px;">' +
+      '<div style="font-size:11px;color:#888;margin-bottom:4px;">שם הקבלן</div>' +
+      '<input id="qsSubName" list="qsSubList" autocomplete="off" placeholder="בחר קבלן קודם או הקלד חדש" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;"><datalist id="qsSubList"></datalist>' +
+      '<div style="font-size:11px;color:#888;margin:10px 0 4px;">חומרים — מי קונה? <span style="color:#aaa;">(אופציונלי)</span></div>' +
+      '<div style="display:flex;gap:6px;"><div id="qsMat_me" onclick="_qsSetMat(\'me\')" style="' + seg + '">אני (מוחזר)</div><div id="qsMat_client" onclick="_qsSetMat(\'client\')" style="' + seg + '">הלקוח</div><div id="qsMat_incl" onclick="_qsSetMat(\'incl\')" style="' + seg + '">כלול במחיר הקבלן</div></div>' +
+      '<div style="font-size:11px;color:#555;margin-top:8px;line-height:1.5;">💡 מחיר הקבלן נכנס בעריכת העבודה, והוא נספר כעלות כשהעבודה "בוצע".</div>' +
+    '</div></div>';
+}
+function _qsRenderWho() {
+  var who = (document.getElementById('qsWhoVal') || {}).value || 'self', mat = (document.getElementById('qsMatVal') || {}).value || '';
+  var paint = function(id, on) { var e = document.getElementById(id); if (!e) return; e.style.borderColor = on ? '#e65100' : '#e0e0e0'; e.style.background = on ? '#fff3e0' : '#fff'; e.style.color = on ? '#e65100' : '#666'; };
+  paint('qsWho_self', who !== 'sub'); paint('qsWho_sub', who === 'sub');
+  ['me','client','incl'].forEach(function(m){ paint('qsMat_' + m, who === 'sub' && mat === m); });
+  var p = document.getElementById('qsSubPanel'); if (p) p.style.display = who === 'sub' ? 'block' : 'none';
+}
+function _qsSetWho(v) {
+  var h = document.getElementById('qsWhoVal'); if (h) h.value = v;
+  _qsRenderWho();
+  if (v === 'sub') _qsLoadSubNames();
+}
+function _qsSetMat(v) {
+  var h = document.getElementById('qsMatVal'); if (!h) return;
+  h.value = (h.value === v) ? '' : v;      // tap again to clear
+  _qsRenderWho();
+}
+function _qsLoadSubNames() {
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=listSubNames&_t=' + Date.now()).then(function(r){ return r.json(); }).then(function(names) {
+    var dl = document.getElementById('qsSubList'); if (!dl) return;
+    dl.innerHTML = (names || []).map(function(n){ return '<option value="' + _mjEsc(n) + '">'; }).join('');
+  }).catch(function(){});
+}
+// null = "I do it myself"; otherwise {name, mat, matLabel}
+function _qsGetSub() {
+  var who = (document.getElementById('qsWhoVal') || {}).value || 'self';
+  if (who !== 'sub') return null;
+  var mat = (document.getElementById('qsMatVal') || {}).value || '';
+  return { name: ((document.getElementById('qsSubName') || {}).value || '').trim(), mat: mat, matLabel: _QS_MAT[mat] || '' };
+}
+function _qsSubBannerHtml(sub) {
+  if (!sub) return '';
+  var esc = function(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  return '<div style="background:#fff3e0;border:1.5px solid #ffb74d;border-radius:12px;padding:10px 12px;margin-bottom:10px;direction:rtl;font-size:12.5px;color:#e65100;font-weight:800;line-height:1.5;">🤝 עבודה עם קבלן משנה' +
+    (sub.name ? ': ' + esc(sub.name) : '') + (sub.matLabel ? ' · חומרים: ' + esc(sub.matLabel) : '') +
+    '<div style="font-weight:500;color:#555;font-size:11.5px;margin-top:3px;">השלבים והכלים מנוסחים כפיקוח ותיאום, לא כביצוע עצמי.</div></div>';
+}
+
 function openQuotationWithSurvey() {
   _caspitAccordionVisuals('quote');
   _quoteBriefingId = null;   // v1006: a new quotation flow never inherits the previous flow's briefing
@@ -11793,6 +11970,7 @@ function openQuotationWithSurvey() {
       '<div><div style="font-size:11px;color:#888;margin-bottom:4px;direction:rtl;">קטגוריה</div>' +
       '<select id="qsCat" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;"><option value="">⏳ טוען קטגוריות…</option></select>' +
       '<div id="qsCatRetry" style="display:none;font-size:11px;color:#c00;margin-top:4px;direction:rtl;">⚠️ טעינה נכשלה — <span onclick="_loadQsCategories(document.getElementById(\'qsClient\').value)" style="text-decoration:underline;cursor:pointer;">נסה שוב</span></div></div>' +
+    _qsWhoHtml() +
     '</div>' +
     '<button onclick="_analyzeForQuotation()" style="width:100%;padding:13px;background:#0d47a1;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:8px;">🤖 נתח ועבור להצעת מחיר</button>' +
     '<button onclick="_skipToQuotation()" style="width:100%;padding:10px;background:transparent;border:none;font-size:13px;color:#aaa;cursor:pointer;font-family:Heebo,sans-serif;">Skip — Go straight to quotation</button>';
@@ -11801,6 +11979,7 @@ function openQuotationWithSurvey() {
   // Sheet Client dropdown, so this screen never shows a stale or empty list either.
   _loadQsClients();
   _loadQsCategories('');
+  _qsRenderWho();
 }
 
 function _loadQsClients(_isRetry) {
@@ -11885,6 +12064,17 @@ function _getQsLines() {
 function _skipToQuotation() {
   var lines = _getQsLines();
   var client = (document.getElementById('qsClient')||{}).value || '';
+  // v1017: "Skip" must not lose "with a subcontractor" — keep a minimal, flagged briefing so the jobs of this quotation still link to it
+  var _skSub = null; try { _skSub = _qsGetSub(); } catch (_eSk) {}
+  if (_skSub && lines.length) {
+    try {
+      var _skAll = JSON.parse(localStorage.getItem('preProjectSurveys') || '[]');
+      var _skBid = 'b' + Date.now();
+      _skAll.push({ jobId:'', client:client, desc:lines[0], cat:(document.getElementById('qsCat')||{}).value || '', date:new Date().toLocaleDateString('he-IL'), steps:[], keys:[], tools:[], materials:[], _forQuotation:true, _subOnly:true, sub:_skSub, bid:_skBid, blines:lines.slice(), stepsByLine:[] });
+      localStorage.setItem('preProjectSurveys', JSON.stringify(_skAll));
+      _quoteBriefingId = _skBid;
+    } catch (_eSk2) {}
+  }
   _clearPreSurveySnapshot();
   document.getElementById('preProjectSurveyOverlay').style.display = 'none';
   document.getElementById('caspitOverlay').style.display = 'flex';
@@ -11928,7 +12118,8 @@ function _analyzeForQuotation() {
 
   if (!lines.length || !lines[0].trim()) { showToast('הכנס לפחות שורה אחת'); return; }
 
-  _preSurveyPendingJob = { desc: lines[0], client:client, category:cat, id:'', _forQuotation:true, _lines:lines };
+  var _qsSub = _qsGetSub();   // v1017
+  _preSurveyPendingJob = { desc: lines[0], client:client, category:cat, id:'', _forQuotation:true, _lines:lines, _sub:_qsSub };
 
   var body = document.getElementById('preSurveyBody');
   body.innerHTML =
@@ -11954,7 +12145,7 @@ function _analyzeForQuotation() {
       ? '<div style="background:#fff3e0;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:#e65100;direction:rtl;">⚠️ AI לא הגיב — ערוך שלבים ידנית</div>'
       : '';
     try {
-      body.innerHTML = errBanner + _renderPreSurveyBodyAI(ai.descSummary||'', lineSteps, keys, tools, mats, lines.join(' | '), cat, lines);
+      body.innerHTML = errBanner + _qsSubBannerHtml(_qsSub) + _renderPreSurveyBodyAI(ai.descSummary||'', lineSteps, keys, tools, mats, lines.join(' | '), cat, lines);
       body.querySelectorAll('[data-val]').forEach(function(el){ if(el.dataset.val) el.value = el.dataset.val; });
       // v944: the briefing button now self-routes via _submitBriefing() (the pending job is
       // flagged _forQuotation here), so no runtime onclick-rebind is needed. Removing that
@@ -11972,7 +12163,8 @@ function _analyzeForQuotation() {
     '&lines='  + encodeURIComponent(JSON.stringify(lines)) +
     '&cat='    + encodeURIComponent(cat) +
     '&client=' + encodeURIComponent(client) +
-    '&recentTools=' + encodeURIComponent(JSON.stringify(recentTools)))   // v1011: hint for the backend (ignored until AS is updated)
+    '&recentTools=' + encodeURIComponent(JSON.stringify(recentTools)) +
+    (_qsSub ? ('&sub=1&subName=' + encodeURIComponent(_qsSub.name) + '&subMat=' + encodeURIComponent(_qsSub.matLabel)) : ''))   // v1011: hint for the backend (ignored until AS is updated)
     .then(function(r){ return r.json(); })
     .then(function(result) {
       clearTimeout(_qTimer);
@@ -11998,7 +12190,7 @@ function submitQuotationSurvey() {
   var tools     = Array.from(document.querySelectorAll('[id^="ptool_"]:checked')).map(function(cb){ return cb.dataset.tool; });
   var materials = Array.from(document.querySelectorAll('#preMaterialsList [data-mat]')).map(function(s){ return s.dataset.mat; });
   var survey = { jobId:'', client:p.client||'', desc:p.desc||'', cat:p.category||'', date:new Date().toLocaleDateString('he-IL'), steps:allSteps, keys:keys, tools:tools, materials:materials, _forQuotation:true,
-    bid:'b' + Date.now(), blines:((p._lines && p._lines.length) ? p._lines.slice() : (p.desc ? [p.desc] : [])), stepsByLine:stepsByLine };   // v1006: lets EVERY job of this quotation find the briefing
+    sub:(p._sub || null), bid:'b' + Date.now(), blines:((p._lines && p._lines.length) ? p._lines.slice() : (p.desc ? [p.desc] : [])), stepsByLine:stepsByLine };   // v1006: lets EVERY job of this quotation find the briefing
   _quoteBriefingId = survey.bid;
   var surveys = JSON.parse(localStorage.getItem('preProjectSurveys')||'[]');
   surveys.push(survey);
@@ -12014,7 +12206,7 @@ function submitQuotationSurvey() {
     0
   );
   // Store prefill for quotation form — stepsByLine keeps each line's own steps separate
-  _quotePrefill = { client: p.client||'', lines: (p._lines && p._lines.length) ? p._lines : (p.desc ? [p.desc] : []), stepsByLine: stepsByLine, materials: materials };
+  _quotePrefill = { client: p.client||'', lines: (p._lines && p._lines.length) ? p._lines : (p.desc ? [p.desc] : []), stepsByLine: stepsByLine, materials: materials, sub: (p._sub || null) };
   _clearPreSurveySnapshot();
   document.getElementById('preProjectSurveyOverlay').style.display = 'none';
   document.getElementById('caspitOverlay').style.display = 'flex';
