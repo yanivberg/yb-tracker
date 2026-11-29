@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1030</title>
+<title>י.ב אחזקות — v1031</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,10 +596,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1030
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1031
 Deployed: 29/11/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v240)
+Apps Script: AKfycbxqbXK…exec (v243 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -607,6 +607,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1031 · 29/11/2026 · HTML בלבד (AS ללא שינוי; v1031 כולל את v1030 ואת כל מה שלפניו)
+• App Information: הכפתור 'Copy Apps Script' הציג v207 (21/07/2026) כי הכיתוב והטקסט המועתק היו קבועים בקוד ולא עודכנו מאז. עכשיו הוא נקרא 'Copy Apps Script notes — v243' והטקסט המועתק כולל את הפעולות החדשות (Profile ואבטחה, moveJob, noMail ב-updateQuote, רשימת העבודות ב-getGrossProfitSummary), עם הערה מפורשת שזה סיכום קצר ולא הקוד עצמו.
+• תיקון: הכפתור בכלל לא העתיק כלום — הקוד שלו פנה למשתנה SPREADSHEET_ID שלא קיים באפליקציה והפעולה קרסה בשקט. עכשיו מזהה הגיליון כתוב בו ישירות.
+• נוסף שורת מצב בראש כפתורי ההעתקה: בכל פתיחה של App Information האפליקציה בודקת מול Google אם ה-Apps Script שפורס הוא v242 ומעלה ('הועבר ללקוח אחר' קיים) ומציגה ✓ או ⚠️. הבדיקה לא משנה שום דבר. היא לא יכולה להבחין בין v242 ל-v243.
+
 v1030 · 29/11/2026 · HTML + Apps Script v243 (v1030 כולל את v1029 ואת כל מה שלפניו)
 • 'Gross Profit — To Invoice': ליד סכום כל לקוח (יומי / שבועי / חודשי / שנתי / הכל) אפשר לפתוח את רשימת העבודות שבתוכו — מספר עבודה + תיאור, רווח גולמי ותאריך, מהחדש לישן. לחיצה על שורת הלקוח פותחת וסוגרת. שורות החזר הוצאות מסומנות 'הוצאות'. 'Copy to clipboard' כולל עכשיו גם את העבודות מתחת לכל לקוח. הסכומים עצמם לא השתנו.
 • דורש Apps Script v243 (שדה jobs חדש בלבד). בלי v243 המסך נראה בדיוק כמו קודם, בלי הרשימות.
@@ -1978,8 +1983,9 @@ SHEET SYNC
 • End day → syncs all hours to sheet
 </div>
       <div style="padding:14px 16px;border-top:1px solid #eee;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
+        <div id="asStatus" style="font-size:12px;line-height:1.5;text-align:center;color:#78909c;"></div>
         <button onclick="copyAppInfo()" id="copyInfoBtn" style="width:100%;padding:13px;background:#f0c020;color:#111;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📋 Copy Summary to Clipboard</button>
-        <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script — v207 · 21/07/2026</button>
+        <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script notes — v243 · 29/11/2026</button>
         <button onclick="copyCaspitInfo()" id="copyCaspitBtn" style="width:100%;padding:13px;margin-top:8px;background:transparent;color:#0d47a1;border:1.5px solid #0d47a1;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">💼 Copy Caspit API Info</button>
       </div>
     </div>
@@ -1990,11 +1996,11 @@ SHEET SYNC
     <div style="position:sticky;top:0;z-index:50;background:#fff;padding-bottom:10px;border-bottom:1px solid #e0e0e0;margin-bottom:12px;padding-left:8px;padding-right:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 2px 8px;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <button onclick="document.getElementById('appInfoOverlay').style.display='flex'" style="background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0;line-height:1;">ℹ</button>
+          <button onclick="document.getElementById('appInfoOverlay').style.display='flex';_asProbe()" style="background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0;line-height:1;">ℹ</button>
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1030</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1031</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7615,13 +7621,31 @@ function copyInvoices() {
 
 function copyAppInfo() { var text = document.getElementById('appInfoText').textContent; var btn = document.getElementById('copyInfoBtn'); function onCopied() { btn.textContent = '✓ Copied!'; setTimeout(function() { btn.textContent = '📋 Copy to Clipboard'; }, 2000); } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(onCopied).catch(function() { fallbackCopy(text, onCopied); }); } else { fallbackCopy(text, onCopied); } }
 
+/* v1031: what the live Apps Script can do, asked of Google itself. moveJob (added in v242) with no parameters changes nothing and
+   answers {ok:false,error:'missing …'}; an older script answers something that is not that JSON. It cannot tell v242 from v243. */
+var _asProbeSeq = 0;
+function _asProbe() {
+  var el = document.getElementById('asStatus'); if (!el || !SHEETS_URL) return;
+  var seq = ++_asProbeSeq;
+  el.style.color = '#78909c'; el.textContent = '⏳ בודק איזה Apps Script רץ ב-Google…';
+  fetch(SHEETS_URL + '?action=moveJob&_t=' + Date.now())
+    .then(function(r){ return r.text(); })
+    .then(function(t){
+      if (seq !== _asProbeSeq) return;
+      var j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#2e7d32'; el.textContent = '✓ Apps Script ב-Google: v242 ומעלה (העברת עבודה ללקוח אחר זמינה)'; }
+      else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
+    })
+    .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
+}
 function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script v207 · deployment Version 337 — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v243 (29/11/2026) — י.ב אחזקות',
+    '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
-    '// Spreadsheet: ' + SPREADSHEET_ID,
+    '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
     '// URL: ' + SHEETS_URL,
     '',
     'Key actions:',
@@ -7629,10 +7653,14 @@ function copyAppScript() {
     'addJob (&desc, &st, &pr, &qt, &eh, &noDate=1)',
     'addJobsBulk (POST, &client, &noDate, body: rows=JSON)',
     'setStatus, updateJobFields, updateJob',
+    'moveJob (&jobId, &client, &newClient) — v242: new id in the target client series, linked sheets follow, original row cleared/deleted',
     'saveCaspitDocument (&jobIds, &docNumber, &trxTypeId, &total, &pdfLink, &note)',
     'createClient, updateClientCaspitId, getClients[&full=1]',
     'saveWorkLog, searchWorkLog, addDayNote',
     'emailQuote (&docId, &docNum - FULL branch number, e.g. 01/900195, &to, &subject, &body)',
+    'updateQuote (POST; caspitDoc, client, desc, price[, noMail:true = change the quote, do not e-mail the PDF])',
+    'getGrossProfitSummary (&period, &scope, &undated) — v243: also returns jobs{client:[{id,desc,gp,d,x}]}',
+    'getProfile, saveProfile, changeAdminPassword, twofaStart, twofaConfirm, twofaDisable — v241 (signed session token required)',
     'deleteExpense, createExpenseRow, repairExpenseRollups(dryRun)',
     'NOTE: read actions are doGet; write actions are doPost',
     'getCaspitToken'

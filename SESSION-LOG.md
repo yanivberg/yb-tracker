@@ -467,3 +467,9 @@ AS v243: getGrossProfitSummary returns an extra result.jobs = {client: [{id, des
 HTML v1030: _gpOpen/_gpShown/_gpEsc/_gpToggleClient; rows with ▸ N עבודות; open state survives period/scope reloads; descriptions HTML-escaped; copyGP adds indented job lines. Old backend (no jobs) = old screen, old copy text.
 NOTE: job lines are rounded per job, so a client's lines can differ from its subtotal by 1 shekel (seen once in simulation on 'done').
 TESTS: acorn OK; backend simulation: lines add up to the subtotal (diff <=1), sorted, shape, parity with v242; browser PW: collapsed default, open/close, order, escape, state kept over reload, copy text, old-backend fallback, 0 errors.
+
+## v1031 (29/11/2026) — App Information: stale "Copy Apps Script v207" label fixed (HTML only)
+FACT: the button label and the copied text were hard-coded (v207, 21/07/2026) — they never reflected the deployed Apps Script. Yaniv read it as "Apps Script out of date"; the live script is a separate thing and could not be checked from the sandbox.
+FACT/BUG: copyAppScript() referenced an undefined SPREADSHEET_ID, so it threw and copied NOTHING (since v207). Now the sheet id is written in the text.
+SHIPPED (built + tested, not deployed): label "Copy Apps Script notes — v243 · 29/11/2026"; copied text lists moveJob, updateQuote noMail, getGrossProfitSummary jobs, Profile/security actions and says it is notes, not code; new status line asStatus filled by _asProbe() on opening App Information: calls moveJob with no params (changes nothing) -> JSON {ok:false,'missing …'} = v242+, anything else = older. Cannot tell v242 from v243.
+TESTS: acorn OK; headless: label, probe for new/old/offline, info icon triggers probe, copied text, 0 errors; v1030/v1029/v1028 suites still pass.

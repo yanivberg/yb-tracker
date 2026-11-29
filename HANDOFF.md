@@ -149,3 +149,6 @@ Deploy: 1. Upload index.html to GitHub. 2. Paste Code.gs (= apps-script-v242.js)
 
 ## (m) v1030 + Apps Script v243 — supersedes (l): deploy index.html v1030 (contains v1025–v1029) and Code.gs v243 (contains v242: moveJob)
 Gross Profit — To Invoice: each client row opens a list of its jobs (id + description, gross profit, date). Copy to clipboard includes them. Without AS v243 the screen looks exactly as before.
+
+## (n) v1031 — upload index.html (replaces v1030 and all below; contains everything). Apps Script stays v243 (still to be deployed from (m)).
+App Information: "Copy Apps Script notes — v243" (was a stale v207 label) + a live status line that asks Google whether the deployed Apps Script has moveJob (v242+).
