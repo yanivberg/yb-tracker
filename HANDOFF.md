@@ -136,3 +136,6 @@ Removes: single-job AI price, Advisor Quick Analysis, Work Pattern Analysis. Eve
 3. Open the app, sign in once (new signed session), then Profile.
 4. First time: Profile -> Security: change the password (optional) and switch on 2-step. Gmail already authorised for the project, so email codes need no new permission; if the first email code fails, run any function that sends mail once from the editor and accept the prompt.
 Lock-out rescue: Script Properties -> delete ADMIN_2FA; or delete ADMIN_PASS_HASH and set ADMIN_PASSWORD.
+
+## (j) v1027 — upload index.html (replaces v1026 and v1025; contains both). Apps Script stays v241.
+End Day now goes straight to the start screen; the Work Summary page is no longer shown.

@@ -444,3 +444,7 @@ FACT: the login is the ONLY gate. Every other Apps Script action is open to anyo
 FACT: break-glass if locked out — Script Properties: delete ADMIN_2FA (turn 2-step off); delete ADMIN_PASS_HASH and set ADMIN_PASSWORD to a plain password (password falls back).
 TESTS: backend simulation /tmp/sim241/t241.js 55/55 (RFC 6238 vectors, replay, window, throttle, tokens, password, break-glass, goal schedule); browser /tmp/ybw246/pw.js 26/26 against the real v241 code (QR on screen decodes to the otpauth URI). acorn OK; 120 actions (114 + 6); findColumns identical; isSystemSheet refs 20 = 20.
 OPEN: working-hours-per-day / workers / self-employed are stored and shown to the AI, but no other screen uses them yet. Deploy both files together; sign in once after deploy.
+
+## v1027 (28/11/2026) — Work Summary page skipped after End Day (HTML only; includes v1026)
+SHIPPED (built + tested, not deployed): endDay() no longer calls showScreen('summary')/renderSummary(); it calls newDay() (what the page's "Back to Work" button did) and shows a toast. Still runs: autoSaveSummary (sheet work log + device history + clipboard), saveSessionToHistory, syncJobToSheets. renderSummary had no side effects. The screen and renderSummary stay in the code; only init's dayEnded-on-load branch can still open it (a day ended before the update).
+TESTS: acorn OK; headless: after endDay the active screen is setup, dayEnded false, yb_history +1, yb_sessionHistory +1, done jobs moved to recent, unfinished job kept, saveWorkLog/getJobHours/updateJob called, 0 errors.

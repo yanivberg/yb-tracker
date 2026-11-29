@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1026</title>
+<title>י.ב אחזקות — v1027</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1027
 Deployed: 28/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v240)
@@ -607,6 +607,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1027 · 28/11/2026 · HTML בלבד (AS v241 ללא שינוי; v1027 כולל את v1026)
+• סיום יום עבודה: דף Work Summary (סיכום + ציר זמן) כבר לא נפתח. אחרי End Day האפליקציה חוזרת ישר למסך הפתיחה, כמו שלחיצה על Back to Work עושה היום. כל השמירות נשארו: סיכום ליומן העבודה בגיליון, היסטוריית סשנים במכשיר, עדכון שעות לעבודות, והעתקה ללוח. הדף עצמו נשאר בקוד אבל שום דבר לא פותח אותו.
+
 v1026 · 28/11/2026 · HTML + Apps Script v241 (לפרוס יחד)
 • מגירה ראשית: קטגוריה חדשה בתחתית (מעל Reset All) בשם Profile, עם ארבעה מסכים. Personal Info: שם משתמש, מייל, מדינה, טלפון. Business Info: שם העסק, התפקיד שלך, מה העסק עושה, כתובת. Accounts: יעד מחיר לשעה (נוכחי + יעד הבא עם תאריך התחלה, למשל 500 עכשיו ו-550 בעוד שנה), שעות עבודה ביום, עצמאי, מספר עובדים. Security: החלפת סיסמה ואימות דו-שלבי (Google Authenticator עם QR שנוצר במכשיר, או קוד במייל).
 • הנתונים נשמרים בגיליון חדש בשם Profile (דרך Apps Script v241) ולכן זהים בכל מכשיר ולא נמחקים ב-Reset All. אין סיסמה או סוד אימות בגיליון.
@@ -1979,7 +1982,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1026</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1027</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6587,7 +6590,8 @@ function endDay() {
   // Save session to structured history
   saveSessionToHistory();
   projects.forEach(function(p) { if (p.jobId) syncJobToSheets(p); });
-  showScreen('summary'); renderSummary();
+  /* v1027: the Work Summary page is skipped. Everything above (sheet log, device history, job hours, clipboard) already ran; newDay() is exactly what its Back to Work button did. */
+  newDay(); showToast('היום נשמר ✓');
 }
 
 function autoSaveSummary() {
