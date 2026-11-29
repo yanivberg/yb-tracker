@@ -139,3 +139,13 @@ Lock-out rescue: Script Properties -> delete ADMIN_2FA; or delete ADMIN_PASS_HAS
 
 ## (j) v1027 — upload index.html (replaces v1026 and v1025; contains both). Apps Script stays v241.
 End Day now goes straight to the start screen; the Work Summary page is no longer shown.
+
+## (k) v1028 — upload index.html (replaces v1027/v1026/v1025; contains all). Apps Script stays v241.
+Job Manager -> duplicate: asks whether to copy the PO number too (only when the job has one).
+
+## (l) v1029 + Apps Script v242 — deploy TOGETHER (index.html replaces v1028 and everything below it; Code.gs replaces v241)
+Job Manager -> long-press one job -> selection bar -> "העבר ללקוח" -> pick the new client. Without Apps Script v242 the move fails cleanly (toast says so) and changes nothing.
+Deploy: 1. Upload index.html to GitHub. 2. Paste Code.gs (= apps-script-v242.js) into Apps Script -> Deploy -> Manage deployments -> pencil -> New version on the EXISTING deployment (GAS is near the 200-version cap).
+
+## (m) v1030 + Apps Script v243 — supersedes (l): deploy index.html v1030 (contains v1025–v1029) and Code.gs v243 (contains v242: moveJob)
+Gross Profit — To Invoice: each client row opens a list of its jobs (id + description, gross profit, date). Copy to clipboard includes them. Without AS v243 the screen looks exactly as before.

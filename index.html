@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1027</title>
+<title>י.ב אחזקות — v1030</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,8 +596,8 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1027
-Deployed: 28/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1030
+Deployed: 29/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v240)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
@@ -607,6 +607,18 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1030 · 29/11/2026 · HTML + Apps Script v243 (v1030 כולל את v1029 ואת כל מה שלפניו)
+• 'Gross Profit — To Invoice': ליד סכום כל לקוח (יומי / שבועי / חודשי / שנתי / הכל) אפשר לפתוח את רשימת העבודות שבתוכו — מספר עבודה + תיאור, רווח גולמי ותאריך, מהחדש לישן. לחיצה על שורת הלקוח פותחת וסוגרת. שורות החזר הוצאות מסומנות 'הוצאות'. 'Copy to clipboard' כולל עכשיו גם את העבודות מתחת לכל לקוח. הסכומים עצמם לא השתנו.
+• דורש Apps Script v243 (שדה jobs חדש בלבד). בלי v243 המסך נראה בדיוק כמו קודם, בלי הרשימות.
+
+v1029 · 29/11/2026 · HTML + Apps Script v242 (v1029 כולל את v1028, v1027, v1026, v1025)
+• מנהל עבודות: אפשר להעביר עבודה ללקוח אחר. מסמנים עבודה אחת (לחיצה ארוכה) ← 'העבר ללקוח' בשורת הבחירה ← בוחרים לקוח. העבודה נוצרת אצל הלקוח החדש עם מספר חדש מהסדרה שלו, וההוצאות, התגיות, הסקרים, התכנון השבועי ורישום הקבלן עוברים למספר החדש. בהערות נרשם 'הועבר מ-<לקוח> <מספר>'. השורה המקורית נמחקת, ובגיליון עם שורות ממוספרות מראש היא מתרוקנת ומשאירה את המספר.
+• עבודה עם הצעת מחיר: אפשר לסמן ששם הלקוח בהצעה בכספית ישתנה ללקוח החדש — בלי לשלוח שוב מייל. האפליקציה בודקת בסוף שהשם אכן השתנה, ואם כספית לא קיבלה את השינוי היא אומרת זאת במפורש.
+• דורש Apps Script v242 (פעולה חדשה moveJob + noMail ב-updateQuote). בלי v242 ההעברה תיכשל בלי לשנות כלום.
+
+v1028 · 29/11/2026 · HTML בלבד (AS v241 ללא שינוי; v1028 כולל את v1027, v1026, v1025)
+• מנהל עבודות: בשכפול עבודה שיש לה מספר רכש (PO), האפליקציה שואלת אם לשכפל גם אותו: 'עם PO' / 'בלי PO' / ביטול. עבודה בלי PO משוכפלת מיד בלי שאלה. שאר חוקי השכפול לא השתנו (תיאור, קטגוריה ותגיות; סטטוס ממתין לביצוע; בלי מחיר, כמות, שעות, הצעה והערות).
+
 v1027 · 28/11/2026 · HTML בלבד (AS v241 ללא שינוי; v1027 כולל את v1026)
 • סיום יום עבודה: דף Work Summary (סיכום + ציר זמן) כבר לא נפתח. אחרי End Day האפליקציה חוזרת ישר למסך הפתיחה, כמו שלחיצה על Back to Work עושה היום. כל השמירות נשארו: סיכום ליומן העבודה בגיליון, היסטוריית סשנים במכשיר, עדכון שעות לעבודות, והעתקה ללוח. הדף עצמו נשאר בקוד אבל שום דבר לא פותח אותו.
 
@@ -1982,7 +1994,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1027</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1030</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2496,6 +2508,7 @@ SHEET SYNC
     <div id="mjBulkBar" style="display:none;align-items:center;justify-content:space-between;background:#ffebee;border:1.5px solid #ef9a9a;border-radius:12px;padding:9px 12px;margin-top:8px;">
       <button onclick="mjBulkDelete()" style="background:#c62828;color:#fff;border:none;border-radius:9px;padding:9px 14px;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">🗑️ מחק נבחרים (<span id="mjSelCount">0</span>)</button>
       <button id="mjDupBtn" onclick="mjDuplicateSelected()" style="display:none;background:#fff;color:#2e5e55;border:1.5px solid #2e7d6b;border-radius:9px;padding:8px 13px;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">📄 שכפל</button>
+      <button id="mjMoveBtn" onclick="mjMoveSelected()" style="display:none;background:#fff;color:#1a4f8b;border:1.5px solid #1565c0;border-radius:9px;padding:8px 13px;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">🔀 העבר ללקוח</button>
       <button onclick="mjClearSelection()" style="background:none;border:none;color:#c62828;font-weight:900;font-size:13px;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>
     </div>
   </div>
@@ -2518,6 +2531,52 @@ SHEET SYNC
 </div>
 
 <!-- Manage Jobs — delete confirm -->
+<div id="mjDupPoOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10016;align-items:center;justify-content:center;padding:24px;font-family:Heebo,sans-serif;direction:rtl;">
+  <div style="background:#fff;border-radius:16px;padding:22px;max-width:330px;width:100%;text-align:center;">
+    <div style="font-size:34px;">📄</div>
+    <h3 style="margin:8px 0 4px;font-size:17px;">לשכפל גם את מספר הרכש?</h3>
+    <p style="font-size:13px;color:#607d8b;margin:0 0 6px;line-height:1.6;"><span id="mjDupPoJob"></span></p>
+    <p style="font-size:15px;font-weight:900;color:#111;margin:0 0 18px;">מספר רכש: <bdi id="mjDupPoVal" dir="ltr"></bdi></p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button onclick="mjDupPoChoose(true)" style="padding:12px;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;border:none;background:#2e7d6b;color:#fff;cursor:pointer;">כן, עם מספר הרכש</button>
+      <button onclick="mjDupPoChoose(false)" style="padding:12px;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;border:1.5px solid #2e7d6b;background:#fff;color:#2e5e55;cursor:pointer;">לא, בלי מספר רכש</button>
+      <button onclick="mjDupPoChoose(null)" style="padding:11px;border-radius:10px;font-size:13px;font-weight:700;font-family:Heebo,sans-serif;border:none;background:#eceff1;color:#455a64;cursor:pointer;">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div id="mjMoveOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10016;align-items:center;justify-content:center;padding:24px;font-family:Heebo,sans-serif;direction:rtl;">
+  <div style="background:#fff;border-radius:16px;padding:20px;max-width:350px;width:100%;max-height:90vh;overflow-y:auto;">
+    <div style="font-size:32px;text-align:center;">🔀</div>
+    <h3 style="margin:6px 0 4px;font-size:17px;text-align:center;">להעביר עבודה ללקוח אחר?</h3>
+    <p style="font-size:13px;color:#607d8b;margin:0 0 12px;line-height:1.6;text-align:center;"><span id="mjMoveJob"></span></p>
+    <label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:5px;">לקוח חדש</label>
+    <select id="mjMoveTo" onchange="_mjMoveResolve()" style="width:100%;padding:11px;border:1.5px solid #1565c0;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;box-sizing:border-box;margin-bottom:10px;"></select>
+    <div style="font-size:12px;color:#455a64;line-height:1.7;background:#eef4fb;border-radius:10px;padding:9px 11px;margin-bottom:10px;">העבודה תקבל מספר חדש מהסדרה של הלקוח החדש. הוצאות, תגיות, סקרים ותכנון שבועי עוברים איתה. השורה המקורית תימחק (או תתרוקן ותשמור את המספר בגיליונות עם שורות ממוספרות מראש).</div>
+    <div id="mjMoveQuoteBox" style="display:none;border:1.5px solid #cfd8dc;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:700;color:#263238;cursor:pointer;line-height:1.5;">
+        <input type="checkbox" id="mjMoveQuoteCb" checked style="margin-top:4px;flex-shrink:0;">
+        <span>לשנות את שם הלקוח בהצעת המחיר <bdi id="mjMoveQuoteNum" dir="ltr"></bdi> בכספית — בלי לשלוח מייל</span>
+      </label>
+      <div id="mjMoveQuoteWho" style="font-size:12px;color:#607d8b;margin-top:6px;line-height:1.6;"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button id="mjMoveGo" onclick="mjMoveConfirm()" style="padding:12px;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;border:none;background:#1565c0;color:#fff;cursor:pointer;">העבר</button>
+      <button onclick="mjMoveCancel()" style="padding:11px;border-radius:10px;font-size:13px;font-weight:700;font-family:Heebo,sans-serif;border:none;background:#eceff1;color:#455a64;cursor:pointer;">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div id="mjMoveResOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10017;align-items:center;justify-content:center;padding:24px;font-family:Heebo,sans-serif;direction:rtl;">
+  <div style="background:#fff;border-radius:16px;padding:20px;max-width:340px;width:100%;">
+    <div style="font-size:30px;text-align:center;">⚠️</div>
+    <h3 style="margin:6px 0 8px;font-size:16px;text-align:center;">ההעברה בוצעה — יש דבר שדורש תשומת לב</h3>
+    <div id="mjMoveResMsg" style="font-size:13.5px;font-weight:900;color:#111;line-height:1.6;"></div>
+    <div id="mjMoveResNotes" style="font-size:13px;color:#b71c1c;line-height:1.6;"></div>
+    <button onclick="document.getElementById('mjMoveResOverlay').style.display='none'" style="width:100%;margin-top:14px;padding:12px;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;border:none;background:#1565c0;color:#fff;cursor:pointer;">הבנתי</button>
+  </div>
+</div>
+
 <div id="mjConfirmOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10016;align-items:center;justify-content:center;padding:24px;font-family:Heebo,sans-serif;direction:rtl;">
   <div style="background:#fff;border-radius:16px;padding:22px;max-width:330px;text-align:center;">
     <div style="font-size:34px;">⚠️</div>
@@ -4955,6 +5014,7 @@ function mjUpdateBulkBar() {
   if (bar) bar.style.display = n > 0 ? 'flex' : 'none';
   if (cnt) cnt.textContent = n;
   var dup = document.getElementById('mjDupBtn'); if (dup) dup.style.display = n === 1 ? 'inline-block' : 'none';   // v1010: duplicate = exactly one job
+  var mv = document.getElementById('mjMoveBtn'); if (mv) mv.style.display = n === 1 ? 'inline-block' : 'none';       // v1029: move = exactly one job
 }
 
 function mjBulkDelete() {
@@ -4972,12 +5032,31 @@ function mjBulkDelete() {
 var _mjBulkPending = null;
 
 /* v1010: duplicate ONE job (long-press → select → 📄 שכפל). Yaniv's choices: the copy takes the description,
-   category and tags only (no price/qty/hours/PO/quote/notes), starts as ממתין לביצוע, and opens in the editor. */
+   category and tags only (no price/qty/hours/quote/notes), starts as ממתין לביצוע, and opens in the editor.
+   v1028: when the job has a PO number, ask first whether the copy should carry it too (job without a PO: no question). */
 var _mjDupBusy = false;
-function mjDuplicateSelected() {
+function _mjDupJob() {
   var ids = Object.keys(_mjSelected);
-  if (ids.length !== 1 || _mjDupBusy) return;
-  var j = _mjJobs.filter(function(x){ return x.id === ids[0]; })[0]; if (!j) return;
+  if (ids.length !== 1) return null;
+  return _mjJobs.filter(function(x){ return x.id === ids[0]; })[0] || null;
+}
+function mjDuplicateSelected() {
+  if (_mjDupBusy) return;
+  var j = _mjDupJob(); if (!j) return;
+  var po = String(j.po == null ? '' : j.po).trim();
+  if (!po) { _mjDupRun(false); return; }
+  document.getElementById('mjDupPoJob').textContent = j.id + (j.desc ? ' — ' + j.desc : '');
+  document.getElementById('mjDupPoVal').textContent = po;
+  document.getElementById('mjDupPoOverlay').style.display = 'flex';
+}
+function mjDupPoChoose(withPo) {
+  document.getElementById('mjDupPoOverlay').style.display = 'none';
+  if (withPo === null) return;            // cancelled: nothing is created
+  _mjDupRun(!!withPo);
+}
+function _mjDupRun(withPo) {
+  if (_mjDupBusy) return;
+  var j = _mjDupJob(); if (!j) return;
   var client = j.client || _mjClient;
   if (!client || client === '__ALL__') { showToast('⚠️ לא ידוע לאיזה לקוח שייכת העבודה'); return; }
   var tags = (_tagsByJob[j.id] || []).slice();
@@ -4986,7 +5065,7 @@ function mjDuplicateSelected() {
   var done = function(){ _mjDupBusy = false; if (btn) { btn.disabled = false; btn.textContent = '📄 שכפל'; } };
   fetch(SHEETS_URL + '?action=addJob&client=' + encodeURIComponent(client) +
         '&desc=' + encodeURIComponent(j.desc || '') + '&st=' + encodeURIComponent('ממתין לביצוע') +
-        '&ca=' + encodeURIComponent(j.category || ''))
+        '&ca=' + encodeURIComponent(j.category || '') + (withPo ? '&po=' + encodeURIComponent(String(j.po).trim()) : ''))
     .then(function(r){ return r.text(); })
     .then(function(reply){
       var newId = String(reply || '').trim();
@@ -5001,12 +5080,162 @@ function mjDuplicateSelected() {
         done();
         mjRenderList(function(){
           var idx = -1; _mjJobs.forEach(function(x, k){ if (x.id === newId) idx = k; });
-          showToast('📄 נוצר עותק ' + newId + ' (מתוך ' + j.id + ')');   // words, not an arrow — arrows flip in RTL
+          showToast('📄 נוצר עותק ' + newId + ' (מתוך ' + j.id + ')' + (withPo ? ' · עם PO' : ''));   // words, not an arrow — arrows flip in RTL
           if (idx >= 0) mjOpenEdit(idx);
         });
       });
     })
     .catch(function(){ done(); showToast('⚠️ השכפול נכשל — אין חיבור לשרת'); });
+}
+
+/* v1029: move ONE job to another client (selection bar → 🔀). Backend: AS v242 moveJob creates the job under the new client
+   (new id in that client's series), copies the row, re-points tags / expenses / surveys / weekly plan / subcontractor record,
+   and removes the original. Quote: optionally changes the customer on the Caspit quotation (updateQuote noMail) and then
+   re-reads the quote to confirm Caspit really took the change. */
+var _mjMoveBusy = false, _mjMoveCtx = null, _mjMoveSeq = 0;
+function _mjCaspitContactFor(client) {
+  var pc = _caspitContacts.length ? Promise.resolve() :
+    _caspitFetch(CASPIT_PROXY_URL + '?action=getContacts').then(function(r){ return r.json(); })
+      .then(function(d){ var p = _parseContactsResp(d); if (p.ok) _caspitContacts = p.list; });
+  var pl = _sheetClientsData.length ? Promise.resolve() :
+    fetch(SHEETS_URL + '?action=getClients&full=1').then(function(r){ return r.json(); })
+      .then(function(d){ _sheetClientsData = Array.isArray(d) ? d.filter(function(x){ return x && typeof x === 'object'; }) : []; });
+  return Promise.all([pc.catch(function(){}), pl.catch(function(){})]).then(function(){
+    var id = '';
+    var sc = _sheetClientsData.filter(function(c){ return c.name === client; })[0];
+    if (sc && sc.caspitId) id = sc.caspitId;
+    if (!id) id = _caspitMatchMap[client] || '';
+    var c = id ? _caspitContacts.filter(function(x){ return (x.Id || x.ContactId || '') === id; })[0] : null;
+    if (!c) { var m = _matchCaspitContact(client, _caspitContacts); if (m && m.score >= 90) c = m.contact; }   // exact / normalised name only
+    return c || null;
+  });
+}
+function mjMoveSelected() {
+  if (_mjMoveBusy) return;
+  var j = _mjDupJob(); if (!j) return;
+  var from = j.client || _mjClient;
+  if (!from || from === '__ALL__') { showToast('⚠️ לא ידוע לאיזה לקוח שייכת העבודה'); return; }
+  var targets = (_mjAllClients || []).filter(function(c){ return c && c !== from; }).sort(function(a, b){ return String(a).localeCompare(String(b), 'he'); });
+  if (!targets.length) { showToast('⚠️ אין לקוח אחר להעביר אליו (רשימת הלקוחות עדיין נטענת)'); return; }
+  _mjMoveCtx = { job: j, from: from, contact: null, contactFor: '' };
+  document.getElementById('mjMoveJob').textContent = j.id + (j.desc ? ' — ' + j.desc : '') + ' · ' + from;
+  var sel = document.getElementById('mjMoveTo');
+  sel.innerHTML = '<option value="">— בחר לקוח —</option>' + targets.map(function(c){ return '<option value="' + String(c).replace(/"/g, '&quot;') + '">' + c + '</option>'; }).join('');
+  var q = String(j.quote == null ? '' : j.quote).trim();
+  var box = document.getElementById('mjMoveQuoteBox');
+  box.style.display = q ? 'block' : 'none';
+  document.getElementById('mjMoveQuoteNum').textContent = q;
+  document.getElementById('mjMoveQuoteCb').checked = true;
+  document.getElementById('mjMoveQuoteWho').textContent = 'בחר לקוח כדי לראות מי יירשם בהצעה.';
+  document.getElementById('mjMoveOverlay').style.display = 'flex';
+}
+function mjMoveCancel() { if (_mjMoveBusy) return; document.getElementById('mjMoveOverlay').style.display = 'none'; _mjMoveCtx = null; }
+function _mjMoveResolve() {
+  var ctx = _mjMoveCtx; if (!ctx) return;
+  var to = document.getElementById('mjMoveTo').value;
+  var who = document.getElementById('mjMoveQuoteWho');
+  ctx.contact = null; ctx.contactFor = '';
+  if (!to || !String(ctx.job.quote || '').trim()) { if (who) who.textContent = to ? '' : 'בחר לקוח כדי לראות מי יירשם בהצעה.'; return; }
+  var seq = ++_mjMoveSeq;
+  who.textContent = '⏳ מחפש את הלקוח בכספית…';
+  _mjCaspitContactFor(to).then(function(c){
+    if (seq !== _mjMoveSeq || !_mjMoveCtx) return;
+    ctx.contact = c; ctx.contactFor = to;
+    var cb = document.getElementById('mjMoveQuoteCb');
+    if (c) { who.innerHTML = 'ירשם בהצעה: <b>' + String(c.Name || to).replace(/</g, '&lt;') + '</b>'; cb.disabled = false; }
+    else { who.innerHTML = '<span style="color:#c62828;">לא נמצא לקוח תואם ל-"' + String(to).replace(/</g, '&lt;') + '" בכספית — ההצעה תישאר כמו שהיא (אפשר לשנות אותה ידנית בכספית).</span>'; cb.checked = false; cb.disabled = true; }
+  }).catch(function(){
+    if (seq !== _mjMoveSeq) return;
+    who.innerHTML = '<span style="color:#c62828;">לא הצלחתי לטעון את הלקוחות מכספית — ההצעה תישאר כמו שהיא.</span>';
+    var cb = document.getElementById('mjMoveQuoteCb'); cb.checked = false; cb.disabled = true;
+  });
+}
+function _mjQuoteNorm(n) { return String(n == null ? '' : n).trim().replace(/^.*\//, ''); }
+function _mjFetchQuote(num) {
+  var want = _mjQuoteNorm(num);
+  var pick = function(arr){ return (Array.isArray(arr) ? arr : []).filter(function(d){ return d && _mjQuoteNorm(d.Number) === want; })[0] || null; };
+  return fetch(SHEETS_URL + '?action=searchQuotes&number=' + encodeURIComponent(num) + '&_t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(docs){
+      var d = pick(docs); if (d) return d;
+      return fetch(SHEETS_URL + '?action=getQuoteDetail&number=' + encodeURIComponent(num) + '&_t=' + Date.now())
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ var x = resp && (resp.rawResponse || resp); return (x && _mjQuoteNorm(x.Number) === want) ? x : null; });
+    });
+}
+// Resolves {state:'changed'|'unchanged'|'missing'|'error', msg}. Never rejects.
+function _mjMoveQuote(num, contact) {
+  var cid = contact.Id || contact.ContactId || '';
+  var name = contact.Name || '';
+  return _mjFetchQuote(num).then(function(d){
+    if (!d) return { state: 'missing', msg: 'הצעה ' + num + ' לא נמצאה בכספית' };
+    var upd = Object.assign({}, d);
+    ['TotalLinesChargeVAT','TotalBeforeVAT','Total','TotalWithVat','TotalPayment','AllocationNumber','EffectiveTotal','TrxTypeDesc','StatusDesc','IsCanceled','CreationDate','CreatedBy','UpdatedAt','UpdatedBy'].forEach(function(k){ delete upd[k]; });
+    upd.DocumentLines = (d.DocumentLines || []).map(function(l, i){
+      return { Number: l.Number || (i + 1), ProductName: '', Details: (l.ProductName || l.Details || ''), Qty: l.Qty, UnitPrice: l.UnitPrice, ExtendedPrice: l.ExtendedPrice, ChargeVAT: l.ChargeVAT !== false };   // Details-first, same as every other quote save (v921)
+    });
+    upd.Details = d.Details || ' ';
+    upd.CustomerId = cid; upd.ContactId = cid;
+    upd.CustomerBusinessName = name; upd.CustomerName = name;
+    upd.CustomerOsekMorshe = contact.OsekMorshe || ''; upd.CustomerAddress = contact.Address || ''; upd.CustomerCity = contact.City || '';
+    upd.CustomerPhone = contact.Phone || ''; upd.CustomerEmail = contact.Email || '';
+    return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'updateQuote', caspitDoc: upd, client: '', desc: '', price: 0, noMail: true }) })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (!res || !res.ok) return { state: 'error', msg: (res && res.error) || 'כספית לא קיבלה את העדכון' };
+        return _mjFetchQuote(num).then(function(d2){
+          if (!d2) return { state: 'unchanged', msg: 'העדכון נשלח אבל לא הצלחתי לאמת אותו' };
+          var same = String(d2.CustomerBusinessName || '').trim() === String(name).trim();
+          return same ? { state: 'changed', msg: '' } : { state: 'unchanged', msg: 'כספית עדיין מציגה "' + (d2.CustomerBusinessName || '—') + '"' };
+        });
+      });
+  }).catch(function(e){ return { state: 'error', msg: (e && e.message) || 'שגיאה' }; });
+}
+function _mjMoveShowResult(msg, notes) {   // the 3-second toast is too short for a warning the user must act on
+  document.getElementById('mjMoveResMsg').textContent = msg;
+  document.getElementById('mjMoveResNotes').innerHTML = notes.map(function(n){ return '<div style="margin-top:6px;">' + String(n).replace(/</g, '&lt;') + '</div>'; }).join('');
+  document.getElementById('mjMoveResOverlay').style.display = 'flex';
+}
+function mjMoveConfirm() {
+  if (_mjMoveBusy || !_mjMoveCtx) return;
+  var ctx = _mjMoveCtx, j = ctx.job, from = ctx.from;
+  var to = document.getElementById('mjMoveTo').value;
+  if (!to) { showToast('בחר לקוח חדש'); return; }
+  var q = String(j.quote == null ? '' : j.quote).trim();
+  var wantQuote = !!q && document.getElementById('mjMoveQuoteCb').checked;
+  if (wantQuote && !(ctx.contact && ctx.contactFor === to)) { showToast('⏳ עדיין מחפש את הלקוח בכספית — נסה שוב בעוד רגע'); return; }
+  var contact = wantQuote ? ctx.contact : null;
+  var btn = document.getElementById('mjMoveGo');
+  _mjMoveBusy = true; btn.disabled = true; btn.textContent = '⏳ מעביר…';
+  var finish = function(){ _mjMoveBusy = false; btn.disabled = false; btn.textContent = 'העבר'; };
+  fetch(SHEETS_URL + '?action=moveJob&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(from) + '&newClient=' + encodeURIComponent(to))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res || !res.ok) { finish(); showToast('⚠️ ההעברה נכשלה: ' + String((res && res.error) || '').slice(0, 80), 6000); return; }
+      try {   // this phone's own copies of the job
+        (projects || []).forEach(function(p){ if (p.jobId === res.oldId && (p.jobClient || p.client) === from) { p.jobId = res.newId; p.jobClient = to; p.client = to; } });
+        saveState();
+      } catch (eP) {}
+      try { if (_tagsByJob[res.oldId]) { _tagsByJob[res.newId] = _tagsByJob[res.oldId]; delete _tagsByJob[res.oldId]; } } catch (eT) {}
+      var notes = [];
+      if (res.removed === 'failed') notes.push('⚠️ השורה המקורית ' + res.oldId + ' לא נמחקה — מחק אותה ידנית');
+      (res.warnings || []).forEach(function(w){ if (String(w).indexOf('original row') < 0) notes.push('⚠️ ' + String(w).slice(0, 70)); });
+      var step = contact ? _mjMoveQuote(res.quote || q, contact) : Promise.resolve(null);
+      step.then(function(qr){
+        finish();
+        document.getElementById('mjMoveOverlay').style.display = 'none'; _mjMoveCtx = null;
+        var msg = '🔀 ' + res.oldId + ' הועבר ל-' + to + ' כ-' + res.newId;
+        if (qr && qr.state === 'changed') msg += ' · ההצעה עודכנה בכספית (בלי מייל)';
+        else if (qr) notes.push('⚠️ ההצעה ' + (res.quote || q) + ' לא עודכנה בכספית: ' + qr.msg + ' — שנה אותה ידנית בכספית');
+        if (notes.length) _mjMoveShowResult(msg, notes); else showToast(msg);
+        mjRenderList();
+      });
+    })
+    .catch(function(e){
+      finish();
+      showToast(e && e.name === 'SyntaxError' ? '⚠️ ההעברה לא בוצעה — ייתכן ש-Apps Script עוד לא עודכן ל-v242' : '⚠️ ההעברה נכשלה — אין חיבור לשרת', 6000);
+    });
 }
 
 function mjDoBulkDelete() {
@@ -7428,6 +7657,16 @@ var _poAttachPendingJobs = [];
 
 // ── Gross Profit Summary ──────────────────────────────
 var _gpData = null;
+var _gpOpen = {};      /* v1030: which clients' job lists are open (kept while the report is reloaded) */
+var _gpShown = [];     /* v1030: clients in the order they are drawn, so a row's tap can name its client without quoting it into HTML */
+function _gpEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _gpToggleClient(i) {
+  var c = _gpShown[i]; if (c == null) return;
+  _gpOpen[c] = !_gpOpen[c];
+  var box = document.getElementById('gpJobs' + i), chev = document.getElementById('gpChev' + i);
+  if (box) box.style.display = _gpOpen[c] ? 'block' : 'none';
+  if (chev) chev.style.transform = 'rotate(' + (_gpOpen[c] ? '90' : '0') + 'deg)';
+}
 
 var _gpPeriod = 'all';   // v943: day|week|month|all · v1000: +year — selected period for the gross-profit report
 function _renderGpPeriodBar() {
@@ -7504,21 +7743,36 @@ function fetchGrossProfitSummary() {
         '</div>';
       if (clients.length > 0) {
         html += '<div style="border-top:1px solid #f0f0f0;padding-top:14px;">';
-        clients.forEach(function(client) {
-          if (data.clients[client] === 0) return; // hide customers with exactly 0 gross profit
+        _gpShown = clients.filter(function(c){ return data.clients[c] !== 0; });
+        _gpShown.forEach(function(client, ci) {
           var cc = clientColor(client);
           var pct = data.total > 0 ? Math.round(data.clients[client] / data.total * 100) : 0;
-          html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f8f8f8;">' +
+          var jl = (data.jobs && data.jobs[client]) || [];   // v1030: jobs behind this subtotal (AS v243; absent on older backends)
+          var open = !!_gpOpen[client];
+          html += '<div style="border-bottom:1px solid #f8f8f8;">' +
+            '<div ' + (jl.length ? 'onclick="_gpToggleClient(' + ci + ')" ' : '') + 'style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;' + (jl.length ? 'cursor:pointer;-webkit-tap-highlight-color:transparent;' : '') + '">' +
             '<div style="display:flex;align-items:center;gap:8px;">' +
             '<div style="width:10px;height:10px;border-radius:50%;background:' + cc.grad + ';flex-shrink:0;"></div>' +
             '<div style="font-size:14px;font-weight:700;color:#111;">' + client + '</div>' +
             '<div style="font-size:11px;color:#aaa;">(' + pct + '%)</div>' +
+            (jl.length ? '<div style="font-size:11px;color:#1565c0;font-weight:800;white-space:nowrap;"><span id="gpChev' + ci + '" style="display:inline-block;transition:transform .15s;transform:rotate(' + (open ? '90' : '0') + 'deg);">▸</span> ' + jl.length + ' עבודות</div>' : '') +
             '</div>' +
             '<div style="text-align:left;">' +
               '<div style="font-size:16px;font-weight:800;color:#2e7d32;">₪' + data.clients[client].toLocaleString() + '</div>' +
               // v964: expense share for this client
               ((data.clientsExpenses && data.clientsExpenses[client]) ? '<div style="font-size:10px;color:#e65100;">מתוכו הוצאות ₪' + data.clientsExpenses[client].toLocaleString() + '</div>' : '') +
             '</div>' +
+            '</div>' +
+            (jl.length ? '<div id="gpJobs' + ci + '" style="display:' + (open ? 'block' : 'none') + ';padding:0 0 10px;">' + jl.map(function(j){
+              return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 8px 5px 0;margin-right:18px;border-top:1px dashed #f0f0f0;">' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div style="font-size:12px;color:#333;line-height:1.45;word-break:break-word;"><b>' + _gpEsc(j.id) + '</b>' + (j.desc ? ' — ' + _gpEsc(j.desc) : '') +
+                    (j.x ? ' <span style="font-size:10px;font-weight:800;color:#e65100;background:#fff3e0;border-radius:6px;padding:1px 6px;">הוצאות</span>' : '') + '</div>' +
+                  '<div style="font-size:10.5px;color:#999;">' + (j.d ? _gpEsc(j.d) : 'ללא תאריך') + '</div>' +
+                '</div>' +
+                '<div style="font-size:13px;font-weight:800;color:#2e7d32;white-space:nowrap;">₪' + Number(j.gp).toLocaleString() + '</div>' +
+              '</div>';
+            }).join('') + '</div>' : '') +
             '</div>';
         });
         html += '</div>';
@@ -7538,7 +7792,14 @@ function copyGP() {
   var _pl = { day:'היום', week:'השבוע', month:'החודש', all:'הכל' }[(_gpData.period)||'all'] || 'הכל';
   var text = '💰 Gross Profit — To Invoice · ' + _pl + '\n';
   text += '─────────────────\n';
-  clients.forEach(function(c) { if (_gpData.clients[c] === 0) return; text += c + '\t₪' + _gpData.clients[c].toLocaleString() + '\n'; });
+  clients.forEach(function(c) {
+    if (_gpData.clients[c] === 0) return;
+    text += c + '\t₪' + _gpData.clients[c].toLocaleString() + '\n';
+    // v1030: the jobs behind the subtotal
+    ((_gpData.jobs && _gpData.jobs[c]) || []).forEach(function(j) {
+      text += '   ' + j.id + (j.desc ? ' — ' + j.desc : '') + (j.x ? ' (הוצאות)' : '') + '\t₪' + Number(j.gp).toLocaleString() + (j.d ? '\t' + j.d : '') + '\n';
+    });
+  });
   text += '─────────────────\n';
   text += 'סה״כ\t₪' + _gpData.total.toLocaleString();
   var btn = document.getElementById('gpCopyBtn');

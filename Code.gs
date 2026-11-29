@@ -1,4 +1,12 @@
-// Apps Script – v241
+// Apps Script – v243
+// v243: GROSS PROFIT — LIST OF JOBS (29/11/2026). getGrossProfitSummary now also returns result.jobs = { client: [ {id, desc, gp, d, x} ] }
+//       (the jobs behind each client's subtotal for the chosen period/scope, newest first; x:1 = reimbursed-expense line). Additive only:
+//       total, clients, expenses and every other field are exactly as in v242. Nothing else changed.
+// v242: MOVE A JOB TO ANOTHER CLIENT (29/11/2026). New action moveJob (jobId, client, newClient): creates the job under the target client
+//       with a new id from that client's series, copies the rest of the row, re-points Tags / Expenses / Job Surveys / Pre-Project
+//       Surveys / Lessons Learned / Weekly Plan / Subcontractors / the Caspit document log to the new id, adds a "moved from" note, then
+//       clears the original row (kept as a numbered blank when the sheet is pre-numbered, otherwise deleted). updateQuote accepts
+//       noMail:true to change the quotation without e-mailing the PDF. Nothing else changed.
 // v241: PROFILE · SECURITY · EDITABLE HOURLY GOAL (28/11/2026). New actions getProfile, saveProfile, changeAdminPassword, twofaStart,
 //       twofaConfirm, twofaDisable. Profile data is stored in the 'Profile' sheet (key/value). Login: password may now live as a salted
 //       hash (ADMIN_PASS_HASH, set by changeAdminPassword); optional 2-step verification (Google Authenticator TOTP or an e-mail code);
@@ -1504,6 +1512,11 @@ if (action === 'getYoman') {
   }
 
 
+  // v242: move one job to another client sheet (see ybMoveJob)
+  if (action === 'moveJob') {
+    return ybJson(ybMoveJob(ss, String(e.parameter.jobId || '').trim(), String(e.parameter.client || '').trim(), String(e.parameter.newClient || '').trim()));
+  }
+
   if (action === 'deleteJob') {
     var jobId = e.parameter.jobId; var client = e.parameter.client;
     var sheet = ss.getSheetByName(client);
@@ -1904,7 +1917,7 @@ if (action === 'getGrossProfitSummary') {
     var gpScope = String(e.parameter.scope || 'toinvoice').toLowerCase();
     if (gpScope !== 'done') gpScope = 'toinvoice';
     var result = { total: 0, clients: {}, period: gpPeriod, scope: gpScope, undatedMode: gpUndated, undated: 0, undatedJobs: 0,
-                   expenses: 0, clientsExpenses: {},
+                   expenses: 0, clientsExpenses: {}, jobs: {},
                    from: gpFrom ? Utilities.formatDate(gpFrom, 'Asia/Jerusalem', 'yyyy-MM-dd') : '' };
     ss.getSheets().forEach(function(sheet) {
       var name = sheet.getName();
@@ -1935,12 +1948,24 @@ if (action === 'getGrossProfitSummary') {
         // result.total is deliberately left including it, exactly as before).
         var _gpNotes = cols.notes !== -1 ? String(data[r][cols.notes] || '') : '';
         var _gpDesc  = cols.desc  !== -1 ? String(data[r][cols.desc]  || '') : '';
+        // v243: the job behind this subtotal (zero-profit rows are left out, like zero-profit clients)
+        if (Math.round(gp) !== 0) {
+          var _gpJd = _gpRowDate(data[r], cols);
+          if (!result.jobs[name]) result.jobs[name] = [];
+          result.jobs[name].push({ id: jobId, desc: _gpDesc.slice(0, 90), gp: Math.round(gp),
+            d: _gpJd ? Utilities.formatDate(_gpJd, 'Asia/Jerusalem', 'dd/MM/yyyy') : '',
+            x: (_gpNotes.indexOf('SRC:') === 0 || _gpDesc.indexOf('הוצאות') === 0) ? 1 : 0, _t: _gpJd ? _gpJd.getTime() : 0 });
+        }
         if (_gpNotes.indexOf('SRC:') === 0 || _gpDesc.indexOf('הוצאות') === 0) {
           result.expenses += gp;
           if (!result.clientsExpenses[name]) result.clientsExpenses[name] = 0;
           result.clientsExpenses[name] += gp;
         }
       }
+    });
+    Object.keys(result.jobs).forEach(function(k) {   // v243: newest first, undated last; drop the sort key
+      result.jobs[k].sort(function(a, b) { return (b._t - a._t) || (a.id < b.id ? 1 : -1); });
+      result.jobs[k].forEach(function(j) { delete j._t; });
     });
     result.total = Math.round(result.total);
     result.undated = Math.round(result.undated);
@@ -5931,6 +5956,170 @@ function repairDuplicateJobIds(applyIt) {
 }
 function repairDuplicateJobIdsAPPLY() { return repairDuplicateJobIds(true); }
 
+// ── v242: MOVE ONE JOB TO ANOTHER CLIENT ─────────────────────────────────────────────────────────
+// Order matters: (1) create the new row through the normal addJob path (new id in the target client's series, native formulas),
+// (2) copy everything else across, (3) re-point the linked sheets, (4) only then remove the original row. If step 1 or 2 fails
+// the half-made copy is rolled back and the original is left exactly as it was.
+function ybMvIsPlaceholderRow(data, cols, r) {
+  var ri = String(data[r][cols.jobId] || '').trim();
+  var rd = cols.desc      !== -1 ? String(data[r][cols.desc]      || '').trim() : 'x';
+  var rs = cols.dateStart !== -1 ? String(data[r][cols.dateStart] || '').trim() : '';
+  var rp = cols.po        !== -1 ? String(data[r][cols.po]        || '').trim() : '';
+  return !!ri && !rd && !rs && !rp;
+}
+function ybMvHasPlaceholders(data, cols, exceptRow) {
+  for (var r = cols.headerRow + 1; r < data.length; r++) {
+    if (r === exceptRow) continue;
+    if (ybMvIsPlaceholderRow(data, cols, r)) return true;
+  }
+  return false;
+}
+// Empties a job row but keeps its Job_ID and every formula cell (that is what a pre-numbered row looks like).
+function ybMvClearRow(sheet, cols, rowNum) {
+  var width = sheet.getLastColumn();
+  var forms = sheet.getRange(rowNum, 1, 1, width).getFormulas()[0];
+  for (var c = 0; c < width; c++) {
+    if (c === cols.jobId) continue;
+    if (String(forms[c] || '') !== '') continue;
+    sheet.getRange(rowNum, c + 1).clearContent();
+  }
+}
+function ybMvDropRow(sheet, cols, rowNum, keepNumber) {
+  if (keepNumber) ybMvClearRow(sheet, cols, rowNum); else sheet.deleteRow(rowNum);
+}
+function ybMvRewrite(ss, sheetName, idCol, clientCol, oldId, oldClient, newId, newClient) {
+  var sh = ss.getSheetByName(sheetName); if (!sh) return 0;
+  var vals = sh.getDataRange().getValues(), n = 0;
+  for (var r = 1; r < vals.length; r++) {
+    if (String(vals[r][idCol] || '').trim() !== oldId) continue;
+    var cc = String(vals[r][clientCol] || '').trim();
+    if (cc && cc !== oldClient) continue;
+    sh.getRange(r + 1, idCol + 1).setValue(newId);
+    sh.getRange(r + 1, clientCol + 1).setValue(newClient);
+    n++;
+  }
+  return n;
+}
+function ybMvRewriteDocLog(ss, oldId, oldClient, newId, newClient) {
+  var sh = ss.getSheetByName('Caspit Documents'); if (!sh) return 0;
+  var vals = sh.getDataRange().getValues(), n = 0;
+  var tokRe = new RegExp('(^|[^A-Za-z0-9])' + oldId.replace(/[^A-Za-z0-9]/g, '') + '(?![0-9])', 'g');
+  for (var r = 1; r < vals.length; r++) {
+    var ids = String(vals[r][6] || '');
+    if (!ids || !tokRe.test(ids)) { tokRe.lastIndex = 0; continue; }
+    tokRe.lastIndex = 0;
+    var next = ids.replace(tokRe, function (m, pre) { return pre + newId; });
+    sh.getRange(r + 1, 7).setValue(next);
+    var only = ids.split(/[^A-Za-z0-9]+/).filter(function (x) { return x; });
+    if (only.length === 1 && String(vals[r][4] || '').trim() === oldClient) sh.getRange(r + 1, 5).setValue(newClient);
+    n++;
+  }
+  return n;
+}
+function ybMvAddMovedNote(oldNotes, line) {
+  var lines = String(oldNotes || '').split('\n');
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  var at = lines.length;
+  if (at && lines[at - 1].indexOf('🤝') === 0) at--;      // keep the subcontractor line last (_subWriteNote expects that)
+  lines.splice(at, 0, line);
+  return lines.join('\n');
+}
+function ybMoveJob(ss, jobId, fromName, toName) {
+  var warnings = [];
+  if (!jobId || !fromName || !toName) return { ok: false, error: 'missing jobId / client / newClient' };
+  if (fromName === toName) return { ok: false, error: 'The job is already under this client' };
+  if (isSystemSheet(fromName) || isSystemSheet(toName)) return { ok: false, error: 'Not a client sheet' };
+  var src = ss.getSheetByName(fromName), dst = ss.getSheetByName(toName);
+  if (!src) return { ok: false, error: 'Sheet not found: ' + fromName };
+  if (!dst) return { ok: false, error: 'Sheet not found: ' + toName };
+  var sd = src.getDataRange().getValues(), sc = findColumns(sd);
+  if (sc.headerRow === -1) return { ok: false, error: 'Header not found in ' + fromName };
+  var dd = dst.getDataRange().getValues(), dc = findColumns(dd);
+  if (dc.headerRow === -1) return { ok: false, error: 'Header not found in ' + toName };
+  var sr = -1;
+  for (var r = sc.headerRow + 1; r < sd.length; r++) if (String(sd[r][sc.jobId] || '').trim() === jobId) { sr = r; break; }
+  if (sr === -1) return { ok: false, error: 'Job not found: ' + jobId };
+  var sv = sd[sr];
+  var sForms = src.getRange(sr + 1, 1, 1, sv.length).getFormulas()[0];
+  function val(k) { return sc[k] !== -1 && sc[k] != null ? sv[sc[k]] : ''; }
+  var quoteNum = String(val('invoiceQuote') || '').trim();
+  var dstHadPh = ybMvHasPlaceholders(dd, dc, -1);
+
+  // 1 — the new row (new id in the target client's own series, native formulas, formats)
+  var reply = '';
+  try {
+    reply = String(doGet({ parameter: { action: 'addJob', client: toName,
+      desc: String(val('desc') || ''), st: String(val('status') || 'ממתין לביצוע'), ca: String(val('category') || ''),
+      pr: String(val('price') || ''), qt: String(val('qty') || ''), eh: String(val('hours') || ''),
+      po: String(val('po') || ''), iq: quoteNum } }).getContent() || '').trim();
+  } catch (eAdd) { return { ok: false, error: 'Could not create the new row: ' + eAdd }; }
+  if (!reply || /\s/.test(reply) || reply.length > 40 || !/\d/.test(reply)) return { ok: false, error: 'Could not create the new row: ' + reply.slice(0, 80) };
+  var newId = reply;
+
+  var dd2 = dst.getDataRange().getValues(), dr = -1;
+  for (var r2 = dc.headerRow + 1; r2 < dd2.length; r2++) if (String(dd2[r2][dc.jobId] || '').trim() === newId) { dr = r2; break; }
+  if (dr === -1) return { ok: false, error: 'The new row was not found after creation (' + newId + ')' };
+
+  // 2 — everything else
+  try {
+    var dForms = dst.getRange(dr + 1, 1, 1, dd2[dr].length).getFormulas()[0];
+    var skip = {}; ['jobId', 'income', 'grossProfit', 'profitPerHour'].forEach(function (k) { if (sc[k] !== -1) skip['s' + sc[k]] = 1; });
+    var done = {};   // destination columns already handled
+    ['hoursActual', 'costs', 'invoice', 'dateStart', 'dateEnd', 'progress', 'location'].forEach(function (k) {
+      if (sc[k] === -1 || dc[k] === -1) return;
+      done[dc[k]] = 1; skip['s' + sc[k]] = 1;
+      if (String(sForms[sc[k]] || '') !== '' || String(dForms[dc[k]] || '') !== '') return;
+      var v = sv[sc[k]], cell = dst.getRange(dr + 1, dc[k] + 1);
+      if (v === '' || v === null || typeof v === 'undefined') { if (k === 'dateStart' || k === 'dateEnd') cell.clearContent(); return; }
+      cell.setValue(v);
+    });
+    ['desc', 'status', 'category', 'price', 'qty', 'hours', 'po', 'invoiceQuote', 'notes'].forEach(function (k) { if (sc[k] !== -1) skip['s' + sc[k]] = 1; if (dc[k] !== -1) done[dc[k]] = 1; });
+    // any other column that has the same heading in both sheets (non-formula, non-empty values only)
+    var sh1 = sd[sc.headerRow], dh1 = dd[dc.headerRow];
+    for (var c = 0; c < sh1.length; c++) {
+      var lab = String(sh1[c] || '').trim();
+      if (!lab || skip['s' + c] || String(sForms[c] || '') !== '') continue;
+      var cv = sv[c]; if (cv === '' || cv === null || typeof cv === 'undefined') continue;
+      for (var c2 = 0; c2 < dh1.length; c2++) {
+        if (String(dh1[c2] || '').trim() !== lab || done[c2] || c2 === dc.jobId) continue;
+        if (String(dForms[c2] || '') !== '') break;
+        var dcell = dst.getRange(dr + 1, c2 + 1);
+        if (dcell.getValue() === '' || dcell.getValue() === null) dcell.setValue(cv);
+        break;
+      }
+    }
+    if (dc.notes !== -1) {
+      var note = 'הועבר מ-' + fromName + ' ' + jobId;
+      dst.getRange(dr + 1, dc.notes + 1).setValue(ybMvAddMovedNote(String(val('notes') || ''), note));
+    }
+  } catch (eCopy) {
+    try { ybMvDropRow(dst, dc, dr + 1, dstHadPh); } catch (eRb) {}
+    return { ok: false, error: 'Copy failed, nothing was moved: ' + eCopy };
+  }
+
+  // 3 — linked sheets (a failure here is reported but does not undo the move)
+  var moved = {};
+  [['Tags', 0, 1], ['Expenses', 0, 1], ['Job Surveys', 1, 2], ['Pre-Project Surveys', 1, 2], ['Lessons Learned', 1, 2], ['Weekly Plan', 2, 3], ['Subcontractors', 0, 1]].forEach(function (L) {
+    try { var n = ybMvRewrite(ss, L[0], L[1], L[2], jobId, fromName, newId, toName); if (n) moved[L[0]] = n; }
+    catch (eL) { warnings.push(L[0] + ': ' + eL); }
+  });
+  try { var nd = ybMvRewriteDocLog(ss, jobId, fromName, newId, toName); if (nd) moved['Caspit Documents'] = nd; } catch (eDL) { warnings.push('Caspit Documents: ' + eDL); }
+
+  // 4 — remove the original (cleared if the sheet is pre-numbered, otherwise the row is deleted)
+  var removed = '';
+  try {
+    var sd3 = src.getDataRange().getValues(), sr3 = -1;
+    for (var r3 = sc.headerRow + 1; r3 < sd3.length; r3++) if (String(sd3[r3][sc.jobId] || '').trim() === jobId) { sr3 = r3; break; }
+    if (sr3 === -1) { removed = 'gone'; }
+    else {
+      var keep = ybMvHasPlaceholders(sd3, sc, sr3);
+      ybMvDropRow(src, sc, sr3 + 1, keep);
+      removed = keep ? 'cleared' : 'deleted';
+    }
+  } catch (eRm) { warnings.push('The original row could not be removed: ' + eRm); removed = 'failed'; }
+  return { ok: true, oldId: jobId, newId: newId, from: fromName, to: toName, quote: quoteNum, removed: removed, moved: moved, warnings: warnings };
+}
+
 function findColumns(data) {
   var result = {
     headerRow: -1, jobId: -1, status: -1, desc: -1,
@@ -6064,10 +6253,13 @@ function doPost(e) {
       var docId4  = caspitDoc.DocumentId || '';
       var docNum4 = caspitDoc.Number     || '';
       var mailSent4 = false;
+      var noMail4 = (body.noMail === true || body.noMail === 1 || body.noMail === '1' || body.noMail === 'true');   // v242: change the quotation, do not e-mail it
+      if (!noMail4) {
       try {
         var eqRes4 = emailQuotePdfViaGmail(docId4, docNum4, 'yanivberg@icloud.com');
         mailSent4 = !!(eqRes4 && eqRes4.ok);
       } catch(_emailErr) {}
+      }
       return ContentService.createTextOutput(JSON.stringify({ok:true,mailSent:mailSent4})).setMimeType(ContentService.MimeType.JSON);
     } catch(euq){ return ContentService.createTextOutput(JSON.stringify({ok:false,error:euq.message})).setMimeType(ContentService.MimeType.JSON); }
   }
