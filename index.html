@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1032</title>
+<title>י.ב אחזקות — v1033</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1032
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1033
 Deployed: 30/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v243 expected — see the status line below)
@@ -607,6 +607,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1033 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1033 כולל את v1032 ואת כל מה שלפניו)
+• Quick Timer: בלחיצה על 'Save to Sheet', אם לעבודה עדיין אין מחיר — נפתח חלון קטן: מחיר ליחידה × כמות, עם סה״כ מחושב. בפרויקט חדש החלון נפתח תמיד (אין לו מחיר עדיין); בפרויקט קיים האפליקציה בודקת בגיליון ומדלגת אם כבר יש מחיר.
+• 'אחר כך' שומר את השעות וההערות בלי מחיר. ✕ סוגר בלי לשמור כלום.
+• בפרויקט חדש המחיר והכמות נכנסים ביצירת העבודה; בפרויקט קיים הם נכתבים אחרי השעות (updateJobFields). אם כתיבת המחיר נכשלה — תקבל התראה; השעות כבר נשמרו.
+
 v1032 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1032 כולל את v1031 ואת כל מה שלפניו)
 • Quick Timer (Instant Timer — For Quotation): בזמן שהטיימר פועל יש עכשיו תיבת הערות — גם בחלון הטיימר וגם במסך הראשי מתחת לשורת הטיימר. שתיהן אותו טקסט, נשמר במכשיר תוך כדי כתיבה (לא הולך לאיבוד אם האפליקציה נסגרת).
 • בלחיצה על 'Save to Sheet' ההערות נכתבות להערות של העבודה בגיליון (כל שורה כהערה נפרדת). בפרויקט חדש הן נכנסות ביצירת העבודה. אם שמירת ההערות נכשלה, הן נשארות בתיבה ותקבל התראה — השעות כבר נשמרו.
@@ -2005,7 +2010,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1032</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1033</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2303,6 +2308,26 @@ SHEET SYNC
 </div>
 
 <!-- Pre-Project Timer Overlay -->
+<div id="ptPriceOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10030;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;padding:22px 20px 18px;width:88%;max-width:380px;direction:rtl;font-family:Heebo,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,0.25);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <div style="font-size:17px;font-weight:900;color:#1a1a2e;">💰 מחיר וכמות</div>
+      <button onclick="_ptPriceCancel()" aria-label="סגור" style="background:none;border:none;font-size:22px;color:#999;cursor:pointer;padding:0 4px;">✕</button>
+    </div>
+    <div id="ptPriceJob" style="font-size:12px;color:#777;margin-bottom:16px;"></div>
+    <div style="display:flex;gap:10px;margin-bottom:12px;">
+      <label style="flex:1.4;font-size:12px;font-weight:700;color:#555;">מחיר ליחידה (₪)
+        <input id="ptPriceUnit" type="number" inputmode="decimal" min="0" step="any" oninput="_ptPriceCalc()" style="width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;">
+      </label>
+      <label style="flex:1;font-size:12px;font-weight:700;color:#555;">כמות
+        <input id="ptPriceQty" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="_ptPriceCalc()" style="width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;">
+      </label>
+    </div>
+    <div id="ptPriceTotal" style="font-size:15px;font-weight:800;color:#00695c;background:#f4fbfa;border-radius:10px;padding:10px 12px;margin-bottom:16px;min-height:20px;">סה״כ: —</div>
+    <button id="ptPriceSaveBtn" onclick="_ptPriceConfirm()" disabled style="width:100%;padding:14px;background:#1a1a2e;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;margin-bottom:8px;opacity:.45;">💾 שמור עם מחיר</button>
+    <button id="ptPriceSkipBtn" onclick="_ptPriceSkip()" style="width:100%;padding:12px;background:#f1f3f4;color:#444;border:none;border-radius:12px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך — שמור בלי מחיר</button>
+  </div>
+</div>
 <div id="preTimerOverlay" onclick="if(event.target===this)closePreTimerOverlay()" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10012;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;padding:24px 20px 36px;font-family:Heebo,sans-serif;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -13781,7 +13806,49 @@ function clearPreTimer() {
   closePreTimerOverlay();
 }
 
+// v1033: Save to Sheet first asks for price × quantity when the job has none yet (new project: always; existing: checked in the sheet).
+var _ptPriceBusy = false;
 function savePreTimerToSheet() {
+  if (!_preTimer.jobId || !SHEETS_URL || _ptPriceBusy) return;
+  if (_preTimer.isNew) { _ptPriceOpen(); return; }
+  var btn = document.getElementById('preTimerSaveBtn');
+  _ptPriceBusy = true; btn.textContent = '⏳ בודק מחיר…'; btn.disabled = true;
+  fetch(SHEETS_URL + '?action=getJobDetails&jobId=' + encodeURIComponent(_preTimer.jobId) + '&client=' + encodeURIComponent(_preTimer.client))
+    .then(function(r) { return r.json(); })
+    .then(function(d) { return (parseFloat(String((d && d.price) || '').replace(/[^\d.\-]/g, '')) || 0) > 0; })
+    .catch(function() { return false; })   // could not check → ask (you can still press 'Later')
+    .then(function(hasPrice) {
+      _ptPriceBusy = false; btn.textContent = '💾 Save to Sheet'; btn.disabled = false;
+      if (hasPrice) _ptDoSave(null); else _ptPriceOpen();
+    });
+}
+function _ptPriceOpen() {
+  document.getElementById('ptPriceJob').textContent = (_preTimer.isNew ? 'פרויקט חדש' : _preTimer.jobId) + ' — ' + (_preTimer.desc || '') + ' (' + (_preTimer.client || '') + ')';
+  document.getElementById('ptPriceUnit').value = '';
+  document.getElementById('ptPriceQty').value = '1';
+  _ptPriceCalc();
+  document.getElementById('ptPriceOverlay').style.display = 'flex';
+  setTimeout(function() { try { document.getElementById('ptPriceUnit').focus(); } catch (e) {} }, 50);
+}
+function _ptPriceVals() {
+  return { pr: parseFloat(document.getElementById('ptPriceUnit').value) || 0, qt: parseFloat(document.getElementById('ptPriceQty').value) || 0 };
+}
+function _ptPriceCalc() {
+  var v = _ptPriceVals(), ok = v.pr > 0 && v.qt > 0, b = document.getElementById('ptPriceSaveBtn');
+  var f = function(n) { return '₪' + n.toLocaleString('he-IL', { maximumFractionDigits: 2 }); };
+  document.getElementById('ptPriceTotal').textContent = ok ? 'סה״כ: ' + f(v.pr) + ' × ' + v.qt.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' = ' + f(v.pr * v.qt) : 'סה״כ: —';
+  b.disabled = !ok; b.style.opacity = ok ? '1' : '.45';
+}
+function _ptPriceClose() { document.getElementById('ptPriceOverlay').style.display = 'none'; }
+function _ptPriceCancel() { _ptPriceClose(); }
+function _ptPriceSkip() { _ptPriceClose(); _ptDoSave(null); }
+function _ptPriceConfirm() {
+  var v = _ptPriceVals();
+  if (!(v.pr > 0 && v.qt > 0)) return;
+  _ptPriceClose(); _ptDoSave(v);
+}
+
+function _ptDoSave(pq) {
   if (!_preTimer.jobId || !SHEETS_URL) return;
   var totalMs = _preTimerMs();
   var hours = totalMs / 3600000;
@@ -13805,14 +13872,20 @@ function savePreTimerToSheet() {
         var warn = [], extra = [];
         var lines = opts.notes || [];
         var p = Promise.resolve();
+        if (opts.pq) {   // v1033: price × quantity on an existing job
+          p = fetch(SHEETS_URL + '?action=updateJobFields&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&price=' + encodeURIComponent(opts.pq.pr) + '&qty=' + encodeURIComponent(opts.pq.qt))
+            .then(function(r) { return r.text(); })
+            .then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); extra.push('מחיר נשמר'); })
+            .catch(function() { warn.push('המחיר לא נשמר — הכנס אותו ידנית'); });
+        }
         if (lines.length) {
-          p = lines.reduce(function(chain, line) {
+          p = p.then(function() { return lines.reduce(function(chain, line) {
             return chain.then(function() {
               return fetch(SHEETS_URL + '?action=addNote&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&note=' + encodeURIComponent(line))
                 .then(function(r) { return r.text(); })
                 .then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); });
             });
-          }, Promise.resolve()).then(function() {
+          }, Promise.resolve()); }).then(function() {
             _preTimer.notes = ''; _savePreTimer(); _updatePreTimerUI(); extra.push('הערות נשמרו');
           }).catch(function() { warn.push('ההערות לא נשמרו — הן נשארו בתיבה'); });
         }
@@ -13845,6 +13918,7 @@ function savePreTimerToSheet() {
       '&st=' + encodeURIComponent(_ptSt) +
       '&ca=' + encodeURIComponent(_preTimer.cat || '') +
       '&po=' + encodeURIComponent(_preTimer.req || '') +
+      (pq ? '&pr=' + encodeURIComponent(pq.pr) + '&qt=' + encodeURIComponent(pq.qt) : '') +   // v1033
       (String(_preTimer.notes || '').trim() ? '&notes=' + encodeURIComponent(String(_preTimer.notes).trim()) : ''))   // v1032: the notes go in with the new job
       .then(function(r) { return r.text(); })
       .then(function(newId) {
@@ -13866,7 +13940,7 @@ function savePreTimerToSheet() {
       });
   } else {
     var _ptNoteLines = String(_preTimer.notes || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
-    doSaveHours(_preTimer.jobId, _preTimer.client, null, { notes: _ptNoteLines, setWaiting: true });   // v1032: ending → ממתין להצעה
+    doSaveHours(_preTimer.jobId, _preTimer.client, null, { notes: _ptNoteLines, setWaiting: true, pq: pq });   // v1032: ending → ממתין להצעה
   }
 }
 
