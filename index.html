@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1031</title>
+<title>י.ב אחזקות — v1032</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,8 +596,8 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1031
-Deployed: 29/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1032
+Deployed: 30/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v243 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
@@ -607,6 +607,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1032 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1032 כולל את v1031 ואת כל מה שלפניו)
+• Quick Timer (Instant Timer — For Quotation): בזמן שהטיימר פועל יש עכשיו תיבת הערות — גם בחלון הטיימר וגם במסך הראשי מתחת לשורת הטיימר. שתיהן אותו טקסט, נשמר במכשיר תוך כדי כתיבה (לא הולך לאיבוד אם האפליקציה נסגרת).
+• בלחיצה על 'Save to Sheet' ההערות נכתבות להערות של העבודה בגיליון (כל שורה כהערה נפרדת). בפרויקט חדש הן נכנסות ביצירת העבודה. אם שמירת ההערות נכשלה, הן נשארות בתיבה ותקבל התראה — השעות כבר נשמרו.
+• בסיום (Save to Sheet) סטטוס העבודה הופך ל-'ממתין להצעה'. בפרויקט חדש נשמר הסטטוס שנבחר בטופס (ברירת המחדל כבר 'ממתין להצעה'); בפרויקט קיים הסטטוס נקבע ל-'ממתין להצעה'.
+
 v1031 · 29/11/2026 · HTML בלבד (AS ללא שינוי; v1031 כולל את v1030 ואת כל מה שלפניו)
 • App Information: הכפתור 'Copy Apps Script' הציג v207 (21/07/2026) כי הכיתוב והטקסט המועתק היו קבועים בקוד ולא עודכנו מאז. עכשיו הוא נקרא 'Copy Apps Script notes — v243' והטקסט המועתק כולל את הפעולות החדשות (Profile ואבטחה, moveJob, noMail ב-updateQuote, רשימת העבודות ב-getGrossProfitSummary), עם הערה מפורשת שזה סיכום קצר ולא הקוד עצמו.
 • תיקון: הכפתור בכלל לא העתיק כלום — הקוד שלו פנה למשתנה SPREADSHEET_ID שלא קיים באפליקציה והפעולה קרסה בשקט. עכשיו מזהה הגיליון כתוב בו ישירות.
@@ -2000,7 +2005,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1031</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1032</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2050,6 +2055,9 @@ SHEET SYNC
         <span class="arrangement-time" id="preTimerDayTime" style="color:#00695c;">00:00:00</span>
         <span id="preTimerDayDot" style="width:7px;height:7px;border-radius:50%;background:#00695c;display:inline-block;animation:blink 1.2s infinite;"></span>
       </span>
+    </div>
+    <div id="preTimerDayNotesBox" style="display:none;margin:-4px 0 10px;">
+      <textarea id="preTimerDayNotes" rows="2" placeholder="📝 הערות לטיימר…" oninput="_ptNotesInput(this.value)" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid #80cbc4;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;direction:rtl;line-height:1.5;resize:vertical;background:#f4fbfa;"></textarea>
     </div>
     <!-- Setup Time card -->
     <div style="background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;">
@@ -2305,6 +2313,10 @@ SHEET SYNC
     <div style="text-align:center;margin-bottom:24px;">
       <div id="preTimerDisplay" style="font-size:56px;font-weight:900;letter-spacing:-2px;color:#00695c;font-variant-numeric:tabular-nums;">00:00:00</div>
       <div id="preTimerStatus" style="font-size:12px;color:#aaa;margin-top:4px;">paused</div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label for="preTimerNotes" style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:5px;">📝 הערות</label>
+      <textarea id="preTimerNotes" rows="3" placeholder="כתוב הערות לעבודה הזו…" oninput="_ptNotesInput(this.value)" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;direction:rtl;line-height:1.5;resize:vertical;"></textarea>
     </div>
     <div style="display:flex;gap:10px;margin-bottom:14px;">
       <button id="preTimerToggleBtn" onclick="togglePreTimer()" style="flex:1;padding:14px;background:#00695c;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">▶ Start</button>
@@ -13543,6 +13555,13 @@ function _updatePreTimerUI() {
   if (dayRow) dayRow.style.display = _preTimer.jobId ? 'flex' : 'none';
   var dayTime = document.getElementById('preTimerDayTime');
   if (dayTime) dayTime.textContent = disp;
+  // v1032: notes box (timer window + main screen) — shown while a timer job exists; never overwrite what is being typed
+  var dayNotesBox = document.getElementById('preTimerDayNotesBox');
+  if (dayNotesBox) dayNotesBox.style.display = _preTimer.jobId ? 'block' : 'none';
+  ['preTimerNotes', 'preTimerDayNotes'].forEach(function(id) {
+    var ta = document.getElementById(id);
+    if (ta && document.activeElement !== ta && ta.value !== (_preTimer.notes || '')) ta.value = _preTimer.notes || '';
+  });
   var dayName = document.getElementById('preTimerDayName');
   if (dayName) dayName.textContent = _preTimer.desc ? _preTimer.desc.substring(0, 20) : 'Pre-Project';
   var drawerItem = document.getElementById('drawerPreTimerItem');
@@ -13723,6 +13742,15 @@ function closePreTimerOverlay() {
   document.getElementById('preTimerOverlay').style.display = 'none';
 }
 
+function _ptNotesInput(v) {   // v1032: one text, two boxes
+  _preTimer.notes = v;
+  _savePreTimer();
+  ['preTimerNotes', 'preTimerDayNotes'].forEach(function(id) {
+    var ta = document.getElementById(id);
+    if (ta && document.activeElement !== ta && ta.value !== v) ta.value = v;
+  });
+}
+
 function togglePreTimer() {
   if (!_preTimer.jobId) return;
   if (_preTimer.active) {
@@ -13760,7 +13788,10 @@ function savePreTimerToSheet() {
   var btn = document.getElementById('preTimerSaveBtn');
   btn.textContent = '⏳ שומר…'; btn.disabled = true;
 
-  function doSaveHours(jobId, client, st) {
+  // v1032: opts = { notes: [lines] written to the job's notes, setWaiting: true -> status 'ממתין להצעה' }. Hours are saved first and
+  // never undone by a notes/status failure; a failed notes write leaves the text in the box.
+  function doSaveHours(jobId, client, st, opts) {
+    opts = opts || {};
     fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client))
       .then(function(r) { return r.text(); })
       .then(function(existing) {
@@ -13771,8 +13802,32 @@ function savePreTimerToSheet() {
       })
       .then(function(r) { return r.text(); })
       .then(function() {
+        var warn = [], extra = [];
+        var lines = opts.notes || [];
+        var p = Promise.resolve();
+        if (lines.length) {
+          p = lines.reduce(function(chain, line) {
+            return chain.then(function() {
+              return fetch(SHEETS_URL + '?action=addNote&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&note=' + encodeURIComponent(line))
+                .then(function(r) { return r.text(); })
+                .then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); });
+            });
+          }, Promise.resolve()).then(function() {
+            _preTimer.notes = ''; _savePreTimer(); _updatePreTimerUI(); extra.push('הערות נשמרו');
+          }).catch(function() { warn.push('ההערות לא נשמרו — הן נשארו בתיבה'); });
+        }
+        if (opts.setWaiting) {
+          p = p.then(function() {
+            return fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent('ממתין להצעה'))
+              .then(function(r) { return r.text(); })
+              .then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); extra.push('סטטוס: ממתין להצעה'); });
+          }).catch(function() { warn.push('הסטטוס לא עודכן'); });
+        }
+        return p.then(function() { return { warn: warn, extra: extra }; });
+      })
+      .then(function(res) {
         btn.textContent = '✓ Saved!'; btn.disabled = false;
-        showToast('✓ ' + _formatPreTimer(totalMs) + ' saved to ' + jobId);
+        showToast((res.warn.length ? '⚠️ השעות נשמרו, אבל ' + res.warn.join(' · ') : '✓ ' + _formatPreTimer(totalMs) + ' saved to ' + jobId + (res.extra.length ? ' · ' + res.extra.join(' · ') : '')));
         if (st === 'בוצע') setTimeout(function() { setInvoiceStatusOnDone({ jobId: jobId, jobClient: client }); }, 400);   // v1020: new project saved as Done → 'להוציא חש'
         setTimeout(function() { btn.textContent = '💾 Save to Sheet'; }, 2000);
       })
@@ -13789,13 +13844,15 @@ function savePreTimerToSheet() {
       '&desc=' + encodeURIComponent(_preTimer.desc) +
       '&st=' + encodeURIComponent(_ptSt) +
       '&ca=' + encodeURIComponent(_preTimer.cat || '') +
-      '&po=' + encodeURIComponent(_preTimer.req || ''))
+      '&po=' + encodeURIComponent(_preTimer.req || '') +
+      (String(_preTimer.notes || '').trim() ? '&notes=' + encodeURIComponent(String(_preTimer.notes).trim()) : ''))   // v1032: the notes go in with the new job
       .then(function(r) { return r.text(); })
       .then(function(newId) {
         newId = newId.trim();
         if (!newId || newId.indexOf('Error') !== -1 || newId.indexOf('not found') !== -1) throw new Error(newId);
         _preTimer.jobId = newId;
         _preTimer.isNew = false;
+        if (String(_preTimer.notes || '').trim()) _preTimer.notes = '';   // already written with the job
         _savePreTimer();
         _updatePreTimerUI();
         // v1020: tags first, then the hours — the server handles one request at a time
@@ -13808,7 +13865,8 @@ function savePreTimerToSheet() {
         showToast('⚠️ Could not create project: ' + (err.message || ''));
       });
   } else {
-    doSaveHours(_preTimer.jobId, _preTimer.client, null);
+    var _ptNoteLines = String(_preTimer.notes || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+    doSaveHours(_preTimer.jobId, _preTimer.client, null, { notes: _ptNoteLines, setWaiting: true });   // v1032: ending → ממתין להצעה
   }
 }
 
