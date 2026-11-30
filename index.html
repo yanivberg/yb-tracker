@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1034</title>
+<title>י.ב אחזקות — v1035</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1034
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1035
 Deployed: 30/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v243 expected — see the status line below)
@@ -607,6 +607,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1035 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1035 כולל את v1034 ואת כל מה שלפניו)
+• Quick Timer — 'Clear timer': חובת מחיר וכמות לפני ניקוי חלה עכשיו גם על סטטוס 'בתהליך ביצוע' (בנוסף ל'ממתין לביצוע' ו'בוצע').
+
 v1034 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1034 כולל את v1033 ואת כל מה שלפניו)
 • Quick Timer — 'Clear timer': אם העבודה בגיליון בסטטוס 'ממתין לביצוע' או 'בוצע' ואין לה מחיר — אי אפשר לנקות את הטיימר לפני שממלאים מחיר ליחידה וכמות. החלון נפתח בלי כפתור 'אחר כך'; אחרי שמירת המחיר הטיימר מתנקה. ✕ משאיר את הטיימר כמו שהוא.
 • בסטטוס אחר (למשל 'ממתין להצעה'), או אם כבר יש מחיר, או בפרויקט חדש שעוד לא נשמר — הניקוי עובד כמו קודם.
@@ -2015,7 +2018,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1034</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1035</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -13804,8 +13807,8 @@ function resetPreTimer() {
   _updatePreTimerUI();
 }
 
-// v1034: a job in the sheet with status ממתין לביצוע / בוצע must have price × quantity before the timer can be cleared
-var _PT_NEED_PRICE = ['ממתין לביצוע', 'בוצע'];
+// v1034/v1035: a job in the sheet with status ממתין לביצוע / בתהליך ביצוע / בוצע must have price × quantity before the timer can be cleared
+var _PT_NEED_PRICE = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע'];   // v1035: + בתהליך ביצוע
 function clearPreTimer() {
   if (!_preTimer.jobId || _preTimer.isNew || !SHEETS_URL || _ptPriceBusy) { if (!_ptPriceBusy) _ptClearNow(true); return; }
   _ptPriceBusy = true;
