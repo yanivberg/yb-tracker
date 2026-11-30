@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1033</title>
+<title>י.ב אחזקות — v1034</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1033
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1034
 Deployed: 30/11/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v243 expected — see the status line below)
@@ -607,6 +607,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1034 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1034 כולל את v1033 ואת כל מה שלפניו)
+• Quick Timer — 'Clear timer': אם העבודה בגיליון בסטטוס 'ממתין לביצוע' או 'בוצע' ואין לה מחיר — אי אפשר לנקות את הטיימר לפני שממלאים מחיר ליחידה וכמות. החלון נפתח בלי כפתור 'אחר כך'; אחרי שמירת המחיר הטיימר מתנקה. ✕ משאיר את הטיימר כמו שהוא.
+• בסטטוס אחר (למשל 'ממתין להצעה'), או אם כבר יש מחיר, או בפרויקט חדש שעוד לא נשמר — הניקוי עובד כמו קודם.
+• אם אין חיבור לבדיקה — שואל אם לנקות בכל זאת.
+
 v1033 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1033 כולל את v1032 ואת כל מה שלפניו)
 • Quick Timer: בלחיצה על 'Save to Sheet', אם לעבודה עדיין אין מחיר — נפתח חלון קטן: מחיר ליחידה × כמות, עם סה״כ מחושב. בפרויקט חדש החלון נפתח תמיד (אין לו מחיר עדיין); בפרויקט קיים האפליקציה בודקת בגיליון ומדלגת אם כבר יש מחיר.
 • 'אחר כך' שומר את השעות וההערות בלי מחיר. ✕ סוגר בלי לשמור כלום.
@@ -2010,7 +2015,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1033</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1034</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2311,10 +2316,11 @@ SHEET SYNC
 <div id="ptPriceOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10030;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:20px;padding:22px 20px 18px;width:88%;max-width:380px;direction:rtl;font-family:Heebo,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,0.25);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-      <div style="font-size:17px;font-weight:900;color:#1a1a2e;">💰 מחיר וכמות</div>
+      <div id="ptPriceTitle" style="font-size:17px;font-weight:900;color:#1a1a2e;">💰 מחיר וכמות</div>
       <button onclick="_ptPriceCancel()" aria-label="סגור" style="background:none;border:none;font-size:22px;color:#999;cursor:pointer;padding:0 4px;">✕</button>
     </div>
     <div id="ptPriceJob" style="font-size:12px;color:#777;margin-bottom:16px;"></div>
+    <div id="ptPriceReq" style="display:none;font-size:13px;font-weight:700;color:#b71c1c;background:#fdecea;border-radius:10px;padding:9px 12px;margin:-6px 0 14px;"></div>
     <div style="display:flex;gap:10px;margin-bottom:12px;">
       <label style="flex:1.4;font-size:12px;font-weight:700;color:#555;">מחיר ליחידה (₪)
         <input id="ptPriceUnit" type="number" inputmode="decimal" min="0" step="any" oninput="_ptPriceCalc()" style="width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;">
@@ -13798,8 +13804,27 @@ function resetPreTimer() {
   _updatePreTimerUI();
 }
 
+// v1034: a job in the sheet with status ממתין לביצוע / בוצע must have price × quantity before the timer can be cleared
+var _PT_NEED_PRICE = ['ממתין לביצוע', 'בוצע'];
 function clearPreTimer() {
-  if (!confirm('Clear this timer completely?')) return;
+  if (!_preTimer.jobId || _preTimer.isNew || !SHEETS_URL || _ptPriceBusy) { if (!_ptPriceBusy) _ptClearNow(true); return; }
+  _ptPriceBusy = true;
+  fetch(SHEETS_URL + '?action=getFullJobInfo&jobId=' + encodeURIComponent(_preTimer.jobId) + '&client=' + encodeURIComponent(_preTimer.client))
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      _ptPriceBusy = false;
+      if (!d || !d.id) { _ptClearNow(true); return; }   // job no longer in the sheet → nothing to price
+      var st = String(d.status || '').trim(), price = parseFloat(String(d.price || '').replace(/[^\d.\-]/g, '')) || 0;
+      if (_PT_NEED_PRICE.indexOf(st) !== -1 && price <= 0) _ptPriceOpen('clear', st);
+      else _ptClearNow(true);
+    })
+    .catch(function() {
+      _ptPriceBusy = false;
+      if (confirm('לא הצלחתי לבדוק בגיליון אם יש לעבודה מחיר.\nלנקות את הטיימר בכל זאת?')) _ptClearNow(false);
+    });
+}
+function _ptClearNow(ask) {
+  if (ask && !confirm('Clear this timer completely?')) return;
   _preTimer = { jobId: null, client: null, desc: null, ms: 0, start: null, active: false };
   _savePreTimer();
   _updatePreTimerUI();
@@ -13822,7 +13847,16 @@ function savePreTimerToSheet() {
       if (hasPrice) _ptDoSave(null); else _ptPriceOpen();
     });
 }
-function _ptPriceOpen() {
+var _ptPriceMode = 'save';
+function _ptPriceOpen(mode, st) {
+  _ptPriceMode = mode || 'save';
+  var clr = _ptPriceMode === 'clear';
+  document.getElementById('ptPriceTitle').textContent = clr ? '💰 חסר מחיר — לפני ניקוי הטיימר' : '💰 מחיר וכמות';
+  var req = document.getElementById('ptPriceReq');
+  req.style.display = clr ? 'block' : 'none';
+  req.textContent = clr ? 'העבודה בסטטוס "' + st + '" — חובה למלא מחיר וכמות לפני ניקוי הטיימר.' : '';
+  document.getElementById('ptPriceSkipBtn').style.display = clr ? 'none' : 'block';
+  document.getElementById('ptPriceSaveBtn').textContent = clr ? '💾 שמור מחיר ונקה טיימר' : '💾 שמור עם מחיר';
   document.getElementById('ptPriceJob').textContent = (_preTimer.isNew ? 'פרויקט חדש' : _preTimer.jobId) + ' — ' + (_preTimer.desc || '') + ' (' + (_preTimer.client || '') + ')';
   document.getElementById('ptPriceUnit').value = '';
   document.getElementById('ptPriceQty').value = '1';
@@ -13841,11 +13875,25 @@ function _ptPriceCalc() {
 }
 function _ptPriceClose() { document.getElementById('ptPriceOverlay').style.display = 'none'; }
 function _ptPriceCancel() { _ptPriceClose(); }
-function _ptPriceSkip() { _ptPriceClose(); _ptDoSave(null); }
+function _ptPriceSkip() { if (_ptPriceMode === 'clear') return; _ptPriceClose(); _ptDoSave(null); }
 function _ptPriceConfirm() {
   var v = _ptPriceVals();
   if (!(v.pr > 0 && v.qt > 0)) return;
-  _ptPriceClose(); _ptDoSave(v);
+  if (_ptPriceMode !== 'clear') { _ptPriceClose(); _ptDoSave(v); return; }
+  var b = document.getElementById('ptPriceSaveBtn');
+  b.disabled = true; b.textContent = '⏳ שומר…';
+  fetch(SHEETS_URL + '?action=updateJobFields&jobId=' + encodeURIComponent(_preTimer.jobId) + '&client=' + encodeURIComponent(_preTimer.client) + '&price=' + encodeURIComponent(v.pr) + '&qty=' + encodeURIComponent(v.qt))
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      if (String(t).trim() !== 'OK') throw new Error(t);
+      var id = _preTimer.jobId;
+      _ptPriceClose(); _ptClearNow(false);
+      showToast('✓ מחיר נשמר ל-' + id + ' · הטיימר נוקה');
+    })
+    .catch(function() {
+      b.disabled = false; b.textContent = '💾 שמור מחיר ונקה טיימר';
+      showToast('⚠️ המחיר לא נשמר — הטיימר לא נוקה. נסה שוב');
+    });
 }
 
 function _ptDoSave(pq) {
