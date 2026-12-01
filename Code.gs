@@ -1,4 +1,20 @@
-// Apps Script – v243
+// Apps Script – v245
+// v245: JOB TIPS RESET (01/12/2026). New action getJobTips (the 💫 button on a job card, HTML v1039+) replaces getProjectTips
+//       for the app (getProjectTips is left in place, unused). Four tips: working stages (numbered, with the likely current
+//       stage), a lesson learned from earlier SIMILAR jobs, the materials & tools the job needs, and efficiency. The similar
+//       jobs are scored on the server (ybJtSimilar): description-word overlap + category + client, across ALL client sheets
+//       (finished jobs, newest wins ties), the Pre-Project Surveys sheet (briefings), Lessons Learned and Job Surveys; the
+//       ids actually used are returned in `sources`, so the app shows what the lesson is based on. No weather.
+//       Fixes vs getProjectTips: history was the OLDEST 10 jobs of one client; past surveys matched any row of the same
+//       client or category; 'done' tips arrived as [object Object]. Includes v244. Nothing else changed.
+// v244: REOPENING A FINISHED JOB (01/12/2026). When a job's status changes FROM a finished status (בוצע / להוציא חש) TO any other
+//       status, its end date is cleared, and its invoice status is cleared IF it still says להוציא חש (an invoice already issued —
+//       יצאה חש / הופקה — is kept). The client-expenses line that ending the job created ('הוצאות …', notes SRC:<jobId>) is removed
+//       when it was not invoiced yet (invoice empty / להוציא חש), and the 'billed' stamps on that job's Expenses rows (col J) are
+//       cleared so ending the job again rebuilds the line with the full total. The expenses themselves are never touched; an
+//       already-invoiced expenses line is kept. Applies to setStatus and updateJobFull (ybReopenClear + ybReopenExpenses);
+//       with &rv=1 both answer JSON {ok:true, reopen:{invoice, expRemoved, expKept}|null} instead of 'OK'.
+//       New action ybVersion -> {ok:true, v:244} so the app can show which Apps Script is live. Nothing else changed.
 // v243: GROSS PROFIT — LIST OF JOBS (29/11/2026). getGrossProfitSummary now also returns result.jobs = { client: [ {id, desc, gp, d, x} ] }
 //       (the jobs behind each client's subtotal for the chosen period/scope, newest first; x:1 = reimbursed-expense line). Additive only:
 //       total, clients, expenses and every other field are exactly as in v242. Nothing else changed.
@@ -469,6 +485,146 @@ function isSystemSheet(name) {
 }
 
 
+// v245: materials knowledge base (copied from getProjectTips) for getJobTips.
+var YB_MATERIALS_KB = {
+    'sikaflex':     'Sikaflex (polyurethane sealant/adhesive): Surface must be dry, dust-free and grease-free before application. Apply primer on porous substrates. Optimal temp 10–35C; above 30C skin forms in ~20min — do not disturb after. Max joint depth = 2x width; use backer rod for deep joints. Tool smooth within 5–10min. Full cure 24–48h. Keep uncured product away from water and rain.',
+    'weber':        'Weber tile adhesive: Mix to lump-free paste, let rest 5min, re-stir. Open time 20–30min (shorter in heat/sun). Back-butter large format tiles. Match notch trowel size to tile size. Never add water after initial mix. Clean tools before adhesive hardens (~45min). In heat, work small sections.',
+    'mapei':        'Mapei grout/adhesive: Follow water-to-powder ratio precisely — too much water weakens. For epoxy grout: work in 0.5m2 sections, pot life 30min in heat. Damp-cure cement-based grout for 24h with misting. Remove haze before full cure with damp sponge. Seal grout in wet areas after 7 days.',
+    'felt':         'Felt waterproofing membrane: Overlap joints min 10cm, seam in direction of water flow. Torch-apply in 2 passes — first tack bond, second full bond. Surface temp must be above 5C. Avoid overheating — membrane should bubble slightly not smoke or blister. Seal all penetrations with collar flashing. Lap up walls min 20cm.',
+    'bitumen':      'Bitumen waterproofing: Prime surface with bitumen primer, let flash off fully before membrane. Apply in 2 layers — second layer perpendicular to first. Protect from UV within 48h (protection board or reflective coating). Bring up min 20cm onto vertical surfaces at edges and penetrations.',
+    'silicone':     'Silicone sealant: Surface must be 100% dry — moisture kills adhesion completely. Use masking tape for clean lines. Cut nozzle at 45 to joint width. Smooth with soapy water and tool within 2min of application. Never paint over silicone (use paintable acrylic instead for painted joints). Full cure 24h — keep dry.',
+    'epoxy':        'Epoxy (coating/adhesive/grout): Mix Part A and Part B at exact manufacturer ratio — wrong ratio means it never cures. Pot life 20–45min — work fast. Apply thin coats, thick coats trap heat and crack. Surface temp 10–30C, above dew point. If doing second coat: within 24h window or re-abrade surface first.',
+    'polyurethane': 'Polyurethane expanding foam: Shake can vigorously 60sec. Wet surface slightly — moisture activates cure. Fill max 50% of cavity (foam expands 2–3x). Do not disturb until tack-free (30min). Trim only after full cure (4h min, 24h full). Exposed foam degrades in UV — must be covered or painted within 48h.',
+    'plaster':      'Plaster/render: Dampen substrate — not soaking wet. Apply scratch coat, score diagonally before it sets. Apply second coat after first is firm but not dry. Keep moist for 3 days to prevent rapid drying and cracking. In heat or direct sun, mist and shade. Max single coat 15mm — build up in layers for more.',
+    'paint':        'Paint (interior/exterior): Surface clean, dry, primed. Stir well, never shake (bubbles). Two thin coats better than one thick. Min recoat time: water-based 2–4h, oil-based 24h. Apply between 10–30C, humidity below 80%. For exterior: avoid applying in direct midday sun — paint dries too fast and bubbles.',
+    'grout':        'Tile grout: Wait min 24h after tile adhesive before grouting. Dampen tile surface lightly. Mix to toothpaste consistency. Apply diagonally with rubber float. Remove excess within 15–20min. Buff haze before fully cured with damp cloth. Seal grout joints in wet areas after full cure (7 days).',
+    'waterproof':   'Liquid waterproofing membrane: Apply 2 coats — second coat perpendicular to first. Minimum wet film thickness per coat per spec. Reinforce corners and joints with fabric tape embedded in first coat. Each coat fully cured before next (4–24h). Flood test: fill with water 24h before tiling.',
+    'screed':       'Floor screed: Do not add excess water — too wet causes shrinkage cracks. Compact thoroughly and level with screed board. Cover with polythene sheeting for 7-day slow cure. No foot traffic 24–48h, no heavy loads for 7 days. Always prime before tiling.',
+    'caulk':        'Acrylic caulk: For internal painted joints only — never use in wet areas (use silicone there). Apply bead, smooth with wet finger, paintable when dry (1–2h). Not structural — do not use to fill structural gaps. Check it is acrylic not silicone before painting over.',
+    'adhesive':     'Construction adhesive: Apply in serpentine bead or dots. Press and twist firmly to spread contact. Most require 24–48h before full load. Temp above 5C. Do not use to gap-fill — needs solid contact. Combine with mechanical fasteners on heavy or overhead loads.',
+    'primer':       'Primer/bonding agent: Apply to clean dry surface only. Allow to become tacky (not wet, not fully dry) before applying next layer — timing varies 15min to 2h. Do not apply over painted or contaminated surfaces without abrading first. Recoat window usually 1–8h.',
+    'pvc':          'PVC/uPVC profile/pipe: Solvent cement joint: deburr, dry-fit first, apply cement fast and assemble immediately — sets in 30sec. Do not rotate after. Support pipes every 60–80cm. Thermal expansion: leave 10mm gap per 3m length at joints.',
+    'rockwool':     'Rockwool/mineral wool insulation: Always wear gloves and mask — fibres irritate skin and lungs. Keep dry — moisture destroys insulation value. Cut with serrated knife, friction fit tight to framing. No gaps at edges. Vapour barrier on warm side (inside) in cold climates.',
+    'mastic':       'Mastic/bitumen mastic: Apply with trowel at 2–3mm thickness. Not for standing water areas. Above 20C applies more easily. Minimum 3h before traffic. Solvent-based: ensure ventilation. Can bridge cracks up to 3mm.',
+    'metal primer': 'Metal primer (red oxide/zinc): Degrease metal first with solvent wipe. Apply within 1h of cleaning in humid conditions. 2 coats minimum. Recoat window 4–24h. Do not apply over rust — treat rust first with converter or grinder.'
+};
+
+// v245: Hebrew-friendly word set: words of 3+ letters, plus the word without a leading ה/ו/ב/ל/מ/ש/כ prefix.
+function ybJtWords(s) {
+  var out = {};
+  String(s || '').toLowerCase().split(/[\s,.;:()\[\]\/\\"'\-–—+_!?״׳]+/).forEach(function (w) {
+    w = w.trim(); if (w.length < 3 || /^\d+$/.test(w)) return;
+    out[w] = 1;
+    if (w.length >= 4 && 'הובלמשכ'.indexOf(w.charAt(0)) !== -1) out[w.slice(1)] = 1;
+  });
+  return out;
+}
+function ybJtHits(words, text) {
+  var t = ybJtWords(text), n = 0;
+  for (var k in t) if (words[k]) n++;
+  return n;
+}
+// v245: scored similar records for a job. Returns { jobs, briefings, lessons, surveys } (top few each, best first).
+function ybJtSimilar(ss, desc, cat, client, jobId) {
+  var words = ybJtWords(desc), out = { jobs: [], briefings: [], lessons: [], surveys: [] };
+  var catOk = function (c) { c = String(c || '').trim(); return cat && c && (c === cat || c.indexOf(cat) !== -1 || cat.indexOf(c) !== -1); };
+  var skip = { 'job surveys': 1, 'pre-project surveys': 1, 'tags': 1, 'ai log': 1 };
+  // 1) finished jobs in every client sheet
+  var jobs = [];
+  ss.getSheets().forEach(function (sh) {
+    var name = sh.getName();
+    if (isSystemSheet(name) || skip[name.toLowerCase()]) return;
+    var data; try { data = sh.getDataRange().getValues(); } catch (e0) { return; }
+    var cols = findColumns(data);
+    if (cols.headerRow === -1 || cols.jobId === -1 || cols.desc === -1 || cols.status === -1) return;
+    for (var r = cols.headerRow + 1; r < data.length; r++) {
+      var id = String(data[r][cols.jobId] || '').trim(), d = String(data[r][cols.desc] || '').trim();
+      if (!id || !d || id === jobId) continue;
+      var st = String(data[r][cols.status] || '').trim();
+      if (st !== 'בוצע' && st !== 'להוציא חש') continue;
+      if (d.indexOf('הוצאות ') === 0) continue;   // client-expenses lines
+      var hits = ybJtHits(words, d); if (!hits) continue;
+      var c = cols.category !== -1 ? String(data[r][cols.category] || '').trim() : '';
+      var score = hits * 3 + (catOk(c) ? 2 : 0) + (name === client ? 1 : 0);
+      var de = cols.dateEnd !== -1 ? data[r][cols.dateEnd] : '';
+      var dt = de instanceof Date ? de.getTime() : (function (p) { try { p = ybPDate(de); return p ? p.getTime() : 0; } catch (e1) { return 0; } })();
+      jobs.push({ s: score, t: dt, o: {
+        id: id, client: name, desc: d.slice(0, 90), cat: c,
+        est: cols.hours !== -1 ? Math.round((parseFloat(data[r][cols.hours]) || 0) * 10) / 10 : 0,
+        act: cols.hoursActual !== -1 ? Math.round((parseFloat(data[r][cols.hoursActual]) || 0) * 10) / 10 : 0,
+        notes: cols.notes !== -1 ? String(data[r][cols.notes] || '').replace(/SRC:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 160) : '',
+        date: dt ? Utilities.formatDate(new Date(dt), 'Asia/Jerusalem', 'dd/MM/yyyy') : '' } });
+    }
+  });
+  jobs.sort(function (a, b) { return (b.s - a.s) || (b.t - a.t); });
+  out.jobs = jobs.slice(0, 6).map(function (x) { return x.o; });
+  // 2) sheets of briefings / lessons / surveys: [sheet, descCol, catCol, clientCol, jobIdCol, mapper]
+  var tabs = [
+    ['briefings', 'Pre-Project Surveys', 3, 4, 2, 1, function (r) { return { id: String(r[1] || ''), desc: String(r[3] || '').slice(0, 90), strategy: String(r[5] || '').slice(0, 220), keys: String(r[6] || '').slice(0, 160), tools: String(r[7] || '').slice(0, 160), materials: String(r[8] || '').slice(0, 160), height: String(r[9] || '') }; }],
+    ['lessons', 'Lessons Learned', 4, 3, 2, 1, function (r) { return { id: String(r[1] || ''), desc: String(r[4] || '').slice(0, 90), act: r[5] || 0, est: r[6] || 0, outcome: String(r[8] || ''), materials: String(r[9] || '').slice(0, 140), steps: String(r[10] || '').slice(0, 200), keys: String(r[11] || '').slice(0, 140), tools: String(r[12] || '').slice(0, 140), notes: String(r[13] || '').slice(0, 160), rating: r[14] || '' }; }],
+    ['surveys', 'Job Surveys', 3, 4, 2, 1, function (r) { return { id: String(r[1] || ''), desc: String(r[3] || '').slice(0, 90), hrs: r[5] || '', rating: r[6] || '', tools: String(r[7] || '').slice(0, 140), steps: String(r[8] || '').slice(0, 200), issues: String(r[9] || '').slice(0, 120), issueNotes: String(r[10] || '').slice(0, 160) }; }]
+  ];
+  tabs.forEach(function (tb) {
+    var sh = ss.getSheetByName(tb[1]); if (!sh) return;
+    var data; try { data = sh.getDataRange().getValues(); } catch (e2) { return; }
+    var sc = [];
+    for (var r = 1; r < data.length; r++) {
+      var row = data[r], d = String(row[tb[2]] || '').trim(); if (!d) continue;
+      var own = jobId && String(row[tb[5]] || '').trim() === jobId;
+      var hits = ybJtHits(words, d); if (!hits && !own) continue;
+      var score = (own ? 50 : 0) + hits * 3 + (catOk(row[tb[3]]) ? 2 : 0) + (String(row[tb[4]] || '').trim() === client ? 1 : 0);
+      var o = tb[6](row); o.client = String(row[tb[4]] || ''); if (own) o.thisJob = true;
+      sc.push({ s: score, i: r, o: o });
+    }
+    sc.sort(function (a, b) { return (b.s - a.s) || (b.i - a.i); });
+    out[tb[0]] = sc.slice(0, 4).map(function (x) { return x.o; });
+  });
+  return out;
+}
+
+// v244: a finished job (בוצע / להוציא חש) moved to any other status → clear the end date, and the invoice status when it is still
+// 'להוציא חש'. r is the 0-based data index (sheet row r+1). Returns '' (no reopen), 'cleared', or 'kept:<invoice value>'.
+var YB_DONE_STATUSES = ['בוצע', 'להוציא חש'];
+function ybReopenClear(sheet, cols, r, oldStatus, newStatus) {
+  var o = String(oldStatus || '').trim(), n = String(newStatus || '').trim();
+  if (!n || YB_DONE_STATUSES.indexOf(o) === -1 || YB_DONE_STATUSES.indexOf(n) !== -1) return '';
+  if (cols.dateEnd !== -1) sheet.getRange(r + 1, cols.dateEnd + 1).setValue('');
+  if (cols.invoice === -1) return 'cleared';
+  var inv = String(sheet.getRange(r + 1, cols.invoice + 1).getValue() || '').trim();
+  if (inv === 'להוציא חש') { sheet.getRange(r + 1, cols.invoice + 1).setValue(''); return 'cleared'; }
+  return inv ? 'kept:' + inv : 'cleared';
+}
+
+// v244: remove the not-yet-invoiced client-expenses line(s) of a reopened job and un-stamp its Expenses rows. → {expRemoved, expKept}
+function ybReopenExpenses(ss, client, jobId) {
+  var out = { expRemoved: 0, expKept: 0 };
+  var sh = ss.getSheetByName(client); if (!sh || !jobId) return out;
+  var dat = sh.getDataRange().getValues(); var cols = findColumns(dat);
+  if (cols.headerRow === -1 || cols.notes === -1) return out;
+  var SRC = 'SRC:' + jobId, del = [];
+  for (var r = cols.headerRow + 1; r < dat.length; r++) {
+    var nv = String(dat[r][cols.notes] || '');
+    var i = nv.indexOf(SRC); if (i === -1) continue;
+    var after = nv.charAt(i + SRC.length); if (after && /[0-9A-Za-z]/.test(after)) continue;   // SRC:R0080 must not match SRC:R00801
+    var inv = cols.invoice !== -1 ? String(dat[r][cols.invoice] || '').trim() : '';
+    if (inv === '' || inv === 'להוציא חש') del.push(r); else out.expKept++;
+  }
+  for (var d = del.length - 1; d >= 0; d--) { sh.deleteRow(del[d] + 1); out.expRemoved++; }
+  if (out.expRemoved && !out.expKept) {
+    var expSh = ss.getSheetByName('Expenses');
+    if (expSh) {
+      var ed = expSh.getDataRange().getValues();
+      for (var er = 1; er < ed.length; er++)
+        if (String(ed[er][0]).trim() === jobId && String(ed[er][9] || '').trim() !== '') expSh.getRange(er + 1, 10).setValue('');
+    }
+  }
+  return out;
+}
+function ybReopenReply(e, info) {
+  if (!e || !e.parameter || e.parameter.rv !== '1') return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, reopen: info || null })).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doGet(e) {
   // v236: survey saves arrive as POST with a JSON body, and their handlers (~line 2795)
   // read `body`. `var body` is declared further down (3839/3929/4355), so it hoists to
@@ -482,6 +638,7 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 245 })).setMimeType(ContentService.MimeType.JSON);   // v244
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -1280,11 +1437,14 @@ if (action === 'getYoman') {
     var data = sheet.getDataRange().getValues(); var cols = findColumns(data);
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
+        var _oldSt = String(data[r][cols.status] || '');   // v244
         sheet.getRange(r + 1, cols.status + 1).setValue(status);
         if (status === 'בוצע' && cols.dateEnd !== -1)
           sheet.getRange(r + 1, cols.dateEnd + 1).setValue(ybDateVal(Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy')));
+        var _ro = null;   // v244: reopened → clear end date / 'להוציא חש' / the not-invoiced expenses line
+        try { var _roI = ybReopenClear(sheet, cols, r, _oldSt, status); if (_roI) { _ro = ybReopenExpenses(ss, client, jobId); _ro.invoice = _roI; } } catch (_eRo) {}
         try { _subSync(ss, client, jobId); } catch (_eSub) {}   // v238
-        return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+        return ybReopenReply(e, _ro);
       }
     }
     return ContentService.createTextOutput('Not found').setMimeType(ContentService.MimeType.TEXT);
@@ -1492,6 +1652,7 @@ if (action === 'getYoman') {
     var numMap  = { price:'price', qty:'qty', costs:'costs', hours:'hours', hoursActual:'hoursActual' };
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
+        var _oldStF = cols.status !== -1 ? String(data[r][cols.status] || '') : '';   // v244
         for (var k in textMap) {
           if (typeof P[k] !== 'undefined' && cols[textMap[k]] !== -1) sheet.getRange(r+1, cols[textMap[k]]+1).setValue((k === 'dateStart' || k === 'dateEnd') ? ybDateVal(P[k]) : P[k]);
         }
@@ -1502,10 +1663,12 @@ if (action === 'getYoman') {
       try { ybWriteDerived(sheet, cols, r); } catch (eD2) {}
           }
         }
+        var _ro2 = null;   // v244
+        if (typeof P.status !== 'undefined') { try { var _roI2 = ybReopenClear(sheet, cols, r, _oldStF, P.status); if (_roI2) { _ro2 = ybReopenExpenses(ss, client, jobId); _ro2.invoice = _roI2; } } catch (_eRo2) {} }
         try { _subSync(ss, client, jobId); } catch (_eSub2) {}   // v238: status may have just changed
 
 
-        return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+        return ybReopenReply(e, _ro2);
       }
     }
     return ContentService.createTextOutput('Not found').setMimeType(ContentService.MimeType.TEXT);
@@ -3598,6 +3761,65 @@ if (action === 'scanPOEmails') {
     return ContentService.createTextOutput(JSON.stringify({ text:text2, parsed:parsed })).setMimeType(ContentService.MimeType.JSON);
   }
 
+
+  // ── v245: JOB TIPS (💫 on a job card) — stages · learned from similar jobs · materials & tools · efficiency ──
+  if (action === 'getJobTips') {
+    var apiKeyJ = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+    if (!apiKeyJ) return ybJson({ error: 'GEMINI_API_KEY not set' });
+    var P = e.parameter;
+    var jDesc = String(P.desc || '').slice(0, 160), jCat = String(P.cat || ''), jClient = String(P.client || ''), jId = String(P.jobId || '').trim();
+    var jNotes = String(P.notes || '').slice(0, 500);
+    var jAct = parseFloat(P.actualHrs || 0) || 0, jEst = parseFloat(P.estHrs || 0) || 0, jInc = parseFloat(P.income || 0) || 0;
+    var jArr = function (k) { try { var a = JSON.parse(P[k] || '[]'); return Array.isArray(a) ? a.map(function (x) { return String(x).slice(0, 120); }) : []; } catch (eA) { return []; } };
+    var jDone = jArr('done').slice(0, 12), jCatTools = jArr('catTools').slice(0, 25), jAdded = jArr('addedTools').slice(0, 15);
+    var sim = { jobs: [], briefings: [], lessons: [], surveys: [] };
+    try { sim = ybJtSimilar(ss, jDesc, jCat, jClient, jId); } catch (eS) {}
+    var kbText = (jDesc + ' ' + jNotes + ' ' + sim.briefings.map(function (b) { return b.materials; }).join(' ')).toLowerCase(), kbHits = [];
+    Object.keys(YB_MATERIALS_KB).forEach(function (k) { if (kbText.indexOf(k) !== -1 && kbHits.length < 2) kbHits.push(YB_MATERIALS_KB[k].slice(0, 320)); });
+    var pct = jEst > 0 ? Math.round(jAct / jEst * 100) : 0;
+    var anySim = sim.jobs.length + sim.briefings.length + sim.lessons.length + sim.surveys.length;
+    var promptJ =
+      'You are a field maintenance work coach for Yaniv Berg (one-man maintenance business in Israel). Give practical tips for ONE job he is working on now.\n' +
+      'JOB: "' + jDesc + '". Category: ' + (jCat || 'unknown') + '. Client: ' + jClient + '.\n' +
+      'Hours so far (all days): ' + jAct + 'h' + (jEst ? ' of ' + jEst + 'h estimated (' + pct + '%)' : ' (no estimate)') + '.' + (jInc ? ' Income: ₪' + jInc + '.' : '') + '\n' +
+      (jNotes ? 'His notes on this job so far: "' + jNotes + '"\n' : '') +
+      (jCatTools.length ? 'Tools he usually uses for this category: ' + jCatTools.join(', ') + '\n' : '') +
+      (jAdded.length ? 'Tools he added himself for this job (include them): ' + jAdded.join(', ') + '\n' : '') +
+      'SIMILAR EARLIER JOBS (finished; act = actual hours, est = estimated): ' + JSON.stringify(sim.jobs) + '\n' +
+      'BRIEFINGS of similar jobs (planned strategy/tools/materials; thisJob=true is the briefing of THIS job): ' + JSON.stringify(sim.briefings) + '\n' +
+      'LESSONS LEARNED from similar finished jobs: ' + JSON.stringify(sim.lessons) + '\n' +
+      'END-OF-JOB SURVEYS of similar jobs (issues, tools used): ' + JSON.stringify(sim.surveys) + '\n' +
+      (kbHits.length ? 'MATERIAL REFERENCE: ' + kbHits.join(' | ') + '\n' : '') +
+      (jDone.length ? 'ALREADY DONE / ALREADY KNOWN — do not repeat these: ' + jDone.join(' ; ') + '\n' : '') +
+      'RULES: Everything in Hebrew. Be specific to this job, no generic advice. ' +
+      '"learned" must come ONLY from the similar jobs / briefings / lessons / surveys above and must name the job id(s) it is based on in "from"; ' +
+      (anySim ? '' : 'there are NO similar records, so set learned.body to say that no similar earlier job was found and give the best general lesson for this kind of work, with from = []. ') +
+      'In "stages", "current" is the 1-based stage he is most likely at, judged from his notes and hours vs estimate (0 if unknown). ' +
+      'In "tools", list what the job needs: k="tool" for tools/equipment, k="material" for materials/consumables; n = short Hebrew name, p = what it is for here (2-6 words).\n' +
+      'Return ONLY valid JSON, no markdown:\n' +
+      '{"stages":{"steps":["3-6 short numbered working stages for this job, in order"],"current":0,"body":"1-2 lines: what to do next / what to watch at the current stage"},' +
+      '"learned":{"title":"short title","body":"2-3 lines","from":["job ids"]},' +
+      '"tools":{"items":[{"n":"","p":"","k":"tool"}],"body":"1-2 lines on using the key material or tool correctly"},' +
+      '"efficiency":{"title":"short title","body":"2-3 lines: one concrete way to save time on this job"}}';
+    var respJ = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKeyJ, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 30,
+      payload: JSON.stringify({ contents: [{ parts: [{ text: promptJ }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 3000, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
+    });
+    var rawJ = respJ.getContentText(), resJ; try { resJ = JSON.parse(rawJ); } catch (eP) { return ybJson({ error: 'Gemini: ' + rawJ.slice(0, 200) }); }
+    if (resJ.error) return ybJson({ error: 'Gemini: ' + (resJ.error.message || JSON.stringify(resJ.error)) });
+    var candJ = (resJ.candidates || [])[0], textJ = '';
+    try { textJ = candJ && candJ.content && candJ.content.parts && candJ.content.parts[0] ? (candJ.content.parts[0].text || '') : ''; } catch (eT) {}
+    if (!textJ) return ybJson({ error: 'No answer' + (candJ && candJ.finishReason ? ' (' + candJ.finishReason + ')' : '') });
+    var cleanJ = textJ.replace(/```json|```/g, '').trim(), a0 = cleanJ.indexOf('{'), a1 = cleanJ.lastIndexOf('}');
+    if (a0 !== -1 && a1 !== -1) cleanJ = cleanJ.slice(a0, a1 + 1);
+    var parsedJ = null; try { parsedJ = JSON.parse(cleanJ); } catch (eJ) { parsedJ = null; }
+    if (!parsedJ) return ybJson({ error: 'Could not read the answer', text: textJ.slice(0, 400) });
+    // keep only ids that really exist in the sources
+    var known = {};
+    ['jobs', 'briefings', 'lessons', 'surveys'].forEach(function (k) { sim[k].forEach(function (x) { if (x.id) known[x.id] = x.desc || ''; }); });
+    if (parsedJ.learned) parsedJ.learned.from = (parsedJ.learned.from || []).filter(function (id) { return known[String(id).trim()] !== undefined; });
+    return ybJson({ ok: true, parsed: parsedJ, sources: { jobs: sim.jobs.map(function (x) { return { id: x.id, client: x.client, desc: x.desc, act: x.act, est: x.est }; }), counts: { jobs: sim.jobs.length, briefings: sim.briefings.length, lessons: sim.lessons.length, surveys: sim.surveys.length }, known: known } });
+  }
 
   // ── v241: Profile / Security actions. Every one needs a valid signed session token (see ybRequireAuth). ──
   if (action === 'getProfile') {

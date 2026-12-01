@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1038</title>
+<title>י.ב אחזקות — v1039</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,10 +596,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1038
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1039
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v244 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v245 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -607,6 +607,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1039 · 01/12/2026 · דורש Apps Script v245 (כולל v244; v1039 כולל את v1038 ואת כל מה שלפניו)
+• כפתור 💫 בכרטיס העבודה — נבנה מחדש. 4 טיפים: 🪜 שלבי עבודה (רשימה ממוספרת, השלב שאתה כנראה נמצא בו מודגש, הקשה על שלב מסמנת שבוצע) · 📚 לקח מעבודות דומות (עבודות שהסתיימו מכל הלקוחות עם תיאור דומה, תדריכים, לקחים וסקרי סיום — ומוצג על אילו עבודות הלקח מבוסס) · 🧰 חומרים וכלים (כלים מסומנים מול הארגז שלך, '+ לארגז' לחסרים, ושדה 'שכחתי כלי' להוספת כלי בעצמך — נשמר לעבודה, לארגז ולקטגוריה) · ⚡ יעילות.
+• חיזוק ומזג אוויר הוסרו.
+• תיקונים: השעות כוללות עכשיו את כל הימים בעבודה (קודם רק היום); טיפים שסימנת כבוצעו נשלחים נכון ולא חוזרים (קודם נשלחו כ-[object Object]); ההיסטוריה היא עבודות דומות ולא 10 העבודות הישנות ביותר של הלקוח; הטקסט מה-AI מוצג בבטחה.
+• התשובה נשמרת לכל עבודה בטלפון — פתיחה חוזרת (גם אחרי סגירת האפליקציה) לא צורכת בקשת AI. 🔄 מבקש טיפים חדשים.
+
 v1038 · 01/12/2026 · HTML בלבד (AS v244 ללא שינוי; v1038 כולל את v1037 ואת כל מה שלפניו)
 • כפתור 💫 AI WIZARD במסך היום הוסר לפי בקשה (לבינתיים). הקוד (openAISessionTips) וה-Apps Script (getAISessionTips) נשארו — להחזרה: להסיר display:none מהכפתור aiWizardBtn. 'Open Toolbox' תופס עכשיו את כל השורה.
 
@@ -2017,7 +2023,7 @@ SHEET SYNC
       <div style="padding:14px 16px;border-top:1px solid #eee;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
         <div id="asStatus" style="font-size:12px;line-height:1.5;text-align:center;color:#78909c;"></div>
         <button onclick="copyAppInfo()" id="copyInfoBtn" style="width:100%;padding:13px;background:#f0c020;color:#111;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📋 Copy Summary to Clipboard</button>
-        <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script notes — v244 · 01/12/2026</button>
+        <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script notes — v245 · 01/12/2026</button>
         <button onclick="copyCaspitInfo()" id="copyCaspitBtn" style="width:100%;padding:13px;margin-top:8px;background:transparent;color:#0d47a1;border:1.5px solid #0d47a1;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">💼 Copy Caspit API Info</button>
       </div>
     </div>
@@ -2032,7 +2038,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1038</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1039</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7752,7 +7758,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 244 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 244 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 244 ? '' : ' — האפליקציה מצפה ל-v244'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 245 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 245 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 245 ? '' : ' — האפליקציה מצפה ל-v245'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -7764,7 +7770,7 @@ function _asProbeOld(seq, el) {
     .then(function(t){
       if (seq !== _asProbeSeq) return;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v244 עוד לא פורסם'; }
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v245 עוד לא פורסם'; }
       else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
     })
     .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
@@ -7773,7 +7779,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v244 (01/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v245 (01/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
@@ -7785,7 +7791,8 @@ function copyAppScript() {
     'addJobsBulk (POST, &client, &noDate, body: rows=JSON)',
     'setStatus, updateJobFields, updateJob',
     'setStatus / updateJobFull — v244: finished (בוצע/להוציא חש) → other status clears end date, \'להוציא חש\' and the not-invoiced expenses line; &rv=1 answers JSON {ok, reopen}',
-    'ybVersion — v244: {ok:true, v:244}',
+    'ybVersion — v244+: {ok:true, v:N}',
+    'getJobTips (&jobId,&desc,&cat,&client,&notes,&actualHrs,&estHrs,&income,&done,&catTools,&addedTools) — v245: job-card tips {stages,learned,tools,efficiency} + sources',
     'moveJob (&jobId, &client, &newClient) — v242: new id in the target client series, linked sheets follow, original row cleared/deleted',
     'saveCaspitDocument (&jobIds, &docNumber, &trxTypeId, &total, &pdfLink, &note)',
     'createClient, updateClientCaspitId, getClients[&full=1]',
@@ -13120,151 +13127,158 @@ function _sendTransactionLog() {
 
 
 // ── Per-Project AI Tips ──────────────────────────────
-var _projectTipsCache = {}; // jobKey → parsed tips array
+// ── Per-Project AI Tips — v1039 reset (AS v245 getJobTips) ──────────────
+// Four tips: 🪜 working stages · 📚 learned from similar earlier jobs · 🧰 materials & tools · ⚡ efficiency.
+// The answer is kept per job on this phone (no new AI request until 🔄). Tools are checked against 'my toolbox' here, not by the AI.
+var _projectTipsCache = {};   // kept for compatibility; the v1039 cache lives in localStorage (yb_jobTipsCache)
+var _jtState = null;           // { i, key, res }
+function _jtKey(p) { return 'proj_' + (p.jobId || (p.client||'') + '_' + (p.title||p.name||'')); }
+function _jtEsc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function _jtLS(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+function _jtLSSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function _jtCacheGet(key) { var c = _jtLS('yb_jobTipsCache', {}); return c[key] || null; }
+function _jtCacheSet(key, res) {
+  var c = _jtLS('yb_jobTipsCache', {}); c[key] = { t: Date.now(), r: res };
+  var ks = Object.keys(c).sort(function(a, b){ return c[b].t - c[a].t; }); ks.slice(30).forEach(function(k){ delete c[k]; });
+  _jtLSSet('yb_jobTipsCache', c);
+}
+function _jtAdded(key) { return (_jtLS('yb_jobAddedTools', {})[key]) || []; }
+function _jtNorm(s) { return String(s || '').toLowerCase().replace(/["'״׳()\[\].,\-–—]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function _jtHave(name) {
+  var n = _jtNorm(name); if (!n) return false;
+  return getMyToolbox().some(function(t) { var m = _jtNorm(_toolNP(t).n); return m && (m === n || (m.length >= 3 && n.indexOf(m) !== -1) || (n.length >= 3 && m.indexOf(n) !== -1)); });
+}
+function _jtHours(p) { return ((p.prevMs || 0) + (p.totalMs || 0) + (p.active && p.activeStart ? (Date.now() - p.activeStart) : 0)) / 3600000; }   // v1039: all days, not today only
 
-function _closeProjectAI() { document.getElementById("projectAIOverlay").style.display="none"; }
-
+function _closeProjectAI() { document.getElementById('projectAIOverlay').style.display = 'none'; }
 function _refreshProjectAI(i) {
   var p = projects[i]; if (!p) return;
-  var jobKey = 'proj_' + (p.jobId || (p.client||'') + '_' + (p.title||p.name||''));
-  delete _projectTipsCache[jobKey];
+  var c = _jtLS('yb_jobTipsCache', {}); delete c[_jtKey(p)]; _jtLSSet('yb_jobTipsCache', c);
   openProjectAI(i);
 }
 
 function openProjectAI(i) {
-  var p = projects[i];
-  if (!p) return;
-  var overlay = document.getElementById('projectAIOverlay');
-  var header  = document.getElementById('projectAIHeader');
-  var body    = document.getElementById('projectAIBody');
+  var p = projects[i]; if (!p) return;
+  var overlay = document.getElementById('projectAIOverlay'), header = document.getElementById('projectAIHeader'), body = document.getElementById('projectAIBody');
   overlay.style.display = 'flex';
-
-  var cc = clientColor(p.client||'');
-  header.innerHTML =
-    '<span style="font-size:18px;">💫</span>' +
-    '<div style="flex:1;"><div style="font-size:14px;font-weight:900;color:#fff;">' + (p.title||p.name||'') + '</div>' +
-    '<div style="font-size:10px;color:rgba(255,255,255,0.7);">' + (p.client||'') + (p.category ? ' · ' + p.category : '') + '</div></div>' +
-    '<button onclick="_closeProjectAI()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;">✕</button>';
-
-  var jobKey = 'proj_' + (p.jobId || (p.client||'') + '_' + (p.title||p.name||''));
-  var doneTipsList = getDoneTips(jobKey);
-
-  var catCfg = {
-    'חיזוק':       { icon:'💪', grad:'linear-gradient(135deg,#1b5e20,#388e3c)', light:'#e8f5e9', accent:'#2e7d32', sub:'חיזוק חיובי' },
-    'לשיפור':      { icon:'🔧', grad:'linear-gradient(135deg,#e65100,#f57c00)', light:'#fff3e0', accent:'#e65100', sub:'הצעה לשיפור' },
-    'טיפ טכני':   { icon:'🔩', grad:'linear-gradient(135deg,#0d47a1,#1565c0)', light:'#e3f2fd', accent:'#0d47a1', sub:'הדרכה טכנית' },
-    'תנאי עבודה': { icon:'🌤️', grad:'linear-gradient(135deg,#f57f17,#fbc02d)', light:'#fffde7', accent:'#f57f17', sub:'בטיחות ותנאים' }
+  header.innerHTML = '<span style="font-size:18px;">💫</span>' +
+    '<div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:900;color:#fff;">' + _jtEsc(p.title || p.name || '') + '</div>' +
+    '<div style="font-size:10px;color:rgba(255,255,255,0.75);">' + _jtEsc(p.client || '') + (p.category ? ' · ' + _jtEsc(p.category) : '') + '</div></div>' +
+    '<button onclick="_closeProjectAI()" aria-label="סגור" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;">✕</button>';
+  var key = _jtKey(p);
+  var cached = _jtCacheGet(key);
+  if (cached) { _jtState = { i: i, key: key, res: cached.r }; _jtRender(); return; }
+  body.innerHTML = '<div style="text-align:center;padding:36px 0;direction:rtl;"><div style="font-size:30px;margin-bottom:10px;">💫</div><div style="color:#555;font-size:13px;font-weight:700;">מחפש עבודות דומות ומכין טיפים…</div></div>';
+  if (!SHEETS_URL) { body.innerHTML = '<div style="padding:16px;color:#c62828;">⚠️ אין חיבור לגיליון</div>'; return; }
+  var notes = (p.notes || []).slice(-8).join(' | ').replace(/\(\d{1,2}:\d{2}[^)]*\)/g, '').replace(/\d+:\d{2}:\d{2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 500);
+  var catTools = ((getCategoryTools()[p.category || ''] || []).map(function(t){ return _toolNP(t).n; })).slice(0, 25);
+  var qs = '?action=getJobTips' +
+    '&jobId=' + encodeURIComponent(p.jobId || '') +
+    '&desc=' + encodeURIComponent((p.title || p.name || '').slice(0, 160)) +
+    '&cat=' + encodeURIComponent(p.category || '') +
+    '&client=' + encodeURIComponent(p.jobClient || p.client || '') +
+    '&notes=' + encodeURIComponent(notes) +
+    '&actualHrs=' + (Math.round(_jtHours(p) * 100) / 100) +
+    '&estHrs=' + (parseFloat(p.estHours) || 0) +
+    '&income=' + (p.jobIncome || p.jobPrice || 0) +
+    '&done=' + encodeURIComponent(JSON.stringify(getDoneTips(key).slice(-12).map(function(d){ return String(d).slice(0, 100); }))) +   // v1039: plain strings (were sent as objects → [object Object])
+    '&catTools=' + encodeURIComponent(JSON.stringify(catTools)) +
+    '&addedTools=' + encodeURIComponent(JSON.stringify(_jtAdded(key)));
+  var seq = (_jtState && _jtState.seq || 0) + 1; _jtState = { i: i, key: key, res: null, seq: seq };
+  var tmo = setTimeout(function() { if (_jtState && _jtState.seq === seq && !_jtState.res) body.innerHTML = _jtErr(i, 'לא התקבלה תשובה (timeout)'); }, 45000);
+  fetch(SHEETS_URL + qs).then(function(r){ return r.text(); }).then(function(t) {
+    clearTimeout(tmo);
+    if (!_jtState || _jtState.seq !== seq) return;
+    var res = null; try { res = JSON.parse(t); } catch (e) {}
+    if (!res) { body.innerHTML = _jtErr(i, /Unknown|getJobTips/.test(t) ? 'ה-Apps Script עוד לא עודכן ל-v245' : t.slice(0, 160)); return; }
+    if (!res.ok || !res.parsed) { body.innerHTML = _jtErr(i, res.error || 'אין טיפים'); return; }
+    _jtCacheSet(key, res); _jtState.res = res; _jtRender();
+  }).catch(function(err) { clearTimeout(tmo); if (_jtState && _jtState.seq === seq) body.innerHTML = _jtErr(i, err.message || 'שגיאת חיבור'); });
+}
+function _jtErr(i, msg) {
+  return '<div style="padding:14px;color:#c62828;font-size:13px;direction:rtl;background:#fce4ec;border-radius:10px;margin-bottom:10px;">⚠️ ' + _jtEsc(msg) + '</div>' +
+    '<button onclick="_refreshProjectAI(' + i + ')" style="width:100%;padding:10px;background:#f0f0f0;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#333;cursor:pointer;font-family:Heebo,sans-serif;">🔄 נסה שוב</button>';
+}
+function _jtCard(icon, title, sub, grad, inner) {
+  return '<div style="background:#fff;border-radius:13px;overflow:hidden;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">' +
+    '<div style="background:' + grad + ';padding:9px 13px;display:flex;align-items:center;gap:8px;"><span style="font-size:16px;">' + icon + '</span>' +
+    '<div><div style="font-size:13px;font-weight:900;color:#fff;">' + title + '</div><div style="font-size:10px;color:rgba(255,255,255,0.8);">' + sub + '</div></div></div>' +
+    '<div style="padding:11px 13px;direction:rtl;">' + inner + '</div></div>';
+}
+function _jtTipHtml(kind, t) {   // tap to mark done (same store as before: doneTips[jobKey] = [body text])
+  t = t || {}; var done = getDoneTips(_jtState.key).indexOf(t.body || '') !== -1;
+  return '<div onclick="_jtTip(this,\'' + kind + '\')" style="cursor:pointer;-webkit-tap-highlight-color:transparent;">' +
+    (t.title ? '<div data-tip-title style="font-size:12.5px;font-weight:900;color:' + (done ? '#bbb' : '#1a1a2e') + ';margin-bottom:4px;' + (done ? 'text-decoration:line-through;' : '') + '">' + _jtEsc(t.title) + '</div>' : '') +
+    '<div data-tip-body style="font-size:13px;color:' + (done ? '#bbb' : '#333') + ';line-height:1.6;' + (done ? 'text-decoration:line-through;' : '') + '">' + _jtEsc(t.body || '').replace(/\n/g, '<br>') + '</div>' +
+    '<div data-done-lbl style="font-size:10px;color:#2e7d32;margin-top:4px;display:' + (done ? 'block' : 'none') + ';">✓ בוצע</div></div>';
+}
+function _jtTip(el, kind) { var t = (_jtState && _jtState.res && _jtState.res.parsed[kind]) || {}; if (t.body) toggleDoneTip(_jtState.key, t.body, el); }
+function _jtStep(k) {
+  var st = _jtState && _jtState.res && _jtState.res.parsed.stages; if (!st || !st.steps || !st.steps[k]) return;
+  var txt = 'שלב: ' + st.steps[k], all = _jtLS('doneTips', {}); if (!all[_jtState.key]) all[_jtState.key] = [];
+  var ix = all[_jtState.key].indexOf(txt); if (ix === -1) all[_jtState.key].push(txt); else all[_jtState.key].splice(ix, 1);
+  _jtLSSet('doneTips', all); _jtRender();
+}
+function _jtAddMissing(k, btn) {
+  var it = ((_jtState.res.parsed.tools || {}).items || [])[k]; if (!it) return;
+  var p = projects[_jtState.i] || {};
+  _addMissingTool(_toolNP(it).n, p.category || '', btn);
+}
+function _jtAddTool() {
+  var inp = document.getElementById('jtAddInput'); var name = (inp ? inp.value : '').trim();
+  if (!name) { showToast('כתוב שם של כלי'); return; }
+  var p = projects[_jtState.i] || {};
+  var all = _jtLS('yb_jobAddedTools', {}); if (!all[_jtState.key]) all[_jtState.key] = [];
+  if (all[_jtState.key].indexOf(name) === -1) all[_jtState.key].push(name);
+  _jtLSSet('yb_jobAddedTools', all);
+  addToolToCategory(name, p.category || '');   // into my toolbox + remembered for this category
+  showToast('✓ ' + name + ' נוסף לעבודה ולארגז' + (p.category ? ' · יוצע בעבודות ' + p.category : ''));
+  _jtRender();
+}
+function _jtRender() {
+  var body = document.getElementById('projectAIBody'); if (!_jtState || !_jtState.res) return;
+  var r = _jtState.res, P = r.parsed || {}, i = _jtState.i, key = _jtState.key, doneL = getDoneTips(key);
+  var html = '';
+  // 🪜 stages
+  var st = P.stages || {}, steps = st.steps || [], cur = parseInt(st.current, 10) || 0;
+  var sHtml = steps.map(function(s, k) {
+    var d = doneL.indexOf('שלב: ' + s) !== -1, here = (k + 1) === cur && !d;
+    return '<div onclick="_jtStep(' + k + ')" style="display:flex;gap:9px;align-items:flex-start;padding:7px 9px;margin-bottom:5px;border-radius:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:' + (here ? '#e3f2fd' : '#f7f8fa') + ';' + (here ? 'border:1.5px solid #1565c0;' : 'border:1.5px solid transparent;') + '">' +
+      '<span style="flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;background:' + (d ? '#2e7d32' : (here ? '#1565c0' : '#90a4ae')) + ';">' + (d ? '✓' : (k + 1)) + '</span>' +
+      '<span style="font-size:13px;line-height:1.5;color:' + (d ? '#9e9e9e' : '#222') + ';' + (d ? 'text-decoration:line-through;' : '') + '">' + _jtEsc(s) + (here ? ' <b style="color:#1565c0;font-size:11px;">📍 כנראה כאן</b>' : '') + '</span></div>';
+  }).join('');
+  html += _jtCard('🪜', 'שלבי עבודה', 'הקש על שלב כדי לסמן שבוצע', 'linear-gradient(135deg,#0d47a1,#1565c0)',
+    sHtml + (st.body ? '<div style="font-size:12.5px;color:#455a64;line-height:1.55;margin-top:6px;">' + _jtEsc(st.body) + '</div>' : ''));
+  // 📚 learned
+  var L = P.learned || {}, known = (r.sources && r.sources.known) || {}, cnt = (r.sources && r.sources.counts) || {};
+  var from = (L.from || []).map(function(id){ return '<span style="display:inline-block;background:#ede7f6;color:#4527a0;border-radius:7px;padding:2px 7px;font-size:10.5px;font-weight:700;margin:3px 0 0 4px;">' + _jtEsc(id) + (known[id] ? ' · ' + _jtEsc(String(known[id]).slice(0, 34)) : '') + '</span>'; }).join('');
+  var basis = 'נבדקו: ' + (cnt.jobs || 0) + ' עבודות דומות · ' + (cnt.briefings || 0) + ' תדריכים · ' + ((cnt.lessons || 0) + (cnt.surveys || 0)) + ' סקרי סיום';
+  html += _jtCard('📚', 'לקח מעבודות דומות', basis, 'linear-gradient(135deg,#4527a0,#5e35b1)',
+    _jtTipHtml('learned', L) + (from ? '<div style="margin-top:7px;"><span style="font-size:10.5px;color:#777;">מבוסס על:</span>' + from + '</div>' : ''));
+  // 🧰 materials & tools
+  var T = P.tools || {}, items = T.items || [], added = _jtAdded(key), p = projects[i] || {};
+  var tools = [], mats = [];
+  items.forEach(function(it, k) { (String(it.k || 'tool') === 'material' ? mats : tools).push({ it: it, k: k }); });
+  var row = function(icon, color, name, purpose, right) {
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;font-size:12.5px;">' +
+      '<span style="color:' + color + ';min-width:0;"><span>' + icon + '</span> <b>' + _jtEsc(name) + '</b>' + (purpose ? ' <span style="color:#888;font-weight:400;">— ' + _jtEsc(purpose) + '</span>' : '') + '</span>' + (right || '') + '</div>';
   };
-
-  function buildShell(loading) {
-    return '<div style="display:flex;flex-direction:column;gap:9px;padding:4px 0;">' +
-      ['חיזוק','לשיפור','טיפ טכני','תנאי עבודה'].map(function(cat) {
-        var cfg = catCfg[cat];
-        return '<div style="background:' + cfg.light + ';border-radius:13px;overflow:hidden;">' +
-          '<div style="background:' + cfg.grad + ';padding:9px 13px;display:flex;align-items:center;gap:8px;">' +
-            '<span style="font-size:16px;">' + cfg.icon + '</span>' +
-            '<div style="flex:1;">' +
-              '<div style="font-size:13px;font-weight:900;color:#fff;">' + cat + '</div>' +
-              '<div style="font-size:10px;color:rgba(255,255,255,0.75);">' + cfg.sub + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div id="aiCat_' + cat.replace(/\s/g,'_') + '" style="padding:11px 13px;">' +
-            (loading ?
-              '<div style="width:50%;height:8px;background:rgba(0,0,0,0.08);border-radius:4px;margin-bottom:5px;"></div>' +
-              '<div style="width:80%;height:8px;background:rgba(0,0,0,0.06);border-radius:4px;margin-bottom:5px;"></div>' +
-              '<div style="width:65%;height:8px;background:rgba(0,0,0,0.06);border-radius:4px;"></div>'
-            : '') +
-          '</div>' +
-        '</div>';
-      }).join('') +
-      '<button onclick="_refreshProjectAI('+i+')" style="width:100%;padding:9px;background:#f0f0f0;border:none;border-radius:8px;font-size:12px;font-weight:700;color:#333;cursor:pointer;font-family:Heebo,sans-serif;margin-top:4px;">🔄 רענן</button>' +
-    '</div>';
-  }
-
-  function renderTips(tips) {
-    tips.forEach(function(t) {
-      var catId = (t.cat||'').replace(/\s/g,'_');
-      var el = document.getElementById('aiCat_' + catId);
-      if (!el) return;
-      var cfg = catCfg[t.cat] || { accent:'#333' };
-      var isDone = doneTipsList.indexOf(t.body||'') !== -1;
-      var safeTipBody = (t.body||'').replace(/'/g,"\\'").replace(/\n/g,' ');
-      var safeJobKey  = jobKey.replace(/'/g,"\\'");
-      el.innerHTML =
-        '<div onclick="_tipClick(this,\'' + safeJobKey + '\',\'' + safeTipBody + '\')" style="cursor:pointer;-webkit-tap-highlight-color:transparent;">' +
-          '<div data-tip-title style="font-size:12px;font-weight:900;color:' + (isDone?'#bbb':cfg.accent) + ';margin-bottom:4px;' + (isDone?'text-decoration:line-through;':'') + '">' + (t.title||'') + '</div>' +
-          '<div data-tip-body style="font-size:13px;color:' + (isDone?'#bbb':'#333') + ';line-height:1.55;direction:rtl;' + (isDone?'text-decoration:line-through;':'') + '">' + (t.body||'').replace(/\n/g,'<br>') + '</div>' +
-          '<div data-done-lbl style="font-size:10px;color:#2e7d32;margin-top:4px;display:' + (isDone?'block':'none') + ';">✓ בוצע</div>' +
-        '</div>';
-    });
-  }
-
-  // ── Use cache if available ────────────────────────────
-  if (_projectTipsCache[jobKey]) {
-    body.innerHTML = buildShell(false);
-    renderTips(_projectTipsCache[jobKey]);
-    return;
-  }
-
-  // ── Show loading skeletons ────────────────────────────
-  body.innerHTML = buildShell(true);
-
-  var now = Date.now();
-  var todayMs = (p.totalMs||0) + (p.active && p.activeStart ? (now - p.activeStart) : 0);
-  var totalMs = todayMs + (parseFloat(p.hoursActual||0) * 3600000);
-  // Truncate notes to last 5 to avoid URL length limits
-  var recentNotes = (p.notes||[]).slice(-5);
-  var cleanNotes = recentNotes.join(' | ')
-    .replace(/\(\d{1,2}:\d{2}[^)]*\)/g,'')
-    .replace(/\d+:\d{2}:\d{2}/g,'')
-    .replace(/\s+/g,' ').trim()
-    .slice(0, 300); // hard cap 300 chars
-
-  var preSurveys = JSON.parse(localStorage.getItem('preProjectSurveys')||'[]');
-  var jobSurvey = preSurveys.filter(function(s){ return s.jobId === (p.jobId||'') || s.desc === (p.title||p.name||''); }).pop() || {};
-
-  var params = '?action=getProjectTips' +
-    '&desc='      + encodeURIComponent((p.title||p.name||'').slice(0,120)) +
-    '&cat='       + encodeURIComponent(p.category||'') +
-    '&client='    + encodeURIComponent((p.client||'').slice(0,60)) +
-    '&notes='     + encodeURIComponent(cleanNotes.slice(0,200)) +
-    '&actualHrs=' + Math.round(totalMs/3600000*100)/100 +
-    '&estHrs='    + (p.estHours||0) +
-    '&income='    + (p.jobIncome||p.jobPrice||0) +
-    '&materials=' + encodeURIComponent(JSON.stringify((jobSurvey.materials||[]).slice(0,3).map(function(m){return String(m).slice(0,80);}))) +
-    '&steps='     + encodeURIComponent(JSON.stringify((jobSurvey.steps||[]).slice(0,5).map(function(s){return String(s).slice(0,80);}))) +
-    '&done='      + encodeURIComponent(JSON.stringify(doneTipsList.slice(0,5).map(function(d){return {cat:d.cat,body:(d.body||'').slice(0,60)};})));
-
-  var _timer = setTimeout(function(){
-    ['חיזוק','לשיפור','טיפ_טכני','תנאי_עבודה'].forEach(function(c){
-      var el = document.getElementById('aiCat_'+c);
-      if (el) el.innerHTML = '<div style="font-size:12px;color:#888;padding:4px 0;">⏱ timeout</div>';
-    });
-  }, 18000);
-
-  fetch(SHEETS_URL + params)
-    .then(function(r){ return r.text(); })
-    .then(function(txt) {
-      clearTimeout(_timer);
-      var result;
-      try { result = JSON.parse(txt); } catch(pe) {
-        body.innerHTML = '<div style="padding:12px;color:#c62828;font-size:12px;background:#fce4ec;border-radius:10px;direction:rtl;">⚠️ Parse error:<br>' + txt.slice(0,300) + '</div>';
-        return;
-      }
-      var parsed = result.parsed;
-      if (!parsed || !parsed.tips || !parsed.tips.length) {
-        var errMsg = result.error || result.text || 'No tips returned';
-        body.innerHTML = '<div style="padding:16px;color:#c62828;font-size:13px;direction:rtl;background:#fce4ec;border-radius:10px;margin-bottom:10px;">⚠️ ' + errMsg.slice(0,200) + '</div>' +
-          '<button onclick="_refreshProjectAI('+i+')" style="width:100%;padding:9px;background:#f0f0f0;border:none;border-radius:8px;font-size:12px;font-weight:700;color:#333;cursor:pointer;font-family:Heebo,sans-serif;">🔄 נסה שוב</button>';
-        return;
-      }
-      _projectTipsCache[jobKey] = parsed.tips;
-      renderTips(parsed.tips);
-    })
-    .catch(function(err) {
-      clearTimeout(_timer);
-      body.innerHTML = '<div style="padding:16px;color:#e53935;text-align:center;">⚠️ ' + (err.message||'error') + '</div>';
-    });
+  var tHtml = '';
+  if (tools.length) tHtml += '<div style="font-size:11px;font-weight:900;color:#555;margin:2px 0 3px;">כלים</div>' + tools.map(function(o) {
+    var np = _toolNP(o.it), have = _jtHave(np.n);
+    return have ? row('✓', '#2e7d32', np.n, o.it.p || np.p) :
+      row('⚠️', '#c62828', np.n, o.it.p || np.p, '<button onclick="_jtAddMissing(' + o.k + ',this)" style="flex:none;background:#e53935;color:#fff;border:none;border-radius:7px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">+ לארגז</button>');
+  }).join('');
+  if (added.length) tHtml += added.map(function(n){ return row('✓', '#1565c0', n, 'הוספת בעצמך'); }).join('');
+  if (mats.length) tHtml += '<div style="font-size:11px;font-weight:900;color:#555;margin:8px 0 3px;">חומרים</div>' + mats.map(function(o){ var np = _toolNP(o.it); return row('🧪', '#5d4037', np.n, o.it.p || np.p); }).join('');
+  if (T.body) tHtml += '<div style="font-size:12.5px;color:#455a64;line-height:1.55;margin-top:7px;">' + _jtEsc(T.body) + '</div>';
+  tHtml += '<div style="display:flex;gap:6px;margin-top:10px;"><input id="jtAddInput" placeholder="שכחתי כלי… (שם)" onkeydown="if(event.key===\'Enter\')_jtAddTool()" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #cfd8dc;border-radius:9px;font-size:14px;font-family:Heebo,sans-serif;direction:rtl;">' +
+    '<button onclick="_jtAddTool()" style="flex:none;background:#2e7d32;color:#fff;border:none;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">➕ הוסף</button></div>';
+  html += _jtCard('🧰', 'חומרים וכלים', 'מסומן מול הארגז שלך', 'linear-gradient(135deg,#e65100,#f57c00)', tHtml);
+  // ⚡ efficiency
+  html += _jtCard('⚡', 'יעילות', 'דרך לחסוך זמן בעבודה הזו', 'linear-gradient(135deg,#1b5e20,#388e3c)', _jtTipHtml('efficiency', P.efficiency));
+  html += '<button onclick="_refreshProjectAI(' + i + ')" style="width:100%;padding:10px;background:#eceff1;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#333;cursor:pointer;font-family:Heebo,sans-serif;">🔄 טיפים חדשים (בקשת AI אחת)</button>';
+  body.innerHTML = html;
 }
 
 // ── Done Tips ─────────────────────────────────────────
