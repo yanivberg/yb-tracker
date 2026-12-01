@@ -1,0 +1,7 @@
+# Briefing (תדריך) ↔ job link fix — HTML v1040 (01/12/2026)
+Why wrong briefings showed: `_briefingAttach` (called whenever a job appears in Pending Quote or is added to Today) fell back to the NEWEST unlinked `_forQuotation` briefing of the SAME CLIENT and stamped it on the job permanently (`jobId`, `_guess:true`) — also for jobs that never had a briefing (Quick Timer, PO import, Add Project). The Pending Quote list showed it with no warning. Exact links were brittle: text had to be identical, and a quote made >3 h after its briefing was not linked.
+Yaniv's answers: never guess · unlink all old guesses · no manual picker · tolerant text + 7 days.
+Change (HTML only): guess branch removed; `_briefingMatch` ignores any `_guess` link; one-time cleanup per phone (flag `yb_briefGuessCleared=1040`) clears `jobId`/`_guess` on guessed briefings (briefings kept, exact links kept); text compare via `_efLoose` (no spaces/punctuation/quotes/geresh/dashes) for desc, lines, blines and per-line steps; `_linkBriefingToJobs` window 7 days (was 3 h).
+Link now = job id stamped on the briefing (quote saved from the briefing, or an earlier exact text match), or job text equal (tolerant) to the briefing description / one of its quotation lines.
+Note: briefings live only in the phone's localStorage (`preProjectSurveys`); the sheet copy (Pre-Project Surveys) is not used for this link.
+Tests: Playwright 16 checks PASS (over http); earlier suites PASS.

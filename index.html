@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1039</title>
+<title>י.ב אחזקות — v1040</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1039
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1040
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v245 expected — see the status line below)
@@ -607,6 +607,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1040 · 01/12/2026 · HTML בלבד (AS v245 ללא שינוי; v1040 כולל את v1039 ואת כל מה שלפניו)
+• תדריך לא רלוונטי בעבודה: כשלא היה קישור מדויק, האפליקציה צירפה לעבודה את התדריך האחרון של אותו לקוח ושמרה את זה לתמיד — גם לעבודות שמעולם לא היה להן תדריך (Quick Timer, ייבוא הזמנת רכש, הוספת פרויקט). הניחוש בוטל: תדריך מוצג רק כשהוא מקושר לעבודה במדויק (מספר העבודה, או טקסט העבודה זהה לשורה בתדריך).
+• כל הקישורים המשוערים שנשמרו בטלפון נותקו פעם אחת (התדריכים עצמם לא נמחקו; קישורים מדויקים נשארו).
+• השוואת הטקסט סלחנית: מתעלמת מרווחים, סימני פיסוק, גרשיים ומקפים.
+• הצעת מחיר שנוצרה מתדריך מקושרת אליו גם אם עברו עד 7 ימים (קודם רק 3 שעות).
+
 v1039 · 01/12/2026 · דורש Apps Script v245 (כולל v244; v1039 כולל את v1038 ואת כל מה שלפניו)
 • כפתור 💫 בכרטיס העבודה — נבנה מחדש. 4 טיפים: 🪜 שלבי עבודה (רשימה ממוספרת, השלב שאתה כנראה נמצא בו מודגש, הקשה על שלב מסמנת שבוצע) · 📚 לקח מעבודות דומות (עבודות שהסתיימו מכל הלקוחות עם תיאור דומה, תדריכים, לקחים וסקרי סיום — ומוצג על אילו עבודות הלקח מבוסס) · 🧰 חומרים וכלים (כלים מסומנים מול הארגז שלך, '+ לארגז' לחסרים, ושדה 'שכחתי כלי' להוספת כלי בעצמך — נשמר לעבודה, לארגז ולקטגוריה) · ⚡ יעילות.
 • חיזוק ומזג אוויר הוסרו.
@@ -2038,7 +2044,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1039</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1040</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -11340,22 +11346,35 @@ var ISSUE_OPTIONS = ['חסר ציוד','חסר חומרים','חריגה מזמ�
 function _efEsc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function _efNorm(s) { return String(s == null ? '' : s).replace(/\s+/g,' ').trim(); }
 function _efNum(v) { if (v === null || v === undefined || v === '') return null; var n = parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isNaN(n) ? null : n; }
+// v1040: tolerant text key — no spaces, punctuation, quotes, geresh or dashes (so 'ברז-מטבח, "א"' == 'ברז מטבח א')
+function _efLoose(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s.,;:!?()\[\]{}"'`״׳\-–—_\/\\|+*]/g, ''); }
+function _efSameText(a, b) { var x = _efLoose(a); return !!x && x === _efLoose(b); }
 function _briefingsAll() { var all = []; try { all = JSON.parse(localStorage.getItem('preProjectSurveys') || '[]'); } catch(e) { all = []; } return Array.isArray(all) ? all : []; }
 function _briefingsSave(all) { try { localStorage.setItem('preProjectSurveys', JSON.stringify(all)); } catch(e) {} }
+// v1040: once per phone — unlink every briefing that was attached by the old same-client guess (exact links stay).
+(function _briefingClearGuessesOnce() {
+  try {
+    if (localStorage.getItem('yb_briefGuessCleared') === '1040') return;
+    var all = _briefingsAll(), n = 0;
+    all.forEach(function(s) { if (s && s._guess) { s.jobId = ''; delete s._guess; n++; } });
+    if (n) _briefingsSave(all);
+    localStorage.setItem('yb_briefGuessCleared', '1040');
+  } catch (e) {}
+})();
 function _briefingMatch(jobId, title) {
   var all = _briefingsAll(); if (!all.length) return null;
   var jid = String(jobId || '').trim(), t = _efNorm(title), i, s;
   if (jid) {
     for (i = all.length - 1; i >= 0; i--) { s = all[i]; if (!s) continue;
       if (Array.isArray(s.jobIds) && s.jobIds.indexOf(jid) !== -1) return { s: s, how: 'id', idx: i };
-      if (String(s.jobId || '').trim() === jid) return { s: s, how: s._guess ? 'guess' : 'id', idx: i };
+      if (String(s.jobId || '').trim() === jid && !s._guess) return { s: s, how: 'id', idx: i };   // v1040: a guessed link is never used
     }
   }
   if (t) {
     for (i = all.length - 1; i >= 0; i--) { s = all[i]; if (!s) continue;
-      if (_efNorm(s.desc) === t) return { s: s, how: 'line', idx: i };
-      if (Array.isArray(s.lines) && s.lines.some(function(l){ return _efNorm(l) === t; })) return { s: s, how: 'line', idx: i };
-      if (Array.isArray(s.blines) && s.blines.some(function(l){ return _efNorm(l) === t; })) return { s: s, how: 'line', idx: i };
+      if (_efSameText(s.desc, t)) return { s: s, how: 'line', idx: i };   // v1040: tolerant compare
+      if (Array.isArray(s.lines) && s.lines.some(function(l){ return _efSameText(l, t); })) return { s: s, how: 'line', idx: i };
+      if (Array.isArray(s.blines) && s.blines.some(function(l){ return _efSameText(l, t); })) return { s: s, how: 'line', idx: i };
     }
   }
   return null;
@@ -11376,18 +11395,7 @@ function _briefingAttach(jobId, desc, client) {
     }
     return m;
   }
-  var c = String(client || '').trim(); if (!jid || !c) return null;
-  all = _briefingsAll();
-  for (i = all.length - 1; i >= 0; i--) {
-    s = all[i];
-    if (!s || !s._forQuotation || String(s.jobId || '').trim()) continue;
-    if (Array.isArray(s.jobIds) && s.jobIds.length) continue;            // exactly linked to other jobs — never guess it
-    if ((s._notFor || []).indexOf(jid) !== -1) continue;                 // the user already said "not this one"
-    if (String(s.client || '').trim() !== c) continue;
-    s.jobId = jid; s._guess = true;
-    _briefingsSave(all);
-    return { s: s, how: 'guess', idx: i };
-  }
+  // v1040: no same-client guess any more — a briefing is shown only when it is linked exactly (job id or same text).
   return null;
 }
 // The quotation was saved: its lines now have sheet job ids → exact link, for EVERY line of the quotation.
@@ -11395,7 +11403,7 @@ var _quoteBriefingId = null;
 function _linkBriefingToJobs(bid, jobIds, descs) {
   if (!bid) return;
   var made = parseInt(String(bid).slice(1), 10);
-  if (!made || Date.now() - made > 3 * 3600000) return;                 // stale briefing from an abandoned flow — do not link
+  if (!made || Date.now() - made > 7 * 86400000) return;                // v1040: 7 days (was 3 h) — older = stale briefing from an abandoned flow
   var ids = (jobIds || []).map(function(j){ return String(j || '').trim(); }).filter(function(j){ return j && j.indexOf('Error') === -1; });
   if (!ids.length) return;
   var all = _briefingsAll();
@@ -11429,8 +11437,8 @@ function _briefingGuessBanner(m, jobId) {
 function _briefingStepsFor(s, title) {
   if (!s) return [];
   var t = _efNorm(title), sbl = Array.isArray(s.stepsByLine) ? s.stepsByLine : null, k;
-  if (sbl && Array.isArray(s.blines)) { k = s.blines.map(_efNorm).indexOf(t); if (k !== -1 && sbl[k] && sbl[k].length) return sbl[k].filter(Boolean); }
-  if (sbl && Array.isArray(s.lines) && s.lines.length === sbl.length) { k = s.lines.map(_efNorm).indexOf(t); if (k !== -1 && sbl[k] && sbl[k].length) return sbl[k].filter(Boolean); }
+  if (sbl && Array.isArray(s.blines)) { k = s.blines.map(_efLoose).indexOf(_efLoose(t)); if (k !== -1 && sbl[k] && sbl[k].length) return sbl[k].filter(Boolean); }
+  if (sbl && Array.isArray(s.lines) && s.lines.length === sbl.length) { k = s.lines.map(_efLoose).indexOf(_efLoose(t)); if (k !== -1 && sbl[k] && sbl[k].length) return sbl[k].filter(Boolean); }
   return (s.steps || []).filter(Boolean);
 }
 
