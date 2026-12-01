@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1036</title>
+<title>י.ב אחזקות — v1037</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,10 +596,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1036
-Deployed: 30/11/2026
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1037
+Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v243 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v244 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -607,6 +607,14 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1037 · 01/12/2026 · דורש Apps Script v244 (v1037 כולל את v1036 ואת כל מה שלפניו)
+• החזרת עבודה שהסתיימה: כשמשנים סטטוס מ'בוצע' או 'להוציא חש' לכל סטטוס אחר — תאריך הסיום מתנקה, וסטטוס החשבונית מתנקה אם הוא עדיין 'להוציא חש'. חשבונית שכבר יצאה (יצאה חש / הופקה) נשארת, ומוצגת התראה.
+• שורת ההוצאות ללקוח ('הוצאות …') שנוצרה בסיום העבודה נמחקת אם עוד לא חויבה, וסימון 'חויב' על ההוצאות של העבודה מתנקה — כך שבסיום הבא השורה נבנית מחדש עם הסכום המלא. ההוצאות עצמן לא נמחקות. שורת הוצאות שכבר חויבה נשארת.
+• עובד מכל מקום שמשנה סטטוס (ניהול עבודות, עריכת עבודה שהסתיימה, ביטול 'בוצע' במסך היום, ועוד) — הכלל יושב ב-Apps Script.
+• ניהול עבודות → עריכה: כשמחליפים את הסטטוס מ'בוצע' לסטטוס אחר, תאריך הסיום ו'להוציא חש' מתנקים כבר בטופס; חזרה ל'בוצע' באותו טופס מחזירה את הערכים המקוריים.
+• ביטול 'בוצע' במסך היום (לחיצה חוזרת): הסטטוס בגיליון חוזר ל'בתהליך ביצוע' (קודם רק סטטוס החשבונית נוקה והסטטוס נשאר 'בוצע').
+• App Information: שורת הסטטוס מציגה עכשיו את מספר הגרסה המדויק של ה-Apps Script (v244 ומעלה).
+
 v1036 · 30/11/2026 · HTML בלבד (AS v243 ללא שינוי; v1036 כולל את v1035 ואת כל מה שלפניו)
 • הוספת פרויקט לגיליון: הכפתור התחתון נראה שחור לגמרי — הרקע הפך לשחור/אפור כשממלאים שדות, אבל צבע הטקסט נשאר שחור, אז 'Add to Sheet & Day' / 'שומר…' לא נראו (רק ה-⏳). עכשיו הטקסט לבן על רקע כהה.
 
@@ -2006,7 +2014,7 @@ SHEET SYNC
       <div style="padding:14px 16px;border-top:1px solid #eee;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
         <div id="asStatus" style="font-size:12px;line-height:1.5;text-align:center;color:#78909c;"></div>
         <button onclick="copyAppInfo()" id="copyInfoBtn" style="width:100%;padding:13px;background:#f0c020;color:#111;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📋 Copy Summary to Clipboard</button>
-        <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script notes — v243 · 29/11/2026</button>
+        <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script notes — v244 · 01/12/2026</button>
         <button onclick="copyCaspitInfo()" id="copyCaspitBtn" style="width:100%;padding:13px;margin-top:8px;background:transparent;color:#0d47a1;border:1.5px solid #0d47a1;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">💼 Copy Caspit API Info</button>
       </div>
     </div>
@@ -2021,7 +2029,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1036</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1037</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4664,7 +4672,7 @@ function mjOpenEdit(i) {
   _tagsInjectPicker(j);
   try { _mjSubInit(j); } catch (_eSubI) {}   // v1017: subcontractor block
   // v1013: status → בוצע also sets "יצאה חשבונית" = להוציא חש (only when empty); undoing the status clears it only if WE set it.
-  _mjAutoInv = false;
+  _mjAutoInv = false; _mjReopenSaved = null;
   var _stSel = document.getElementById('mj_status'), _invSel = document.getElementById('mj_invoice');
   if (_stSel && _invSel) {
     var _dS = document.getElementById('mj_dateStart'), _dE = document.getElementById('mj_dateEnd');
@@ -4675,6 +4683,23 @@ function mjOpenEdit(i) {
     _stSel.addEventListener('change', function() {
       try { _mjSubCalc(); } catch (_eSubC) {}
       var today = new Date().toLocaleDateString('he-IL');
+      // v1037: reopening a finished job clears the end date and 'להוציא חש' right in the form; going back to done restores them
+      var _wasDone = _YB_DONE_ST.indexOf(String(j.status || '').trim()) !== -1, _nowDone = _YB_DONE_ST.indexOf(_stSel.value) !== -1;
+      if (_wasDone && !_nowDone && !_mjReopenSaved) {
+        _mjReopenSaved = { e: _dE ? _dE.value : '', inv: _invSel.value };
+        if (_dE) _dE.value = '';
+        var _keptInv = '';
+        if (_invSel.value === 'להוציא חש') _invSel.value = ''; else _keptInv = _invSel.value;
+        _mjAutoInv = false; _mjAutoDates.e = false;
+        showToast(_keptInv ? '↩ תאריך סיום נוקה · ⚠️ חשבונית "' + _keptInv + '" נשארת' : '↩ תאריך סיום ו"להוציא חש" נוקו — שורת הוצאות שלא חויבה תוסר בשמירה');
+        return;
+      }
+      if (_wasDone && _nowDone && _mjReopenSaved) {
+        if (_dE) _dE.value = _mjReopenSaved.e;
+        _invSel.value = _mjReopenSaved.inv;
+        _mjReopenSaved = null;
+        return;
+      }
       if (_stSel.value === 'בוצע') {
         if (!_invSel.value) { _invSel.value = 'להוציא חש'; _mjAutoInv = true; showToast('🧾 חשבונית: להוציא חש'); }
         var filled = [];
@@ -5015,12 +5040,13 @@ function mjSave() {
     dateStart: g('mj_dateStart'), dateEnd: g('mj_dateEnd'),
     po: g('mj_po'), quote: g('mj_quote'), invoice: g('mj_invoice'), notes: g('mj_notes')
   };
-  var qs = '?action=updateJobFull&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient);
+  var qs = '?action=updateJobFull&rv=1&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient);   // v1037: rv=1
   for (var k in params) qs += '&' + k + '=' + encodeURIComponent(params[k]);
   var _subQs = null; try { _subQs = _mjSubParams(); } catch (_eSubP) {}   // v1017
   mjCloseEdit();
-  fetch(SHEETS_URL + qs).then(function(r){ return r.text(); }).then(function(res){
-    showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
+  fetch(SHEETS_URL + qs).then(function(r){ return r.text(); }).then(function(raw){
+    var pr = _ybParseRv(raw), res = pr.ok ? 'OK' : raw;   // v1037
+    if (pr.ok && pr.reopen) _ybReopenShow(j.id, pr.reopen); else showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
     // v1017: the subcontractor is saved AFTER the job (the server handles one request at a time; its cost sync reads the new status)
     if (res === 'OK' && _subQs) {
       return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient) + _subQs)
@@ -5030,6 +5056,7 @@ function mjSave() {
   }).then(function(){ mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
 }
 var _mjAutoInv = false;
+var _mjReopenSaved = null;   // v1037
 var _mjAutoDates = { s: false, e: false };
 var _mjSelected = {};
 var _mjLongPressTimer = null;
@@ -5608,6 +5635,20 @@ function updateAddJobBtn() { var category = document.getElementById('addJobCateg
 function submitAddJob() { var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
 
 function setInvoiceStatusOnDone(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('להוציא חש')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('✓ יצאה חשבונית → להוציא חש'); else showToast('Invoice status: ' + res); }).catch(function() { showToast('⚠️ Invoice status update failed'); }); }
+// v1037: un-ending a project on the day screen puts the sheet status back to בתהליך ביצוע; AS v244 then clears the end date,
+// 'להוציא חש' and the not-invoiced expenses line. An older Apps Script answers plain 'OK' → fall back to the old invoice revert.
+function _reopenDayJob(p) {
+  if (!SHEETS_URL || !p.jobId) return;
+  fetch(SHEETS_URL + '?action=setStatus&rv=1&jobId=' + encodeURIComponent(p.jobId) + '&client=' + encodeURIComponent(p.jobClient || p.client) + '&status=' + encodeURIComponent('בתהליך ביצוע'))
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      var pr = _ybParseRv(t);
+      if (!pr.ok) { showToast('⚠️ הסטטוס לא הוחזר: ' + t); return; }
+      if (pr.old) { revertInvoiceStatus(p); return; }
+      if (pr.reopen) _ybReopenShow(p.jobId, pr.reopen);
+    })
+    .catch(function() { showToast('⚠️ הסטטוס לא הוחזר בגיליון'); });
+}
 function revertInvoiceStatus(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('↩ יצאה חשבונית cleared'); else showToast('Revert status: ' + res); }).catch(function() { showToast('⚠️ Invoice revert failed'); }); }
 function setJobStatus(project, status) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&status=' + encodeURIComponent(status)).catch(function() {}); }
 
@@ -6857,7 +6898,7 @@ function toggleDone(i) {
   var p = projects[i]; p.done = !p.done;
   if (p.done && p.active) { p.totalMs += Date.now() - p.activeStart; p.active = false; p.activeStart = null; arrangementStart = Date.now(); localStorage.setItem('yb_arrangementStart', arrangementStart); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
   if (p.done) { showToast('✓ ' + p.name + ' — ' + formatMs(p.totalMs)); if (p.jobId) { syncDoneJobToSheets(p); setInvoiceStatusOnDone(p); if (p._endFormDone) _saveLessonOnComplete(p); else openProjectSurvey(i, { postDone: true }); /* v1006: was _showClosingCapture(i) — the second form */ } silentSaveProjectsShortcut(); }
-  else { showToast('↩ ' + p.name + ' — Restored'); if (p.jobId) revertInvoiceStatus(p); silentSaveProjectsShortcut(); }
+  else { showToast('↩ ' + p.name + ' — Restored'); if (p.jobId) _reopenDayJob(p); silentSaveProjectsShortcut(); }
   saveState(); renderProjectBtns();
 }
 
@@ -7580,7 +7621,8 @@ function confirmSaveDoneJob() {
   var promises = [fetch(SHEETS_URL + params)];
   // Update status separately if changed
   if (status !== (_editDoneJob.status||'')) {
-    promises.push(fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent(status)));
+    promises.push(fetch(SHEETS_URL + '?action=setStatus&rv=1&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent(status))
+      .then(function(r){ return r.text(); }).then(function(t){ var pr = _ybParseRv(t); if (pr.reopen) setTimeout(function(){ _ybReopenShow(jobId, pr.reopen); }, 600); }));   // v1037
   }
   // Update hours separately
   if (hoursActual !== (_editDoneJob.hoursActual||'')) {
@@ -7673,16 +7715,53 @@ function copyAppInfo() { var text = document.getElementById('appInfoText').textC
 /* v1031: what the live Apps Script can do, asked of Google itself. moveJob (added in v242) with no parameters changes nothing and
    answers {ok:false,error:'missing …'}; an older script answers something that is not that JSON. It cannot tell v242 from v243. */
 var _asProbeSeq = 0;
+// v1037: a reply from setStatus / updateJobFull sent with &rv=1 (AS v244: JSON {ok, reopen}; older: 'OK'). → { ok, reopen, old }
+var _YB_DONE_ST = ['בוצע', 'להוציא חש'];
+function _ybParseRv(t) {
+  t = String(t || '').trim();
+  if (t === 'OK') return { ok: true, reopen: null, old: true };
+  try { var j = JSON.parse(t); if (j && j.ok) return { ok: true, reopen: j.reopen || null, old: false }; } catch (e) {}
+  return { ok: false, err: t };
+}
+function _ybReopenMsg(ro) {   // human summary of what the server cleared
+  if (!ro) return '';
+  var p = ['תאריך סיום נוקה'];
+  var inv = String(ro.invoice || '');
+  if (inv.indexOf('kept:') === 0) p.push('⚠️ חשבונית "' + inv.slice(5) + '" נשארה');
+  else p.push('סטטוס חשבונית נוקה');
+  if (ro.expRemoved) p.push('שורת ההוצאות הוסרה');
+  if (ro.expKept) p.push('⚠️ שורת הוצאות שכבר חויבה נשארה');
+  return '↩ נפתחה מחדש · ' + p.join(' · ');
+}
+function _ybReopenShow(id, ro) {   // a warning stays on screen; a plain success is a toast
+  var msg = _ybReopenMsg(ro); if (!msg) return;
+  if (msg.indexOf('⚠️') !== -1) { try { alert(id + '\n' + msg.replace(/ · /g, '\n')); } catch (e) { showToast(msg); } }
+  else showToast('✓ ' + id + ' ' + msg);
+}
+
 function _asProbe() {
   var el = document.getElementById('asStatus'); if (!el || !SHEETS_URL) return;
   var seq = ++_asProbeSeq;
   el.style.color = '#78909c'; el.textContent = '⏳ בודק איזה Apps Script רץ ב-Google…';
+  // v1037: AS v244+ answers ybVersion with its exact number; older ones fall through to the moveJob check
+  fetch(SHEETS_URL + '?action=ybVersion&_t=' + Date.now())
+    .then(function(r){ return r.text(); })
+    .then(function(t){
+      if (seq !== _asProbeSeq) return null;
+      var j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (j && j.ok && j.v) { el.style.color = j.v >= 244 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 244 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 244 ? '' : ' — האפליקציה מצפה ל-v244'); return null; }
+      return 'old';
+    })
+    .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
+    .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
+}
+function _asProbeOld(seq, el) {
   fetch(SHEETS_URL + '?action=moveJob&_t=' + Date.now())
     .then(function(r){ return r.text(); })
     .then(function(t){
       if (seq !== _asProbeSeq) return;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#2e7d32'; el.textContent = '✓ Apps Script ב-Google: v242 ומעלה (העברת עבודה ללקוח אחר זמינה)'; }
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v244 עוד לא פורסם'; }
       else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
     })
     .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
@@ -7691,7 +7770,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v243 (29/11/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v244 (01/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
@@ -7702,6 +7781,8 @@ function copyAppScript() {
     'addJob (&desc, &st, &pr, &qt, &eh, &noDate=1)',
     'addJobsBulk (POST, &client, &noDate, body: rows=JSON)',
     'setStatus, updateJobFields, updateJob',
+    'setStatus / updateJobFull — v244: finished (בוצע/להוציא חש) → other status clears end date, \'להוציא חש\' and the not-invoiced expenses line; &rv=1 answers JSON {ok, reopen}',
+    'ybVersion — v244: {ok:true, v:244}',
     'moveJob (&jobId, &client, &newClient) — v242: new id in the target client series, linked sheets follow, original row cleared/deleted',
     'saveCaspitDocument (&jobIds, &docNumber, &trxTypeId, &total, &pdfLink, &note)',
     'createClient, updateClientCaspitId, getClients[&full=1]',
