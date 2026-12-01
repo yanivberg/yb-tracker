@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1037</title>
+<title>י.ב אחזקות — v1038</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1037
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1038
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v244 expected — see the status line below)
@@ -607,6 +607,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1038 · 01/12/2026 · HTML בלבד (AS v244 ללא שינוי; v1038 כולל את v1037 ואת כל מה שלפניו)
+• כפתור 💫 AI WIZARD במסך היום הוסר לפי בקשה (לבינתיים). הקוד (openAISessionTips) וה-Apps Script (getAISessionTips) נשארו — להחזרה: להסיר display:none מהכפתור aiWizardBtn. 'Open Toolbox' תופס עכשיו את כל השורה.
+
 v1037 · 01/12/2026 · דורש Apps Script v244 (v1037 כולל את v1036 ואת כל מה שלפניו)
 • החזרת עבודה שהסתיימה: כשמשנים סטטוס מ'בוצע' או 'להוציא חש' לכל סטטוס אחר — תאריך הסיום מתנקה, וסטטוס החשבונית מתנקה אם הוא עדיין 'להוציא חש'. חשבונית שכבר יצאה (יצאה חש / הופקה) נשארת, ומוצגת התראה.
 • שורת ההוצאות ללקוח ('הוצאות …') שנוצרה בסיום העבודה נמחקת אם עוד לא חויבה, וסימון 'חויב' על ההוצאות של העבודה מתנקה — כך שבסיום הבא השורה נבנית מחדש עם הסכום המלא. ההוצאות עצמן לא נמחקות. שורת הוצאות שכבר חויבה נשארת.
@@ -2029,7 +2032,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1037</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1038</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2098,7 +2101,7 @@ SHEET SYNC
     <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:8px;padding-top:4px;">
       <div style="display:flex;gap:8px;">
         <button onclick="openSetupDrawer()" style="flex:1;padding:16px 14px;background:#f0c020;border:none;border-radius:12px;font-family:Heebo,sans-serif;font-size:16px;font-weight:900;color:#111;letter-spacing:0.5px;cursor:pointer;box-shadow:0 4px 12px rgba(240,192,32,0.4);">Open Toolbox</button>
-        <button onclick="openAISessionTips()" style="background:#0d47a1;border:none;border-radius:12px;padding:12px 13px;font-size:11px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(13,71,161,0.4);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
+        <button id="aiWizardBtn" onclick="openAISessionTips()" style="display:none !important;background:#0d47a1;border:none;border-radius:12px;padding:12px 13px;font-size:11px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(13,71,161,0.4);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
           <span style="font-size:18px;">💫</span><span>AI<br>WIZARD</span>
         </button>
       </div>
