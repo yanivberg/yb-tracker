@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1040</title>
+<title>י.ב אחזקות — v1041</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,10 +596,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1040
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1041
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v245 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v246 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -607,6 +607,14 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1041 · 01/12/2026 · דורש Apps Script v246 (כולל v245; v1041 כולל את v1040 ואת כל מה שלפניו)
+• שלבי ביצוע בכרטיס העבודה: באקורדיון "📋 תדריך" כל שלב הוא שורה עם תיבת סימון (בוצע), ✏️ עריכה ו-✕ מחיקה, וכפתור ＋ להוספת שלב ידנית. כפתור ✨ מבקש מה-AI הצעות — שום דבר לא נשמר עד שמאשרים (＋ בשורה, או "קבל הכל").
+• הרשימה מתחילה מהשלבים שבתדריך. לעבודה בלי תדריך (Quick Timer, ייבוא הזמנת רכש) אפשר להוסיף שלבים ידנית — לא נוצר תדריך מלאכותי.
+• לימוד לפרויקטים הבאים: השלבים נשמרים בגיליון חדש Job Stages (לפי מספר עבודה). רק שלב שסומן כבוצע נחשב היסטוריה אמיתית. 💫 הטיפים והצעות ה-AI לשלבים משתמשים בהם בעבודות דומות.
+• מילוי מראש: בפתיחת התדריך של עבודה בלי שלבים מוצעת רשימה מעבודה דומה שכבר בוצעה — לא נכתב כלום עד שמאשרים.
+• שמירה: השלבים נשמרים במכשיר מיד ונשלחים לגיליון; בלי חיבור הם נשלחים בהפעלה הבאה. במכשיר אחר השלבים נטענים מהגיליון.
+• אין שינוי בטיימר ובשעות.
+
 v1040 · 01/12/2026 · HTML בלבד (AS v245 ללא שינוי; v1040 כולל את v1039 ואת כל מה שלפניו)
 • תדריך לא רלוונטי בעבודה: כשלא היה קישור מדויק, האפליקציה צירפה לעבודה את התדריך האחרון של אותו לקוח ושמרה את זה לתמיד — גם לעבודות שמעולם לא היה להן תדריך (Quick Timer, ייבוא הזמנת רכש, הוספת פרויקט). הניחוש בוטל: תדריך מוצג רק כשהוא מקושר לעבודה במדויק (מספר העבודה, או טקסט העבודה זהה לשורה בתדריך).
 • כל הקישורים המשוערים שנשמרו בטלפון נותקו פעם אחת (התדריכים עצמם לא נמחקו; קישורים מדויקים נשארו).
@@ -2044,7 +2052,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1040</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1041</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6177,7 +6185,7 @@ function tick() {
   var focusedEl = document.activeElement;
   var isTypingNote = focusedEl && focusedEl.id && focusedEl.id.indexOf('noteInp-') === 0;
   var anyExpenseOpen = projects.some(function(p) { return p._expOpen; });
-  if (isTypingNote || anyExpenseOpen || window.__progDrag || _teOpen()) {
+  if (isTypingNote || anyExpenseOpen || window.__progDrag || _teOpen() || _stgOpen()) {   // v1041: _stgOpen = a stage input is open
     for (var i = 0; i < projects.length; i++) {
       var p = projects[i]; var ms = p.totalMs;
       if (p.active && p.activeStart) ms += now - p.activeStart;
@@ -6534,10 +6542,10 @@ function _surveyForProject(p) {
   return m ? m.s : null;
 }
 
-function _surveyPanelHtml(p) {
+function _surveyPanelHtml(p, i) {
   var _m = p ? _briefingMatch(p.jobId, p.title || p.name) : null;
   var s = _m ? _m.s : null;
-  if (!s) return '<div style="font-size:11px;color:rgba(0,0,0,0.45);padding:4px 0;direction:rtl;">לא נמצא תדריך לפרויקט זה</div>';
+  if (!s) return _stgBlockHtml(i, p) + '<div style="font-size:10.5px;color:rgba(0,0,0,0.4);padding:2px 0 0;direction:rtl;">אין תדריך מלא לעבודה הזו (כלים / מפתחות) — אפשר להוסיף שלבים ידנית.</div>';
   function sec(icon, label, items, color, numbered) {
     var list = (items || []).filter(Boolean);
     if (!list.length) return '';
@@ -6552,9 +6560,8 @@ function _surveyPanelHtml(p) {
     '</div>';
   }
   var html = sec('🔧', 'כלים נדרשים',   s.tools, '#1565c0', false) +
-             sec('📝', 'שלבי ביצוע',    _briefingStepsFor(s, p.title || p.name), '#6a1b9a', true)  +
+             _stgBlockHtml(i, p) +   // v1041: interactive stages (seeded from the briefing steps)
              sec('🔑', 'מפתחות להצלחה', s.keys,  '#2e7d32', false);
-  if (!html) return '<div style="font-size:11px;color:rgba(0,0,0,0.45);padding:4px 0;direction:rtl;">התדריך נשמר ריק</div>';
   return _briefingGuessBanner(_m, p.jobId) + html + '<div style="font-size:9.5px;color:rgba(0,0,0,0.35);padding-top:2px;direction:rtl;">מתוך שאלון קדם-הצעה' + (s.date ? ' · ' + _escNote(s.date) : '') + '</div>';
 }
 
@@ -6564,11 +6571,11 @@ function _surveyAccordionHtml(i, p, thick) {
   var pt = thick ? '10px' : '6px';
   return '<div style="border-top:' + bt + ' solid rgba(0,0,0,0.12);padding-top:' + pt + ';margin-top:4px;">' +
     '<button onclick="event.stopPropagation();toggleSurveyPanel(' + i + ')" style="background:none;border:none;width:100%;text-align:right;display:flex;align-items:center;justify-content:space-between;padding:4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;">' +
-      '<span style="font-size:10px;font-weight:900;color:#000;text-transform:uppercase;letter-spacing:0.5px;">📋 תדריך</span>' +
+      '<span style="font-size:10px;font-weight:900;color:#000;text-transform:uppercase;letter-spacing:0.5px;">📋 תדריך<span id="stgBadge-' + i + '" style="color:#6a1b9a;margin-right:6px;text-transform:none;letter-spacing:0;">' + _stgBadgeText(p) + '</span></span>' +
       '<span style="font-size:13px;color:#555;font-weight:700;">' + (open ? '▲' : '▼') + '</span>' +
     '</button>' +
     '<div id="surveyPanel-' + i + '" style="display:' + (open ? 'block' : 'none') + ';padding-top:4px;">' +
-      (open ? _surveyPanelHtml(p) : '') +
+      (open ? _surveyPanelHtml(p, i) : '') +
     '</div>' +
   '</div>';
 }
@@ -6576,7 +6583,230 @@ function _surveyAccordionHtml(i, p, thick) {
 function toggleSurveyPanel(i) {
   if (!projects[i]) return;
   projects[i]._surveyOpen = !projects[i]._surveyOpen;
+  if (!projects[i]._surveyOpen) { _stg.add = null; _stg.edit = null; }
   reRender();
+  if (projects[i]._surveyOpen) { try { _stgOnOpen(i); } catch (_e) {} }
+}
+
+// ═══ v1041: working stages (שלבי ביצוע) on the 📋 תדריך accordion ═══════════════════════════════════
+// Store: localStorage 'yb_jobStages' = { key: {jobId, client, cat, desc, upd, dirty, stages:[{id,t,done,doneAt,src}]} }, key = job id (or 'n:'+text).
+// Until the first change the list is VIRTUAL (seeded from the briefing steps, ids b0,b1,…) and nothing is stored.
+// Sheet 'Job Stages' (AS v246) keeps one row per stage; only ticked stages count as real history for the tips and the suggestions.
+var _stg = { add: null, edit: null, sug: {}, tried: {}, timers: {} };
+var _stgRaw = null, _stgObj = {};
+function _stgAll() {
+  var raw = null; try { raw = localStorage.getItem('yb_jobStages'); } catch (e) {}
+  if (raw === _stgRaw) return _stgObj;
+  var o = {}; try { o = JSON.parse(raw || '{}') || {}; } catch (e2) { o = {}; }
+  _stgRaw = raw; _stgObj = o; return o;
+}
+function _stgPersist() {
+  var o = _stgObj, ks = Object.keys(o);
+  if (ks.length > 200) { ks.sort(function(a, b) { return (o[b].upd || 0) - (o[a].upd || 0); }); ks.slice(200).forEach(function(k) { delete o[k]; }); }
+  try { _stgRaw = JSON.stringify(o); localStorage.setItem('yb_jobStages', _stgRaw); } catch (e) {}
+}
+function _stgKey(p) { return p.jobId ? String(p.jobId).trim() : 'n:' + _efLoose(p.title || p.name || ''); }
+function _stgId() { return 's' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+function _stgNow() { var d = new Date(); function z(n) { return (n < 10 ? '0' : '') + n; } return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function _stgAttr(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _stgEntry(p) {
+  var k = _stgKey(p), e = _stgAll()[k];
+  if (e && Array.isArray(e.stages)) return e;
+  var s = null, seeds = []; try { s = _surveyForProject(p); seeds = s ? _briefingStepsFor(s, p.title || p.name) : []; } catch (_e) {}
+  return { jobId: p.jobId || '', client: p.jobClient || p.client || '', cat: p.category || (s && s.cat) || '', desc: p.title || p.name || '', upd: 0, virtual: true,
+    stages: seeds.map(function(t, n) { return { id: 'b' + n, t: _efNorm(t), done: false, doneAt: '', src: 'brief' }; }).filter(function(x) { return x.t; }) };
+}
+function _stgBadgeText(p) { var e = _stgEntry(p), n = e.stages.length, d = e.stages.filter(function(x) { return x.done; }).length; return n ? ' · ' + d + '/' + n : ''; }
+function _stgOpen() {
+  if (_stg.add && !document.getElementById('stgInp-add')) _stg.add = null;
+  if (_stg.edit && !document.getElementById('stgInp-edit')) _stg.edit = null;
+  return !!(_stg.add || _stg.edit);
+}
+function _stgMutate(p, fn) {
+  var k = _stgKey(p), all = _stgAll(), e = all[k];
+  if (!e) { e = _stgEntry(p); delete e.virtual; all[k] = e; }
+  fn(e);
+  e.upd = Date.now(); e.dirty = !!e.jobId;
+  _stgPersist(); _stgSync(k);
+  _stgRefresh(p);
+}
+function _stgSync(k, now) {
+  clearTimeout(_stg.timers[k]);
+  _stg.timers[k] = setTimeout(function() { _stgPush(k); }, now ? 0 : 1200);
+}
+function _stgPush(k) {
+  var all = _stgAll(), e = all[k]; if (!e || !e.dirty || !e.jobId || !SHEETS_URL) return;
+  var stamp = e.upd;
+  var body = { jobId: e.jobId, client: e.client, cat: e.cat, desc: e.desc, stages: e.stages.map(function(s) { return { t: s.t, done: !!s.done, doneAt: s.doneAt || '', src: s.src || 'manual' }; }) };
+  fetch(SHEETS_URL + '?action=saveJobStages', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) })
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      var j = null; try { j = JSON.parse(t); } catch (x) {}
+      if (j && j.ok) { var a = _stgAll(), c = a[k]; if (c && c.upd === stamp) { c.dirty = false; _stgPersist(); } }
+    }).catch(function() {});
+}
+function _stgFlushAll() { var a = _stgAll(); Object.keys(a).forEach(function(k) { if (a[k] && a[k].dirty && a[k].jobId) _stgSync(k, false); }); }
+setTimeout(function() { try { _stgFlushAll(); } catch (e) {} }, 6000);
+
+function _stgIdx(p) { return projects.indexOf(p); }
+function _stgRefresh(p) {
+  var i = _stgIdx(p); if (i === -1) return;
+  var l = document.getElementById('stgList-' + i);
+  if (!l) return;
+  l.innerHTML = _stgListHtml(i, p);
+  var g = document.getElementById('stgSug-' + i); if (g) g.innerHTML = _stgSugHtml(i, p);
+  var b = document.getElementById('stgBadge-' + i); if (b) b.textContent = _stgBadgeText(p);
+}
+function _stgBtn(label, fn, extra) {
+  return '<button onclick="event.stopPropagation();' + fn + '" style="background:#f3e5f5;color:#6a1b9a;border:1px solid #ce93d8;border-radius:12px;padding:2px 9px;font-size:11px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;' + (extra || '') + '">' + label + '</button>';
+}
+function _stgListHtml(i, p) {
+  var e = _stgEntry(p), k = _stgKey(p);
+  if (!e.stages.length) return '<div style="font-size:11px;color:rgba(0,0,0,0.4);padding:2px 0 4px;direction:rtl;">עדיין אין שלבים — ＋ להוספה, או ✨ להצעות.</div>';
+  return e.stages.map(function(s) {
+    if (_stg.edit && _stg.edit.k === k && _stg.edit.id === s.id) {
+      return '<div style="display:flex;gap:6px;align-items:center;padding:3px 0;direction:rtl;">' +
+        '<input id="stgInp-edit" type="text" value="' + _stgAttr(s.t) + '" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();_stgEditSave(' + i + ');}else if(event.key===\'Escape\'){_stgEditCancel(' + i + ');}" style="flex:1;min-width:0;padding:7px 9px;border:1.5px solid #6a1b9a;border-radius:8px;font-size:16px;font-family:Heebo,sans-serif;direction:rtl;background:#fff;color:#000;">' +
+        _stgBtn('✓', '_stgEditSave(' + i + ')') + _stgBtn('✕', '_stgEditCancel(' + i + ')') + '</div>';
+    }
+    var badge = s.src === 'ai' ? ' <span style="font-size:10px;">✨</span>' : (s.src === 'hist' ? ' <span style="font-size:10px;">💡</span>' : '');
+    return '<div style="display:flex;gap:7px;align-items:flex-start;padding:3px 0;direction:rtl;">' +
+      '<button onclick="event.stopPropagation();_stgTick(' + i + ',\'' + s.id + '\')" aria-label="סמן שלב כבוצע" style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #6a1b9a;background:' + (s.done ? '#6a1b9a' : '#fff') + ';color:#fff;font-size:15px;font-weight:900;line-height:1;padding:0;cursor:pointer;">' + (s.done ? '✓' : '') + '</button>' +
+      '<span style="flex:1;font-size:12.5px;line-height:1.45;padding-top:2px;color:' + (s.done ? 'rgba(0,0,0,0.4)' : '#000') + ';' + (s.done ? 'text-decoration:line-through;' : '') + '">' + _escNote(s.t) + badge + '</span>' +
+      '<button onclick="event.stopPropagation();_stgEditOpen(' + i + ',\'' + s.id + '\')" aria-label="ערוך שלב" style="flex:none;background:none;border:none;font-size:13px;padding:2px 3px;opacity:0.6;cursor:pointer;">✏️</button>' +
+      '<button onclick="event.stopPropagation();_stgDel(' + i + ',\'' + s.id + '\')" aria-label="מחק שלב" style="flex:none;background:none;border:none;font-size:13px;padding:2px 3px;opacity:0.5;cursor:pointer;color:#c62828;">✕</button></div>';
+  }).join('');
+}
+function _stgSugHtml(i, p) {
+  var k = _stgKey(p), g = _stg.sug[k]; if (!g) return '';
+  var box = 'background:#f5f5f5;border:1px dashed #b39ddb;border-radius:10px;padding:6px 8px;margin:4px 0;direction:rtl;';
+  if (g.loading) return '<div style="' + box + 'font-size:11.5px;color:#6a1b9a;">✨ מכין הצעות…</div>';
+  var have = {}; _stgEntry(p).stages.forEach(function(s) { have[_efLoose(s.t)] = 1; });
+  var items = (g.items || []).map(function(x, n) { return { t: x.t, n: n }; }).filter(function(x) { return !have[_efLoose(x.t)]; });
+  if (!items.length) return '<div style="' + box + 'font-size:11.5px;color:#666;display:flex;justify-content:space-between;align-items:center;"><span>' + _escNote(g.msg || 'אין הצעות חדשות') + '</span>' + _stgBtn('✕', '_stgSugClose(' + i + ')') + '</div>';
+  return '<div style="' + box + '"><div style="font-size:10.5px;font-weight:800;color:#6a1b9a;margin-bottom:3px;">' + _escNote(g.label || 'הצעות') + ' — לא נשמר עד שמאשרים</div>' +
+    items.map(function(x) {
+      return '<div style="display:flex;gap:6px;align-items:center;padding:2px 0;"><span style="flex:1;font-size:12px;color:#444;line-height:1.4;">' + _escNote(x.t) + '</span>' + _stgBtn('＋', '_stgSugAdd(' + i + ',' + x.n + ')') + '</div>';
+    }).join('') +
+    '<div style="display:flex;gap:6px;margin-top:4px;">' + _stgBtn('קבל הכל', '_stgSugAll(' + i + ')') + _stgBtn('סגור', '_stgSugClose(' + i + ')') + '</div></div>';
+}
+function _stgBlockHtml(i, p) {
+  var k = _stgKey(p);
+  var addRow = (_stg.add === k)
+    ? '<div style="display:flex;gap:6px;align-items:center;margin-top:5px;direction:rtl;">' +
+        '<input id="stgInp-add" type="text" placeholder="שלב חדש…" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();_stgAddSubmit(' + i + ');}" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #6a1b9a;border-radius:8px;font-size:16px;font-family:Heebo,sans-serif;direction:rtl;background:#fff;color:#000;">' +
+        _stgBtn('הוסף', '_stgAddSubmit(' + i + ')', 'padding:6px 12px;font-size:12px;') + _stgBtn('✕', '_stgAddOpen(' + i + ')') + '</div>'
+    : '';
+  return '<div style="margin-bottom:8px;">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;direction:rtl;">' +
+      '<span style="font-size:10px;font-weight:900;color:#6a1b9a;letter-spacing:0.3px;">📝 שלבי ביצוע</span>' +
+      '<span style="display:flex;gap:6px;">' + _stgBtn('✨ הצע', '_stgAI(' + i + ')') + _stgBtn('＋', '_stgAddOpen(' + i + ')', 'font-size:13px;padding:0 10px;') + '</span></div>' +
+    '<div id="stgList-' + i + '">' + _stgListHtml(i, p) + '</div>' +
+    '<div id="stgSug-' + i + '">' + _stgSugHtml(i, p) + '</div>' +
+    addRow + '</div>';
+}
+function _stgTick(i, id) {
+  var p = projects[i]; if (!p) return;
+  _stgMutate(p, function(e) { e.stages.forEach(function(s) { if (s.id === id) { s.done = !s.done; s.doneAt = s.done ? _stgNow() : ''; } }); });
+}
+function _stgDel(i, id) {
+  var p = projects[i]; if (!p) return;
+  _stgMutate(p, function(e) { e.stages = e.stages.filter(function(s) { return s.id !== id; }); });
+}
+function _stgAddOpen(i) {
+  var p = projects[i]; if (!p) return;
+  var k = _stgKey(p); _stg.add = (_stg.add === k) ? null : k; _stg.edit = null;
+  reRender();
+  if (_stg.add) setTimeout(function() { var el = document.getElementById('stgInp-add'); if (el) el.focus(); }, 60);
+}
+function _stgPushStage(e, t, src) {
+  var lt = _efLoose(t); if (!lt) return false;
+  if (e.stages.some(function(s) { return _efLoose(s.t) === lt; })) return false;
+  e.stages.push({ id: _stgId(), t: _efNorm(t).slice(0, 140), done: false, doneAt: '', src: src || 'manual' });
+  return true;
+}
+function _stgAddSubmit(i) {
+  var p = projects[i]; if (!p) return;
+  var el = document.getElementById('stgInp-add'), t = _efNorm(el ? el.value : '');
+  if (!t) { if (el) el.focus(); return; }
+  var added = false;
+  _stgMutate(p, function(e) { added = _stgPushStage(e, t, 'manual'); });
+  if (!added) showToast('השלב כבר ברשימה');
+  var n = document.getElementById('stgInp-add'); if (n) { n.value = ''; n.focus(); }
+}
+function _stgEditOpen(i, id) {
+  var p = projects[i]; if (!p) return;
+  _stg.edit = { k: _stgKey(p), id: id };
+  _stgRefresh(p);
+  setTimeout(function() { var el = document.getElementById('stgInp-edit'); if (el) { el.focus(); try { el.select(); } catch (e) {} } }, 60);
+}
+function _stgEditSave(i) {
+  var p = projects[i]; if (!p) return;
+  var el = document.getElementById('stgInp-edit'), t = _efNorm(el ? el.value : ''), id = _stg.edit && _stg.edit.id;
+  _stg.edit = null;
+  if (!t || !id) { _stgRefresh(p); return; }
+  _stgMutate(p, function(e) { e.stages.forEach(function(s) { if (s.id === id) s.t = t.slice(0, 140); }); });
+}
+function _stgEditCancel(i) { var p = projects[i]; _stg.edit = null; if (p) _stgRefresh(p); }
+function _stgSugClose(i) { var p = projects[i]; if (!p) return; delete _stg.sug[_stgKey(p)]; _stgRefresh(p); }
+function _stgSugAdd(i, n) {
+  var p = projects[i]; if (!p) return;
+  var k = _stgKey(p), g = _stg.sug[k]; if (!g || !g.items || !g.items[n]) return;
+  var it = g.items[n];
+  _stgMutate(p, function(e) { _stgPushStage(e, it.t, g.src || 'ai'); });
+}
+function _stgSugAll(i) {
+  var p = projects[i]; if (!p) return;
+  var k = _stgKey(p), g = _stg.sug[k]; if (!g || !g.items) return;
+  _stgMutate(p, function(e) { g.items.forEach(function(it) { _stgPushStage(e, it.t, g.src || 'ai'); }); });
+  delete _stg.sug[k]; _stgRefresh(p);
+}
+// ✨ Ask the AI (AS v246 suggestJobStages) — real stages of similar jobs first, then the description. Nothing is saved until approved.
+function _stgAI(i) {
+  var p = projects[i]; if (!p) return;
+  if (!SHEETS_URL) { showToast('אין חיבור לשרת'); return; }
+  var k = _stgKey(p), e = _stgEntry(p);
+  _stg.sug[k] = { loading: true, items: [], src: 'ai' }; _stgRefresh(p);
+  var q = function(x) { return encodeURIComponent(x == null ? '' : x); };
+  var params = '?action=suggestJobStages&desc=' + q(p.title || p.name) + '&cat=' + q(e.cat) + '&client=' + q(e.client) + '&jobId=' + q(p.jobId || '') +
+    '&notes=' + q((p.notes || []).slice(-6).join(' ')) + '&have=' + q(JSON.stringify(e.stages.map(function(s) { return s.t; })));
+  var finished = false;
+  var fail = function(msg) { if (finished) return; finished = true; _stg.sug[k] = { items: [], src: 'ai', msg: '⚠️ ' + msg }; _stgRefresh(p); };
+  var tm = setTimeout(function() { fail('ה-AI לא ענה בזמן'); }, 28000);
+  fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(t) {
+    if (finished) return; clearTimeout(tm);
+    var j = null; try { j = JSON.parse(t); } catch (x) {}
+    if (!j) { if (/Unknown|ok/i.test(t)) fail('ה-Apps Script עוד לא עודכן ל-v246'); else fail('תשובה לא קריאה'); return; }
+    if (!j.ok) { fail(j.error || 'שגיאה'); return; }
+    finished = true;
+    var n = (j.basedOn || []).length;
+    _stg.sug[k] = { items: (j.stages || []).map(function(x) { return { t: x }; }), src: 'ai', label: n ? '✨ הצעות AI · לפי ' + n + ' עבודות דומות' : '✨ הצעות AI', msg: 'לא נמצאו הצעות חדשות' };
+    _stgRefresh(p);
+  }).catch(function() { clearTimeout(tm); fail('אין חיבור'); });
+}
+// Opening the accordion: (a) load this job's saved stages from the sheet if this phone has none (another device),
+// (b) for a job with no stages at all, offer the stages of the most similar job he really did — as suggestions only.
+function _stgOnOpen(i) {
+  var p = projects[i]; if (!p || !p.jobId || !SHEETS_URL) return;
+  var k = _stgKey(p); if (_stg.tried[k]) return; _stg.tried[k] = 1;
+  var had = _stgAll()[k], virt = _stgEntry(p);
+  var needSim = !(had && had.stages && had.stages.length) && !virt.stages.length;
+  var q = function(x) { return encodeURIComponent(x == null ? '' : x); };
+  fetch(SHEETS_URL + '?action=getJobStages&jobId=' + q(p.jobId) + (needSim ? '&similar=1&desc=' + q(p.title || p.name) + '&cat=' + q(virt.cat) + '&client=' + q(virt.client) : ''))
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      var j = null; try { j = JSON.parse(t); } catch (x) {}
+      if (!j || !j.ok) return;
+      var a = _stgAll();
+      if (!a[k] && j.own && j.own.length) {
+        a[k] = { jobId: p.jobId, client: virt.client, cat: virt.cat, desc: virt.desc, upd: Date.now(), dirty: false,
+          stages: j.own.map(function(s, n) { return { id: 'r' + n + _stgId(), t: s.t, done: !!s.done, doneAt: s.doneAt || '', src: s.src || 'manual' }; }) };
+        _stgPersist();
+      } else if (needSim && !a[k] && j.similar && j.similar.stages && j.similar.stages.length) {
+        _stg.sug[k] = { items: j.similar.stages.map(function(s) { return { t: s.t }; }), src: 'hist', label: '💡 מעבודה דומה: ' + (j.similar.desc || j.similar.id) };
+      }
+      _stgRefresh(p);
+    }).catch(function() {});
 }
 
 function toggleSetupNotes(i) { projects[i]._notesOpen = !projects[i]._notesOpen; reRender(); if (projects[i]._notesOpen) setTimeout(function() { var el = document.getElementById('noteInp-'+i); if(el) el.focus(); }, 60); }
@@ -7764,7 +7994,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 245 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 245 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 245 ? '' : ' — האפליקציה מצפה ל-v245'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 246 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 246 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 246 ? '' : ' — האפליקציה מצפה ל-v246'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -7776,7 +8006,7 @@ function _asProbeOld(seq, el) {
     .then(function(t){
       if (seq !== _asProbeSeq) return;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v245 עוד לא פורסם'; }
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v246 עוד לא פורסם'; }
       else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
     })
     .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
@@ -7785,7 +8015,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v245 (01/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v246 (01/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
@@ -7799,6 +8029,7 @@ function copyAppScript() {
     'setStatus / updateJobFull — v244: finished (בוצע/להוציא חש) → other status clears end date, \'להוציא חש\' and the not-invoiced expenses line; &rv=1 answers JSON {ok, reopen}',
     'ybVersion — v244+: {ok:true, v:N}',
     'getJobTips (&jobId,&desc,&cat,&client,&notes,&actualHrs,&estHrs,&income,&done,&catTools,&addedTools) — v245: job-card tips {stages,learned,tools,efficiency} + sources',
+    'saveJobStages (POST text/plain JSON {jobId,client,cat,desc,stages:[{t,done,doneAt,src}]}) / getJobStages (&jobId[,&similar=1&desc&cat&client]) / suggestJobStages (&desc,&cat,&client,&jobId,&notes,&have) — v246: job stages learned (sheet Job Stages)',
     'moveJob (&jobId, &client, &newClient) — v242: new id in the target client series, linked sheets follow, original row cleared/deleted',
     'saveCaspitDocument (&jobIds, &docNumber, &trxTypeId, &total, &pdfLink, &note)',
     'createClient, updateClientCaspitId, getClients[&full=1]',
