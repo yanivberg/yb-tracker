@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1041</title>
+<title>י.ב אחזקות — v1042</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -596,7 +596,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1041
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1042
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v246 expected — see the status line below)
@@ -607,6 +607,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1042 · 01/12/2026 · HTML בלבד (Apps Script v246 ללא שינוי; v1042 כולל את v1041 ואת כל מה שלפניו)
+• סידור מחדש של שלבי הביצוע: כפתור "סדר" ליד ✨ ו-＋ (מופיע כשיש לפחות 2 שלבים) מעביר את הרשימה למצב סידור — לכל שלב ידית ≡. גוררים את הידית עם האצבע למקום החדש (הרשימה גוללת אוטומטית בקצה המסך), ו"סיום" חוזר לתצוגה הרגילה.
+• שלבים שסומנו כבוצעו נגררים חופשי כמו כל שלב. הסדר שנשאר הוא הסדר שנשמר בגיליון Job Stages ומשמש ללימוד (💫 טיפים ומילוי מראש לעבודות דומות).
+• בזמן הגרירה הטיימר ממשיך לרוץ והכרטיס לא מתרענן.
+
 v1041 · 01/12/2026 · דורש Apps Script v246 (כולל v245; v1041 כולל את v1040 ואת כל מה שלפניו)
 • שלבי ביצוע בכרטיס העבודה: באקורדיון "📋 תדריך" כל שלב הוא שורה עם תיבת סימון (בוצע), ✏️ עריכה ו-✕ מחיקה, וכפתור ＋ להוספת שלב ידנית. כפתור ✨ מבקש מה-AI הצעות — שום דבר לא נשמר עד שמאשרים (＋ בשורה, או "קבל הכל").
 • הרשימה מתחילה מהשלבים שבתדריך. לעבודה בלי תדריך (Quick Timer, ייבוא הזמנת רכש) אפשר להוסיף שלבים ידנית — לא נוצר תדריך מלאכותי.
@@ -2052,7 +2057,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1041</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1042</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6583,7 +6588,7 @@ function _surveyAccordionHtml(i, p, thick) {
 function toggleSurveyPanel(i) {
   if (!projects[i]) return;
   projects[i]._surveyOpen = !projects[i]._surveyOpen;
-  if (!projects[i]._surveyOpen) { _stg.add = null; _stg.edit = null; }
+  if (!projects[i]._surveyOpen) { if (_stg.drag) _stgDragEnd(true); _stg.add = null; _stg.edit = null; _stg.order = null; }
   reRender();
   if (projects[i]._surveyOpen) { try { _stgOnOpen(i); } catch (_e) {} }
 }
@@ -6592,7 +6597,7 @@ function toggleSurveyPanel(i) {
 // Store: localStorage 'yb_jobStages' = { key: {jobId, client, cat, desc, upd, dirty, stages:[{id,t,done,doneAt,src}]} }, key = job id (or 'n:'+text).
 // Until the first change the list is VIRTUAL (seeded from the briefing steps, ids b0,b1,…) and nothing is stored.
 // Sheet 'Job Stages' (AS v246) keeps one row per stage; only ticked stages count as real history for the tips and the suggestions.
-var _stg = { add: null, edit: null, sug: {}, tried: {}, timers: {} };
+var _stg = { add: null, edit: null, order: null, drag: null, sug: {}, tried: {}, timers: {} };
 var _stgRaw = null, _stgObj = {};
 function _stgAll() {
   var raw = null; try { raw = localStorage.getItem('yb_jobStages'); } catch (e) {}
@@ -6620,7 +6625,8 @@ function _stgBadgeText(p) { var e = _stgEntry(p), n = e.stages.length, d = e.sta
 function _stgOpen() {
   if (_stg.add && !document.getElementById('stgInp-add')) _stg.add = null;
   if (_stg.edit && !document.getElementById('stgInp-edit')) _stg.edit = null;
-  return !!(_stg.add || _stg.edit);
+  if (_stg.order && !document.getElementById('stgOrdMark')) { if (_stg.drag) _stgDragEnd(true); _stg.order = null; }   // v1042: reorder mode keeps the tick from re-rendering
+  return !!(_stg.add || _stg.edit || _stg.order || _stg.drag);
 }
 function _stgMutate(p, fn) {
   var k = _stgKey(p), all = _stgAll(), e = all[k];
@@ -6656,6 +6662,7 @@ function _stgRefresh(p) {
   l.innerHTML = _stgListHtml(i, p);
   var g = document.getElementById('stgSug-' + i); if (g) g.innerHTML = _stgSugHtml(i, p);
   var b = document.getElementById('stgBadge-' + i); if (b) b.textContent = _stgBadgeText(p);
+  var hb = document.getElementById('stgBtns-' + i); if (hb) hb.innerHTML = _stgHeadBtnsHtml(i, p);
 }
 function _stgBtn(label, fn, extra) {
   return '<button onclick="event.stopPropagation();' + fn + '" style="background:#f3e5f5;color:#6a1b9a;border:1px solid #ce93d8;border-radius:12px;padding:2px 9px;font-size:11px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;' + (extra || '') + '">' + label + '</button>';
@@ -6663,6 +6670,14 @@ function _stgBtn(label, fn, extra) {
 function _stgListHtml(i, p) {
   var e = _stgEntry(p), k = _stgKey(p);
   if (!e.stages.length) return '<div style="font-size:11px;color:rgba(0,0,0,0.4);padding:2px 0 4px;direction:rtl;">עדיין אין שלבים — ＋ להוספה, או ✨ להצעות.</div>';
+  if (_stg.order === k) {   // v1042: reorder mode — a ≡ grip on every row, nothing else
+    return '<span id="stgOrdMark" style="display:none"></span>' + e.stages.map(function(s) {
+      return '<div class="stgRow" data-id="' + s.id + '" style="display:flex;gap:8px;align-items:center;padding:5px 8px;margin:4px 0;background:rgba(255,255,255,0.6);border:1px solid #ce93d8;border-radius:10px;direction:rtl;">' +
+        '<span class="stgGrip" onpointerdown="_stgDragStart(event,' + i + ')" aria-label="גרור לשינוי סדר" style="flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;color:#6a1b9a;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;">≡</span>' +
+        '<span style="flex:1;font-size:12.5px;line-height:1.4;' + (s.done ? 'text-decoration:line-through;color:rgba(0,0,0,0.45);' : 'color:#000;') + '">' + _escNote(s.t) + '</span>' +
+        (s.done ? '<span style="flex:none;color:#6a1b9a;font-weight:900;">✓</span>' : '') + '</div>';
+    }).join('');
+  }
   return e.stages.map(function(s) {
     if (_stg.edit && _stg.edit.k === k && _stg.edit.id === s.id) {
       return '<div style="display:flex;gap:6px;align-items:center;padding:3px 0;direction:rtl;">' +
@@ -6690,6 +6705,11 @@ function _stgSugHtml(i, p) {
     }).join('') +
     '<div style="display:flex;gap:6px;margin-top:4px;">' + _stgBtn('קבל הכל', '_stgSugAll(' + i + ')') + _stgBtn('סגור', '_stgSugClose(' + i + ')') + '</div></div>';
 }
+function _stgHeadBtnsHtml(i, p) {
+  var k = _stgKey(p);
+  if (_stg.order === k) return _stgBtn('סיום', '_stgOrderToggle(' + i + ')', 'background:#6a1b9a;color:#fff;border-color:#6a1b9a;padding:2px 14px;');
+  return (_stgEntry(p).stages.length > 1 ? _stgBtn('סדר', '_stgOrderToggle(' + i + ')') : '') + _stgBtn('✨ הצע', '_stgAI(' + i + ')') + _stgBtn('＋', '_stgAddOpen(' + i + ')', 'font-size:13px;padding:0 10px;');
+}
 function _stgBlockHtml(i, p) {
   var k = _stgKey(p);
   var addRow = (_stg.add === k)
@@ -6700,7 +6720,7 @@ function _stgBlockHtml(i, p) {
   return '<div style="margin-bottom:8px;">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;direction:rtl;">' +
       '<span style="font-size:10px;font-weight:900;color:#6a1b9a;letter-spacing:0.3px;">📝 שלבי ביצוע</span>' +
-      '<span style="display:flex;gap:6px;">' + _stgBtn('✨ הצע', '_stgAI(' + i + ')') + _stgBtn('＋', '_stgAddOpen(' + i + ')', 'font-size:13px;padding:0 10px;') + '</span></div>' +
+      '<span id="stgBtns-' + i + '" style="display:flex;gap:6px;">' + _stgHeadBtnsHtml(i, p) + '</span></div>' +
     '<div id="stgList-' + i + '">' + _stgListHtml(i, p) + '</div>' +
     '<div id="stgSug-' + i + '">' + _stgSugHtml(i, p) + '</div>' +
     addRow + '</div>';
@@ -6760,6 +6780,77 @@ function _stgSugAll(i) {
   var k = _stgKey(p), g = _stg.sug[k]; if (!g || !g.items) return;
   _stgMutate(p, function(e) { g.items.forEach(function(it) { _stgPushStage(e, it.t, g.src || 'ai'); }); });
   delete _stg.sug[k]; _stgRefresh(p);
+}
+// ── v1042: reorder mode (button "סדר") — drag the ≡ grip; the row being moved is a floating ghost, the real row is the placeholder ──
+function _stgOrderToggle(i) {
+  var p = projects[i]; if (!p) return;
+  var k = _stgKey(p);
+  if (_stg.drag) _stgDragEnd(true);
+  _stg.order = (_stg.order === k) ? null : k; _stg.add = null; _stg.edit = null;
+  reRender();
+}
+function _stgScroller(el) {
+  for (var n = el.parentNode; n && n !== document.body && n.nodeType === 1; n = n.parentNode) {
+    var oy = ''; try { oy = getComputedStyle(n).overflowY; } catch (e) {}
+    if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 2) return n;
+  }
+  return window;
+}
+function _stgDragStart(ev, i) {
+  if (_stg.drag || (ev.button && ev.button !== 0)) return;
+  var grip = ev.currentTarget, row = grip.closest ? grip.closest('.stgRow') : null; if (!row) return;
+  ev.preventDefault(); ev.stopPropagation();
+  var list = row.parentNode, r = row.getBoundingClientRect();
+  var ghost = row.cloneNode(true); ghost.removeAttribute('data-id'); ghost.className = '';
+  ghost.style.cssText += ';position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;z-index:100000;margin:0;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,0.35);pointer-events:none;';
+  document.body.appendChild(ghost);
+  row.style.opacity = '0.25';
+  _stg.drag = { i: i, row: row, ghost: ghost, list: list, dy: ev.clientY - r.top, h: r.height, y: ev.clientY, grip: grip, raf: 0, sc: _stgScroller(list) };
+  // window listeners, not the grip's: moving the row in the DOM drops any pointer capture on the grip
+  window.addEventListener('pointermove', _stgDragMove, { passive: false });
+  window.addEventListener('pointerup', _stgDragUp, true);
+  window.addEventListener('pointercancel', _stgDragCancel, true);
+  window.addEventListener('touchmove', _stgNoScroll, { passive: false });
+  _stgDragLoop();
+}
+function _stgDragMove(ev) { var d = _stg.drag; if (!d) return; ev.preventDefault(); d.y = ev.clientY; d.ghost.style.top = (d.y - d.dy) + 'px'; _stgDragPlace(); }
+function _stgDragPlace() {
+  var d = _stg.drag; if (!d) return;
+  var cy = d.y - d.dy + d.h / 2, rows = Array.prototype.slice.call(d.list.querySelectorAll('.stgRow')).filter(function(x) { return x !== d.row; }), target = null;
+  for (var n = 0; n < rows.length; n++) { var rc = rows[n].getBoundingClientRect(); if (cy < rc.top + rc.height / 2) { target = rows[n]; break; } }
+  if (target) { if (d.row.nextSibling !== target) d.list.insertBefore(d.row, target); }
+  else if (d.list.lastElementChild !== d.row) d.list.appendChild(d.row);
+}
+function _stgDragLoop() {
+  var d = _stg.drag; if (!d) return;
+  var v = 0; if (d.y < 90) v = -9; else if (d.y > window.innerHeight - 90) v = 9;
+  if (v) { if (d.sc === window) window.scrollBy(0, v); else d.sc.scrollTop += v; d.ghost.style.top = (d.y - d.dy) + 'px'; _stgDragPlace(); }
+  d.raf = requestAnimationFrame(_stgDragLoop);
+}
+function _stgNoScroll(ev) { if (_stg.drag && ev.cancelable) ev.preventDefault(); }
+function _stgDragCancel() { _stgDragEnd(true); }
+function _stgDragUp(ev) { if (ev && ev.preventDefault) ev.preventDefault(); _stgDragEnd(false); }
+function _stgDragEnd(cancel) {
+  var d = _stg.drag; if (!d) return;
+  _stg.drag = null;
+  try { cancelAnimationFrame(d.raf); } catch (e) {}
+  window.removeEventListener('pointermove', _stgDragMove, { passive: false });
+  window.removeEventListener('pointerup', _stgDragUp, true);
+  window.removeEventListener('pointercancel', _stgDragCancel, true);
+  window.removeEventListener('touchmove', _stgNoScroll, { passive: false });
+  try { if (d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost); } catch (e) {}
+  d.row.style.opacity = '';
+  var p = projects[d.i];
+  if (cancel || !p) { if (p) _stgRefresh(p); return; }
+  var ids = Array.prototype.slice.call(d.list.querySelectorAll('.stgRow')).map(function(x) { return x.getAttribute('data-id'); });
+  var cur = _stgEntry(p).stages.map(function(s) { return s.id; });
+  if (ids.join('|') === cur.join('|')) { _stgRefresh(p); return; }
+  _stgMutate(p, function(e) {
+    var map = {}; e.stages.forEach(function(s) { map[s.id] = s; });
+    var ns = ids.map(function(id) { return map[id]; }).filter(Boolean);
+    e.stages.forEach(function(s) { if (ns.indexOf(s) === -1) ns.push(s); });
+    e.stages = ns;
+  });
 }
 // ✨ Ask the AI (AS v246 suggestJobStages) — real stages of similar jobs first, then the description. Nothing is saved until approved.
 function _stgAI(i) {
