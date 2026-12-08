@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1047</title>
+<title>י.ב אחזקות — v1048</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -598,7 +598,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1047
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1048
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v247 expected — see the status line below)
@@ -609,6 +609,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1048 · 08/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1048 כולל את v1037–v1047)
+• 📧 Import PO Emails: בכל הזמנה שנמצאה יש עכשיו אפשרות שלישית "דלג" (לצד New Row ו-Existing Project) וגם כפתור "All → Skip". הזמנה שדולגה לא נכתבת לשום מקום; המייל שלה מסומן בג'ימייל כמטופל ולכן לא יחזור בסריקות הבאות (דילוג לצמיתות).
+• הגנה: אם נשארה הזמנה על Existing בלי שנבחר פרויקט, ה-Confirm עוצר ומסמן אותה באדום (בעבר היא לא נכתבה והמייל סומן כמטופל — ההזמנה "נשרפה" בשקט). צריך לבחור פרויקט, New Row או דלג.
+• ההודעה בסוף: "✓ N טופלו · M דולגו".
+
 v1047 · 02/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1047 כולל את v1037–v1046)
 • 🗓️ תכנון יום › 🧰 ציוד וחומרים: הכלים והחומרים מסודרים לפי עבודה — כרטיס לכל עבודה (כמו בלשוניות שלבים ותיאום) ובו הכלים ואחריהם החומרים של אותה עבודה. כלי שנחוץ לשתי עבודות מופיע בשתיהן עם סימון נפרד לכל עבודה, וליד השם כתוב "גם: <העבודה השנייה>" כדי לארוז פעם אחת. בסוף כרטיס "כללי" לפריטים שלא שייכים לעבודה.
 • הוספה ידנית: ＋ כלי / ＋ חומר בתוך כרטיס העבודה מוסיף לעבודה הזו (כלי שכבר קיים בתכנית רק מקבל גם את העבודה); בכרטיס "כללי" — פריט בלי עבודה. ✕ מוריד את הפריט מהעבודה הזו בלבד. עריכת שם/כמות משנה את הפריט בכל העבודות שבהן הוא מופיע.
@@ -2087,7 +2092,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1047</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1048</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9311,7 +9316,7 @@ function runPOImportScan() {
 
 function setBulkPOChoice(val) {
   _poAttachData.forEach(function(po, idx) {
-    _poAttachSelections[idx] = val === 'new' ? 'new' : '';
+    _poAttachSelections[idx] = val === 'new' ? 'new' : (val === 'skip' ? 'skip' : '');   // v1048: 'skip' = leave this PO out for good
   });
   renderPOAttachList();
 }
@@ -9322,15 +9327,16 @@ function renderPOAttachList() {
     '<span style="font-size:12px;font-weight:700;color:#555;font-family:Heebo,sans-serif;">Set all:</span>' +
     '<button onclick="setBulkPOChoice(\'new\')" style="padding:5px 14px;font-size:12px;font-weight:700;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;font-family:Heebo,sans-serif;">All → New Row</button>' +
     '<button onclick="setBulkPOChoice(\'existing\')" style="padding:5px 14px;font-size:12px;font-weight:700;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;font-family:Heebo,sans-serif;">All → Existing</button>' +
+    '<button onclick="setBulkPOChoice(\'skip\')" style="padding:5px 14px;font-size:12px;font-weight:700;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;font-family:Heebo,sans-serif;">All → Skip</button>' +
     '</div>';
   var html = '';
   _poAttachData.forEach(function(po, idx) {
     var cc = clientColor(po.client);
     var sel = _poAttachSelections[idx];
-    var isNew = sel === 'new';
-    var ddStyle = isNew ? 'display:none;' : '';
+    var isNew = sel === 'new', isSkip = sel === 'skip';   // v1048: isSkip
+    var ddStyle = (isNew || isSkip) ? 'display:none;' : '';
     // v940: the chosen project's spreadsheet line ID, shown next to the PO number
-    var jobBadge = (sel && sel !== 'new') ? sel : '';
+    var jobBadge = (sel && sel !== 'new' && sel !== 'skip') ? sel : '';
     var opts = '<option value="">— Pick a pending project —</option>';
     _poAttachPendingJobs.forEach(function(job) {
       if (job.client !== po.client) return;
@@ -9338,7 +9344,7 @@ function renderPOAttachList() {
       opts += '<option value="' + job.id + '"' + s + '>' + job.id + ' — ' + (job.desc || '') + '</option>';
     });
     html +=
-      '<div style="border-bottom:1px solid #f0f0f0;padding:14px 16px;" id="pocard-' + idx + '">' +
+      '<div style="border-bottom:1px solid #f0f0f0;padding:14px 16px;' + (isSkip ? 'opacity:0.5;background:#fafafa;' : '') + '" id="pocard-' + idx + '">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
           '<span style="font-size:11px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:3px 9px;border-radius:6px;">' + po.client + '</span>' +
           '<div style="display:flex;align-items:center;gap:8px;">' +
@@ -9353,9 +9359,13 @@ function renderPOAttachList() {
             '<input type="radio" name="pochoice-' + idx + '" value="new" onchange="setPOChoice(' + idx + ',\'new\')" ' + (isNew ? 'checked' : '') + '> New Row' +
           '</label>' +
           '<label style="display:flex;align-items:center;gap:6px;font-size:14px;font-family:Heebo,sans-serif;cursor:pointer;">' +
-            '<input type="radio" name="pochoice-' + idx + '" value="existing" onchange="setPOChoice(' + idx + ',\'existing\')" ' + (!isNew ? 'checked' : '') + '> Existing Project' +
+            '<input type="radio" name="pochoice-' + idx + '" value="existing" onchange="setPOChoice(' + idx + ',\'existing\')" ' + (!isNew && !isSkip ? 'checked' : '') + '> Existing Project' +
+          '</label>' +
+          '<label style="display:flex;align-items:center;gap:6px;font-size:14px;font-family:Heebo,sans-serif;cursor:pointer;color:#b71c1c;">' +
+            '<input type="radio" name="pochoice-' + idx + '" value="skip" onchange="setPOChoice(' + idx + ',\'skip\')" ' + (isSkip ? 'checked' : '') + '> Skip' +
           '</label>' +
         '</div>' +
+        '<div id="poskip-' + idx + '" style="font-size:11.5px;color:#b71c1c;font-weight:700;margin-bottom:6px;' + (isSkip ? '' : 'display:none;') + '">⏭️ לא ייכנס למערכת · המייל יסומן כמטופל ולא יחזור</div>' +
         '<div id="podd-' + idx + '" style="' + ddStyle + '">' +
           '<select onchange="setPOJob(' + idx + ', this.value)" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;">' +
           opts + '</select>' +
@@ -9370,20 +9380,25 @@ function _updatePOJobBadge(idx) {
   var b = document.getElementById('pojob-' + idx);
   if (!b) return;
   var sel = _poAttachSelections[idx];
-  var id = (sel && sel !== 'new') ? sel : '';
+  var id = (sel && sel !== 'new' && sel !== 'skip') ? sel : '';
   b.textContent = id;
   b.style.display = id ? '' : 'none';
 }
 
 function setPOChoice(idx, val) {
-  var dd = document.getElementById('podd-' + idx);
+  var dd = document.getElementById('podd-' + idx), card = document.getElementById('pocard-' + idx), note = document.getElementById('poskip-' + idx);
   if (val === 'new') {
     _poAttachSelections[idx] = 'new';
+    if (dd) dd.style.display = 'none';
+  } else if (val === 'skip') {   // v1048
+    _poAttachSelections[idx] = 'skip';
     if (dd) dd.style.display = 'none';
   } else {
     _poAttachSelections[idx] = '';
     if (dd) dd.style.display = 'block';
   }
+  if (card) { card.style.opacity = val === 'skip' ? '0.5' : ''; card.style.background = val === 'skip' ? '#fafafa' : ''; card.style.boxShadow = ''; }
+  if (note) note.style.display = val === 'skip' ? '' : 'none';
   _updatePOJobBadge(idx);
 }
 
@@ -9394,7 +9409,19 @@ function setPOJob(idx, jobId) {
 
 function confirmPOAttach() {
   var btn = document.getElementById('poAttachConfirmBtn');
+  // v1048: a PO left on "Existing Project" with no project picked used to be dropped while its email was still marked handled
+  // (the PO vanished from every later scan). Stop and point at those cards; the choice is now New Row / a project / Skip.
+  var _open = [];
+  _poAttachData.forEach(function(po, idx) { if (!_poAttachSelections[idx]) _open.push(idx); });
+  _poAttachData.forEach(function(po, idx) { var c = document.getElementById('pocard-' + idx); if (c) c.style.boxShadow = !_poAttachSelections[idx] ? 'inset 4px 0 0 #e53935' : ''; });
+  if (_open.length) {
+    var _c = document.getElementById('pocard-' + _open[0]);
+    if (_c && _c.scrollIntoView) _c.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    showToast('⚠️ ' + _open.length + ' PO — pick a project, New Row or Skip');
+    return;
+  }
   btn.textContent = '⏳ Saving…'; btn.disabled = true;
+  var skipped = 0;
 
   // Run sequentially to avoid concurrent sheet write race conditions
   var items = _poAttachData.map(function(po, idx) { return { po: po, idx: idx }; });
@@ -9406,7 +9433,7 @@ function confirmPOAttach() {
         fetch(SHEETS_URL + '?action=labelPOEmails&threadIds=' + encodeURIComponent(JSON.stringify(_poAttachThreadIds))).catch(function() {});
       }
       document.getElementById('poAttachOverlay').style.display = 'none';
-      showToast('✓ ' + done + ' item' + (done !== 1 ? 's' : '') + ' processed');
+      showToast('✓ ' + done + ' item' + (done !== 1 ? 's' : '') + ' processed' + (skipped ? ' · ' + skipped + ' skipped' : ''));
       try { _poAlertHide(); } catch(e) {}   // v1014: the server clears the alert when threads are labelled
       btn.textContent = '✓ Confirm'; btn.disabled = false;
       return;
@@ -9421,13 +9448,14 @@ function confirmPOAttach() {
         '&desc='     + encodeURIComponent(po.desc || '') +
         '&price='    + encodeURIComponent(po.price) +
         '&qty='      + encodeURIComponent(po.qty || 1);   // v924: write real quantity (unit price × qty = line total)
-    } else if (sel) {
+    } else if (sel && sel !== 'skip') {   // v1048: 'skip' is not a job id
       url = SHEETS_URL + '?action=attachPOToJob&jobId=' + encodeURIComponent(sel) +
         '&client='   + encodeURIComponent(po.client) +
         '&poNumber=' + encodeURIComponent(po.poNumber) +
         '&price='    + encodeURIComponent(po.price) +
         '&qty='      + encodeURIComponent(po.qty || 1);   // v924: also set quantity on the attached job
     }
+    if (sel === 'skip') skipped++;   // v1048: written nowhere; the email is labelled with the rest, so it will not come back
     if (!url) { processNext(i + 1); return; }
     btn.textContent = '⏳ ' + (i + 1) + ' / ' + items.length + '…';
     fetch(url)
