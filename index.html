@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1043</title>
+<title>י.ב אחזקות — v1044</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -598,7 +598,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1043
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1044
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v247 expected — see the status line below)
@@ -609,6 +609,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1044 · 02/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1044 כולל את v1037–v1043)
+• 🗓️ תכנון יום: כפתור "📄 PDF" בראש מסך התכנית. יוצר קובץ PDF אחד (A4) עם כל שלושת החלקים: ציוד וחומרים, שלבי עבודה, תיאום (כולל איש קשר וטלפון) — עם הסימונים כפי שהם כרגע. בסיום נפתח כרטיס עם "שתף / שמור בקבצים" (אייפון), "הורד" ו"פתח". הקובץ נוצר בתוך האפליקציה, בלי שרת. בפעם הראשונה נטען רכיב הצילום (html2canvas) מ-cdnjs, כמו בצילום התכנית השבועית — צריך חיבור לאינטרנט.
+
 v1043 · 02/12/2026 · דורש Apps Script v247 (כולל v246; v1043 כולל את v1037–v1042 ואת כל מה שלפניהם)
 • 🗓️ תכנון יום — בתפריט ‹ AI (ליד תכנון שבועי). בוחרים יום (מחר כברירת מחדל, היום, או יום אחר בשבוע) ועבודות פתוחות מרשימה (מקובצות לפי לקוח, עם חיפוש), ולוחצים "בנה תכנית". בקשה אחת ל-AI בונה שלושה חלקים נפרדים, כל אחד בלשונית משלו, עם רשימת סימון משלו, כפתור 📋 העתק משלו, 🔄 בנה מחדש משלו ושמירה משלו:
 • 🧰 ציוד וחומרים — כלים לקחת (✓ = ארזתי; "⚠️ לא בארגז" כשהכלי לא בארגז הכלים שלי) וחומרים לקנות (✓ = קניתי, עם כמות). שני כפתורי העתקה: הכול, או רק מה שנשאר (הלא מסומנים).
@@ -2068,7 +2071,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1043</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1044</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6993,10 +6996,11 @@ function _pdRender() {
   if (_pd.screen === 'pick') _pdRenderPick(); else _pdRenderPlan();
   if (body) body.scrollTop = st;
 }
-function _pdHeadHtml(title, sub, back) {
+function _pdHeadHtml(title, sub, back, pdf) {
   return '<div style="display:flex;align-items:center;gap:8px;">' +
     (back ? '<button onclick="_pdBack()" aria-label="חזרה" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:10px;width:36px;height:36px;font-size:20px;cursor:pointer;">›</button>' : '') +
     '<div style="flex:1;min-width:0;"><div style="font-size:17px;font-weight:900;">' + title + '</div>' + (sub ? '<div style="font-size:11px;opacity:0.85;">' + sub + '</div>' : '') + '</div>' +
+    (pdf ? '<button onclick="_pdPdf()" aria-label="הורד PDF" style="background:#fff;border:none;color:#00838f;border-radius:10px;height:36px;padding:0 11px;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;">📄 PDF</button>' : '') +
     '<button onclick="closeDayPlanner()" aria-label="סגור" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;">✕</button></div>';
 }
 function _pdChips() {
@@ -7254,7 +7258,7 @@ function _pdCounts(pl) {
 }
 function _pdRenderPlan() {
   var pl = _pdPlan(); if (!pl) { _pd.screen = 'pick'; _pdRenderPick(); return; }
-  document.getElementById('pdHead').innerHTML = _pdHeadHtml(_pdDLabel(pl.day), pl.jobs.length + ' עבודות · ' + pl.jobs.map(function(j) { return _pdE(j.client); }).filter(function(v, i, a) { return a.indexOf(v) === i; }).join(', '), true);
+  document.getElementById('pdHead').innerHTML = _pdHeadHtml(_pdDLabel(pl.day), pl.jobs.length + ' עבודות · ' + pl.jobs.map(function(j) { return _pdE(j.client); }).filter(function(v, i, a) { return a.indexOf(v) === i; }).join(', '), true, true);
   var c = _pdCounts(pl);
   document.getElementById('pdTabs').innerHTML = '<div style="display:flex;background:#fff;border-bottom:1px solid #cfd8dc;">' + ['mt', 'steps', 'coord'].map(function(p) {
     var on = _pd.tab === p, busy = _pd.busy[pl.day + p];
@@ -7470,6 +7474,124 @@ function _pdCopy(part, mode) {
   var ok = function() { showToast('✅ הועתק — ' + _PD_PARTS[part].replace(/^\S+\s/, '') + (mode === 'left' ? ' (מה שנשאר)' : '')); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(function() { fallbackCopy(text, ok); });
   else fallbackCopy(text, ok);
+}
+
+// ── v1044: 📄 PDF of the whole plan (all 3 parts) — renders A4 pages with html2canvas (same lazy cdnjs load as the weekly photo) and writes the PDF itself ──
+function _pdPdfBox(on) { return '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #00838f;border-radius:3px;margin-left:9px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;color:#00838f;font-weight:900;">' + (on ? '✓' : '') + '</span>'; }
+function _pdPdfRow(on, text, small) { return '<div style="padding:3px 0;font-size:14px;line-height:1.45;' + (on ? 'color:#78909c;text-decoration:line-through;' : '') + '">' + _pdPdfBox(on) + _pdE(text) + (small ? ' <span style="font-size:11px;color:#78909c;text-decoration:none;">' + _pdE(small) + '</span>' : '') + '</div>'; }
+function _pdPdfH(n, title) { return '<div style="font-size:18px;font-weight:900;color:#fff;background:#00838f;border-radius:6px;padding:6px 12px;margin:2px 0 8px;">' + n + ' · ' + title + '</div>'; }
+function _pdPdfSub(t) { return '<div style="font-size:13px;font-weight:900;color:#00838f;margin:6px 0 2px;">' + t + '</div>'; }
+function _pdPdfBlocks(pl) {
+  var B = [], names = { client: 'מה לתאם עם הלקוח', sub: 'קבלן / עוזר', order: 'הזמנות ואיסופים' };
+  B.push('<div style="border-bottom:2px solid #00838f;padding-bottom:8px;margin-bottom:6px;"><div style="font-size:26px;font-weight:900;color:#00838f;">תכנון יום — ' + _pdDLabel(pl.day) + '</div>' +
+    '<div style="font-size:12px;color:#546e7a;margin-top:4px;">י.ב אחזקות · ' + pl.jobs.length + ' עבודות</div>' +
+    pl.jobs.map(function(j) { return '<div style="font-size:13px;padding:2px 0;">• <b>' + _pdE(j.client) + '</b> — ' + _pdE(j.desc) + ' <span style="color:#78909c;font-size:11px;">' + _pdE(j.jobId) + '</span></div>'; }).join('') + '</div>');
+  // 1 · tools & materials
+  var t = pl.mt.tools, m = pl.mt.materials;
+  B.push(_pdPdfH(1, 'ציוד וחומרים') + _pdPdfSub('כלים לקחת · ' + t.length) + (t.length ? t.map(function(x) { return _pdPdfRow(x.done, x.n, _pdTag(x.jobs)); }).join('') : '<div style="font-size:12px;color:#90a4ae;">אין פריטים</div>'));
+  B.push(_pdPdfSub('חומרים לקנות · ' + m.length) + (m.length ? m.map(function(x) { return _pdPdfRow(x.done, x.n + (x.q ? ' × ' + x.q : ''), _pdTag(x.jobs)); }).join('') : '<div style="font-size:12px;color:#90a4ae;">אין פריטים</div>'));
+  // 2 · steps, one block per job
+  pl.jobs.forEach(function(j, n) {
+    var e = _stgEntry(_pdPP(j));
+    B.push((n === 0 ? _pdPdfH(2, 'שלבי עבודה') : '') + '<div style="font-size:14px;font-weight:900;margin:6px 0 2px;">' + _pdE(j.client) + ' — ' + _pdE(j.desc) + '</div>' +
+      (e.stages.length ? e.stages.map(function(s, k) { return '<div style="padding:2px 0;font-size:14px;line-height:1.45;' + (s.done ? 'color:#78909c;text-decoration:line-through;' : '') + '">' + _pdPdfBox(s.done) + (k + 1) + '. ' + _pdE(s.t) + '</div>'; }).join('') : '<div style="font-size:12px;color:#90a4ae;">אין שלבים</div>'));
+  });
+  // 3 · coordinating, one block per job
+  pl.jobs.forEach(function(j, n) {
+    var inf = pl.info[j.jobId] || {}, list = pl.coord[j.jobId] || [];
+    B.push((n === 0 ? _pdPdfH(3, 'תיאום') : '') + '<div style="font-size:14px;font-weight:900;margin:6px 0 2px;">' + _pdE(j.client) + ' — ' + _pdE(j.desc) + '</div>' +
+      ((inf.cn || inf.ph) ? '<div style="font-size:13px;padding:1px 0;">איש קשר: <b>' + _pdE(inf.cn || '') + '</b> ' + (inf.ph ? '<span dir="ltr" style="color:#00838f;font-weight:900;">' + _pdE(inf.ph) + '</span>' : '') + '</div>' : '') +
+      (inf.sub ? '<div style="font-size:13px;padding:1px 0;">קבלן / עוזר: <b>' + _pdE(inf.sub) + '</b></div>' : '') + (inf.po ? '<div style="font-size:13px;padding:1px 0;">הזמנת רכש: <b dir="ltr">' + _pdE(inf.po) + '</b></div>' : '') +
+      ['client', 'sub', 'order'].map(function(k) { var it = list.filter(function(c) { return c.k === k; }); return it.length ? _pdPdfSub(names[k]) + it.map(function(c) { return _pdPdfRow(c.done, c.t); }).join('') : ''; }).join('') +
+      (list.length ? '' : '<div style="font-size:12px;color:#90a4ae;">אין פריטי תיאום</div>'));
+  });
+  return B;
+}
+function _pdPdfPages(pl) {
+  var W = 794, H = 1123, PAD = 44, CH = H - 2 * PAD - 14, FONT = "Heebo,Arial,'Segoe UI',sans-serif";
+  var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-12000px;top:0;width:' + W + 'px;';
+  document.body.appendChild(host);
+  var blocks = _pdPdfBlocks(pl), pages = [[]], used = 0;
+  blocks.forEach(function(html) {
+    var m = document.createElement('div'); m.style.cssText = 'width:' + (W - 2 * PAD) + 'px;direction:rtl;font-family:' + FONT + ';padding-bottom:8px;';
+    m.innerHTML = html; host.appendChild(m); var h = m.offsetHeight; host.removeChild(m);
+    if (used + h > CH && used > 0) { pages.push([]); used = 0; }
+    pages[pages.length - 1].push(html); used += h;
+  });
+  var els = pages.map(function(list, n) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;padding:' + PAD + 'px;background:#fff;color:#111;direction:rtl;overflow:hidden;font-family:' + FONT + ';';
+    d.innerHTML = list.map(function(h) { return '<div style="padding-bottom:8px;">' + h + '</div>'; }).join('') +
+      '<div style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;color:#90a4ae;">עמוד ' + (n + 1) + ' מתוך ' + pages.length + ' · ' + _pdDLabel(pl.day) + '</div>';
+    host.appendChild(d); return d;
+  });
+  return { host: host, els: els, W: W, H: H };
+}
+function _pdfBytes(s) { var u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; }
+// one JPEG per A4 page → a PDF (page objects 3+3k: page, content, image)
+function _pdfFromJpegs(pages) {
+  var chunks = [], offs = [], len = 0;
+  function put(x) { var b = typeof x === 'string' ? _pdfBytes(x) : x; chunks.push(b); len += b.length; }
+  function obj(n, body) { offs[n] = len; put(n + ' 0 obj\n'); put(body); put('\nendobj\n'); }
+  put('%PDF-1.4\n');
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+  obj(2, '<</Type/Pages/Kids[' + pages.map(function(p, i) { return (3 + i * 3) + ' 0 R'; }).join(' ') + ']/Count ' + pages.length + '>>');
+  pages.forEach(function(p, i) {
+    var b = 3 + i * 3, c = 'q 595 0 0 842 0 0 cm /Im0 Do Q';
+    obj(b, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 ' + (b + 2) + ' 0 R>>>>/Contents ' + (b + 1) + ' 0 R>>');
+    obj(b + 1, '<</Length ' + c.length + '>>\nstream\n' + c + '\nendstream');
+    offs[b + 2] = len; put((b + 2) + ' 0 obj\n<</Type/XObject/Subtype/Image/Width ' + p.w + '/Height ' + p.h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + p.bytes.length + '>>\nstream\n'); put(p.bytes); put('\nendstream\nendobj\n');
+  });
+  var n = 3 + pages.length * 3, x = len;
+  put('xref\n0 ' + n + '\n0000000000 65535 f \n');
+  for (var k = 1; k < n; k++) put(('0000000000' + offs[k]).slice(-10) + ' 00000 n \n');
+  put('trailer\n<</Size ' + n + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF');
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+function _pdPdf() {
+  var pl = _pdPlan(); if (!pl || _pd.pdfBusy) return;
+  _pd.pdfBusy = true; showToast('מכין PDF…', 2500);
+  var done = function(msg) { _pd.pdfBusy = false; if (msg) showToast('⚠️ ' + msg); };
+  function go() {
+    var built = null;
+    try { built = _pdPdfPages(pl); } catch (e) { done(e.message || 'שגיאה'); return; }
+    var chain = Promise.resolve(), imgs = [];
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function() {
+      built.els.forEach(function(el) {
+        chain = chain.then(function() { return html2canvas(el, { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false, width: built.W, height: built.H }); })
+          .then(function(cv) { var d = cv.toDataURL('image/jpeg', 0.92), b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); imgs.push({ w: cv.width, h: cv.height, bytes: u }); });
+      });
+      return chain;
+    }).then(function() {
+      var blob = _pdfFromJpegs(imgs); try { document.body.removeChild(built.host); } catch (e) {}
+      _pd.pdfBusy = false; _pdPdfCard(blob, 'day-plan-' + pl.day + '.pdf', imgs.length);
+    }).catch(function(e) { try { document.body.removeChild(built.host); } catch (x) {} done((e && e.message) || 'שגיאה ביצירת ה-PDF'); });
+  }
+  if (typeof html2canvas === 'undefined') {
+    var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload = go; s.onerror = function() { done('אי אפשר לטעון את רכיב ה-PDF — אין חיבור'); }; document.head.appendChild(s);
+  } else go();
+}
+// the file is ready: three buttons, each a real tap (iPhone only allows share / download from a tap)
+function _pdPdfCard(blob, name, nPages) {
+  var old = document.getElementById('pdPdfCard'); if (old) { try { URL.revokeObjectURL(old.__url); } catch (e) {} old.remove(); }
+  var url = URL.createObjectURL(blob), file = null; try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
+  var can = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+  var c = document.createElement('div'); c.id = 'pdPdfCard'; c.__url = url; c.setAttribute('dir', 'rtl');
+  c.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:10010;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
+  var b = 'width:100%;height:46px;border-radius:23px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px;';
+  c.innerHTML = '<div style="background:#fff;border-radius:18px;padding:18px;width:100%;max-width:340px;text-align:center;">' +
+    '<div style="font-size:18px;font-weight:900;color:#00838f;">✓ ה-PDF מוכן</div>' +
+    '<div style="font-size:12px;color:#78909c;margin:4px 0 0;direction:ltr;">' + _pdE(name) + '</div><div style="font-size:12px;color:#78909c;margin:0 0 8px;">' + nPages + ' עמ׳ · ' + Math.round(blob.size / 1024) + ' KB</div>' +
+    (can ? '<button id="pdShare" style="' + b + 'border:none;background:#00838f;color:#fff;">📤 שתף / שמור בקבצים</button>' : '') +
+    '<a id="pdDl" href="' + url + '" download="' + name + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #00838f;background:#fff;color:#00838f;">⬇️ הורד</a>' +
+    '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #cfd8dc;background:#fff;color:#546e7a;">👁️ פתח</a>' +
+    '<button id="pdPdfClose" style="' + b + 'border:none;background:none;color:#90a4ae;">סגור</button></div>';
+  document.body.appendChild(c);
+  var close = function() { try { URL.revokeObjectURL(url); } catch (e) {} c.remove(); };
+  document.getElementById('pdPdfClose').onclick = close;
+  var sh = document.getElementById('pdShare');
+  if (sh) sh.onclick = function() { navigator.share({ files: [file], title: 'תכנון יום — י.ב אחזקות' }).catch(function() {}); };
 }
 
 function toggleSetupNotes(i) { projects[i]._notesOpen = !projects[i]._notesOpen; reRender(); if (projects[i]._notesOpen) setTimeout(function() { var el = document.getElementById('noteInp-'+i); if(el) el.focus(); }, 60); }
