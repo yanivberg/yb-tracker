@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1042</title>
+<title>י.ב אחזקות — v1043</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -545,12 +545,14 @@ input[id^="progSlider-"]::-moz-range-track {
       <!-- v1023: AI — Weekly Planning + AI Business Advisor, same accordion pattern. -->
       <div id="aiHeader" onclick="_aiToggle()" style="background:#e0f7fa;border:1.5px solid #00838f;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🤖</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי · יועץ עסקי</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי · תכנון יום · יועץ עסקי</div></div>
         <span id="aiChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="aiBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #00838f;">
       <div onclick="closeSetupDrawer();_openWeeklyPlanningDrawer();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📅</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Weekly Planning</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי</div></div></div>
+      <div onclick="closeSetupDrawer();openDayPlanner();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🗓️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Plan Day</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום — ציוד · חומרים · תיאום</div></div></div>
       <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
       </div>
@@ -596,10 +598,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1042
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1043
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v246 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v247 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -607,6 +609,15 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1043 · 02/12/2026 · דורש Apps Script v247 (כולל v246; v1043 כולל את v1037–v1042 ואת כל מה שלפניהם)
+• 🗓️ תכנון יום — בתפריט ‹ AI (ליד תכנון שבועי). בוחרים יום (מחר כברירת מחדל, היום, או יום אחר בשבוע) ועבודות פתוחות מרשימה (מקובצות לפי לקוח, עם חיפוש), ולוחצים "בנה תכנית". בקשה אחת ל-AI בונה שלושה חלקים נפרדים, כל אחד בלשונית משלו, עם רשימת סימון משלו, כפתור 📋 העתק משלו, 🔄 בנה מחדש משלו ושמירה משלו:
+• 🧰 ציוד וחומרים — כלים לקחת (✓ = ארזתי; "⚠️ לא בארגז" כשהכלי לא בארגז הכלים שלי) וחומרים לקנות (✓ = קניתי, עם כמות). שני כפתורי העתקה: הכול, או רק מה שנשאר (הלא מסומנים).
+• 📋 שלבים — שלבי העבודה של כל עבודה ביום. זו אותה רשימת שלבים של כרטיס העבודה (שלבי התדריך, Job Stages): סימון, עריכה, מחיקה, ＋, "סדר" עם גרירת ≡. לעבודה בלי שלבים ה-AI מציע (מהתדריך ומעבודות דומות) — מאשרים עם ＋ או "קבל הכל", כלום לא נשמר לפני אישור.
+• 🤝 תיאום — לכל עבודה: איש הקשר של הלקוח עם טלפון (לחיצה מחייגת, מגיליון Clients), קבלן/עוזר (מגיליון Subcontractors / התדריך), הזמנות ואיסופים (הזמנת רכש, חומרים להזמין). מה לאשר: גישה, שעת הגעה, מי מחזיק מפתח.
+• הציוד, החומרים והשלבים נלמדים מהתדריך של כל עבודה, משלבים שסומנו בעבודות דומות ומתכניות קודמות (רק פריטים שהוספתי ידנית או סימנתי). פריטים אפשר להוסיף ולמחוק ידנית; בנייה מחדש שומרת את מה שהוספתי ואת הסימונים.
+• אם ה-AI נכשל או שנגמרה המכסה — מוצגת תכנית מהתדריך וההיסטוריה, והמסך אומר זאת. גם בלי חיבור: תכנית מהתדריך שבמכשיר.
+• נשמר בגיליון חדש Day Plans (שורה לכל פריט, עמודת Part), לכל חלק בנפרד. אפשר לפתוח תכניות קודמות מתחת לבחירת העבודות.
+
 v1042 · 01/12/2026 · HTML בלבד (Apps Script v246 ללא שינוי; v1042 כולל את v1041 ואת כל מה שלפניו)
 • סידור מחדש של שלבי הביצוע: כפתור "סדר" ליד ✨ ו-＋ (מופיע כשיש לפחות 2 שלבים) מעביר את הרשימה למצב סידור — לכל שלב ידית ≡. גוררים את הידית עם האצבע למקום החדש (הרשימה גוללת אוטומטית בקצה המסך), ו"סיום" חוזר לתצוגה הרגילה.
 • שלבים שסומנו כבוצעו נגררים חופשי כמו כל שלב. הסדר שנשאר הוא הסדר שנשמר בגיליון Job Stages ומשמש ללימוד (💫 טיפים ומילוי מראש לעבודות דומות).
@@ -2057,7 +2068,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1042</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1043</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6796,7 +6807,7 @@ function _stgScroller(el) {
   }
   return window;
 }
-function _stgDragStart(ev, i) {
+function _stgDragStart(ev, i, pp, after) {   // v1043: pp/after let the day planner reuse the drag (pseudo-project + a callback)
   if (_stg.drag || (ev.button && ev.button !== 0)) return;
   var grip = ev.currentTarget, row = grip.closest ? grip.closest('.stgRow') : null; if (!row) return;
   ev.preventDefault(); ev.stopPropagation();
@@ -6805,7 +6816,7 @@ function _stgDragStart(ev, i) {
   ghost.style.cssText += ';position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;z-index:100000;margin:0;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,0.35);pointer-events:none;';
   document.body.appendChild(ghost);
   row.style.opacity = '0.25';
-  _stg.drag = { i: i, row: row, ghost: ghost, list: list, dy: ev.clientY - r.top, h: r.height, y: ev.clientY, grip: grip, raf: 0, sc: _stgScroller(list) };
+  _stg.drag = { i: i, pp: pp || null, after: after || null, row: row, ghost: ghost, list: list, dy: ev.clientY - r.top, h: r.height, y: ev.clientY, grip: grip, raf: 0, sc: _stgScroller(list) };
   // window listeners, not the grip's: moving the row in the DOM drops any pointer capture on the grip
   window.addEventListener('pointermove', _stgDragMove, { passive: false });
   window.addEventListener('pointerup', _stgDragUp, true);
@@ -6840,17 +6851,18 @@ function _stgDragEnd(cancel) {
   window.removeEventListener('touchmove', _stgNoScroll, { passive: false });
   try { if (d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost); } catch (e) {}
   d.row.style.opacity = '';
-  var p = projects[d.i];
-  if (cancel || !p) { if (p) _stgRefresh(p); return; }
+  var p = d.pp || projects[d.i];
+  if (cancel || !p) { if (p) _stgRefresh(p); if (d.after) d.after(); return; }
   var ids = Array.prototype.slice.call(d.list.querySelectorAll('.stgRow')).map(function(x) { return x.getAttribute('data-id'); });
   var cur = _stgEntry(p).stages.map(function(s) { return s.id; });
-  if (ids.join('|') === cur.join('|')) { _stgRefresh(p); return; }
+  if (ids.join('|') === cur.join('|')) { _stgRefresh(p); if (d.after) d.after(); return; }
   _stgMutate(p, function(e) {
     var map = {}; e.stages.forEach(function(s) { map[s.id] = s; });
     var ns = ids.map(function(id) { return map[id]; }).filter(Boolean);
     e.stages.forEach(function(s) { if (ns.indexOf(s) === -1) ns.push(s); });
     e.stages = ns;
   });
+  if (d.after) d.after();
 }
 // ✨ Ask the AI (AS v246 suggestJobStages) — real stages of similar jobs first, then the description. Nothing is saved until approved.
 function _stgAI(i) {
@@ -6898,6 +6910,566 @@ function _stgOnOpen(i) {
       }
       _stgRefresh(p);
     }).catch(function() {});
+}
+
+// ═══ v1043: DAY PLANNER (🗓️ תכנון יום — drawer › AI) ═══════════════════════════════════════════════
+// He picks a day and the jobs; ONE request to Apps Script (AS v247 planDay) builds three SEPARATE parts:
+//   mt = 🧰 tools to take + 🛒 materials to buy · steps = working stages per job (the same stage store as the job card, yb_jobStages) · coord = 🤝 what to coordinate.
+// Store: localStorage 'yb_dayPlans' = { 'yyyy-mm-dd': {day, jobs[{jobId,client,desc,cat,est,status}], info{jobId:{cn,ph,sub,po}}, mt{tools[],materials[]}, coord{jobId:[{id,k,t,done,src}]},
+//        stepsSug{jobId:[t]}, built{part:ts}, note{part:msg}, dirty{part:1}, ver{part:n}, upd} }.  Sheet 'Day Plans' keeps one row per item (Part column), saved per part.
+var _pd = { screen: 'pick', day: '', sel: {}, tasks: null, tq: '', tab: 'mt', form: null, ord: null, busy: {}, err: {}, sugBusy: {}, past: [], timers: {}, tried: {}, tasksErr: '' };
+var _PD_PARTS = { mt: '🧰 ציוד וחומרים', steps: '📋 שלבים', coord: '🤝 תיאום' };
+var _PD_DN = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+function _pdDK(d) { function z(n) { return (n < 10 ? '0' : '') + n; } return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+function _pdDLabel(k) { var p = String(k).split('-'); if (p.length < 3) return k; var d = new Date(+p[0], +p[1] - 1, +p[2]); return 'יום ' + _PD_DN[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
+function _pdAll() { var o = {}; try { o = JSON.parse(localStorage.getItem('yb_dayPlans') || '{}') || {}; } catch (e) { o = {}; } return o; }
+function _pdPut(all) {
+  var ks = Object.keys(all).sort(); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(function(k) { delete all[k]; });
+  try { localStorage.setItem('yb_dayPlans', JSON.stringify(all)); } catch (e) {}
+}
+function _pdPlan(day) { return _pdAll()[day || _pd.day] || null; }
+function _pdMut(day, fn) { var all = _pdAll(), pl = all[day]; if (!pl) return null; fn(pl); pl.upd = Date.now(); _pdPut(all); return pl; }
+function _pdNew(day) { return { day: day, jobs: [], info: {}, mt: { tools: [], materials: [] }, coord: {}, stepsSug: {}, built: {}, note: {}, dirty: {}, ver: {}, upd: Date.now() }; }
+function _pdE(t) { return _escNote(t == null ? '' : t); }
+function _pdStr(v) { return v == null ? '' : (Array.isArray(v) ? v.join(', ') : (typeof v === 'object' ? (v.name || '') : String(v))); }
+function _pdArr(v) { return Array.isArray(v) ? v.map(_pdStr).filter(Boolean) : _pdStr(v).split(/[,\n،]+/).map(function(x) { return x.trim(); }).filter(Boolean); }
+function _pdPP(j) { return { jobId: j.jobId, jobClient: j.client, client: j.client, title: j.desc, name: j.desc, category: j.cat || '' }; }
+function _pdInBox(n) {
+  var box = []; try { box = getMyToolbox(); } catch (e) {}
+  if (!box.length) return true;   // no toolbox saved yet: do not flag every tool
+  var a = _efLoose(n); if (!a || a.length < 3) return true;
+  return box.some(function(b) { var l = _efLoose(b); return l && (l.indexOf(a) !== -1 || a.indexOf(l) !== -1); });
+}
+function _pdTag(ids) {
+  var pl = _pdPlan(); if (!pl || !ids || !ids.length) return '';
+  return ids.map(function(id) { var j = pl.jobs.filter(function(x) { return x.jobId === id; })[0]; return j ? String(j.desc || id).slice(0, 16) : ''; }).filter(Boolean).join(' · ');
+}
+// ── overlay shell ──
+function _pdEnsure() {
+  var o = document.getElementById('pdOverlay'); if (o) return o;
+  o = document.createElement('div'); o.id = 'pdOverlay'; o.setAttribute('dir', 'rtl');
+  o.style.cssText = 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:10006;background:#eef4f5;flex-direction:column;font-family:Heebo,sans-serif;color:#111;';
+  o.innerHTML = '<div id="pdHead" style="flex:none;background:#00838f;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;"></div>' +
+    '<div id="pdTabs" style="flex:none;"></div>' +
+    '<div id="pdBody" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 24px;"></div>' +
+    '<div id="pdBar" style="flex:none;"></div>';
+  document.body.appendChild(o); return o;
+}
+function openDayPlanner() {
+  var o = _pdEnsure(); o.style.display = 'flex';
+  var t = new Date(); t.setDate(t.getDate() + 1);
+  _pd.screen = 'pick'; _pd.form = null; _pd.ord = null; _pd.tq = '';
+  _pdSetDay(_pdDK(t), true);
+  _pdLoadTasks(); _pdLoadPast();
+}
+function closeDayPlanner() {
+  if (_stg.drag) _stgDragEnd(true);
+  _pd.form = null; _pd.ord = null;
+  var o = document.getElementById('pdOverlay'); if (o) o.style.display = 'none';
+}
+function _pdSetDay(k, silent) {
+  _pd.day = k; var pl = _pdPlan(k); _pd.sel = {};
+  if (pl) pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; });
+  if (!silent) _pdRender(); else _pdRender();
+}
+function _pdLoadTasks() {
+  if (!SHEETS_URL) { _pd.tasksErr = 'אין חיבור לשרת'; _pdRender(); return; }
+  _pd.tasksErr = '';
+  fetch(SHEETS_URL + '?action=getOpenTasksForWeekly&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(a) {
+    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; } else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
+    if (_pd.screen === 'pick') _pdRender();
+  }).catch(function() { _pd.tasksErr = 'אין חיבור — לא ניתן לטעון עבודות'; if (_pd.screen === 'pick') _pdRender(); });
+}
+function _pdLoadPast() {
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+    if (j && j.ok && Array.isArray(j.days)) { _pd.past = j.days; if (_pd.screen === 'pick') _pdRender(); }
+  }).catch(function() {});
+}
+// ── render ──
+function _pdRender() {
+  var o = document.getElementById('pdOverlay'); if (!o || o.style.display === 'none') return;
+  var body = document.getElementById('pdBody'), st = body ? body.scrollTop : 0;
+  if (_pd.screen === 'pick') _pdRenderPick(); else _pdRenderPlan();
+  if (body) body.scrollTop = st;
+}
+function _pdHeadHtml(title, sub, back) {
+  return '<div style="display:flex;align-items:center;gap:8px;">' +
+    (back ? '<button onclick="_pdBack()" aria-label="חזרה" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:10px;width:36px;height:36px;font-size:20px;cursor:pointer;">›</button>' : '') +
+    '<div style="flex:1;min-width:0;"><div style="font-size:17px;font-weight:900;">' + title + '</div>' + (sub ? '<div style="font-size:11px;opacity:0.85;">' + sub + '</div>' : '') + '</div>' +
+    '<button onclick="closeDayPlanner()" aria-label="סגור" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;">✕</button></div>';
+}
+function _pdChips() {
+  var out = [], now = new Date(), order = [1, 0, 2, 3, 4, 5, 6];
+  order.forEach(function(n) {
+    var d = new Date(now); d.setDate(now.getDate() + n); var k = _pdDK(d), on = k === _pd.day;
+    var lab = n === 1 ? 'מחר' : n === 0 ? 'היום' : _PD_DN[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1);
+    var has = !!_pdPlan(k);
+    out.push('<button onclick="_pdSetDay(\'' + k + '\')" style="flex:none;border-radius:16px;padding:6px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;border:1.5px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#00838f') + ';">' + lab + (has ? ' •' : '') + '</button>');
+  });
+  return '<div style="display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;">' + out.join('') + '</div>';
+}
+function _pdTaskListHtml() {
+  var q = _efLoose(_pd.tq || ''), tasks = _pd.tasks;
+  if (_pd.tasksErr && !tasks) return '<div style="padding:14px;color:#c62828;font-size:12.5px;">⚠️ ' + _pdE(_pd.tasksErr) + ' <button onclick="_pdLoadTasks()" style="margin-right:8px;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:10px;padding:3px 10px;font-family:inherit;cursor:pointer;">נסה שוב</button></div>';
+  if (!tasks) return '<div style="padding:14px;color:#78909c;font-size:12.5px;">⏳ טוען עבודות פתוחות…</div>';
+  var groups = {}, order = [];
+  tasks.forEach(function(t) {
+    if (q && _efLoose((t.desc || '') + ' ' + (t.client || '') + ' ' + (t.jobId || '')).indexOf(q) === -1) return;
+    var c = t.client || '—'; if (!groups[c]) { groups[c] = []; order.push(c); } groups[c].push(t);
+  });
+  if (!order.length) return '<div style="padding:14px;color:#78909c;font-size:12.5px;">לא נמצאו עבודות.</div>';
+  return order.map(function(c) {
+    var cc = null; try { cc = clientColor(c); } catch (e) {}
+    var accent = (cc && cc.solid) || '#00838f';
+    return '<div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:900;color:' + accent + ';padding:2px 4px 4px;">' + _pdE(c) + ' · ' + groups[c].length + '</div>' +
+      groups[c].map(function(t) {
+        var on = !!_pd.sel[t.jobId], hrs = parseFloat(t.hours || t.estHrs || 0) || 0;
+        return '<div onclick="_pdTogglePick(\'' + _stgAttr(t.jobId).replace(/'/g, '') + '\')" style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid ' + (on ? '#00838f' : '#dfe7e9') + ';border-right:5px solid ' + accent + ';border-radius:10px;padding:9px 11px;margin-bottom:6px;cursor:pointer;">' +
+          '<span style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:#fff;font-weight:900;text-align:center;line-height:20px;">' + (on ? '✓' : '') + '</span>' +
+          '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;line-height:1.35;">' + _pdE(t.desc) + '</div>' +
+          '<div style="font-size:10.5px;color:#78909c;margin-top:1px;">' + _pdE(t.jobId) + ' · ' + (t.status === 'בתהליך ביצוע' ? 'בביצוע' : 'ממתין') + (hrs ? ' · הערכה ' + (Math.round(hrs * 10) / 10) + ' ש׳' : '') + '</div></div></div>';
+      }).join('') + '</div>';
+  }).join('');
+}
+function _pdRenderPick() {
+  var pl = _pdPlan(), n = Object.keys(_pd.sel).length;
+  document.getElementById('pdHead').innerHTML = _pdHeadHtml('🗓️ תכנון יום', 'בחר יום ועבודות — ה-AI בונה ציוד, שלבים ותיאום', false);
+  document.getElementById('pdTabs').innerHTML = '';
+  var local = _pdAll(), days = {};
+  Object.keys(local).forEach(function(k) { var p = local[k]; days[k] = { day: k, jobs: p.jobs.length, mt: p.mt.tools.length + p.mt.materials.length, coord: Object.keys(p.coord).reduce(function(a, j) { return a + p.coord[j].length; }, 0) }; });
+  (_pd.past || []).forEach(function(d) { if (!days[d.day]) days[d.day] = d; });
+  var past = Object.keys(days).sort().reverse().filter(function(k) { return k !== _pd.day; }).slice(0, 10);
+  var body = document.getElementById('pdBody');
+  body.innerHTML = '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() +
+    (pl ? '<div style="background:#e0f7fa;border:1px solid #00838f66;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;display:flex;align-items:center;gap:8px;"><span style="flex:1;">כבר יש תכנית ל' + _pdDLabel(_pd.day) + ' (' + pl.jobs.length + ' עבודות).</span><button onclick="_pdOpenPlan()" style="background:#00838f;color:#fff;border:none;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;cursor:pointer;">פתח</button></div>' : '') +
+    '<div style="font-size:11px;font-weight:900;color:#546e7a;margin:4px 0 4px;">אילו עבודות? (עד 8)</div>' +
+    '<input id="pdSearch" type="text" value="' + _stgAttr(_pd.tq) + '" placeholder="חיפוש לפי תיאור, לקוח או מספר" oninput="_pd.tq=this.value;document.getElementById(\'pdTasks\').innerHTML=_pdTaskListHtml();" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd8dc;border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;margin-bottom:8px;background:#fff;">' +
+    '<div id="pdTasks">' + _pdTaskListHtml() + '</div>' +
+    (past.length ? '<div style="font-size:11px;font-weight:900;color:#546e7a;margin:12px 0 4px;">תכניות קודמות</div>' + past.map(function(k) {
+      var d = days[k]; return '<div onclick="_pdOpenDay(\'' + k + '\')" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe7e9;border-radius:10px;padding:9px 11px;margin-bottom:6px;cursor:pointer;"><span style="flex:1;font-size:13px;font-weight:700;">' + _pdDLabel(k) + '</span><span style="font-size:11px;color:#78909c;">' + (d.jobs || 0) + ' עבודות · ' + (d.mt || 0) + ' פריטי ציוד · ' + (d.coord || 0) + ' לתיאום</span><span style="color:#aaa;">‹</span></div>';
+    }).join('') : '');
+  var same = pl && pl.jobs.map(function(j) { return j.jobId; }).sort().join('|') === Object.keys(_pd.sel).sort().join('|');
+  document.getElementById('pdBar').innerHTML = '<div style="padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(255,255,255,0.95);border-top:1px solid #cfd8dc;">' +
+    '<button onclick="_pdBuildClick()" ' + (n ? '' : 'disabled') + ' style="width:100%;height:48px;border:none;border-radius:24px;background:' + (n ? '#00838f' : '#b0bec5') + ';color:#fff;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;">' + (n ? (same ? 'פתח את התכנית (' + n + ' עבודות)' : '✨ בנה תכנית (' + n + ' עבודות)') : 'בחר לפחות עבודה אחת') + '</button></div>';
+}
+function _pdTogglePick(id) {
+  if (_pd.sel[id]) delete _pd.sel[id]; else { if (Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; } _pd.sel[id] = 1; }
+  _pdRender();
+}
+function _pdBack() { if (_stg.drag) _stgDragEnd(true); _pd.form = null; _pd.ord = null; _pd.screen = 'pick'; var pl = _pdPlan(); _pd.sel = {}; if (pl) pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; }); _pdRender(); }
+function _pdOpenPlan() { _pd.screen = 'plan'; _pd.tab = _pd.tab || 'mt'; _pdEnsureStages(); _pdRender(); }
+function _pdOpenDay(k) {
+  _pd.day = k; var pl = _pdPlan(k);
+  if (pl) { _pd.sel = {}; pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; }); _pdOpenPlan(); return; }
+  if (!SHEETS_URL) { showToast('אין חיבור לשרת'); return; }
+  showToast('טוען תכנית…');
+  fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(k) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+    if (!j || !j.ok || !j.rows || !j.rows.jobs || !j.rows.jobs.length) { showToast('התכנית לא נמצאה'); return; }
+    var all = _pdAll(); all[k] = _pdFromRows(k, j.rows); _pdPut(all);
+    _pd.day = k; _pd.sel = {}; all[k].jobs.forEach(function(x) { _pd.sel[x.jobId] = 1; }); _pdOpenPlan();
+  }).catch(function() { showToast('אין חיבור'); });
+}
+function _pdFromRows(day, rows) {
+  var pl = _pdNew(day);
+  rows.jobs.forEach(function(r) {
+    var m = {}; try { m = JSON.parse(r.q || '{}') || {}; } catch (e) {}
+    pl.jobs.push({ jobId: r.jobId, client: r.client, desc: r.t, cat: m.cat || '', est: m.est || 0, status: m.st || '' });
+    pl.info[r.jobId] = { cn: m.cn || '', ph: m.ph || '', sub: m.sub || '', po: m.po || '' };
+    pl.coord[r.jobId] = [];
+  });
+  (rows.mt || []).forEach(function(r) {
+    var it = { id: _stgId(), n: r.t, q: r.q || '', jobs: String(r.jobId || '').split(',').filter(Boolean), why: '', done: !!r.done, src: r.src || 'manual' };
+    (r.kind === 'material' ? pl.mt.materials : pl.mt.tools).push(it);
+  });
+  (rows.coord || []).forEach(function(r) { (pl.coord[r.jobId] || (pl.coord[r.jobId] = [])).push({ id: _stgId(), k: r.kind || 'client', t: r.t, done: !!r.done, src: r.src || 'manual' }); });
+  return pl;
+}
+// ── build ──
+function _pdBriefOf(j) {
+  var m = null; try { m = _briefingMatch(j.jobId, j.desc); } catch (e) {}
+  var s = m && m.s; if (!s) return { s: null, b: {} };
+  var steps = []; try { steps = _briefingStepsFor(s, j.desc); } catch (e2) {}
+  return { s: s, b: { tools: _pdArr(s.tools), materials: _pdArr(s.materials), steps: steps, keys: _pdArr(s.keys).join(', '), sub: _pdStr(s.sub), height: _pdStr(s.heightWork), workers: _pdStr(s.workers), agreement: _pdStr(s.needAgreement), power: _pdStr(s.powerSupply), location: _pdStr(s.location) } };
+}
+function _pdBuildClick() {
+  var ids = Object.keys(_pd.sel); if (!ids.length) return;
+  var tasks = _pd.tasks || [], all = _pdAll(), pl = all[_pd.day];
+  var same = pl && pl.jobs.map(function(j) { return j.jobId; }).sort().join('|') === ids.slice().sort().join('|');
+  if (same) { _pdOpenPlan(); return; }
+  var old = {}; if (pl) pl.jobs.forEach(function(j) { old[j.jobId] = j; });
+  var jobs = ids.map(function(id) {
+    var t = tasks.filter(function(x) { return x.jobId === id; })[0] || {}, o = old[id] || {};
+    var j = { jobId: id, client: t.client || o.client || '', desc: t.desc || o.desc || id, cat: o.cat || '', est: parseFloat(t.hours || t.estHrs || 0) || o.est || 0, status: t.status || o.status || '' };
+    if (!j.cat) { var b = _pdBriefOf(j); if (b.s && b.s.cat) j.cat = String(b.s.cat); }
+    return j;
+  });
+  var first = !pl; if (!pl) pl = _pdNew(_pd.day);
+  pl.jobs = jobs;
+  Object.keys(pl.coord).forEach(function(k) { if (!old[k] || ids.indexOf(k) === -1) delete pl.coord[k]; });
+  ['tools', 'materials'].forEach(function(f) {
+    pl.mt[f].forEach(function(it) { it.jobs = (it.jobs || []).filter(function(id) { return ids.indexOf(id) !== -1; }); });
+    pl.mt[f] = pl.mt[f].filter(function(it) { return it.src === 'manual' || it.jobs.length; });
+  });
+  all[_pd.day] = pl; _pdPut(all);
+  _pdTouch(_pd.day, 'jobs');
+  _pd.screen = 'plan'; _pd.tab = 'mt'; _pd.form = null; _pd.ord = null;
+  _pdEnsureStages(); _pdRender();
+  _pdBuild(['mt', 'steps', 'coord']);
+}
+function _pdPayload(pl, parts) {
+  return { day: pl.day, parts: parts, toolbox: (function() { try { return getMyToolbox().slice(0, 60); } catch (e) { return []; } })(),
+    jobs: pl.jobs.map(function(j) {
+      var b = _pdBriefOf(j), stages = []; try { stages = _stgEntry(_pdPP(j)).stages.map(function(s) { return { t: s.t, done: !!s.done }; }); } catch (e) {}
+      var notes = ''; try { var pr = projects.filter(function(p) { return p.jobId === j.jobId; })[0]; if (pr) notes = (pr.notes || []).slice(-6).join(' '); } catch (e2) {}
+      return { jobId: j.jobId, client: j.client, desc: j.desc, cat: j.cat, est: j.est, status: j.status, notes: notes, brief: b.b, stages: stages };
+    }) };
+}
+function _pdBuild(parts) {
+  var pl = _pdPlan(); if (!pl) return; var day = pl.day;
+  parts.forEach(function(p) { _pd.busy[day + p] = 1; delete _pd.err[day + p]; });
+  _pdRender();
+  var done = false;
+  var clear = function() { parts.forEach(function(p) { delete _pd.busy[day + p]; }); };
+  var fail = function(msg) {
+    if (done) return; done = true; clear();
+    _pdApply(day, parts, _pdLocalPlan(day), 'ללא AI — ' + msg + ' · התכנית לפי התדריך וההיסטוריה שבמכשיר');
+  };
+  if (!SHEETS_URL) { fail('אין חיבור לשרת'); return; }
+  var tm = setTimeout(function() { fail('השרת לא ענה בזמן'); }, 70000);
+  fetch(SHEETS_URL + '?action=planDay', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(_pdPayload(pl, parts)) })
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      if (done) return; clearTimeout(tm);
+      var j = null; try { j = JSON.parse(t); } catch (x) {}
+      if (!j) { fail('ה-Apps Script עוד לא עודכן ל-v247'); return; }
+      if (!j.ok) { fail(j.error || 'שגיאה'); return; }
+      done = true; clear();
+      var note = '';
+      if (j.fb && j.fb.length) note = '⚠️ ה-AI לא זמין' + (j.warn ? ' (' + String(j.warn).slice(0, 80) + ')' : '') + ' — התכנית נבנתה מהתדריך, מההיסטוריה ומהגיליונות';
+      _pdApply(day, parts, j, note);
+    }).catch(function() { clearTimeout(tm); fail('אין חיבור'); });
+}
+// offline / failed AI: the same shape, from the briefings on this phone
+function _pdLocalPlan(day) {
+  var pl = _pdPlan(day), tools = {}, mats = {}, coord = {}, steps = {};
+  var add = function(m, n, id) { n = String(n || '').trim(); if (!n) return; (m[n] || (m[n] = { n: n, jobs: [] })).jobs.indexOf(id) === -1 && m[n].jobs.push(id); };
+  pl.jobs.forEach(function(j) {
+    var b = _pdBriefOf(j).b, inf = pl.info[j.jobId] || {};
+    (b.tools || []).forEach(function(n) { add(tools, n, j.jobId); });
+    (b.materials || []).forEach(function(n) { add(mats, n, j.jobId); });
+    if (!_stgEntry(_pdPP(j)).stages.length && b.steps && b.steps.length) steps[j.jobId] = b.steps.slice(0, 8);
+    var co = [{ k: 'client', t: 'לתאם עם ' + ((inf.cn || '') + ' ' + (inf.ph || '')).trim() + (inf.cn || inf.ph ? '' : 'הלקוח') + ': גישה, שעת הגעה' + (b.keys ? ' ומפתחות (' + b.keys + ')' : ' ומי מחזיק מפתח') }];
+    if (b.sub || inf.sub) co.push({ k: 'sub', t: 'לתאם עם ' + (inf.sub || b.sub) + ': שעה ומה לבצע' });
+    if (inf.po) co.push({ k: 'order', t: 'הזמנת רכש ' + inf.po });
+    if (b.materials && b.materials.length) co.push({ k: 'order', t: 'להזמין / לאסוף: ' + b.materials.slice(0, 6).join(', ') });
+    coord[j.jobId] = co;
+  });
+  var arr = function(m, q) { return Object.keys(m).map(function(k) { return q ? { n: m[k].n, q: '', jobs: m[k].jobs } : { n: m[k].n, why: '', jobs: m[k].jobs }; }); };
+  return { ok: true, fb: ['mt', 'steps', 'coord'], mt: { tools: arr(tools, false), materials: arr(mats, true) }, steps: steps, coord: coord, info: {} };
+}
+function _pdMergeList(old, nw, keyOf) {
+  var seen = {}, out = [], oldBy = {};
+  old.forEach(function(o) { oldBy[_efLoose(keyOf(o))] = o; });
+  nw.forEach(function(n) { var k = _efLoose(keyOf(n)); if (!k || seen[k]) return; seen[k] = 1; var o = oldBy[k]; n.done = o ? !!o.done : false; n.id = o ? o.id : _stgId(); if (o && o.src === 'manual') n.src = 'manual'; out.push(n); });
+  old.forEach(function(o) { var k = _efLoose(keyOf(o)); if (o.src === 'manual' && !seen[k]) { seen[k] = 1; out.push(o); } });
+  return out;
+}
+function _pdApply(day, parts, j, note) {
+  var fbParts = j.fb || [];
+  _pdMut(day, function(pl) {
+    if (j.info) Object.keys(j.info).forEach(function(id) { pl.info[id] = j.info[id]; });
+    var okIds = {}; pl.jobs.forEach(function(x) { okIds[x.jobId] = 1; });
+    parts.forEach(function(p) {
+      var src = fbParts.indexOf(p) !== -1 ? 'brief' : 'ai';
+      if (p === 'mt' && j.mt) {
+        var tl = (j.mt.tools || []).map(function(x) { return { id: '', n: x.n, jobs: (x.jobs || []).filter(function(i) { return okIds[i]; }), why: x.why || '', done: false, src: src }; });
+        var ml = (j.mt.materials || []).map(function(x) { return { id: '', n: x.n, q: x.q || '', jobs: (x.jobs || []).filter(function(i) { return okIds[i]; }), done: false, src: src }; });
+        pl.mt.tools = _pdMergeList(pl.mt.tools, tl, function(x) { return x.n; });
+        pl.mt.materials = _pdMergeList(pl.mt.materials, ml, function(x) { return x.n; });
+      }
+      if (p === 'steps') {
+        var sg = {}; Object.keys(j.steps || {}).forEach(function(id) { if (okIds[id] && (j.steps[id] || []).length) sg[id] = j.steps[id]; });
+        pl.stepsSug = sg;
+        pl.stepsSrc = fbParts.indexOf('steps') !== -1 ? 'hist' : 'ai';
+      }
+      if (p === 'coord' && j.coord) {
+        pl.jobs.forEach(function(x) {
+          var nl = (j.coord[x.jobId] || []).map(function(c) { return { id: '', k: c.k, t: c.t, done: false, src: src }; });
+          if (!nl.length && pl.coord[x.jobId]) return;
+          pl.coord[x.jobId] = _pdMergeList((pl.coord[x.jobId] || []), nl, function(c) { return c.t; });
+        });
+      }
+      pl.built[p] = Date.now();
+      if (note) pl.note[p] = note; else delete pl.note[p];
+    });
+  });
+  parts.forEach(function(p) { _pdTouch(day, p); });
+  if (_pd.day === day) _pdRender();
+}
+// ── save (per part, debounced) ──
+function _pdTouch(day, part) {
+  var pl = _pdMut(day, function(p) { p.ver[part] = (p.ver[part] || 0) + 1; p.dirty[part] = 1; });
+  if (!pl) return;
+  clearTimeout(_pd.timers[day + part]); _pd.timers[day + part] = setTimeout(function() { _pdPush(day, part); }, 1200);
+}
+function _pdItems(pl, part) {
+  var out = [];
+  if (part === 'jobs') pl.jobs.forEach(function(j) { var i = pl.info[j.jobId] || {}; out.push({ jobId: j.jobId, client: j.client, kind: 'job', t: j.desc, q: JSON.stringify({ cat: j.cat, est: j.est, st: j.status, cn: i.cn || '', ph: i.ph || '', sub: i.sub || '', po: i.po || '' }), done: false, src: 'ai' }); });
+  if (part === 'mt') { pl.mt.tools.forEach(function(x) { out.push({ jobId: (x.jobs || []).join(','), kind: 'tool', t: x.n, q: '', done: !!x.done, src: x.src }); }); pl.mt.materials.forEach(function(x) { out.push({ jobId: (x.jobs || []).join(','), kind: 'material', t: x.n, q: x.q || '', done: !!x.done, src: x.src }); }); }
+  if (part === 'coord') pl.jobs.forEach(function(j) { (pl.coord[j.jobId] || []).forEach(function(c) { out.push({ jobId: j.jobId, client: j.client, kind: c.k, t: c.t, q: '', done: !!c.done, src: c.src }); }); });
+  if (part === 'steps') pl.jobs.forEach(function(j) { var e = null; try { e = _stgEntry(_pdPP(j)); } catch (x) {} if (e) e.stages.forEach(function(s) { out.push({ jobId: j.jobId, client: j.client, kind: 'step', t: s.t, q: '', done: !!s.done, src: s.src || 'manual' }); }); });
+  return out;
+}
+function _pdPush(day, part) {
+  var pl = _pdPlan(day); if (!pl || !pl.dirty || !pl.dirty[part] || !SHEETS_URL) return;
+  var ver = pl.ver[part];
+  fetch(SHEETS_URL + '?action=saveDayPlan', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ day: day, part: part, items: _pdItems(pl, part) }) })
+    .then(function(r) { return r.text(); }).then(function(t) {
+      var j = null; try { j = JSON.parse(t); } catch (x) {}
+      if (j && j.ok) _pdMut(day, function(p) { if (p.ver[part] === ver) delete p.dirty[part]; });
+    }).catch(function() {});
+}
+setTimeout(function() { try { var a = _pdAll(); Object.keys(a).forEach(function(d) { Object.keys(a[d].dirty || {}).forEach(function(p) { _pdPush(d, p); }); }); } catch (e) {} }, 7000);
+// stages of these jobs from the sheet when this phone has none (another device)
+function _pdEnsureStages() {
+  var pl = _pdPlan(); if (!pl || !SHEETS_URL) return;
+  pl.jobs.forEach(function(j) {
+    var k = _stgKey(_pdPP(j)); if (_pd.tried[k] || _stgAll()[k]) return; _pd.tried[k] = 1;
+    fetch(SHEETS_URL + '?action=getJobStages&jobId=' + encodeURIComponent(j.jobId)).then(function(r) { return r.text(); }).then(function(t) {
+      var o = null; try { o = JSON.parse(t); } catch (x) {}
+      if (!o || !o.ok || !o.own || !o.own.length) return;
+      var a = _stgAll(); if (a[k]) return;
+      a[k] = { jobId: j.jobId, client: j.client, cat: j.cat, desc: j.desc, upd: Date.now(), dirty: false, stages: o.own.map(function(s, n) { return { id: 'r' + n + _stgId(), t: s.t, done: !!s.done, doneAt: s.doneAt || '', src: s.src || 'manual' }; }) };
+      _stgPersist(); if (_pd.screen === 'plan') _pdRender();
+    }).catch(function() {});
+  });
+}
+// ── plan screen ──
+function _pdCounts(pl) {
+  var mt = pl.mt.tools.concat(pl.mt.materials), co = []; Object.keys(pl.coord).forEach(function(k) { co = co.concat(pl.coord[k]); });
+  var st = []; pl.jobs.forEach(function(j) { try { st = st.concat(_stgEntry(_pdPP(j)).stages); } catch (e) {} });
+  var f = function(a) { return a.filter(function(x) { return x.done; }).length + '/' + a.length; };
+  return { mt: f(mt), steps: f(st), coord: f(co) };
+}
+function _pdRenderPlan() {
+  var pl = _pdPlan(); if (!pl) { _pd.screen = 'pick'; _pdRenderPick(); return; }
+  document.getElementById('pdHead').innerHTML = _pdHeadHtml(_pdDLabel(pl.day), pl.jobs.length + ' עבודות · ' + pl.jobs.map(function(j) { return _pdE(j.client); }).filter(function(v, i, a) { return a.indexOf(v) === i; }).join(', '), true);
+  var c = _pdCounts(pl);
+  document.getElementById('pdTabs').innerHTML = '<div style="display:flex;background:#fff;border-bottom:1px solid #cfd8dc;">' + ['mt', 'steps', 'coord'].map(function(p) {
+    var on = _pd.tab === p, busy = _pd.busy[pl.day + p];
+    return '<button onclick="_pdTab(\'' + p + '\')" style="flex:1;border:none;background:none;padding:10px 2px 8px;font-family:inherit;cursor:pointer;border-bottom:3px solid ' + (on ? '#00838f' : 'transparent') + ';color:' + (on ? '#00838f' : '#546e7a') + ';font-weight:' + (on ? 900 : 700) + ';font-size:12.5px;">' + _PD_PARTS[p] + '<div style="font-size:10.5px;font-weight:700;opacity:0.8;">' + (busy ? '⏳' : c[p]) + '</div></button>';
+  }).join('') + '</div>';
+  var body = document.getElementById('pdBody'), p = _pd.tab;
+  body.innerHTML = _pdToolbar(pl, p) + (_pd.busy[pl.day + p] ? '<div style="background:#fff;border:1px dashed #00838f;border-radius:10px;padding:12px;font-size:12.5px;color:#00838f;margin-bottom:8px;">⏳ ה-AI בונה את התכנית… (עד דקה)</div>' : '') +
+    (pl.note[p] ? '<div style="background:#fff8e1;border:1px solid #ffca28;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#795548;margin-bottom:8px;">' + _pdE(pl.note[p]) + '</div>' : '') +
+    (p === 'mt' ? _pdMtHtml(pl) : p === 'steps' ? _pdStepsHtml(pl) : _pdCoordHtml(pl));
+  document.getElementById('pdBar').innerHTML = '';
+  if (_pd.form) setTimeout(function() { var el = document.getElementById('pdInp'); if (el && document.activeElement !== el && !el.__f) { el.__f = 1; el.focus(); } }, 40);
+}
+function _pdTab(p) { if (_stg.drag) _stgDragEnd(true); _pd.tab = p; _pd.form = null; _pd.ord = null; _pdRender(); }
+function _pdBtn(label, fn, strong) { return '<button onclick="' + fn + '" style="border:1.5px solid #00838f;background:' + (strong ? '#00838f' : '#fff') + ';color:' + (strong ? '#fff' : '#00838f') + ';border-radius:14px;padding:6px 12px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">' + label + '</button>'; }
+function _pdToolbar(pl, p) {
+  var b = _pdBtn('📋 העתק', "_pdCopy('" + p + "','all')", true);
+  if (p === 'mt') b += _pdBtn('העתק מה שנשאר', "_pdCopy('mt','left')");
+  b += _pdBtn('🔄 בנה מחדש', "_pdRebuild('" + p + "')");
+  return '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px;">' + b + '</div>';
+}
+function _pdRebuild(p) {
+  var pl = _pdPlan(); if (!pl || _pd.busy[pl.day + p]) return;
+  if (p === 'steps' && pl.jobs.every(function(j) { return _stgEntry(_pdPP(j)).stages.length; })) { showToast('לכל העבודות כבר יש שלבים — ✨ ליד עבודה מציע שלבים נוספים'); return; }
+  _pdBuild([p]);
+}
+function _pdChk(on, fn) { return '<button onclick="' + fn + '" aria-label="סמן" style="flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:#fff;font-size:14px;font-weight:900;line-height:1;cursor:pointer;padding:0;">' + (on ? '✓' : '') + '</button>'; }
+function _pdIco(edit, del) { return '<button onclick="' + edit + '" aria-label="ערוך" style="flex:none;background:none;border:none;font-size:14px;padding:3px 4px;opacity:0.6;cursor:pointer;">✏️</button><button onclick="' + del + '" aria-label="מחק" style="flex:none;background:none;border:none;font-size:14px;padding:3px 4px;opacity:0.55;cursor:pointer;color:#c62828;">✕</button>'; }
+function _pdFormHtml(part, kind, ji, id, withQty) {
+  var f = _pd.form; if (!f || f.part !== part || f.kind !== kind || f.ji !== ji || (f.id || '') !== (id || '')) return '';
+  var inp = 'border:1.5px solid #00838f;border-radius:9px;padding:7px 9px;font-size:14px;font-family:inherit;min-width:0;';
+  return '<div style="display:flex;gap:6px;align-items:center;margin:4px 0;"><input id="pdInp" type="text" value="' + _stgAttr(f.val || '') + '" placeholder="' + (kind === 'material' ? 'חומר' : kind === 'tool' ? 'כלי' : 'טקסט') + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();_pdFormSubmit();}else if(event.key===\'Escape\'){_pdFormCancel();}" style="flex:1;' + inp + '">' +
+    (withQty ? '<input id="pdInpQ" type="text" value="' + _stgAttr(f.q || '') + '" placeholder="כמות" onkeydown="if(event.key===\'Enter\'){event.preventDefault();_pdFormSubmit();}" style="width:70px;' + inp + '">' : '') +
+    _pdBtn('✓', '_pdFormSubmit()', true) + _pdBtn('✕', '_pdFormCancel()') + '</div>';
+}
+function _pdFormOpen(part, kind, ji, id) {
+  var pl = _pdPlan(), val = '', q = '';
+  if (id && pl) {
+    if (part === 'mt') { var it = pl.mt.tools.concat(pl.mt.materials).filter(function(x) { return x.id === id; })[0]; if (it) { val = it.n; q = it.q || ''; } }
+    else if (part === 'coord') { var c = (pl.coord[pl.jobs[ji].jobId] || []).filter(function(x) { return x.id === id; })[0]; if (c) val = c.t; }
+    else if (part === 'steps') { var s = _stgEntry(_pdPP(pl.jobs[ji])).stages.filter(function(x) { return x.id === id; })[0]; if (s) val = s.t; }
+  }
+  _pd.form = { part: part, kind: kind, ji: ji, id: id || '', val: val, q: q }; _pd.ord = null; _pdRender();
+}
+function _pdFormCancel() { _pd.form = null; _pdRender(); }
+function _pdFormSubmit() {
+  var f = _pd.form, pl = _pdPlan(); if (!f || !pl) return;
+  var el = document.getElementById('pdInp'), qe = document.getElementById('pdInpQ'), t = _efNorm(el ? el.value : ''), q = qe ? _efNorm(qe.value) : '';
+  if (!t) { if (el) el.focus(); return; }
+  var day = pl.day, job = pl.jobs[f.ji];
+  if (f.part === 'mt') {
+    _pdMut(day, function(p) {
+      var arr = f.kind === 'material' ? p.mt.materials : p.mt.tools;
+      if (f.id) { var it = p.mt.tools.concat(p.mt.materials).filter(function(x) { return x.id === f.id; })[0]; if (it) { it.n = t.slice(0, 60); if (f.kind === 'material') it.q = q.slice(0, 30); } }
+      else if (!arr.some(function(x) { return _efLoose(x.n) === _efLoose(t); })) arr.push({ id: _stgId(), n: t.slice(0, 60), q: f.kind === 'material' ? q.slice(0, 30) : '', jobs: [], why: '', done: false, src: 'manual' });
+    });
+    _pdTouch(day, 'mt');
+  } else if (f.part === 'coord') {
+    _pdMut(day, function(p) {
+      var arr = p.coord[job.jobId] || (p.coord[job.jobId] = []);
+      if (f.id) { arr.forEach(function(c) { if (c.id === f.id) c.t = t.slice(0, 160); }); }
+      else if (!arr.some(function(c) { return _efLoose(c.t) === _efLoose(t); })) arr.push({ id: _stgId(), k: f.kind, t: t.slice(0, 160), done: false, src: 'manual' });
+    });
+    _pdTouch(day, 'coord');
+  } else if (f.part === 'steps') {
+    var added = true;
+    _stgMutate(_pdPP(job), function(e) { if (f.id) e.stages.forEach(function(s) { if (s.id === f.id) s.t = t.slice(0, 140); }); else added = _stgPushStage(e, t, 'manual'); });
+    if (!added) showToast('השלב כבר ברשימה');
+    _pdTouch(day, 'steps');
+  }
+  if (f.id) _pd.form = null; else { f.val = ''; f.q = ''; }
+  _pdRender();
+  if (_pd.form) setTimeout(function() { var n = document.getElementById('pdInp'); if (n) n.focus(); }, 40);
+}
+function _pdTick(part, ji, id) {
+  var pl = _pdPlan(); if (!pl) return; var day = pl.day;
+  if (part === 'mt') _pdMut(day, function(p) { p.mt.tools.concat(p.mt.materials).forEach(function(x) { if (x.id === id) x.done = !x.done; }); });
+  else if (part === 'coord') _pdMut(day, function(p) { (p.coord[pl.jobs[ji].jobId] || []).forEach(function(c) { if (c.id === id) c.done = !c.done; }); });
+  else _stgMutate(_pdPP(pl.jobs[ji]), function(e) { e.stages.forEach(function(s) { if (s.id === id) { s.done = !s.done; s.doneAt = s.done ? _stgNow() : ''; } }); });
+  _pdTouch(day, part); _pdRender();
+}
+function _pdDel(part, ji, id) {
+  var pl = _pdPlan(); if (!pl) return; var day = pl.day;
+  if (part === 'mt') _pdMut(day, function(p) { p.mt.tools = p.mt.tools.filter(function(x) { return x.id !== id; }); p.mt.materials = p.mt.materials.filter(function(x) { return x.id !== id; }); });
+  else if (part === 'coord') _pdMut(day, function(p) { var k = pl.jobs[ji].jobId; p.coord[k] = (p.coord[k] || []).filter(function(c) { return c.id !== id; }); });
+  else _stgMutate(_pdPP(pl.jobs[ji]), function(e) { e.stages = e.stages.filter(function(s) { return s.id !== id; }); });
+  _pdTouch(day, part); _pdRender();
+}
+// 🧰 / 🛒
+function _pdMtHtml(pl) {
+  var sec = function(title, kind, arr, qty) {
+    return '<div style="font-size:12px;font-weight:900;color:#00838f;margin:8px 0 5px;">' + title + ' · ' + arr.length + '</div>' +
+      (arr.length ? arr.map(function(it) {
+        if (_pd.form && _pd.form.id === it.id) return _pdFormHtml('mt', kind, 0, it.id, qty);
+        var tag = _pdTag(it.jobs), warn = (!qty && it.src !== 'manual' && !_pdInBox(it.n)) ? ' <span style="font-size:10px;color:#e65100;font-weight:800;">⚠️ לא בארגז</span>' : '';
+        return '<div style="display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dfe7e9;border-radius:10px;padding:7px 9px;margin-bottom:5px;">' + _pdChk(it.done, "_pdTick('mt',0,'" + it.id + "')") +
+          '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;' + (it.done ? 'text-decoration:line-through;color:#90a4ae;' : '') + '">' + _pdE(it.n) + (it.q ? ' <span style="color:#00838f;">× ' + _pdE(it.q) + '</span>' : '') + (it.src === 'manual' ? '' : (it.src === 'brief' ? ' <span style="font-size:10px;">📋</span>' : ' <span style="font-size:10px;">✨</span>')) + warn + '</div>' +
+          ((tag || it.why) ? '<div style="font-size:10.5px;color:#78909c;">' + _pdE(tag) + (tag && it.why ? ' · ' : '') + _pdE(it.why) + '</div>' : '') + '</div>' +
+          _pdIco("_pdFormOpen('mt','" + kind + "',0,'" + it.id + "')", "_pdDel('mt',0,'" + it.id + "')") + '</div>';
+      }).join('') : '<div style="font-size:11.5px;color:#90a4ae;padding:2px 2px 4px;">אין פריטים.</div>') +
+      (_pd.form && !_pd.form.id && _pd.form.kind === kind && _pd.form.part === 'mt' ? _pdFormHtml('mt', kind, 0, '', qty) : '<div>' + _pdBtn('＋ ' + (qty ? 'חומר' : 'כלי'), "_pdFormOpen('mt','" + kind + "',0,'')") + '</div>');
+  };
+  return sec('🧰 כלים לקחת', 'tool', pl.mt.tools, false) + sec('🛒 חומרים לקנות', 'material', pl.mt.materials, true);
+}
+// 📋 steps
+function _pdStepsHtml(pl) {
+  return pl.jobs.map(function(j, ji) {
+    var e = _stgEntry(_pdPP(j)), cc = null; try { cc = clientColor(j.client); } catch (x) {}
+    var accent = (cc && cc.solid) || '#00838f', ord = _pd.ord === j.jobId, sug = (pl.stepsSug[j.jobId] || []);
+    var have = {}; e.stages.forEach(function(s) { have[_efLoose(s.t)] = 1; }); sug = sug.filter(function(t) { return !have[_efLoose(t)]; });
+    var rows;
+    if (!e.stages.length) rows = '<div style="font-size:11.5px;color:#90a4ae;padding:2px 2px 4px;">' + (_pd.busy[pl.day + 'steps'] ? '⏳ מכין שלבים…' : 'אין שלבים — ＋ להוספה, ✨ להצעות.') + '</div>';
+    else if (ord) rows = '<div id="pdOrdList">' + e.stages.map(function(s) {
+      return '<div class="stgRow" data-id="' + s.id + '" style="display:flex;gap:8px;align-items:center;padding:4px 8px;margin:4px 0;background:#fff;border:1.5px solid #00838f;border-radius:10px;"><span class="stgGrip" onpointerdown="_pdStepDrag(event,' + ji + ')" aria-label="גרור לשינוי סדר" style="flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;color:#00838f;touch-action:none;cursor:grab;">≡</span><span style="flex:1;font-size:13px;line-height:1.4;' + (s.done ? 'text-decoration:line-through;color:#90a4ae;' : '') + '">' + _pdE(s.t) + '</span></div>';
+    }).join('') + '</div>';
+    else rows = e.stages.map(function(s, n) {
+      if (_pd.form && _pd.form.id === s.id) return _pdFormHtml('steps', 'step', ji, s.id, false);
+      return '<div style="display:flex;gap:8px;align-items:flex-start;padding:4px 0;">' + _pdChk(s.done, "_pdTick('steps'," + ji + ",'" + s.id + "')") +
+        '<span style="flex:1;font-size:13px;line-height:1.45;padding-top:3px;' + (s.done ? 'text-decoration:line-through;color:#90a4ae;' : '') + '">' + (n + 1) + '. ' + _pdE(s.t) + (s.src === 'ai' ? ' <span style="font-size:10px;">✨</span>' : s.src === 'hist' ? ' <span style="font-size:10px;">💡</span>' : '') + '</span>' +
+        _pdIco("_pdFormOpen('steps','step'," + ji + ",'" + s.id + "')", "_pdDel('steps'," + ji + ",'" + s.id + "')") + '</div>';
+    }).join('');
+    var sugHtml = '';
+    if (_pd.sugBusy[j.jobId]) sugHtml = '<div style="background:#f5f5f5;border:1px dashed #00838f;border-radius:10px;padding:6px 8px;margin:5px 0;font-size:12px;color:#00838f;">✨ מכין הצעות…</div>';
+    else if (sug.length) sugHtml = '<div style="background:#f1f8f9;border:1px dashed #00838f;border-radius:10px;padding:6px 8px;margin:6px 0;"><div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:#00838f;margin-bottom:3px;"><span style="flex:1;">' + (pl.stepsSrc === 'hist' ? '💡 מהתדריך / עבודות דומות' : '✨ הצעות AI') + ' — לא נשמר עד שמאשרים</span>' + _pdBtn('קבל הכל', '_pdSugAll(' + ji + ')') + '<button onclick="_pdSugClose(' + ji + ')" style="background:none;border:none;color:#90a4ae;font-size:14px;cursor:pointer;">✕</button></div>' +
+      sug.map(function(t, n) { return '<div style="display:flex;gap:7px;align-items:flex-start;padding:3px 0;"><button onclick="_pdSugAdd(' + ji + ',' + n + ')" style="flex:none;width:26px;height:26px;border-radius:8px;border:2px dashed #00838f;background:#fff;color:#00838f;font-weight:900;cursor:pointer;padding:0;">＋</button><span style="flex:1;font-size:12.5px;color:#455a64;line-height:1.45;padding-top:3px;">' + _pdE(t) + '</span></div>'; }).join('') + '</div>';
+    var add = (_pd.form && !_pd.form.id && _pd.form.part === 'steps' && _pd.form.ji === ji) ? _pdFormHtml('steps', 'step', ji, '', false) : '';
+    return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + accent + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
+      '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + '</div></div>' +
+      (ord ? _pdBtn('סיום', "_pdOrdToggle('" + j.jobId.replace(/'/g, '') + "')", true) : ((e.stages.length > 1 ? _pdBtn('סדר', "_pdOrdToggle('" + j.jobId.replace(/'/g, '') + "')") : '') + _pdBtn('✨', '_pdSuggest(' + ji + ')') + _pdBtn('＋', "_pdFormOpen('steps','step'," + ji + ",'')"))) + '</div>' +
+      rows + sugHtml + add + '</div>';
+  }).join('');
+}
+function _pdOrdToggle(jid) { if (_stg.drag) _stgDragEnd(true); _pd.ord = (_pd.ord === jid) ? null : jid; _pd.form = null; _pdRender(); }
+function _pdStepDrag(ev, ji) { var pl = _pdPlan(); if (!pl) return; var day = pl.day; _stgDragStart(ev, -1, _pdPP(pl.jobs[ji]), function() { _pdTouch(day, 'steps'); _pdRender(); }); }
+function _pdSugAdd(ji, n) {
+  var pl = _pdPlan(); if (!pl) return; var j = pl.jobs[ji], e = _stgEntry(_pdPP(j)), have = {}; e.stages.forEach(function(s) { have[_efLoose(s.t)] = 1; });
+  var sug = (pl.stepsSug[j.jobId] || []).filter(function(t) { return !have[_efLoose(t)]; }), t = sug[n]; if (!t) return;
+  _stgMutate(_pdPP(j), function(en) { _stgPushStage(en, t, pl.stepsSrc === 'hist' ? 'hist' : 'ai'); }); _pdTouch(pl.day, 'steps'); _pdRender();
+}
+function _pdSugAll(ji) {
+  var pl = _pdPlan(); if (!pl) return; var j = pl.jobs[ji], src = pl.stepsSrc === 'hist' ? 'hist' : 'ai';
+  _stgMutate(_pdPP(j), function(en) { (pl.stepsSug[j.jobId] || []).forEach(function(t) { _stgPushStage(en, t, src); }); });
+  _pdMut(pl.day, function(p) { delete p.stepsSug[j.jobId]; }); _pdTouch(pl.day, 'steps'); _pdRender();
+}
+function _pdSugClose(ji) { var pl = _pdPlan(); if (!pl) return; _pdMut(pl.day, function(p) { delete p.stepsSug[pl.jobs[ji].jobId]; }); _pdRender(); }
+function _pdSuggest(ji) {
+  var pl = _pdPlan(); if (!pl || !SHEETS_URL) { showToast('אין חיבור לשרת'); return; }
+  var j = pl.jobs[ji], day = pl.day, e = _stgEntry(_pdPP(j)), q = function(x) { return encodeURIComponent(x == null ? '' : x); };
+  if (_pd.sugBusy[j.jobId]) return; _pd.sugBusy[j.jobId] = 1; _pdRender();
+  var fin = false, end = function(items, msg) {
+    if (fin) return; fin = true; delete _pd.sugBusy[j.jobId];
+    _pdMut(day, function(p) { p.stepsSrc = 'ai'; if (items && items.length) p.stepsSug[j.jobId] = items; });
+    if (msg) showToast(msg); if (_pd.day === day) _pdRender();
+  };
+  var tm = setTimeout(function() { end(null, 'ה-AI לא ענה בזמן'); }, 28000);
+  fetch(SHEETS_URL + '?action=suggestJobStages&desc=' + q(j.desc) + '&cat=' + q(e.cat) + '&client=' + q(j.client) + '&jobId=' + q(j.jobId) + '&have=' + q(JSON.stringify(e.stages.map(function(s) { return s.t; }))))
+    .then(function(r) { return r.text(); }).then(function(t) {
+      clearTimeout(tm); var o = null; try { o = JSON.parse(t); } catch (x) {}
+      if (!o || !o.ok) { end(null, (o && o.error) || 'לא התקבלו הצעות'); return; }
+      end(o.stages || [], (o.stages || []).length ? '' : 'לא נמצאו הצעות חדשות');
+    }).catch(function() { clearTimeout(tm); end(null, 'אין חיבור'); });
+}
+// 🤝 coordinating
+function _pdCoordHtml(pl) {
+  var secs = [['client', '👤 מה לתאם עם הלקוח'], ['sub', '🤝 קבלן / עוזר'], ['order', '📦 הזמנות ואיסופים']];
+  return pl.jobs.map(function(j, ji) {
+    var inf = pl.info[j.jobId] || {}, list = pl.coord[j.jobId] || [], cc = null; try { cc = clientColor(j.client); } catch (x) {}
+    var accent = (cc && cc.solid) || '#00838f';
+    var phone = String(inf.ph || '').replace(/[^\d+]/g, '');
+    var facts = (inf.cn || inf.ph ? '<span>👤 ' + _pdE(inf.cn || '') + (phone ? ' <a href="tel:' + phone + '" style="color:#00838f;font-weight:800;text-decoration:none;">📞 ' + _pdE(inf.ph) + '</a>' : '') + '</span>' : '') +
+      (inf.sub ? '<span>🤝 ' + _pdE(inf.sub) + '</span>' : '') + (inf.po ? '<span>📄 ' + _pdE(inf.po) + '</span>' : '');
+    return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + accent + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
+      '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + '</div>' +
+      (facts ? '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:5px 0 2px;">' + facts + '</div>' : '') +
+      secs.map(function(sc) {
+        var items = list.filter(function(c) { return c.k === sc[0]; });
+        return '<div style="font-size:11px;font-weight:900;color:#00838f;margin:7px 0 3px;display:flex;align-items:center;gap:6px;"><span style="flex:1;">' + sc[1] + '</span>' + _pdBtn('＋', "_pdFormOpen('coord','" + sc[0] + "'," + ji + ",'')") + '</div>' +
+          items.map(function(c) {
+            if (_pd.form && _pd.form.id === c.id) return _pdFormHtml('coord', sc[0], ji, c.id, false);
+            return '<div style="display:flex;gap:8px;align-items:flex-start;padding:3px 0;">' + _pdChk(c.done, "_pdTick('coord'," + ji + ",'" + c.id + "')") +
+              '<span style="flex:1;font-size:13px;line-height:1.45;padding-top:3px;' + (c.done ? 'text-decoration:line-through;color:#90a4ae;' : '') + '">' + _pdE(c.t) + (c.src === 'manual' ? '' : (c.src === 'brief' ? ' <span style="font-size:10px;">📋</span>' : ' <span style="font-size:10px;">✨</span>')) + '</span>' +
+              _pdIco("_pdFormOpen('coord','" + sc[0] + "'," + ji + ",'" + c.id + "')", "_pdDel('coord'," + ji + ",'" + c.id + "')") + '</div>';
+          }).join('') +
+          (_pd.form && !_pd.form.id && _pd.form.part === 'coord' && _pd.form.ji === ji && _pd.form.kind === sc[0] ? _pdFormHtml('coord', sc[0], ji, '', false) : '');
+      }).join('') + '</div>';
+  }).join('');
+}
+// ── copy as text (each part on its own) ──
+function _pdText(pl, part, mode) {
+  var left = mode === 'left', L = [], day = _pdDLabel(pl.day), box = function(x) { return left ? '☐ ' : (x.done ? '☑ ' : '☐ '); }, keep = function(x) { return !left || !x.done; };
+  if (part === 'mt') {
+    L.push('🧰 ציוד וחומרים — ' + day + (left ? ' (מה שנשאר)' : ''));
+    var t = pl.mt.tools.filter(keep), m = pl.mt.materials.filter(keep);
+    if (t.length) { L.push('', 'כלים:'); t.forEach(function(x) { L.push(box(x) + x.n + (_pdTag(x.jobs) ? ' (' + _pdTag(x.jobs) + ')' : '')); }); }
+    if (m.length) { L.push('', 'חומרים:'); m.forEach(function(x) { L.push(box(x) + x.n + (x.q ? ' × ' + x.q : '') + (_pdTag(x.jobs) ? ' (' + _pdTag(x.jobs) + ')' : '')); }); }
+    if (!t.length && !m.length) L.push('', left ? 'הכול מוכן ✓' : 'אין פריטים');
+  } else if (part === 'steps') {
+    L.push('📋 שלבי עבודה — ' + day);
+    pl.jobs.forEach(function(j) { var e = _stgEntry(_pdPP(j)); L.push('', '▪ ' + j.client + ' — ' + j.desc); if (!e.stages.length) L.push('  (אין שלבים)'); e.stages.forEach(function(s, n) { L.push('  ' + (n + 1) + '. ' + (s.done ? '☑ ' : '') + s.t); }); });
+  } else {
+    L.push('🤝 תיאום — ' + day);
+    var names = { client: 'לקוח', sub: 'קבלן/עוזר', order: 'הזמנות ואיסופים' };
+    pl.jobs.forEach(function(j) {
+      var inf = pl.info[j.jobId] || {}; L.push('', '▪ ' + j.client + ' — ' + j.desc);
+      if (inf.cn || inf.ph) L.push('  👤 ' + (inf.cn || '') + (inf.ph ? ' · ' + inf.ph : ''));
+      if (inf.sub) L.push('  🤝 ' + inf.sub); if (inf.po) L.push('  📄 ' + inf.po);
+      ['client', 'sub', 'order'].forEach(function(k) { (pl.coord[j.jobId] || []).filter(function(c) { return c.k === k; }).forEach(function(c) { L.push('  ' + (c.done ? '☑ ' : '☐ ') + names[k] + ': ' + c.t); }); });
+    });
+  }
+  return L.join('\n');
+}
+function _pdCopy(part, mode) {
+  var pl = _pdPlan(); if (!pl) return; var text = _pdText(pl, part, mode);
+  var ok = function() { showToast('✅ הועתק — ' + _PD_PARTS[part].replace(/^\S+\s/, '') + (mode === 'left' ? ' (מה שנשאר)' : '')); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(function() { fallbackCopy(text, ok); });
+  else fallbackCopy(text, ok);
 }
 
 function toggleSetupNotes(i) { projects[i]._notesOpen = !projects[i]._notesOpen; reRender(); if (projects[i]._notesOpen) setTimeout(function() { var el = document.getElementById('noteInp-'+i); if(el) el.focus(); }, 60); }
@@ -8085,7 +8657,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 246 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 246 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 246 ? '' : ' — האפליקציה מצפה ל-v246'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 247 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 247 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 247 ? '' : ' — האפליקציה מצפה ל-v247'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -8097,7 +8669,7 @@ function _asProbeOld(seq, el) {
     .then(function(t){
       if (seq !== _asProbeSeq) return;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v246 עוד לא פורסם'; }
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v247 עוד לא פורסם'; }
       else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
     })
     .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
@@ -8106,7 +8678,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v246 (01/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v247 (02/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
@@ -8121,6 +8693,7 @@ function copyAppScript() {
     'ybVersion — v244+: {ok:true, v:N}',
     'getJobTips (&jobId,&desc,&cat,&client,&notes,&actualHrs,&estHrs,&income,&done,&catTools,&addedTools) — v245: job-card tips {stages,learned,tools,efficiency} + sources',
     'saveJobStages (POST text/plain JSON {jobId,client,cat,desc,stages:[{t,done,doneAt,src}]}) / getJobStages (&jobId[,&similar=1&desc&cat&client]) / suggestJobStages (&desc,&cat,&client,&jobId,&notes,&have) — v246: job stages learned (sheet Job Stages)',
+    'planDay (POST text/plain JSON {day,parts[mt|steps|coord],jobs[],toolbox[]}) / saveDayPlan (POST {day,part,items[]}) / getDayPlans (&day= or &list=1) — v247: day planner (sheet Day Plans)',
     'moveJob (&jobId, &client, &newClient) — v242: new id in the target client series, linked sheets follow, original row cleared/deleted',
     'saveCaspitDocument (&jobIds, &docNumber, &trxTypeId, &total, &pdfLink, &note)',
     'createClient, updateClientCaspitId, getClients[&full=1]',
