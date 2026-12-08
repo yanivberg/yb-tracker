@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1045</title>
+<title>י.ב אחזקות — v1047</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -598,7 +598,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1045
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1047
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v247 expected — see the status line below)
@@ -609,6 +609,15 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1047 · 02/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1047 כולל את v1037–v1046)
+• 🗓️ תכנון יום › 🧰 ציוד וחומרים: הכלים והחומרים מסודרים לפי עבודה — כרטיס לכל עבודה (כמו בלשוניות שלבים ותיאום) ובו הכלים ואחריהם החומרים של אותה עבודה. כלי שנחוץ לשתי עבודות מופיע בשתיהן עם סימון נפרד לכל עבודה, וליד השם כתוב "גם: <העבודה השנייה>" כדי לארוז פעם אחת. בסוף כרטיס "כללי" לפריטים שלא שייכים לעבודה.
+• הוספה ידנית: ＋ כלי / ＋ חומר בתוך כרטיס העבודה מוסיף לעבודה הזו (כלי שכבר קיים בתכנית רק מקבל גם את העבודה); בכרטיס "כללי" — פריט בלי עבודה. ✕ מוריד את הפריט מהעבודה הזו בלבד. עריכת שם/כמות משנה את הפריט בכל העבודות שבהן הוא מופיע.
+• העתקה ו-PDF לפי עבודה: "📋 העתק" ו"העתק מה שנשאר" מציגים תחת כל עבודה את הכלים והחומרים שלה; ב-PDF כל עבודה היא בלוק משלה. מונה הלשונית סופר כל פריט בכל עבודה.
+• נשמר בגיליון Day Plans שורה לכל פריט בכל עבודה (עמודת JobID עבודה אחת). תכניות ישנות שנשמרו בפורמט הקודם נפתחות כרגיל.
+
+v1046 · 02/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1046 כולל את v1037–v1045)
+• 🗓️ תכנון יום › 📄 PDF: שם הקובץ הוא התאריך של התכנית — "תכנון יום 09-12-2026.pdf" (יום-חודש-שנה, לפי היום שנבחר בתכנית ולא לפי היום שבו נוצר הקובץ). אם כבר יש קובץ באותו שם, הטלפון או הדפדפן מוסיפים (1), (2).
+
 v1045 · 02/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1045 כולל את v1037–v1044)
 • 🗓️ תכנון יום: אפשר לערוך את בחירת העבודות של יום שכבר תוכנן. במסך התכנית כפתור "✏️ שנה עבודות" (בכל לשונית) חוזר למסך הבחירה עם העבודות של היום מסומנות. מוסיפים או מורידים ולוחצים "✏️ עדכן תכנית · +1 / −1":
 • עבודה שנוספה — ה-AI בונה רק בשבילה (בקשה אחת), והפריטים שלה מצטרפים לתכנית: כלי או חומר שכבר קיים מקבל גם אותה, ושום דבר קיים לא נמחק ולא מתאפס (הסימונים והפריטים שהוספתי נשארים).
@@ -2078,7 +2087,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1045</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1047</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7095,10 +7104,14 @@ function _pdFromRows(day, rows) {
     pl.info[r.jobId] = { cn: m.cn || '', ph: m.ph || '', sub: m.sub || '', po: m.po || '' };
     pl.coord[r.jobId] = [];
   });
+  var byMt = {};   // v1047: rows are per item per job (older plans: one row with a comma list) → one record per item
   (rows.mt || []).forEach(function(r) {
-    var it = { id: _stgId(), n: r.t, q: r.q || '', jobs: String(r.jobId || '').split(',').filter(Boolean), why: '', done: !!r.done, src: r.src || 'manual' };
-    (r.kind === 'material' ? pl.mt.materials : pl.mt.tools).push(it);
+    var key = (r.kind === 'material' ? 'm' : 't') + '|' + _efLoose(r.t), it = byMt[key], ids = String(r.jobId || '').split(',').filter(Boolean);
+    if (!it) { it = byMt[key] = { id: _stgId(), n: r.t, q: r.q || '', jobs: [], why: '', done: false, dn: {}, src: r.src || 'manual' }; (r.kind === 'material' ? pl.mt.materials : pl.mt.tools).push(it); }
+    ids.forEach(function(id) { if (it.jobs.indexOf(id) === -1) it.jobs.push(id); if (r.done) it.dn[id] = 1; });
+    if (!ids.length) it.done = !!r.done;
   });
+  ['tools', 'materials'].forEach(function(f) { pl.mt[f].forEach(function(it) { if (it.jobs.length) it.done = it.jobs.every(function(i) { return it.dn[i]; }); }); });
   (rows.coord || []).forEach(function(r) { (pl.coord[r.jobId] || (pl.coord[r.jobId] = [])).push({ id: _stgId(), k: r.kind || 'client', t: r.t, done: !!r.done, src: r.src || 'manual' }); });
   return pl;
 }
@@ -7127,8 +7140,8 @@ function _pdBuildClick(full) {
   Object.keys(pl.coord).forEach(function(k) { if (ids.indexOf(k) === -1) delete pl.coord[k]; });
   Object.keys(pl.stepsSug || {}).forEach(function(k) { if (ids.indexOf(k) === -1) delete pl.stepsSug[k]; });
   ['tools', 'materials'].forEach(function(f) {
-    pl.mt[f].forEach(function(it) { it.jobs = (it.jobs || []).filter(function(id) { return ids.indexOf(id) !== -1; }); });
-    pl.mt[f] = pl.mt[f].filter(function(it) { return it.src === 'manual' || it.jobs.length; });
+    pl.mt[f].forEach(function(it) { it._had = (it.jobs || []).length; it.jobs = (it.jobs || []).filter(function(id) { return ids.indexOf(id) !== -1; }); });
+    pl.mt[f] = pl.mt[f].filter(function(it) { var k = it.jobs.length || (it.src === 'manual' && !it._had); delete it._had; return k; });
   });
   all[_pd.day] = pl; _pdPut(all);
   ['jobs', 'mt', 'coord', 'steps'].forEach(function(p) { _pdTouch(_pd.day, p); });
@@ -7192,7 +7205,7 @@ function _pdLocalPlan(day, only) {
 function _pdMergeList(old, nw, keyOf) {
   var seen = {}, out = [], oldBy = {};
   old.forEach(function(o) { oldBy[_efLoose(keyOf(o))] = o; });
-  nw.forEach(function(n) { var k = _efLoose(keyOf(n)); if (!k || seen[k]) return; seen[k] = 1; var o = oldBy[k]; n.done = o ? !!o.done : false; n.id = o ? o.id : _stgId(); if (o && o.src === 'manual') n.src = 'manual'; out.push(n); });
+  nw.forEach(function(n) { var k = _efLoose(keyOf(n)); if (!k || seen[k]) return; seen[k] = 1; var o = oldBy[k]; n.done = o ? !!o.done : false; if (o && o.dn) n.dn = o.dn; n.id = o ? o.id : _stgId(); if (o && o.src === 'manual') n.src = 'manual'; out.push(n); });
   old.forEach(function(o) { var k = _efLoose(keyOf(o)); if (o.src === 'manual' && !seen[k]) { seen[k] = 1; out.push(o); } });
   return out;
 }
@@ -7200,8 +7213,8 @@ function _pdMergeAdd(old, nw, keyOf) {   // v1045: keep everything already there
   nw.forEach(function(n) {
     var k = _efLoose(keyOf(n)); if (!k) return;
     var o = old.filter(function(x) { return _efLoose(keyOf(x)) === k; })[0];
-    if (o) { if (o.jobs) (n.jobs || []).forEach(function(id) { if (o.jobs.indexOf(id) === -1) o.jobs.push(id); }); }
-    else { n.id = _stgId(); n.done = false; old.push(n); }
+    if (o) { if (o.jobs) (n.jobs || []).forEach(function(id) { if (o.jobs.indexOf(id) === -1) { _pdDn(o); o.jobs.push(id); o.done = false; } }); }
+    else { n.id = _stgId(); n.done = false; n.dn = {}; old.push(n); }
   });
   return old;
 }
@@ -7246,7 +7259,7 @@ function _pdTouch(day, part) {
 function _pdItems(pl, part) {
   var out = [];
   if (part === 'jobs') pl.jobs.forEach(function(j) { var i = pl.info[j.jobId] || {}; out.push({ jobId: j.jobId, client: j.client, kind: 'job', t: j.desc, q: JSON.stringify({ cat: j.cat, est: j.est, st: j.status, cn: i.cn || '', ph: i.ph || '', sub: i.sub || '', po: i.po || '' }), done: false, src: 'ai' }); });
-  if (part === 'mt') { pl.mt.tools.forEach(function(x) { out.push({ jobId: (x.jobs || []).join(','), kind: 'tool', t: x.n, q: '', done: !!x.done, src: x.src }); }); pl.mt.materials.forEach(function(x) { out.push({ jobId: (x.jobs || []).join(','), kind: 'material', t: x.n, q: x.q || '', done: !!x.done, src: x.src }); }); }
+  if (part === 'mt') _pdMtEntries(pl).forEach(function(e) { out.push({ jobId: e.jobId, client: (pl.jobs.filter(function(j) { return j.jobId === e.jobId; })[0] || {}).client || '', kind: e.kind, t: e.it.n, q: e.kind === 'material' ? (e.it.q || '') : '', done: e.done, src: e.it.src }); });   // v1047: one row per item per job
   if (part === 'coord') pl.jobs.forEach(function(j) { (pl.coord[j.jobId] || []).forEach(function(c) { out.push({ jobId: j.jobId, client: j.client, kind: c.k, t: c.t, q: '', done: !!c.done, src: c.src }); }); });
   if (part === 'steps') pl.jobs.forEach(function(j) { var e = null; try { e = _stgEntry(_pdPP(j)); } catch (x) {} if (e) e.stages.forEach(function(s) { out.push({ jobId: j.jobId, client: j.client, kind: 'step', t: s.t, q: '', done: !!s.done, src: s.src || 'manual' }); }); });
   return out;
@@ -7277,7 +7290,7 @@ function _pdEnsureStages() {
 }
 // ── plan screen ──
 function _pdCounts(pl) {
-  var mt = pl.mt.tools.concat(pl.mt.materials), co = []; Object.keys(pl.coord).forEach(function(k) { co = co.concat(pl.coord[k]); });
+  var mt = _pdMtEntries(pl), co = []; Object.keys(pl.coord).forEach(function(k) { co = co.concat(pl.coord[k]); });
   var st = []; pl.jobs.forEach(function(j) { try { st = st.concat(_stgEntry(_pdPP(j)).stages); } catch (e) {} });
   var f = function(a) { return a.filter(function(x) { return x.done; }).length + '/' + a.length; };
   return { mt: f(mt), steps: f(st), coord: f(co) };
@@ -7336,9 +7349,14 @@ function _pdFormSubmit() {
   var day = pl.day, job = pl.jobs[f.ji];
   if (f.part === 'mt') {
     _pdMut(day, function(p) {
+      var jid = f.ji >= 0 && pl.jobs[f.ji] ? pl.jobs[f.ji].jobId : '';
       var arr = f.kind === 'material' ? p.mt.materials : p.mt.tools;
       if (f.id) { var it = p.mt.tools.concat(p.mt.materials).filter(function(x) { return x.id === f.id; })[0]; if (it) { it.n = t.slice(0, 60); if (f.kind === 'material') it.q = q.slice(0, 30); } }
-      else if (!arr.some(function(x) { return _efLoose(x.n) === _efLoose(t); })) arr.push({ id: _stgId(), n: t.slice(0, 60), q: f.kind === 'material' ? q.slice(0, 30) : '', jobs: [], why: '', done: false, src: 'manual' });
+      else {
+        var ex = arr.filter(function(x) { return _efLoose(x.n) === _efLoose(t); })[0];
+        if (ex) { if (jid && (ex.jobs || []).indexOf(jid) === -1) { _pdDn(ex); ex.jobs = (ex.jobs || []).concat(jid); ex.done = false; } }   // already planned: it just gets this job too
+        else arr.push({ id: _stgId(), n: t.slice(0, 60), q: f.kind === 'material' ? q.slice(0, 30) : '', jobs: jid ? [jid] : [], why: '', done: false, dn: {}, src: 'manual' });
+      }
     });
     _pdTouch(day, 'mt');
   } else if (f.part === 'coord') {
@@ -7360,33 +7378,72 @@ function _pdFormSubmit() {
 }
 function _pdTick(part, ji, id) {
   var pl = _pdPlan(); if (!pl) return; var day = pl.day;
-  if (part === 'mt') _pdMut(day, function(p) { p.mt.tools.concat(p.mt.materials).forEach(function(x) { if (x.id === id) x.done = !x.done; }); });
+  if (part === 'mt') _pdMut(day, function(p) {
+    var jid = ji >= 0 && pl.jobs[ji] ? pl.jobs[ji].jobId : '';
+    p.mt.tools.concat(p.mt.materials).forEach(function(x) {
+      if (x.id !== id) return;
+      if (!jid) { x.done = !x.done; return; }
+      var dn = _pdDn(x); if (dn[jid]) delete dn[jid]; else dn[jid] = 1;
+      x.done = (x.jobs || []).every(function(i) { return dn[i]; });
+    });
+  });
   else if (part === 'coord') _pdMut(day, function(p) { (p.coord[pl.jobs[ji].jobId] || []).forEach(function(c) { if (c.id === id) c.done = !c.done; }); });
   else _stgMutate(_pdPP(pl.jobs[ji]), function(e) { e.stages.forEach(function(s) { if (s.id === id) { s.done = !s.done; s.doneAt = s.done ? _stgNow() : ''; } }); });
   _pdTouch(day, part); _pdRender();
 }
 function _pdDel(part, ji, id) {
   var pl = _pdPlan(); if (!pl) return; var day = pl.day;
-  if (part === 'mt') _pdMut(day, function(p) { p.mt.tools = p.mt.tools.filter(function(x) { return x.id !== id; }); p.mt.materials = p.mt.materials.filter(function(x) { return x.id !== id; }); });
+  if (part === 'mt') _pdMut(day, function(p) {   // v1047: ✕ removes the item from THIS job only; the last job takes the item away
+    var jid = ji >= 0 && pl.jobs[ji] ? pl.jobs[ji].jobId : '';
+    ['tools', 'materials'].forEach(function(f) {
+      p.mt[f] = p.mt[f].filter(function(x) {
+        if (x.id !== id) return true; if (!jid) return false;
+        var dn = _pdDn(x); x.jobs = (x.jobs || []).filter(function(i) { return i !== jid; }); delete dn[jid]; return x.jobs.length > 0;
+      });
+    });
+  });
   else if (part === 'coord') _pdMut(day, function(p) { var k = pl.jobs[ji].jobId; p.coord[k] = (p.coord[k] || []).filter(function(c) { return c.id !== id; }); });
   else _stgMutate(_pdPP(pl.jobs[ji]), function(e) { e.stages = e.stages.filter(function(s) { return s.id !== id; }); });
   _pdTouch(day, part); _pdRender();
 }
-// 🧰 / 🛒
+// 🧰 / 🛒 — v1047: arranged by job. An item keeps ONE record {id,n,q,jobs[],done,dn{jobId:1}} but is shown (and ticked) once per job; jobs=[] = the "כללי" card.
+function _pdDn(it) { if (!it.dn) { it.dn = {}; if (it.done) (it.jobs || []).forEach(function(id) { it.dn[id] = 1; }); } return it.dn; }
+function _pdDone(it, jid) { if (!jid) return !!it.done; return it.dn ? !!it.dn[jid] : !!it.done; }
+function _pdMtFor(pl, jid) {
+  var has = function(it) { return jid ? (it.jobs || []).indexOf(jid) !== -1 : !(it.jobs && it.jobs.length); };
+  return { tools: pl.mt.tools.filter(has), materials: pl.mt.materials.filter(has) };
+}
+function _pdMtEntries(pl) {
+  var out = [];
+  [['tools', 'tool'], ['materials', 'material']].forEach(function(k) { pl.mt[k[0]].forEach(function(it) { (it.jobs && it.jobs.length ? it.jobs : ['']).forEach(function(id) { out.push({ it: it, kind: k[1], jobId: id, done: _pdDone(it, id) }); }); }); });
+  return out;
+}
+function _pdMtRow(pl, it, kind, jid, ji) {
+  if (_pd.form && _pd.form.id === it.id && _pd.form.ji === ji) return _pdFormHtml('mt', kind, ji, it.id, kind === 'material');
+  var d = _pdDone(it, jid), others = (it.jobs || []).filter(function(x) { return x !== jid; }), also = others.length ? 'גם: ' + _pdTag(others) : '';
+  var warn = (kind === 'tool' && it.src !== 'manual' && !_pdInBox(it.n)) ? ' <span style="font-size:10px;color:#e65100;font-weight:800;">⚠️ לא בארגז</span>' : '';
+  return '<div style="display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dfe7e9;border-radius:10px;padding:7px 9px;margin-bottom:5px;">' + _pdChk(d, "_pdTick('mt'," + ji + ",'" + it.id + "')") +
+    '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;' + (d ? 'text-decoration:line-through;color:#90a4ae;' : '') + '">' + _pdE(it.n) + (it.q ? ' <span style="color:#00838f;">× ' + _pdE(it.q) + '</span>' : '') + (it.src === 'manual' ? '' : (it.src === 'brief' ? ' <span style="font-size:10px;">📋</span>' : ' <span style="font-size:10px;">✨</span>')) + warn + '</div>' +
+    ((also || it.why) ? '<div style="font-size:10.5px;color:#78909c;">' + _pdE(also) + (also && it.why ? ' · ' : '') + _pdE(it.why) + '</div>' : '') + '</div>' +
+    _pdIco("_pdFormOpen('mt','" + kind + "'," + ji + ",'" + it.id + "')", "_pdDel('mt'," + ji + ",'" + it.id + "')") + '</div>';
+}
+function _pdMtSec(pl, kind, arr, jid, ji) {
+  var qty = kind === 'material', title = qty ? '🛒 חומרים לקנות' : '🧰 כלים לקחת';
+  return '<div style="font-size:11.5px;font-weight:900;color:#00838f;margin:7px 0 4px;display:flex;align-items:center;gap:6px;"><span style="flex:1;">' + title + ' · ' + arr.length + '</span>' + _pdBtn(qty ? '＋ חומר' : '＋ כלי', "_pdFormOpen('mt','" + kind + "'," + ji + ",'')") + '</div>' +
+    (arr.length ? arr.map(function(it) { return _pdMtRow(pl, it, kind, jid, ji); }).join('') : '<div style="font-size:11.5px;color:#90a4ae;padding:0 2px 3px;">אין פריטים.</div>') +
+    ((_pd.form && !_pd.form.id && _pd.form.part === 'mt' && _pd.form.kind === kind && _pd.form.ji === ji) ? _pdFormHtml('mt', kind, ji, '', qty) : '');
+}
 function _pdMtHtml(pl) {
-  var sec = function(title, kind, arr, qty) {
-    return '<div style="font-size:12px;font-weight:900;color:#00838f;margin:8px 0 5px;">' + title + ' · ' + arr.length + '</div>' +
-      (arr.length ? arr.map(function(it) {
-        if (_pd.form && _pd.form.id === it.id) return _pdFormHtml('mt', kind, 0, it.id, qty);
-        var tag = _pdTag(it.jobs), warn = (!qty && it.src !== 'manual' && !_pdInBox(it.n)) ? ' <span style="font-size:10px;color:#e65100;font-weight:800;">⚠️ לא בארגז</span>' : '';
-        return '<div style="display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dfe7e9;border-radius:10px;padding:7px 9px;margin-bottom:5px;">' + _pdChk(it.done, "_pdTick('mt',0,'" + it.id + "')") +
-          '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;' + (it.done ? 'text-decoration:line-through;color:#90a4ae;' : '') + '">' + _pdE(it.n) + (it.q ? ' <span style="color:#00838f;">× ' + _pdE(it.q) + '</span>' : '') + (it.src === 'manual' ? '' : (it.src === 'brief' ? ' <span style="font-size:10px;">📋</span>' : ' <span style="font-size:10px;">✨</span>')) + warn + '</div>' +
-          ((tag || it.why) ? '<div style="font-size:10.5px;color:#78909c;">' + _pdE(tag) + (tag && it.why ? ' · ' : '') + _pdE(it.why) + '</div>' : '') + '</div>' +
-          _pdIco("_pdFormOpen('mt','" + kind + "',0,'" + it.id + "')", "_pdDel('mt',0,'" + it.id + "')") + '</div>';
-      }).join('') : '<div style="font-size:11.5px;color:#90a4ae;padding:2px 2px 4px;">אין פריטים.</div>') +
-      (_pd.form && !_pd.form.id && _pd.form.kind === kind && _pd.form.part === 'mt' ? _pdFormHtml('mt', kind, 0, '', qty) : '<div>' + _pdBtn('＋ ' + (qty ? 'חומר' : 'כלי'), "_pdFormOpen('mt','" + kind + "',0,'')") + '</div>');
-  };
-  return sec('🧰 כלים לקחת', 'tool', pl.mt.tools, false) + sec('🛒 חומרים לקנות', 'material', pl.mt.materials, true);
+  var cards = pl.jobs.map(function(j, ji) {
+    var f = _pdMtFor(pl, j.jobId), cc = null; try { cc = clientColor(j.client); } catch (x) {}
+    return '<div style="background:#f7fafb;border:1px solid #dfe7e9;border-right:5px solid ' + ((cc && cc.solid) || '#00838f') + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
+      '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + '</div>' +
+      _pdMtSec(pl, 'tool', f.tools, j.jobId, ji) + _pdMtSec(pl, 'material', f.materials, j.jobId, ji) + '</div>';
+  });
+  var g = _pdMtFor(pl, '');
+  cards.push('<div style="background:#f7fafb;border:1px dashed #90a4ae;border-radius:12px;padding:9px 11px;margin-bottom:10px;"><div style="font-size:13.5px;font-weight:900;">כללי</div><div style="font-size:10.5px;color:#78909c;">פריטים שלא שייכים לעבודה מסוימת</div>' +
+    _pdMtSec(pl, 'tool', g.tools, '', -1) + _pdMtSec(pl, 'material', g.materials, '', -1) + '</div>');
+  return cards.join('');
 }
 // 📋 steps
 function _pdStepsHtml(pl) {
@@ -7476,10 +7533,16 @@ function _pdText(pl, part, mode) {
   var left = mode === 'left', L = [], day = _pdDLabel(pl.day), box = function(x) { return left ? '☐ ' : (x.done ? '☑ ' : '☐ '); }, keep = function(x) { return !left || !x.done; };
   if (part === 'mt') {
     L.push('🧰 ציוד וחומרים — ' + day + (left ? ' (מה שנשאר)' : ''));
-    var t = pl.mt.tools.filter(keep), m = pl.mt.materials.filter(keep);
-    if (t.length) { L.push('', 'כלים:'); t.forEach(function(x) { L.push(box(x) + x.n + (_pdTag(x.jobs) ? ' (' + _pdTag(x.jobs) + ')' : '')); }); }
-    if (m.length) { L.push('', 'חומרים:'); m.forEach(function(x) { L.push(box(x) + x.n + (x.q ? ' × ' + x.q : '') + (_pdTag(x.jobs) ? ' (' + _pdTag(x.jobs) + ')' : '')); }); }
-    if (!t.length && !m.length) L.push('', left ? 'הכול מוכן ✓' : 'אין פריטים');
+    var any = false;   // v1047: per job
+    pl.jobs.map(function(j) { return { t: j.client + ' — ' + j.desc, jid: j.jobId }; }).concat([{ t: 'כללי', jid: '' }]).forEach(function(g) {
+      var f = _pdMtFor(pl, g.jid), kp = function(it) { return !left || !_pdDone(it, g.jid); }, t = f.tools.filter(kp), m = f.materials.filter(kp);
+      if (!t.length && !m.length) return; any = true;
+      var bx = function(it) { return left ? '☐ ' : (_pdDone(it, g.jid) ? '☑ ' : '☐ '); };
+      L.push('', '▪ ' + g.t);
+      if (t.length) { L.push('  כלים:'); t.forEach(function(it) { L.push('  ' + bx(it) + it.n); }); }
+      if (m.length) { L.push('  חומרים:'); m.forEach(function(it) { L.push('  ' + bx(it) + it.n + (it.q ? ' × ' + it.q : '')); }); }
+    });
+    if (!any) L.push('', left ? 'הכול מוכן ✓' : 'אין פריטים');
   } else if (part === 'steps') {
     L.push('📋 שלבי עבודה — ' + day);
     pl.jobs.forEach(function(j) { var e = _stgEntry(_pdPP(j)); L.push('', '▪ ' + j.client + ' — ' + j.desc); if (!e.stages.length) L.push('  (אין שלבים)'); e.stages.forEach(function(s, n) { L.push('  ' + (n + 1) + '. ' + (s.done ? '☑ ' : '') + s.t); }); });
@@ -7513,9 +7576,15 @@ function _pdPdfBlocks(pl) {
     '<div style="font-size:12px;color:#546e7a;margin-top:4px;">י.ב אחזקות · ' + pl.jobs.length + ' עבודות</div>' +
     pl.jobs.map(function(j) { return '<div style="font-size:13px;padding:2px 0;">• <b>' + _pdE(j.client) + '</b> — ' + _pdE(j.desc) + ' <span style="color:#78909c;font-size:11px;">' + _pdE(j.jobId) + '</span></div>'; }).join('') + '</div>');
   // 1 · tools & materials
-  var t = pl.mt.tools, m = pl.mt.materials;
-  B.push(_pdPdfH(1, 'ציוד וחומרים') + _pdPdfSub('כלים לקחת · ' + t.length) + (t.length ? t.map(function(x) { return _pdPdfRow(x.done, x.n, _pdTag(x.jobs)); }).join('') : '<div style="font-size:12px;color:#90a4ae;">אין פריטים</div>'));
-  B.push(_pdPdfSub('חומרים לקנות · ' + m.length) + (m.length ? m.map(function(x) { return _pdPdfRow(x.done, x.n + (x.q ? ' × ' + x.q : ''), _pdTag(x.jobs)); }).join('') : '<div style="font-size:12px;color:#90a4ae;">אין פריטים</div>'));
+  var first = true;   // v1047: one block per job
+  pl.jobs.map(function(j) { return { t: j.client + ' — ' + j.desc, jid: j.jobId }; }).concat([{ t: 'כללי', jid: '' }]).forEach(function(g) {
+    var f = _pdMtFor(pl, g.jid); if (!g.jid && !f.tools.length && !f.materials.length) return;
+    var row = function(it) { return _pdPdfRow(_pdDone(it, g.jid), it.n + (it.q ? ' × ' + it.q : ''), (it.jobs || []).length > 1 ? 'גם: ' + _pdTag((it.jobs || []).filter(function(x) { return x !== g.jid; })) : ''); };
+    B.push((first ? _pdPdfH(1, 'ציוד וחומרים') : '') + '<div style="font-size:14px;font-weight:900;margin:6px 0 2px;">' + _pdE(g.t) + '</div>' +
+      _pdPdfSub('כלים לקחת · ' + f.tools.length) + (f.tools.length ? f.tools.map(row).join('') : '<div style="font-size:12px;color:#90a4ae;">אין פריטים</div>') +
+      _pdPdfSub('חומרים לקנות · ' + f.materials.length) + (f.materials.length ? f.materials.map(row).join('') : '<div style="font-size:12px;color:#90a4ae;">אין פריטים</div>'));
+    first = false;
+  });
   // 2 · steps, one block per job
   pl.jobs.forEach(function(j, n) {
     var e = _stgEntry(_pdPP(j));
@@ -7590,7 +7659,7 @@ function _pdPdf() {
       return chain;
     }).then(function() {
       var blob = _pdfFromJpegs(imgs); try { document.body.removeChild(built.host); } catch (e) {}
-      _pd.pdfBusy = false; _pdPdfCard(blob, 'day-plan-' + pl.day + '.pdf', imgs.length);
+      _pd.pdfBusy = false; _pdPdfCard(blob, 'תכנון יום ' + pl.day.split('-').reverse().join('-') + '.pdf', imgs.length);   // v1046: named by the plan's date (dd-mm-yyyy)
     }).catch(function(e) { try { document.body.removeChild(built.host); } catch (x) {} done((e && e.message) || 'שגיאה ביצירת ה-PDF'); });
   }
   if (typeof html2canvas === 'undefined') {
@@ -7608,7 +7677,7 @@ function _pdPdfCard(blob, name, nPages) {
   var b = 'width:100%;height:46px;border-radius:23px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px;';
   c.innerHTML = '<div style="background:#fff;border-radius:18px;padding:18px;width:100%;max-width:340px;text-align:center;">' +
     '<div style="font-size:18px;font-weight:900;color:#00838f;">✓ ה-PDF מוכן</div>' +
-    '<div style="font-size:12px;color:#78909c;margin:4px 0 0;direction:ltr;">' + _pdE(name) + '</div><div style="font-size:12px;color:#78909c;margin:0 0 8px;">' + nPages + ' עמ׳ · ' + Math.round(blob.size / 1024) + ' KB</div>' +
+    '<div dir="auto" style="font-size:12px;color:#78909c;margin:4px 0 0;">' + _pdE(name) + '</div><div style="font-size:12px;color:#78909c;margin:0 0 8px;">' + nPages + ' עמ׳ · ' + Math.round(blob.size / 1024) + ' KB</div>' +
     (can ? '<button id="pdShare" style="' + b + 'border:none;background:#00838f;color:#fff;">📤 שתף / שמור בקבצים</button>' : '') +
     '<a id="pdDl" href="' + url + '" download="' + name + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #00838f;background:#fff;color:#00838f;">⬇️ הורד</a>' +
     '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #cfd8dc;background:#fff;color:#546e7a;">👁️ פתח</a>' +
