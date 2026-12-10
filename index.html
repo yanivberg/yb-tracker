@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1051</title>
+<title>י.ב אחזקות — v1052</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -598,7 +598,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1051
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1052
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v249 expected — see the status line below)
@@ -609,6 +609,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1052 · 10/12/2026 · HTML בלבד (Apps Script v249 ללא שינוי; v1052 כולל את v1037–v1051)
+• ניהול עבודות › New Job: אפשר לסמן כבר ביצירה שהעבודה עם 🤝 קבלן משנה. מתג כבוי כברירת מחדל (אותו תיבה כתומה כמו בעריכת עבודה); כשמדליקים — שם הקבלן (עם רשימת שמות קודמים), עלות לפני מע"מ ושורת הרווח החיה (הכנסה − קבלן). הקבלן נשמר מיד אחרי שהעבודה נוצרה ומתחיל תמיד כ"לא שולם" — התשלום מסומן רק ב-Suby Payments. אם מדליקים את המתג חובה שם קבלן; העלות אפשר להשלים אחר כך בעריכת העבודה.
+
 v1051 · 10/12/2026 · דורש Apps Script v249 (כולל v248; v1051 כולל את v1037–v1050)
 • 🤝 "שילמתי לקבלן" מסומן עכשיו רק ממסך Suby Payments — וגם הביטול שלו. בעריכת עבודה (ניהול עבודות) נעלמו התיבה והתאריך; במקומם שורת סטטוס לקריאה בלבד ("✓ שולם לקבלן 05/12/2026" או "עוד לא שולם — מסמנים ב-Suby Payments"). שמירת העבודה כבר לא משנה את סימון התשלום.
 • Suby Payments › חלק חדש "✓ שולמו לקבלן — 30 ימים אחרונים" (סגור כברירת מחדל, נפתח בלחיצה): כל קבלן ששולם עם התאריך, וכפתור "↩ בטל תשלום" (לחיצה ראשונה מבקשת אישור, שנייה מבטלת). אחרי הביטול העבודה חוזרת לחלק המתאים ברשימה והסימון נמחק גם מכרטיס העבודה.
@@ -2105,7 +2108,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1051</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1052</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2884,6 +2887,7 @@ SHEET SYNC
       <div style="font-size:13px;color:#888;margin-bottom:6px;">Tags <span style="font-size:11px;color:#aaa;">תגיות</span> <span style="color:#e53935;">*</span></div>
       <div id="ajTagsBox"></div>
     </div>
+    <div id="ajSubWrap"></div>
     <div id="addJobStatusMsg" style="display:none;font-size:12px;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-family:Heebo,sans-serif;direction:rtl;"></div>
     <button id="addJobSubmitBtn" onclick="submitAddJob()" style="width:100%;padding:14px;background:#f0c020;color:#111;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">✓ הוסף לגיליון וליום</button>
   </div>
@@ -5000,6 +5004,59 @@ function _tagsSaveFor(job){
     '&client=' + encodeURIComponent(job.client || _mjClient || '') +
     '&tags=' + encodeURIComponent(_tagSel.join(','))).catch(function(){});
 }
+// ── v1052: subcontractor block in New Job (same look as Edit job; ids aj*, own state). Saved by setJobSub right after the job exists; always starts unpaid. ──
+var _ajSub = { on: false };
+function _ajSubBoxHtml() {
+  var inp = 'width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;';
+  return '<div id="ajSubBox" style="border:1.5px solid #ffb74d;background:#fff8ee;border-radius:12px;padding:11px;margin:4px 0 16px;">' +
+    '<div onclick="_ajSubToggle()" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;">' +
+      '<span style="font-size:13px;font-weight:900;color:#e65100;">🤝 קבלן משנה <span style="font-size:11px;font-weight:500;color:#888;">(אופציונלי)</span></span>' +
+      '<span id="ajSubSw" style="width:40px;height:23px;border-radius:12px;background:#ccc;position:relative;display:inline-block;transition:background .15s;"><span id="ajSubKnob" style="position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:all .15s;"></span></span>' +
+    '</div>' +
+    '<div id="ajSubBody" style="display:none;margin-top:10px;direction:rtl;">' +
+      '<div style="display:flex;gap:8px;">' +
+        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="aj_subName" list="ajSubList" autocomplete="off" oninput="_ajSubCalc()" style="' + inp + '"><datalist id="ajSubList"></datalist></div>' +
+        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">עלות הקבלן (לפני מע"מ)</div><input id="aj_subCost" type="number" inputmode="decimal" oninput="_ajSubCalc()" style="' + inp + '"></div>' +
+      '</div>' +
+      '<div style="font-size:12px;font-weight:700;margin:10px 0 4px;color:#888;">עוד לא שולם לקבלן — מסמנים ב-Suby Payments</div>' +
+      '<div id="ajSubSum" style="background:#e8f5e9;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px;color:#2e7d32;font-weight:800;line-height:1.7;"></div>' +
+    '</div></div>';
+}
+function _ajSubRender() {
+  var sw = document.getElementById('ajSubSw'), kn = document.getElementById('ajSubKnob'), body = document.getElementById('ajSubBody');
+  if (!sw) return;
+  sw.style.background = _ajSub.on ? '#e65100' : '#ccc';
+  kn.style.left = _ajSub.on ? '' : '3px'; kn.style.right = _ajSub.on ? '3px' : '';
+  body.style.display = _ajSub.on ? 'block' : 'none';
+  _ajSubCalc();
+}
+function _ajSubToggle() { _ajSub.on = !_ajSub.on; _ajSubRender(); if (_ajSub.on) { var n = document.getElementById('aj_subName'); if (n) setTimeout(function() { n.focus(); }, 50); } }
+function _ajSubCalc() {
+  var el = document.getElementById('ajSubSum'); if (!el || !_ajSub.on) return;
+  var v = function(id) { var e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; };
+  var income = _addJobCalcMode === 'qty' ? v('addJobPrice') * v('addJobQty') : v('addJobPrice') * v('addJobHours');
+  var sub = v('aj_subCost'), left = income - sub, pct = income ? Math.round(left / income * 100) : 0;
+  var done = (document.getElementById('addJobStatus') || {}).value === 'בוצע';
+  var fmt = function(n) { return '₪' + Math.round(n).toLocaleString('he-IL'); };
+  el.innerHTML = 'הכנסה ' + fmt(income) + ' − קבלן ' + fmt(sub) + '<br>נשאר לי ' + fmt(left) + (income ? ' · ' + pct + '%' : '') +
+    '<small style="display:block;color:#666;font-weight:500;font-size:11px;">' + (done ? 'העבודה "בוצע" — הקבלן נספר כעלות' : 'הקבלן ייספר כעלות כשהעבודה תהיה "בוצע"') + '</small>';
+}
+function _ajSubInit() {   // called every time the New Job form opens: off, empty, names list refreshed
+  _ajSub = { on: false };
+  var w = document.getElementById('ajSubWrap'); if (!w) return;
+  w.innerHTML = _ajSubBoxHtml(); _ajSubRender();
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=listSubNames&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(names) {
+    var dl = document.getElementById('ajSubList'); if (!dl) return;
+    dl.innerHTML = (names || []).map(function(n) { return '<option value="' + _mjEsc(n) + '">'; }).join('');
+  }).catch(function() {});
+}
+// '' = nothing to save; otherwise the query tail for setJobSub (paid is never set here)
+function _ajSubParams() {
+  if (!_ajSub.on) return '';
+  var g = function(id) { var e = document.getElementById(id); return e ? e.value : ''; };
+  return '&on=1&name=' + encodeURIComponent(g('aj_subName').trim()) + '&cost=' + encodeURIComponent(g('aj_subCost')) + '&paid=0';
+}
 // ── v1017: subcontractor block in Edit job (optional per job) ──────────────────────────
 var _mjSub = { on: false, has: false, loaded: false, counted: 0 };
 function _mjSubBoxHtml() {
@@ -5592,6 +5649,7 @@ function openAddJobModal() {
   document.getElementById('addJobPO').value = '';
   document.getElementById('addJobStatusMsg').style.display = 'none';
   ajTagsReset();   // v1009
+  try { _ajSubInit(); } catch (_eAjSI) {}   // v1052
   if (sel.options.length > 1) sel.value = '';
   updateAddJobBtn();
   document.getElementById('addJobOverlay').style.display = 'flex';
@@ -5666,6 +5724,7 @@ function calcAddJobIncome() {
   if (totalEl) totalEl.textContent = '₪' + total.toLocaleString();
   var formulaEl = document.getElementById('addJobIncomeFormula');
   if (formulaEl) formulaEl.textContent = formula;
+  try { _ajSubCalc(); } catch (_eAjSC2) {}   // v1052
 }
 
 function _guessCategory(desc) {
@@ -5708,9 +5767,9 @@ function _checkPikuachCategory() {
   descEl.value = desc ? (desc + ' - עמלת התנהלות מול קבלן 10%') : 'עמלת התנהלות מול קבלן 10%';
 }
 
-function updateAddJobBtn() { var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var allFilled = category && price && qty && hours && po; var anyFilled = category || price || qty || hours || po; var btn = document.getElementById('addJobSubmitBtn'); var msg = document.getElementById('addJobStatusMsg'); var hint = document.getElementById('addJobStatusHint'); var sel = document.getElementById('addJobStatus'); var restrictedStatuses = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע']; for (var i = 0; i < sel.options.length; i++) { var opt = sel.options[i]; if (restrictedStatuses.indexOf(opt.value) !== -1) { opt.disabled = !allFilled; } } if (!allFilled && restrictedStatuses.indexOf(sel.value) !== -1) { sel.value = 'ממתין להצעה'; } if (hint) hint.style.display = allFilled ? 'none' : 'block'; if (allFilled) { btn.textContent = '✓ Add to Sheet & Day'; btn.style.background = '#111'; btn.style.color = '#fff'; /* v1036: was black text on black */ msg.style.display = 'none'; } else if (anyFilled) { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#fff8e1'; msg.style.border = '1px solid #f0c040'; msg.style.color = '#7a5c00'; msg.textContent = '⚠️ Some fields missing — project will be saved to sheet but not added to day. Fill all fields to add to day.'; } else { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#f5f5f5'; msg.style.border = '1px solid #ddd'; msg.style.color = '#888'; msg.textContent = 'Fill category, price, quantity, estimated hours and PO number to add the project to day.'; } }
+function updateAddJobBtn() { try { _ajSubCalc(); } catch (_eAjSC) {} var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var allFilled = category && price && qty && hours && po; var anyFilled = category || price || qty || hours || po; var btn = document.getElementById('addJobSubmitBtn'); var msg = document.getElementById('addJobStatusMsg'); var hint = document.getElementById('addJobStatusHint'); var sel = document.getElementById('addJobStatus'); var restrictedStatuses = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע']; for (var i = 0; i < sel.options.length; i++) { var opt = sel.options[i]; if (restrictedStatuses.indexOf(opt.value) !== -1) { opt.disabled = !allFilled; } } if (!allFilled && restrictedStatuses.indexOf(sel.value) !== -1) { sel.value = 'ממתין להצעה'; } if (hint) hint.style.display = allFilled ? 'none' : 'block'; if (allFilled) { btn.textContent = '✓ Add to Sheet & Day'; btn.style.background = '#111'; btn.style.color = '#fff'; /* v1036: was black text on black */ msg.style.display = 'none'; } else if (anyFilled) { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#fff8e1'; msg.style.border = '1px solid #f0c040'; msg.style.color = '#7a5c00'; msg.textContent = '⚠️ Some fields missing — project will be saved to sheet but not added to day. Fill all fields to add to day.'; } else { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#f5f5f5'; msg.style.border = '1px solid #ddd'; msg.style.color = '#888'; msg.textContent = 'Fill category, price, quantity, estimated hours and PO number to add the project to day.'; } }
 
-function submitAddJob() { var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
+function submitAddJob() { var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('🤝 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
 
 function setInvoiceStatusOnDone(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('להוציא חש')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('✓ יצאה חשבונית → להוציא חש'); else showToast('Invoice status: ' + res); }).catch(function() { showToast('⚠️ Invoice status update failed'); }); }
 // v1037: un-ending a project on the day screen puts the sheet status back to בתהליך ביצוע; AS v244 then clears the end date,
