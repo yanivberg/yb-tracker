@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1050</title>
+<title>י.ב אחזקות — v1051</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -598,10 +598,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1050
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1051
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v248 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v249 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -609,6 +609,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1051 · 10/12/2026 · דורש Apps Script v249 (כולל v248; v1051 כולל את v1037–v1050)
+• 🤝 "שילמתי לקבלן" מסומן עכשיו רק ממסך Suby Payments — וגם הביטול שלו. בעריכת עבודה (ניהול עבודות) נעלמו התיבה והתאריך; במקומם שורת סטטוס לקריאה בלבד ("✓ שולם לקבלן 05/12/2026" או "עוד לא שולם — מסמנים ב-Suby Payments"). שמירת העבודה כבר לא משנה את סימון התשלום.
+• Suby Payments › חלק חדש "✓ שולמו לקבלן — 30 ימים אחרונים" (סגור כברירת מחדל, נפתח בלחיצה): כל קבלן ששולם עם התאריך, וכפתור "↩ בטל תשלום" (לחיצה ראשונה מבקשת אישור, שנייה מבטלת). אחרי הביטול העבודה חוזרת לחלק המתאים ברשימה והסימון נמחק גם מכרטיס העבודה.
+• Apps Script v249: listSubPayments&all=1 מחזיר גם paid (שולמו ב-30 הימים האחרונים לפי תאריך התשלום או מועד הסימון); setJobSub&keepPaid=1 שומר את סימון התשלום הקיים. בלי v249 הכל עובד כמו קודם, אבל אין היסטוריית ביטול ושמירת עבודה עלולה לאפס סימון תשלום.
+
 v1050 · 10/12/2026 · דורש Apps Script v248 (כולל v247; v1050 כולל את v1037–v1049)
 • 💸 Suby Payments › "שולם מראש": משלמים לקבלן קודם ומחייבים את הלקוח אחר כך. בכל כרטיס שעוד ממתין ללקוח יש עכשיו כפתור "💸 שילמתי מראש" — נפתח חלון עם התאריך (היום כברירת מחדל, אפשר לבחור תאריך קודם) ואישור. הסימון נשמר באותו דגל "שולם לקבלן" ובאותו תאריך של הסימון מתוך עריכת העבודה, והכרטיס יוצא מהרשימה.
 • חלק חדש ברשימה: "🔨 עבודות שעוד לא הסתיימו" — עבודות בביצוע / ממתינות לביצוע / להוציא חשבונית שיש להן עלות קבלן ועוד לא שולם, כדי שאפשר יהיה לשלם מראש גם לפני שהעבודה נגמרה. הן לא נספרות בבאדג' האדום ולא מופיעות בשאלת "איזו עבודה הייתה בחשבונית" אחרי יצירת קבלה.
@@ -2100,7 +2105,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1050</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1051</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2451,7 +2456,7 @@ SHEET SYNC
         <div style="font-weight:900;font-size:17px;color:#1a1a2e;">💸 Suby Payments</div>
         <button onclick="document.getElementById('subPayOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;line-height:1;">✕</button>
       </div>
-      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם. "הלקוח שילם" מסומן אך ורק דרך Invoice / Receipt — כאן זו מראה. שילמת לקבלן לפני כן? "💸 שילמתי מראש". הסכומים לפני מע"מ.</div>
+      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם. "הלקוח שילם" מסומן אך ורק דרך Invoice / Receipt — כאן זו מראה. שילמת לקבלן לפני כן? "💸 שילמתי מראש". טעות? ↩ בטל תשלום בחלק "שולמו". הסכומים לפני מע"מ.</div>
     </div>
     <div id="subPayList" style="overflow-y:auto;flex:1;padding:12px 16px 16px;direction:rtl;"></div>
   </div>
@@ -5009,7 +5014,7 @@ function _mjSubBoxHtml() {
         '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="mj_subName" list="mjSubList" autocomplete="off" oninput="_mjSubCalc()" style="' + inp + '"><datalist id="mjSubList"></datalist></div>' +
         '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">עלות הקבלן (לפני מע"מ)</div><input id="mj_subCost" type="number" inputmode="decimal" oninput="_mjSubCalc()" style="' + inp + '"></div>' +
       '</div>' +
-      '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0 4px;cursor:pointer;"><input type="checkbox" id="mj_subPaid" onchange="_mjSubPaidChanged()" style="width:auto;"> שילמתי לקבלן <input id="mj_subPaidDate" placeholder="תאריך" style="flex:1;max-width:120px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;"></label>' +
+      '<div id="mjSubPaidInfo" style="font-size:12.5px;font-weight:700;margin:10px 0 4px;color:#888;">…</div>' +   // v1051: read-only — paid is marked/undone only in Suby Payments
       '<div id="mjSubSum" style="background:#e8f5e9;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px;color:#2e7d32;font-weight:800;line-height:1.7;"></div>' +
     '</div></div>';
 }
@@ -5026,10 +5031,10 @@ function _mjSubToggle() {
   if (!_mjSub.loaded) { showToast('⏳ טוען נתוני קבלן…'); return; }
   _mjSub.on = !_mjSub.on; _mjSubRender();
 }
-function _mjSubPaidChanged() {
-  var cb = document.getElementById('mj_subPaid'), d = document.getElementById('mj_subPaidDate');
-  if (cb && d && cb.checked && !d.value.trim()) d.value = new Date().toLocaleDateString('en-GB');
-  if (cb && d && !cb.checked) d.value = '';
+function _mjSubPaidInfo() {   // v1051: read-only line (the tick moved to Suby Payments)
+  var el = document.getElementById('mjSubPaidInfo'); if (!el) return;
+  if (_mjSub.paid) { el.style.color = '#2e7d32'; el.textContent = '✓ שולם לקבלן' + (_mjSub.paidDate ? ' ' + _mjSub.paidDate : '') + ' · לביטול: Suby Payments'; }
+  else { el.style.color = '#888'; el.textContent = 'עוד לא שולם לקבלן — מסמנים ב-Suby Payments'; }
 }
 function _mjSubCalc() {
   var el = document.getElementById('mjSubSum'); if (!el) return;
@@ -5045,8 +5050,8 @@ function _mjSubCalc() {
     '<small style="display:block;color:#666;font-weight:500;font-size:11px;">' + (done ? 'העבודה "בוצע" — הקבלן נספר כעלות' : 'הקבלן ייספר כעלות כשהעבודה תהיה "בוצע"') + '</small>';
 }
 function _mjSubInit(j) {
-  _mjSub = { on: false, has: false, loaded: false, counted: 0 };
-  _mjSubRender();
+  _mjSub = { on: false, has: false, loaded: false, counted: 0, paid: false, paidDate: '' };
+  _mjSubRender(); _mjSubPaidInfo();
   var cl = j.client || _mjClient;
   fetch(SHEETS_URL + '?action=getJobSub&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(cl) + '&_t=' + Date.now())
     .then(function(r){ return r.json(); })
@@ -5056,8 +5061,7 @@ function _mjSubInit(j) {
       if (d && d.has) {
         _mjSub.has = true; _mjSub.on = true; _mjSub.counted = d.counted || 0;
         setv('mj_subName', d.name || ''); setv('mj_subCost', d.cost || '');
-        var cb = document.getElementById('mj_subPaid'); if (cb) cb.checked = !!d.paid;
-        setv('mj_subPaidDate', d.paidDate || '');
+        _mjSub.paid = !!d.paid; _mjSub.paidDate = d.paidDate || ''; _mjSubPaidInfo();
       } else {
         var m = null; try { m = _briefingMatch(j.id, j.desc); } catch (e1) {}
         if (m && m.s && m.s.sub) { _mjSub.on = true; setv('mj_subName', m.s.sub.name || ''); }   // the briefing said "with a subcontractor"
@@ -5075,9 +5079,9 @@ function _mjSubParams() {
   if (!_mjSub.loaded) return null;
   var g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
   if (_mjSub.on) {
-    var cb = document.getElementById('mj_subPaid');
+    // v1051: paid is no longer edited here. keepPaid=1 (AS v249) keeps the sheet's own value; the loaded values are sent too so an older Apps Script does not clear it.
     return '&on=1&name=' + encodeURIComponent(g('mj_subName')) + '&cost=' + encodeURIComponent(g('mj_subCost')) +
-      '&paid=' + ((cb && cb.checked) ? '1' : '0') + '&paidDate=' + encodeURIComponent(g('mj_subPaidDate'));
+      '&paid=' + (_mjSub.paid ? '1' : '0') + '&paidDate=' + encodeURIComponent(_mjSub.paidDate || '') + '&keepPaid=1';
   }
   return _mjSub.has ? '&on=0' : null;
 }
@@ -6069,7 +6073,7 @@ function _poAlertOpen() { runPOImportScan(); }   // the existing scan → per-it
 function _poAlertHide() { _poAlertLast = {}; _poAlertRender(); }
 
 // ── v1018: Suby Payments — pay the subcontractor only AFTER the client paid (receipt created in the app) ──
-var _spRows = [], _spTimer = null, _spArmed = '', _spAsk = null;
+var _spRows = [], _spPaid = [], _spPaidOpen = false, _spUndoArmed = '', _spTimer = null, _spArmed = '', _spAsk = null;
 function _spInit() {
   if (_spTimer || !SHEETS_URL) return;
   _spFetch();
@@ -6080,7 +6084,7 @@ function _spFetch(cb) {
   if (!SHEETS_URL) { if (cb) cb(); return; }
   fetch(SHEETS_URL + '?action=listSubPayments&all=1&_t=' + Date.now())
     .then(function(r) { return r.json(); })
-    .then(function(d) { _spRows = (d && d.rows) || []; _spRefreshUi(); if (cb) cb(); })
+    .then(function(d) { _spRows = (d && d.rows) || []; _spPaid = (d && d.paid) || []; _spRefreshUi(); if (cb) cb(); })
     .catch(function() { if (cb) cb(); });
 }
 function _spReady()   { return _spRows.filter(function(r) { return r.clientPaid; }); }
@@ -6147,14 +6151,43 @@ function _spRender() {
   var ready = _spReady().sort(function(a, b) { return String(a.clientPaid).split('/').reverse().join('').localeCompare(String(b.clientPaid).split('/').reverse().join('')); });
   var _srt = function(a, b) { return String(a.client).localeCompare(String(b.client), 'he') || String(a.jobId).localeCompare(String(b.jobId)); };
   var wait = _spWaiting().sort(_srt), prog = _spProgress().sort(_srt);
-  if (!ready.length && !wait.length && !prog.length) { l.innerHTML = '<div style="text-align:center;padding:30px 10px;color:#aaa;font-size:14px;">אין קבלנים שמחכים לתשלום 👌</div>'; return; }
+  if (!ready.length && !wait.length && !prog.length && !_spPaid.length) { l.innerHTML = '<div style="text-align:center;padding:30px 10px;color:#aaa;font-size:14px;">אין קבלנים שמחכים לתשלום 👌</div>'; return; }
   var tot = ready.reduce(function(a, r) { return a + (r.cost || 0); }, 0);
   l.innerHTML =
     '<div style="font-size:13px;font-weight:900;color:#2e7d32;margin:2px 0 8px;">✅ מוכנים לתשלום — הלקוח שילם (' + ready.length + (ready.length ? ' · ' + _spMoney(tot) : '') + ')</div>' +
     (ready.length ? ready.map(function(r) { return _spCard(r, true); }).join('') : '<div style="font-size:12px;color:#aaa;padding:4px 0 12px;">אין כרגע</div>') +
     '<div style="font-size:13px;font-weight:900;color:#777;margin:14px 0 8px;">⏳ ממתינים ללקוח — העבודה בוצעה, עוד אין קבלה (' + wait.length + ')</div>' +
     (wait.length ? wait.map(function(r) { return _spCard(r, false); }).join('') : '<div style="font-size:12px;color:#aaa;">אין</div>') +
-    (prog.length ? '<div style="font-size:13px;font-weight:900;color:#6a1b9a;margin:14px 0 8px;">🔨 עבודות שעוד לא הסתיימו — אפשר לשלם מראש (' + prog.length + ')</div>' + prog.map(function(r) { return _spCard(r, false); }).join('') : '');
+    (prog.length ? '<div style="font-size:13px;font-weight:900;color:#6a1b9a;margin:14px 0 8px;">🔨 עבודות שעוד לא הסתיימו — אפשר לשלם מראש (' + prog.length + ')</div>' + prog.map(function(r) { return _spCard(r, false); }).join('') : '') +
+    _spPaidHtml();
+}
+// v1051: recently paid (last 30 days) — the only place to UNDO "paid to the subcontractor"
+function _spPaidHtml() {
+  if (!_spPaid.length) return '';
+  var head = '<div onclick="_spPaidToggle()" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13px;font-weight:900;color:#555;margin:16px 0 8px;padding-top:12px;border-top:1px dashed #ccc;"><span>✓ שולמו לקבלן — 30 ימים אחרונים (' + _spPaid.length + ')</span><span style="font-size:12px;color:#999;">' + (_spPaidOpen ? '▲' : '▼') + '</span></div>';
+  if (!_spPaidOpen) return head;
+  return head + _spPaid.map(function(r, k) {
+    var armed = (_spUndoArmed === r.client + '|' + r.jobId);
+    return '<div style="border:1.5px solid #e0e0e0;background:#fafafa;border-radius:12px;padding:10px 12px;margin-bottom:8px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+        '<div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:900;color:#111;">' + _geEsc(r.name || 'קבלן') + '</div>' +
+        '<div style="font-size:11px;color:#777;margin-top:2px;">' + _geEsc(r.client) + ' · ' + _geEsc(r.jobId) + (r.desc ? ' · ' + _geEsc(String(r.desc).slice(0, 40)) : '') + '</div></div>' +
+        '<div style="text-align:left;"><div style="font-size:15px;font-weight:900;color:#555;">' + _spMoney(r.cost) + '</div><div style="font-size:10px;color:#2e7d32;">שולם ' + _geEsc(r.paidDate || '') + '</div></div></div>' +
+      '<button onclick="_spUndo(' + k + ')" style="width:100%;margin-top:8px;padding:9px;border-radius:10px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;border:1.5px solid #c62828;' + (armed ? 'background:#c62828;color:#fff;' : 'background:#fff;color:#c62828;') + '">' + (armed ? 'לחץ שוב לאישור ביטול ✓' : '↩ בטל תשלום') + '</button></div>';
+  }).join('');
+}
+function _spPaidToggle() { _spPaidOpen = !_spPaidOpen; _spRender(); }
+function _spUndo(k) {
+  var r = _spPaid[k]; if (!r) return;
+  var key = r.client + '|' + r.jobId;
+  if (_spUndoArmed !== key) { _spUndoArmed = key; _spRender(); setTimeout(function() { if (_spUndoArmed === key) { _spUndoArmed = ''; _spRender(); } }, 4000); return; }
+  _spUndoArmed = '';
+  fetch(SHEETS_URL + '?action=setSubPaid&jobId=' + encodeURIComponent(r.jobId) + '&client=' + encodeURIComponent(r.client) + '&paid=0')
+    .then(function(x) { return x.text(); })
+    .then(function(res) {
+      if (res === 'OK') { var i = _spPaid.indexOf(r); if (i !== -1) _spPaid.splice(i, 1); showToast('↩ התשלום בוטל — ' + (r.name || 'קבלן')); _spRender(); _spFetch(); }
+      else { showToast('⚠️ ' + res); _spRender(); }
+    }).catch(function() { showToast('⚠️ הביטול נכשל'); _spRender(); });
 }
 // v1050: PAID IN ADVANCE — I pay the subcontractor first and bill the client later. Same paid flag + date as the job's own "שולם" tick (setSubPaid).
 var _spAdv = null;
@@ -8928,7 +8961,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 248 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 248 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 248 ? '' : ' — האפליקציה מצפה ל-v248'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 249 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 249 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 249 ? '' : ' — האפליקציה מצפה ל-v249'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -8940,7 +8973,7 @@ function _asProbeOld(seq, el) {
     .then(function(t){
       if (seq !== _asProbeSeq) return;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v248 עוד לא פורסם'; }
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v249 עוד לא פורסם'; }
       else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
     })
     .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
@@ -8949,7 +8982,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v248 (10/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v249 (10/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
