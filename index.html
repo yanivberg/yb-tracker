@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1048</title>
+<title>י.ב אחזקות — v1050</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -469,8 +469,7 @@ input[id^="progSlider-"]::-moz-range-track {
       <!-- v991: Task Manager — collapsible group for the job/quote entry points. -->
       <div id="tmHeader" onclick="_tmToggle()" style="background:#e8f0fe;border:1.5px solid #1565c0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗂️</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Task Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">טיימר · משימות · הצעות · ניהול עבודות · ייבוא רכש · תשלומי קבלנים</div></div>
-        <span id="subPayBadgeTm" style="display:none;min-width:20px;height:20px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box;flex-shrink:0;"></span>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Task Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">טיימר · משימות · הצעות · ניהול עבודות · ייבוא רכש</div></div>
         <span id="tmChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="tmBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #1565c0;">
@@ -486,9 +485,6 @@ input[id^="progSlider-"]::-moz-range-track {
         <span style="font-size:24px;flex-shrink:0;">🗂️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Manage Jobs</div><div style="font-size:11px;color:#888;margin-top:1px;">ניהול עבודות — ערוך/מחק</div></div></div>
       <div onclick="closeSetupDrawer();runPOImportScan();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📧</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Import PO Emails</span></div>
-      <div id="subPayDrawerItem" onclick="closeSetupDrawer();_spOpen();" style="background:#e8f0fe;border:1px solid #1565c099;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">💸</span><div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#1565c0;">Suby Payments</div><div style="font-size:11px;color:#888;margin-top:1px;">תשלומי קבלני משנה — רק אחרי שהלקוח שילם</div></div>
-        <span id="subPayBadge" style="display:none;min-width:22px;height:22px;border-radius:11px;background:#e53935;color:#fff;font-size:13px;font-weight:900;align-items:center;justify-content:center;padding:0 7px;box-sizing:border-box;"></span></div>
       </div>
 
       <!-- v990: Business Data — one collapsible group for the five report screens. -->
@@ -527,10 +523,14 @@ input[id^="progSlider-"]::-moz-range-track {
            Each child opens the Caspit overlay straight onto its own tab. -->
       <div id="amHeader" onclick="_amToggle()" style="background:#f3e5f5;border:1.5px solid #6a1b9a;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🏦</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Account Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוחות · חשבוניות · הצעות · יומן תנועות</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Account Manager</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוחות · חשבוניות · הצעות · יומן · קבלנים</div></div>
+        <span id="subPayBadgeAm" style="display:none;min-width:20px;height:20px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box;flex-shrink:0;"></span>
         <span id="amChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="amBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #6a1b9a;">
+      <div id="subPayDrawerItem" onclick="closeSetupDrawer();_spOpen();" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">💸</span><div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Suby Payments</div><div style="font-size:11px;color:#888;margin-top:1px;">תשלומי קבלני משנה — רק אחרי שהלקוח שילם</div></div>
+        <span id="subPayBadge" style="display:none;min-width:22px;height:22px;border-radius:11px;background:#e53935;color:#fff;font-size:13px;font-weight:900;align-items:center;justify-content:center;padding:0 7px;box-sizing:border-box;"></span></div>
       <div onclick="closeSetupDrawer();openNewClientModal();" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🏢</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Create New Client</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוח חדש — כספית + גיליון</div></div></div>
       <div onclick="closeSetupDrawer();openCaspitOverlay('invoice');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -598,10 +598,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1048
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1050
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v247 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v248 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -609,6 +609,14 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1050 · 10/12/2026 · דורש Apps Script v248 (כולל v247; v1050 כולל את v1037–v1049)
+• 💸 Suby Payments › "שולם מראש": משלמים לקבלן קודם ומחייבים את הלקוח אחר כך. בכל כרטיס שעוד ממתין ללקוח יש עכשיו כפתור "💸 שילמתי מראש" — נפתח חלון עם התאריך (היום כברירת מחדל, אפשר לבחור תאריך קודם) ואישור. הסימון נשמר באותו דגל "שולם לקבלן" ובאותו תאריך של הסימון מתוך עריכת העבודה, והכרטיס יוצא מהרשימה.
+• חלק חדש ברשימה: "🔨 עבודות שעוד לא הסתיימו" — עבודות בביצוע / ממתינות לביצוע / להוציא חשבונית שיש להן עלות קבלן ועוד לא שולם, כדי שאפשר יהיה לשלם מראש גם לפני שהעבודה נגמרה. הן לא נספרות בבאדג' האדום ולא מופיעות בשאלת "איזו עבודה הייתה בחשבונית" אחרי יצירת קבלה.
+• Apps Script v248: listSubPayments מקבל all=1 ומחזיר גם את העבודות האלה (עם done/status). בלי v248 הכפתור עובד על עבודות שבוצעו, והחלק החדש פשוט ריק.
+
+v1049 · 10/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1049 כולל את v1037–v1048)
+• מגירה ראשית: "Suby Payments" (תשלומי קבלני משנה) עבר מתוך Task Manager לתוך Account Manager, כפריט הראשון בקבוצה, בעיצוב הסגול של שאר הפריטים. הבאדג' האדום (כמה קבלנים מוכנים לתשלום) עבר איתו — מופיע על הכותרת של Account Manager (גם כשהיא סגורה) ועל השורה עצמה, ולא על Task Manager. הכותרות של שתי הקבוצות עודכנו בהתאם. הפעולה עצמה, הבאנר והמסך לא השתנו.
+
 v1048 · 08/12/2026 · HTML בלבד (Apps Script v247 ללא שינוי; v1048 כולל את v1037–v1047)
 • 📧 Import PO Emails: בכל הזמנה שנמצאה יש עכשיו אפשרות שלישית "דלג" (לצד New Row ו-Existing Project) וגם כפתור "All → Skip". הזמנה שדולגה לא נכתבת לשום מקום; המייל שלה מסומן בג'ימייל כמטופל ולכן לא יחזור בסריקות הבאות (דילוג לצמיתות).
 • הגנה: אם נשארה הזמנה על Existing בלי שנבחר פרויקט, ה-Confirm עוצר ומסמן אותה באדום (בעבר היא לא נכתבה והמייל סומן כמטופל — ההזמנה "נשרפה" בשקט). צריך לבחור פרויקט, New Row או דלג.
@@ -2092,7 +2100,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1048</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1050</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2443,13 +2451,16 @@ SHEET SYNC
         <div style="font-weight:900;font-size:17px;color:#1a1a2e;">💸 Suby Payments</div>
         <button onclick="document.getElementById('subPayOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;line-height:1;">✕</button>
       </div>
-      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם. "הלקוח שילם" מסומן אך ורק דרך Invoice / Receipt — כאן זו מראה. הסכומים לפני מע"מ.</div>
+      <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;direction:rtl;">לשלם לקבלן רק אחרי שהלקוח שילם. "הלקוח שילם" מסומן אך ורק דרך Invoice / Receipt — כאן זו מראה. שילמת לקבלן לפני כן? "💸 שילמתי מראש". הסכומים לפני מע"מ.</div>
     </div>
     <div id="subPayList" style="overflow-y:auto;flex:1;padding:12px 16px 16px;direction:rtl;"></div>
   </div>
 </div>
 <div id="subPayAsk" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10050;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;">
   <div id="subPayAskBox" style="background:#fff;border-radius:18px;width:100%;max-width:400px;max-height:88vh;overflow-y:auto;font-family:Heebo,sans-serif;direction:rtl;padding:16px;box-sizing:border-box;"></div>
+</div>
+<div id="subPayAdv" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10050;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;">
+  <div id="subPayAdvBox" style="background:#fff;border-radius:18px;width:100%;max-width:400px;max-height:88vh;overflow-y:auto;font-family:Heebo,sans-serif;direction:rtl;padding:16px;box-sizing:border-box;"></div>
 </div>
 <div id="workLogOverlay" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10011;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:92vh;display:flex;flex-direction:column;font-family:Heebo,sans-serif;">
@@ -6067,19 +6078,20 @@ function _spInit() {
 }
 function _spFetch(cb) {
   if (!SHEETS_URL) { if (cb) cb(); return; }
-  fetch(SHEETS_URL + '?action=listSubPayments&_t=' + Date.now())
+  fetch(SHEETS_URL + '?action=listSubPayments&all=1&_t=' + Date.now())
     .then(function(r) { return r.json(); })
     .then(function(d) { _spRows = (d && d.rows) || []; _spRefreshUi(); if (cb) cb(); })
     .catch(function() { if (cb) cb(); });
 }
 function _spReady()   { return _spRows.filter(function(r) { return r.clientPaid; }); }
-function _spWaiting() { return _spRows.filter(function(r) { return !r.clientPaid; }); }
+function _spWaiting() { return _spRows.filter(function(r) { return !r.clientPaid && r.done !== false; }); }
+function _spProgress() { return _spRows.filter(function(r) { return !r.clientPaid && r.done === false; }); }   // v1050: still being executed (AS v248 all=1)
 function _spMoney(n)  { return '₪' + Math.round(n || 0).toLocaleString('he-IL'); }
 function _spToday()   { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
 function _spIso2dmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (m[3] + '/' + m[2] + '/' + m[1]) : _spToday(); }
 function _spRefreshUi() {
   var n = _spReady().length;
-  ['subPayBadge', 'subPayBadgeTm'].forEach(function(id) {
+  ['subPayBadge', 'subPayBadgeAm'].forEach(function(id) {
     var el = document.getElementById(id); if (!el) return;
     el.textContent = n; el.style.display = n ? 'inline-flex' : 'none';
   });
@@ -6120,7 +6132,8 @@ function _spCard(r, ready) {
   var i = _spRows.indexOf(r), key = r.client + '|' + r.jobId, armed = (_spArmed === key);
   var btns = ready
     ? '<button onclick="_spPay(' + i + ')" style="flex:1;padding:10px;border:none;border-radius:10px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;color:#fff;background:' + (armed ? '#c62828' : '#2e7d32') + ';">' + (armed ? 'לחץ שוב לאישור ✓' : '✓ שילמתי לקבלן') + '</button>'
-    : '<div style="flex:1;text-align:center;font-size:12px;color:#888;padding:6px 0;">ממתין לקבלה ב-Invoice / Receipt</div>';
+    : '<div style="flex:1;text-align:center;font-size:12px;color:#888;padding:6px 0;">' + (r.done === false ? 'בביצוע' + (r.status ? ' · ' + _geEsc(r.status) : '') : 'ממתין לקבלה ב-Invoice / Receipt') + '</div>' +
+      '<button onclick="_spAdvOpen(' + i + ')" style="padding:10px 12px;border:1.5px solid #6a1b9a;border-radius:10px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;color:#6a1b9a;background:#fff;white-space:nowrap;">💸 שילמתי מראש</button>';
   return '<div style="border:1.5px solid ' + (ready ? '#66bb6a' : '#e0e0e0') + ';background:' + (ready ? '#f4fbf4' : '#fafafa') + ';border-radius:12px;padding:11px 12px;margin-bottom:8px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
       '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#111;">' + _geEsc(r.name || 'קבלן') + '</div>' +
@@ -6132,14 +6145,50 @@ function _spCard(r, ready) {
 function _spRender() {
   var l = document.getElementById('subPayList'); if (!l) return;
   var ready = _spReady().sort(function(a, b) { return String(a.clientPaid).split('/').reverse().join('').localeCompare(String(b.clientPaid).split('/').reverse().join('')); });
-  var wait = _spWaiting().sort(function(a, b) { return String(a.client).localeCompare(String(b.client), 'he') || String(a.jobId).localeCompare(String(b.jobId)); });
-  if (!ready.length && !wait.length) { l.innerHTML = '<div style="text-align:center;padding:30px 10px;color:#aaa;font-size:14px;">אין קבלנים שמחכים לתשלום 👌</div>'; return; }
+  var _srt = function(a, b) { return String(a.client).localeCompare(String(b.client), 'he') || String(a.jobId).localeCompare(String(b.jobId)); };
+  var wait = _spWaiting().sort(_srt), prog = _spProgress().sort(_srt);
+  if (!ready.length && !wait.length && !prog.length) { l.innerHTML = '<div style="text-align:center;padding:30px 10px;color:#aaa;font-size:14px;">אין קבלנים שמחכים לתשלום 👌</div>'; return; }
   var tot = ready.reduce(function(a, r) { return a + (r.cost || 0); }, 0);
   l.innerHTML =
     '<div style="font-size:13px;font-weight:900;color:#2e7d32;margin:2px 0 8px;">✅ מוכנים לתשלום — הלקוח שילם (' + ready.length + (ready.length ? ' · ' + _spMoney(tot) : '') + ')</div>' +
     (ready.length ? ready.map(function(r) { return _spCard(r, true); }).join('') : '<div style="font-size:12px;color:#aaa;padding:4px 0 12px;">אין כרגע</div>') +
     '<div style="font-size:13px;font-weight:900;color:#777;margin:14px 0 8px;">⏳ ממתינים ללקוח — העבודה בוצעה, עוד אין קבלה (' + wait.length + ')</div>' +
-    (wait.length ? wait.map(function(r) { return _spCard(r, false); }).join('') : '<div style="font-size:12px;color:#aaa;">אין</div>');
+    (wait.length ? wait.map(function(r) { return _spCard(r, false); }).join('') : '<div style="font-size:12px;color:#aaa;">אין</div>') +
+    (prog.length ? '<div style="font-size:13px;font-weight:900;color:#6a1b9a;margin:14px 0 8px;">🔨 עבודות שעוד לא הסתיימו — אפשר לשלם מראש (' + prog.length + ')</div>' + prog.map(function(r) { return _spCard(r, false); }).join('') : '');
+}
+// v1050: PAID IN ADVANCE — I pay the subcontractor first and bill the client later. Same paid flag + date as the job's own "שולם" tick (setSubPaid).
+var _spAdv = null;
+function _spAdvOpen(i) {
+  var r = _spRows[i]; if (!r) return;
+  var d = new Date(), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  _spAdv = { r: r, iso: iso, max: iso };
+  var box = document.getElementById('subPayAdvBox'), wrap = document.getElementById('subPayAdv'); if (!box || !wrap) return;
+  box.innerHTML =
+    '<div style="font-size:16px;font-weight:900;color:#111;margin-bottom:2px;">💸 שולם מראש</div>' +
+    '<div style="font-size:14px;font-weight:900;color:#111;margin-top:6px;">' + _geEsc(r.name || 'קבלן') + ' · ' + _spMoney(r.cost) + '</div>' +
+    '<div style="font-size:11px;color:#777;margin-bottom:10px;">' + _geEsc(r.client) + ' · ' + _geEsc(r.jobId) + (r.desc ? ' · ' + _geEsc(String(r.desc).slice(0, 40)) : '') + '</div>' +
+    '<div style="font-size:12px;color:#555;margin-bottom:10px;line-height:1.5;">שילמתי לקבלן לפני שהלקוח שילם. העבודה תיסגר ברשימה הזאת ותסומן "שולם" גם בכרטיס העבודה.</div>' +
+    '<label style="display:block;font-size:12px;font-weight:800;color:#444;margin-bottom:4px;">תאריך התשלום לקבלן</label>' +
+    '<input type="date" id="spAdvDate" value="' + iso + '" max="' + iso + '" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid #ccc;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;direction:ltr;text-align:right;">' +
+    '<div style="display:flex;gap:8px;margin-top:14px;">' +
+      '<button onclick="_spAdvClose()" style="flex:1;padding:12px;background:#f0f0f0;color:#444;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">ביטול</button>' +
+      '<button id="spAdvOk" onclick="_spAdvApply()" style="flex:2;padding:12px;background:#6a1b9a;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">✓ סמן כשולם מראש</button>' +
+    '</div>';
+  wrap.style.display = 'flex';
+}
+function _spAdvClose() { _spAdv = null; var w = document.getElementById('subPayAdv'); if (w) w.style.display = 'none'; }
+function _spAdvApply() {
+  var a = _spAdv; if (!a) return;
+  var el = document.getElementById('spAdvDate'), iso = (el && el.value) || a.iso;
+  var dmy = _spIso2dmy(iso), r = a.r, b = document.getElementById('spAdvOk');
+  if (b) { b.disabled = true; b.textContent = '⏳'; }
+  fetch(SHEETS_URL + '?action=setSubPaid&jobId=' + encodeURIComponent(r.jobId) + '&client=' + encodeURIComponent(r.client) + '&paid=1&paidDate=' + encodeURIComponent(dmy))
+    .then(function(x) { return x.text(); })
+    .then(function(res) {
+      _spAdvClose();
+      if (res === 'OK') { var k = _spRows.indexOf(r); if (k !== -1) _spRows.splice(k, 1); showToast('✓ סומן שולם מראש — ' + (r.name || 'קבלן')); _spRefreshUi(); _spFetch(); }
+      else showToast('⚠️ ' + res);
+    }).catch(function() { _spAdvClose(); showToast('⚠️ השמירה נכשלה'); });
 }
 function _spPay(i) {
   var r = _spRows[i]; if (!r) return;
@@ -8879,7 +8928,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 247 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 247 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 247 ? '' : ' — האפליקציה מצפה ל-v247'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 248 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 248 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 248 ? '' : ' — האפליקציה מצפה ל-v248'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -8891,7 +8940,7 @@ function _asProbeOld(seq, el) {
     .then(function(t){
       if (seq !== _asProbeSeq) return;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v247 עוד לא פורסם'; }
+      if (j && j.ok === false && /missing/i.test(String(j.error || ''))) { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google: v242–v243 — v248 עוד לא פורסם'; }
       else { el.style.color = '#c62828'; el.textContent = '⚠️ Apps Script ב-Google ישן מ-v242 — הגרסה החדשה עוד לא פורסמה'; }
     })
     .catch(function(){ if (seq !== _asProbeSeq) return; el.style.color = '#78909c'; el.textContent = 'לא הצלחתי לבדוק את גרסת ה-Apps Script (אין חיבור)'; });
@@ -8900,7 +8949,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v247 (02/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v248 (10/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',

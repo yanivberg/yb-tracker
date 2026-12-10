@@ -1,4 +1,28 @@
-// Apps Script – v245
+// Apps Script – v248
+// v248: SUBY PAYMENTS "paid in advance" (HTML v1050+). listSubPayments takes an optional all=1: besides finished jobs (status בוצע) it also lists
+//       jobs still being executed (בתהליך ביצוע / ממתין לביצוע / להוציא חש) that have a subcontractor cost and are not paid yet, so the app can
+//       mark "paid in advance" (setSubPaid, unchanged) before the work is done. Every row now carries done:true/false and status.
+//       Without all=1 the answer is the same as before (plus the two new fields). Nothing else changed.
+// v247: DAY PLANNER (HTML v1043+). "Plan the upcoming day": he picks a day and jobs; the app asks for three SEPARATE parts —
+//       mt (tools to take + materials to buy), steps (working stages per job that has none on its card), coord (client contact,
+//       subcontractor/helper, orders & pickups). New sheet "Day Plans" (created on first save; listed in isSystemSheet):
+//       Updated | Day | Part | JobID | Client | Kind | Item | Qty | Done | Source   (Part = jobs|mt|steps|coord; jobs rows keep the job list + contact facts in Qty as JSON).
+//       New actions: planDay (POST text/plain JSON {day, parts[], jobs[], toolbox[]} -> ONE Gemini request for the requested parts, with the
+//       sheet facts of every job: client contact + phone (Clients), subcontractor (Subcontractors), PO/qty/place (client sheet), similar jobs,
+//       real stages of similar jobs and what was planned/ticked on earlier plans; if the AI fails or there is no key, a deterministic plan from
+//       the briefing + history is returned and `fb` lists the parts built that way), saveDayPlan (POST {day, part, items[]} replaces the rows
+//       of that day+part), getDayPlans (GET day=yyyy-MM-dd -> rows by part, or list=1 -> recent days). Request-scoped sheet cache (ybDcVals)
+//       used by ybJtSimilar so several jobs do not rescan every sheet. doPost routes planDay and saveDayPlan to doGet. Includes v246.
+// v246: JOB STAGES (01/12/2026). The working stages of a job (the "שלבי ביצוע" of the 📋 תדריך on the day card, HTML v1041+) are now
+//       saved per job and LEARNED. New sheet "Job Stages" (created on first save; listed in isSystemSheet so no client scan reads it):
+//       Updated | JobID | Client | Category | Description | Order | Stage | Done | DoneAt | Source. New actions:
+//       saveJobStages (POST text/plain JSON {jobId,client,cat,desc,stages:[{t,done,doneAt,src}]} — replaces ALL rows of that job),
+//       getJobStages (GET jobId[,client,desc,cat,similar=1] -> {own:[...], similar:{id,client,desc,stages:[done only]}|null}),
+//       suggestJobStages (GET desc,cat,client,jobId,have[JSON] -> Gemini proposes up to 6 NEW stages from the REAL stages of similar jobs).
+//       getJobTips now also reads the real stages of similar jobs (ticked = what he actually did) and the stages already on this job.
+//       Only TICKED stages count as real history; unticked are stored as planned. doPost routes saveJobStages to doGet.
+//       NOTE (found, not changed): in doPost the v236 SURVEY_POST_ACTIONS block sits after `return doGet(syntheticE)` inside the AI_ACTIONS
+//       `if`, so it is unreachable — saveProjectSurvey/savePreProjectSurvey POSTs still end in 'OK'. saveJobStages has its own working route.
 // v245: JOB TIPS RESET (01/12/2026). New action getJobTips (the 💫 button on a job card, HTML v1039+) replaces getProjectTips
 //       for the app (getProjectTips is left in place, unused). Four tips: working stages (numbered, with the likely current
 //       stage), a lesson learned from earlier SIMILAR jobs, the materials & tools the job needs, and efficiency. The similar
@@ -481,7 +505,7 @@ function isSystemSheet(name) {
   var lower = name.toLowerCase();
   return ['sheet 1','projects list','בקשות הצעה','golmat הצעות','clients',
           'מיקום נוכחי','יומן','לוג עבודה','caspit documents','caspit log',
-          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile'].indexOf(lower) !== -1;
+          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile','job stages','day plans'].indexOf(lower) !== -1;
 }
 
 
@@ -534,7 +558,7 @@ function ybJtSimilar(ss, desc, cat, client, jobId) {
   ss.getSheets().forEach(function (sh) {
     var name = sh.getName();
     if (isSystemSheet(name) || skip[name.toLowerCase()]) return;
-    var data; try { data = sh.getDataRange().getValues(); } catch (e0) { return; }
+    var data; try { data = ybDcVals(sh); } catch (e0) { return; }
     var cols = findColumns(data);
     if (cols.headerRow === -1 || cols.jobId === -1 || cols.desc === -1 || cols.status === -1) return;
     for (var r = cols.headerRow + 1; r < data.length; r++) {
@@ -566,7 +590,7 @@ function ybJtSimilar(ss, desc, cat, client, jobId) {
   ];
   tabs.forEach(function (tb) {
     var sh = ss.getSheetByName(tb[1]); if (!sh) return;
-    var data; try { data = sh.getDataRange().getValues(); } catch (e2) { return; }
+    var data; try { data = ybDcVals(sh); } catch (e2) { return; }
     var sc = [];
     for (var r = 1; r < data.length; r++) {
       var row = data[r], d = String(row[tb[2]] || '').trim(); if (!d) continue;
@@ -580,6 +604,358 @@ function ybJtSimilar(ss, desc, cat, client, jobId) {
     out[tb[0]] = sc.slice(0, 4).map(function (x) { return x.o; });
   });
   return out;
+}
+
+// ── v246: Job Stages ────────────────────────────────────────────────────────────────────────────────
+var YB_STG_SHEET = 'Job Stages';
+var YB_STG_HEAD = ['Updated', 'JobID', 'Client', 'Category', 'Description', 'Order', 'Stage', 'Done', 'DoneAt', 'Source'];
+function ybStgSheet(ss, create) {
+  var sh = ss.getSheetByName(YB_STG_SHEET);
+  if (!sh && create) {
+    sh = ss.insertSheet(YB_STG_SHEET);
+    sh.appendRow(YB_STG_HEAD);
+    sh.getRange(1, 1, 1, YB_STG_HEAD.length).setFontWeight('bold').setBackground('#4a148c').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function ybStgIsDone(v) { return v === true || String(v).toUpperCase() === 'TRUE'; }
+function ybStgFmt(v) { try { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Jerusalem', "yyyy-MM-dd'T'HH:mm") : String(v || ''); } catch (e) { return String(v || ''); } }
+// body: {jobId, client, cat, desc, stages:[{t, done, doneAt, src}]} — replaces every row of that job. Returns {ok, n}.
+function ybStgSave(ss, body) {
+  var jobId = String(body && body.jobId || '').trim();
+  if (!jobId) return { ok: false, error: 'jobId required' };
+  var list = (Array.isArray(body.stages) ? body.stages : []).map(function (x) {
+    return { t: String(x && x.t || '').replace(/\s+/g, ' ').trim().slice(0, 140), done: !!(x && x.done), doneAt: String(x && x.doneAt || '').slice(0, 40), src: String(x && x.src || 'manual').slice(0, 12) };
+  }).filter(function (x) { return x.t; }).slice(0, 30);
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (eL) { return { ok: false, error: 'busy' }; }
+  try {
+    var sh = ybStgSheet(ss, true), last = sh.getLastRow();
+    if (last > 1) {
+      var ids = sh.getRange(2, 2, last - 1, 1).getValues();
+      for (var r = ids.length - 1; r >= 0; r--) if (String(ids[r][0]).trim() === jobId) sh.deleteRow(r + 2);
+    }
+    if (list.length) {
+      var now = Utilities.formatDate(new Date(), 'Asia/Jerusalem', "yyyy-MM-dd'T'HH:mm");
+      var rows = list.map(function (x, i) {
+        return [now, jobId, String(body.client || '').slice(0, 60), String(body.cat || '').slice(0, 60), String(body.desc || '').slice(0, 160), i + 1, x.t, x.done, x.doneAt, x.src];
+      });
+      sh.getRange(sh.getLastRow() + 1, 1, rows.length, YB_STG_HEAD.length).setValues(rows);
+    }
+    return { ok: true, n: list.length };
+  } finally { try { lock.releaseLock(); } catch (eR) {} }
+}
+// every job in the sheet: {jobId: {id, client, cat, desc, upd, stages:[{t, done, doneAt, src, ord}]}}
+function ybStgAll(ss) {
+  var out = {}, sh = ybStgSheet(ss, false);
+  if (!sh || sh.getLastRow() < 2) return out;
+  var data = sh.getRange(2, 1, sh.getLastRow() - 1, YB_STG_HEAD.length).getValues();
+  data.forEach(function (r) {
+    var id = String(r[1] || '').trim(), t = String(r[6] || '').trim(); if (!id || !t) return;
+    var j = out[id] || (out[id] = { id: id, client: String(r[2] || ''), cat: String(r[3] || ''), desc: String(r[4] || ''), upd: ybStgFmt(r[0]), stages: [] });
+    j.stages.push({ t: t, done: ybStgIsDone(r[7]), doneAt: ybStgFmt(r[8]), src: String(r[9] || ''), ord: parseFloat(r[5]) || 0 });
+  });
+  Object.keys(out).forEach(function (k) { out[k].stages.sort(function (a, b) { return a.ord - b.ord; }); });
+  return out;
+}
+function ybStgOwn(ss, jobId) { jobId = String(jobId || '').trim(); if (!jobId) return []; var j = ybStgAll(ss)[jobId]; return j ? j.stages : []; }
+// similar jobs that have at least one TICKED stage (a ticked stage = what he really did). Best first. Each: {id, client, desc, cat, stages:[{t, done}]} — max 12 stages.
+function ybStgSimilar(ss, desc, cat, client, jobId, limit) {
+  var words = ybJtWords(desc), all = ybStgAll(ss), res = [];
+  var catOk = function (c) { c = String(c || '').trim(); return cat && c && (c === cat || c.indexOf(cat) !== -1 || cat.indexOf(c) !== -1); };
+  Object.keys(all).forEach(function (id) {
+    var j = all[id]; if (id === String(jobId || '').trim()) return;
+    if (!j.stages.some(function (x) { return x.done; })) return;
+    var hits = ybJtHits(words, j.desc); if (!hits) return;
+    res.push({ s: hits * 3 + (catOk(j.cat) ? 2 : 0) + (j.client === client ? 1 : 0), u: j.upd, o: { id: id, client: j.client, desc: j.desc.slice(0, 90), cat: j.cat, stages: j.stages.slice(0, 12).map(function (x) { return { t: x.t, done: x.done }; }) } });
+  });
+  res.sort(function (a, b) { return (b.s - a.s) || (a.u < b.u ? 1 : a.u > b.u ? -1 : 0); });
+  return res.slice(0, limit || 3).map(function (x) { return x.o; });
+}
+
+// ── v247: Day Planner ───────────────────────────────────────────────────────────────
+var YB_PD_SHEET = 'Day Plans';
+var YB_PD_HEAD = ['Updated', 'Day', 'Part', 'JobID', 'Client', 'Kind', 'Item', 'Qty', 'Done', 'Source'];
+var YB_PD_PARTS = ['jobs', 'mt', 'steps', 'coord'];
+var YB_DC = {};   // request-scoped cache of sheet values (a new execution starts empty)
+function ybDcVals(sh) {
+  var k = String(sh.getSheetId());
+  if (!YB_DC[k]) YB_DC[k] = sh.getDataRange().getValues();
+  return YB_DC[k];
+}
+function ybPdSheet(ss, create) {
+  var sh = ss.getSheetByName(YB_PD_SHEET);
+  if (!sh && create) {
+    sh = ss.insertSheet(YB_PD_SHEET);
+    sh.appendRow(YB_PD_HEAD);
+    sh.getRange(1, 1, 1, YB_PD_HEAD.length).setFontWeight('bold').setBackground('#00838f').setFontColor('#ffffff');
+    sh.getRange('B:B').setNumberFormat('@');   // keep yyyy-MM-dd as text, not a date
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function ybPdDay(v) { try { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Jerusalem', 'yyyy-MM-dd') : String(v || '').trim(); } catch (e) { return String(v || '').trim(); } }
+function ybPdTxt(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/^[=+\-@]+/, '').slice(0, n); }
+// body: {day, part:'jobs'|'mt'|'steps'|'coord', items:[{jobId,client,kind,t,q,done,src}]} — replaces every row of (day, part).
+function ybPdSave(ss, body) {
+  var day = String(body && body.day || '').trim(), part = String(body && body.part || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false, error: 'bad day' };
+  if (YB_PD_PARTS.indexOf(part) === -1) return { ok: false, error: 'bad part' };
+  var items = (Array.isArray(body.items) ? body.items : []).slice(0, 300).map(function (x) {
+    return { jobId: ybPdTxt(x && x.jobId, 80), client: ybPdTxt(x && x.client, 60), kind: ybPdTxt(x && x.kind, 12), t: ybPdTxt(x && x.t, 160),
+             q: String(x && x.q == null ? '' : x.q).replace(/\s+/g, ' ').trim().slice(0, part === 'jobs' ? 400 : 40), done: !!(x && x.done), src: ybPdTxt(x && x.src, 12) || 'manual' };
+  }).filter(function (x) { return x.t; });
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (eL) { return { ok: false, error: 'busy' }; }
+  try {
+    var sh = ybPdSheet(ss, true), last = sh.getLastRow();
+    if (last > 1) {
+      var key = sh.getRange(2, 2, last - 1, 2).getValues();
+      for (var r = key.length - 1; r >= 0; r--) if (ybPdDay(key[r][0]) === day && String(key[r][1]).trim() === part) sh.deleteRow(r + 2);
+    }
+    if (items.length) {
+      var now = Utilities.formatDate(new Date(), 'Asia/Jerusalem', "yyyy-MM-dd'T'HH:mm");
+      var rows = items.map(function (x) { return [now, day, part, x.jobId, x.client, x.kind, x.t, x.q, x.done, x.src]; });
+      var from = sh.getLastRow() + 1;
+      sh.getRange(from, 2, rows.length, 1).setNumberFormat('@');
+      sh.getRange(from, 1, rows.length, YB_PD_HEAD.length).setValues(rows);
+    }
+    return { ok: true, n: items.length };
+  } finally { try { lock.releaseLock(); } catch (eR) {} }
+}
+function ybPdRows(ss) {
+  var sh = ybPdSheet(ss, false); if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, YB_PD_HEAD.length).getValues().map(function (r) {
+    return { upd: ybStgFmt(r[0]), day: ybPdDay(r[1]), part: String(r[2] || '').trim(), jobId: String(r[3] || '').trim(), client: String(r[4] || ''),
+             kind: String(r[5] || ''), t: String(r[6] || ''), q: String(r[7] == null ? '' : r[7]), done: ybStgIsDone(r[8]), src: String(r[9] || '') };
+  }).filter(function (x) { return x.day && x.t; });
+}
+// ?day=yyyy-MM-dd → {ok, day, rows:{jobs:[],mt:[],steps:[],coord:[]}}   ?list=1 → {ok, days:[{day, jobs, mt, steps, coord, upd}]} newest first (max 14)
+function ybPdGet(ss, P) {
+  var all = ybPdRows(ss);
+  if (String(P.list || '') === '1') {
+    var m = {};
+    all.forEach(function (x) {
+      var d = m[x.day] || (m[x.day] = { day: x.day, jobs: 0, mt: 0, steps: 0, coord: 0, upd: '' });
+      d[x.part] = (d[x.part] || 0) + 1; if (x.upd > d.upd) d.upd = x.upd;
+    });
+    var days = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; }).slice(0, 14);
+    return { ok: true, days: days };
+  }
+  var day = String(P.day || '').trim(), out = { jobs: [], mt: [], steps: [], coord: [] };
+  all.forEach(function (x) { if (x.day === day && out[x.part]) out[x.part].push(x); });
+  return { ok: true, day: day, rows: out };
+}
+// what he really used on earlier plans: {jobId: {tool:[], material:[], client:[], sub:[], order:[], step:[]}} — only hand-added or ticked items, never the plan of `day` itself
+function ybPdHistory(ss, idSet, day) {
+  var out = {};
+  ybPdRows(ss).forEach(function (x) {
+    if (x.day === day || x.part === 'jobs' || !(x.src === 'manual' || x.done)) return;
+    x.jobId.split(',').forEach(function (id) {
+      id = id.trim(); if (!id || !idSet[id]) return;
+      var o = out[id] || (out[id] = {}), a = o[x.kind] || (o[x.kind] = []);
+      if (a.indexOf(x.t) === -1 && a.length < 6) a.push(x.t);
+    });
+  });
+  return out;
+}
+// facts from the sheets about one job: client contact, subcontractor, PO / qty / price / place from the client's own sheet
+function ybPdJobInfo(ss, j) {
+  var inf = { cn: '', ph: '', sub: '', po: '', qty: '', price: '', loc: '' };
+  try {
+    var cs = ss.getSheetByName('Clients');
+    if (cs) {
+      var cd = ybDcVals(cs), want = String(j.client || '').trim().toLowerCase();
+      for (var i = 1; i < cd.length; i++) if (String(cd[i][0] || '').trim().toLowerCase() === want && want) { inf.cn = String(cd[i][2] || '').trim().slice(0, 40); inf.ph = String(cd[i][4] || '').trim().slice(0, 24); break; }
+    }
+  } catch (e1) {}
+  try {
+    var ss2 = _subSheet(ss, false);
+    if (ss2) {
+      var sd = ybDcVals(ss2);
+      for (var k = 1; k < sd.length; k++) if (String(sd[k][0]).trim() === j.jobId && String(sd[k][1]).trim() === j.client) { inf.sub = String(sd[k][2] || '').trim().slice(0, 40); break; }
+    }
+  } catch (e2) {}
+  try {
+    var sh = ss.getSheetByName(j.client);
+    if (sh && !isSystemSheet(sh.getName())) {
+      var d = ybDcVals(sh), c = findColumns(d);
+      if (c.headerRow !== -1 && c.jobId !== -1) {
+        for (var r = c.headerRow + 1; r < d.length; r++) if (String(d[r][c.jobId] || '').trim() === j.jobId) {
+          if (c.po !== -1) inf.po = String(d[r][c.po] || '').trim().slice(0, 40);
+          if (c.qty !== -1) inf.qty = String(d[r][c.qty] || '').trim().slice(0, 12);
+          if (c.price !== -1) inf.price = String(d[r][c.price] || '').trim().slice(0, 12);
+          if (c.location !== -1) inf.loc = String(d[r][c.location] || '').trim().slice(0, 60);
+          break;
+        }
+      }
+    }
+  } catch (e3) {}
+  return inf;
+}
+function ybPdList(v, cap) {
+  var a = Array.isArray(v) ? v : String(v || '').split(/[,;\n،•]+/), out = [];
+  a.forEach(function (x) { x = String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, 60); if (x && out.indexOf(x) === -1) out.push(x); });
+  return out.slice(0, cap || 25);
+}
+// no-AI plan, built only from what is known: his briefing, the stages / plans of similar jobs, the sheets. Same shape as the AI answer.
+function ybPdFallback(jobs, info, sims, hist, toolbox) {
+  var tools = {}, mats = {}, steps = {}, coord = {};
+  var add = function (map, n, id) { n = String(n || '').trim(); if (!n) return; var o = map[n] || (map[n] = { n: n, jobs: [] }); if (o.jobs.indexOf(id) === -1) o.jobs.push(id); };
+  jobs.forEach(function (j) {
+    var id = j.jobId, b = j.brief || {}, inf = info[id] || {};
+    var h = {}, sm0 = sims[id] || { sm: { jobs: [], briefings: [], lessons: [], surveys: [] }, sg: [] };   // this job's own earlier plans + those of similar jobs
+    [id].concat(sm0.sm.jobs.map(function (x) { return x.id; }), sm0.sm.briefings.map(function (x) { return x.id; }), sm0.sg.map(function (x) { return x.id; })).forEach(function (hid) {
+      var one = hist[hid]; if (!one) return;
+      Object.keys(one).forEach(function (k) { var a = h[k] || (h[k] = []); one[k].forEach(function (t) { if (a.indexOf(t) === -1 && a.length < 6) a.push(t); }); });
+    });
+    ybPdList(b.tools).forEach(function (n) { add(tools, n, id); });
+    ybPdList(b.materials).forEach(function (n) { add(mats, n, id); });
+    var sm = sims[id] || { sm: { briefings: [] }, sg: [] };
+    sm.sm.briefings.slice(0, 2).forEach(function (bf) {
+      ybPdList(bf.tools, 8).forEach(function (n) { add(tools, n, id); });
+      ybPdList(bf.materials, 8).forEach(function (n) { add(mats, n, id); });
+    });
+    ybPdList(sm.sm.surveys.map(function (s) { return s.tools; }).join(','), 8).forEach(function (n) { add(tools, n, id); });
+    (h.tool || []).forEach(function (n) { add(tools, n, id); });
+    (h.material || []).forEach(function (n) { add(mats, n, id); });
+    // steps — only for jobs that have none on the card
+    if (!(j.stages && j.stages.length)) {
+      var st = ybPdList(b.steps, 8);
+      if (!st.length) { sm.sg.forEach(function (g) { g.stages.forEach(function (x) { if (x.done && st.indexOf(x.t) === -1 && st.length < 6) st.push(x.t); }); }); }
+      if (st.length) steps[id] = st;
+    }
+    // coordinating
+    var co = [];
+    var who = (inf.cn ? inf.cn : '') + (inf.ph ? ' ' + inf.ph : '');
+    co.push({ k: 'client', t: 'לתאם עם ' + (who.trim() || 'הלקוח') + ': גישה, שעת הגעה' + (b.keys ? ' ומפתחות (' + String(b.keys).slice(0, 40) + ')' : ' ומי מחזיק מפתח') });
+    var subName = inf.sub || String(b.sub || '').trim().slice(0, 40);
+    if (subName) co.push({ k: 'sub', t: 'לתאם עם ' + subName + ': שעה ומה לבצע' });
+    if (inf.po) co.push({ k: 'order', t: 'הזמנת רכש ' + inf.po + ' – לוודא שמצורפת לעבודה' });
+    var ms = ybPdList(b.materials, 6); if (ms.length) co.push({ k: 'order', t: 'להזמין / לאסוף: ' + ms.join(', ') });
+    (h.client || []).slice(0, 2).forEach(function (t) { co.push({ k: 'client', t: t }); });
+    (h.order || []).slice(0, 2).forEach(function (t) { co.push({ k: 'order', t: t }); });
+    coord[id] = co.slice(0, 8);
+  });
+  var toArr = function (m) { return Object.keys(m).map(function (k) { return m[k]; }); };
+  return {
+    mt: { tools: toArr(tools).slice(0, 30).map(function (x) { return { n: x.n, jobs: x.jobs, why: '' }; }), materials: toArr(mats).slice(0, 30).map(function (x) { return { n: x.n, q: '', jobs: x.jobs }; }) },
+    steps: steps, coord: coord
+  };
+}
+function ybPdStrArr(a, cap, len) {
+  return (Array.isArray(a) ? a : []).map(function (x) { return ybPdTxt(typeof x === 'string' ? x : (x && (x.t || x.n)) || '', len || 140); }).filter(function (x) { return x; }).slice(0, cap);
+}
+// Gemini answer → the safe shape (job ids limited to the ones asked for)
+function ybPdClean(p, parts, jobs) {
+  var ok = {}; jobs.forEach(function (j) { ok[j.jobId] = 1; });
+  var ids = function (a) { return (Array.isArray(a) ? a : []).map(function (x) { return String(x).trim(); }).filter(function (x) { return ok[x]; }); };
+  var out = {};
+  if (parts.indexOf('mt') !== -1 && p && p.mt) {
+    out.mt = {
+      tools: (Array.isArray(p.mt.tools) ? p.mt.tools : []).map(function (x) { return { n: ybPdTxt(x && x.n, 40), jobs: ids(x && x.jobs), why: ybPdTxt(x && x.why, 60) }; }).filter(function (x) { return x.n; }).slice(0, 30),
+      materials: (Array.isArray(p.mt.materials) ? p.mt.materials : []).map(function (x) { return { n: ybPdTxt(x && x.n, 50), q: ybPdTxt(x && x.q, 30), jobs: ids(x && x.jobs) }; }).filter(function (x) { return x.n; }).slice(0, 30)
+    };
+    if (!out.mt.tools.length && !out.mt.materials.length) delete out.mt;
+  }
+  if (parts.indexOf('steps') !== -1 && p && p.steps && typeof p.steps === 'object') {
+    var s = {}; jobs.forEach(function (j) { if (j.stages && j.stages.length) return; var a = ybPdStrArr(p.steps[j.jobId], 8); if (a.length) s[j.jobId] = a; });
+    if (Object.keys(s).length) out.steps = s;
+  }
+  if (parts.indexOf('coord') !== -1 && p && p.coord && typeof p.coord === 'object') {
+    var c = {}; jobs.forEach(function (j) {
+      var a = (Array.isArray(p.coord[j.jobId]) ? p.coord[j.jobId] : []).map(function (x) { var k = String(x && x.k || '').trim(); return { k: (k === 'sub' || k === 'order') ? k : 'client', t: ybPdTxt(x && x.t, 160) }; }).filter(function (x) { return x.t; }).slice(0, 8);
+      if (a.length) c[j.jobId] = a;
+    });
+    if (Object.keys(c).length) out.coord = c;
+  }
+  return out;
+}
+// body: {day, parts:['mt','steps','coord'], jobs:[{jobId, client, desc, cat, est, status, notes, brief:{…}, stages:[{t,done}]}], toolbox:[names]}
+function ybPdPlan(ss, body) {
+  YB_DC = {};
+  var parts = (Array.isArray(body.parts) && body.parts.length ? body.parts : ['mt', 'steps', 'coord']).filter(function (p) { return ['mt', 'steps', 'coord'].indexOf(p) !== -1; });
+  if (!parts.length) return { ok: false, error: 'no parts' };
+  var day = /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || '')) ? String(body.day) : '';
+  var jobs = (Array.isArray(body.jobs) ? body.jobs : []).slice(0, 8).map(function (j) {
+    var b = j && j.brief || {};
+    return { jobId: String(j && j.jobId || '').trim().slice(0, 40), client: String(j && j.client || '').trim().slice(0, 60), desc: String(j && j.desc || '').trim().slice(0, 160),
+      cat: String(j && j.cat || '').slice(0, 60), est: parseFloat(j && j.est) || 0, status: String(j && j.status || '').slice(0, 30), notes: String(j && j.notes || '').replace(/\s+/g, ' ').slice(0, 300),
+      brief: { tools: ybPdList(b.tools), materials: ybPdList(b.materials), steps: ybPdList(b.steps, 10), keys: String(b.keys || '').slice(0, 60), sub: String(b.sub || '').slice(0, 60),
+               height: String(b.height || '').slice(0, 30), workers: String(b.workers || '').slice(0, 20), agreement: String(b.agreement || '').slice(0, 40), power: String(b.power || '').slice(0, 40), location: String(b.location || '').slice(0, 60) },
+      stages: (Array.isArray(j && j.stages) ? j.stages : []).slice(0, 20).map(function (x) { return { t: ybPdTxt(x && x.t, 140), done: !!(x && x.done) }; }).filter(function (x) { return x.t; }) };
+  }).filter(function (j) { return j.jobId; });
+  if (!jobs.length) return { ok: false, error: 'no jobs' };
+  var toolbox = ybPdList(body.toolbox, 60);
+  var info = {}, sims = {}, idSet = {};
+  jobs.forEach(function (j) {
+    idSet[j.jobId] = 1;
+    info[j.jobId] = ybPdJobInfo(ss, j);
+    var sm = { jobs: [], briefings: [], lessons: [], surveys: [] }, sg = [];
+    try { sm = ybJtSimilar(ss, j.desc, j.cat, j.client, j.jobId); } catch (e1) {}
+    try { sg = ybStgSimilar(ss, j.desc, j.cat, j.client, j.jobId, 2); } catch (e2) {}
+    sims[j.jobId] = { sm: sm, sg: sg };
+    ['jobs', 'briefings', 'lessons', 'surveys'].forEach(function (k) { sm[k].forEach(function (x) { if (x.id) idSet[x.id] = 1; }); });
+    sg.forEach(function (x) { idSet[x.id] = 1; });
+  });
+  var hist = {}; try { hist = ybPdHistory(ss, idSet, day); } catch (e3) {}
+  var fb = ybPdFallback(jobs, info, sims, hist, toolbox);
+  var res = { ok: true, ai: false, fb: [], warn: '', info: info };
+  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY'), ai = {};
+  if (!apiKey) res.warn = 'GEMINI_API_KEY not set';
+  else {
+    var pack = jobs.map(function (j) {
+      var s = sims[j.jobId], h = {};
+      // history of the job itself and of its similar jobs
+      var own = hist[j.jobId] || {}; Object.keys(own).forEach(function (k) { h[k] = own[k]; });
+      return { id: j.jobId, client: j.client, desc: j.desc, cat: j.cat, estHours: j.est, status: j.status, notes: j.notes, briefing: j.brief,
+        stagesOnCard: j.stages, sheet: info[j.jobId],
+        similarJobs: s.sm.jobs.slice(0, 3).map(function (x) { return { id: x.id, desc: x.desc, act: x.act, notes: x.notes }; }),
+        similarBriefings: s.sm.briefings.slice(0, 2), lessons: s.sm.lessons.slice(0, 2), surveys: s.sm.surveys.slice(0, 2),
+        realStagesOfSimilar: s.sg, plannedBefore: (function () { var m = {}; (s.sm.jobs.concat(s.sm.briefings, s.sg)).forEach(function (x) { if (x.id && hist[x.id]) m[x.id] = hist[x.id]; }); return m; })(), plannedBeforeSameJob: h };
+    });
+    var needSteps = jobs.filter(function (j) { return !(j.stages && j.stages.length); }).map(function (j) { return j.jobId; });
+    var schema = [];
+    if (parts.indexOf('mt') !== -1) schema.push('"mt":{"tools":[{"n":"tool name","jobs":["job ids"],"why":"2-5 words"}],"materials":[{"n":"material","q":"quantity with unit, or empty","jobs":["job ids"]}]}');
+    if (parts.indexOf('steps') !== -1) schema.push('"steps":{"<jobId>":["short working stage"]}');
+    if (parts.indexOf('coord') !== -1) schema.push('"coord":{"<jobId>":[{"k":"client|sub|order","t":"what to coordinate"}]}');
+    var prompt =
+      'You are the day-planning assistant of Yaniv Berg (one-man maintenance business in Israel). He works alone, sometimes with a subcontractor. Plan his working day ' + (day || '') + ' for the jobs below.\n' +
+      'Ask yourself, per job and for the whole day: which tools to take, which materials to buy or collect, what to coordinate before arriving.\n' +
+      'JOBS (with his briefing, what is on the card, facts from his sheets, and what he really did / planned on similar jobs): ' + JSON.stringify(pack) + '\n' +
+      (toolbox.length ? 'TOOLS HE OWNS (his toolbox): ' + JSON.stringify(toolbox) + '\n' : '') +
+      'PARTS REQUESTED: ' + parts.join(', ') + '.\n' +
+      'RULES: Hebrew only, short items. Everything specific to these jobs — no generic filler. The briefing and the real history are the main sources; use them first, then add only what the job clearly needs. ' +
+      '"mt": merge the same tool/material across jobs into ONE item and list all the job ids that need it; list tools he would really carry (not the toolbox as a whole); materials with a quantity when it can be worked out from the job (qty, size), otherwise leave q empty. ' +
+      (parts.indexOf('steps') !== -1 ? '"steps": 3-6 short working stages in order (up to 8 words each) ONLY for these job ids that have no stages on the card: ' + JSON.stringify(needSteps) + '; skip the others. ' : '') +
+      (parts.indexOf('coord') !== -1 ? '"coord": per job, 2-5 items: k="client" = what to confirm with the client contact (access, arrival time, who holds the key, permits); k="sub" = only if a subcontractor/helper is involved (sheet.sub or briefing.sub or workers>1): what to agree with him; k="order" = purchase order / materials to order or pick up (sheet.po, briefing materials). Name the person when the sheet gives a name. Do not invent phone numbers or names. ' : '') +
+      'Use job ids exactly as given. Return ONLY valid JSON, no markdown: {' + schema.join(',') + '}';
+    try {
+      var resp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 50,
+        payload: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 6000, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
+      });
+      var raw = resp.getContentText(), rj = null; try { rj = JSON.parse(raw); } catch (eP) { res.warn = 'Gemini: ' + raw.slice(0, 160); }
+      if (rj && rj.error) res.warn = 'Gemini: ' + (rj.error.message || 'error').slice(0, 160);
+      else if (rj) {
+        var txt = ''; try { txt = rj.candidates[0].content.parts[0].text || ''; } catch (eT) {}
+        var cl = txt.replace(/```json|```/g, '').trim(), a0 = cl.indexOf('{'), a1 = cl.lastIndexOf('}');
+        if (a0 !== -1 && a1 !== -1) cl = cl.slice(a0, a1 + 1);
+        var pj = null; try { pj = JSON.parse(cl); } catch (eJ) { pj = null; }
+        if (pj) ai = ybPdClean(pj, parts, jobs); else if (!res.warn) res.warn = 'Could not read the answer';
+      }
+    } catch (eF) { res.warn = 'Gemini: ' + String(eF && eF.message || eF).slice(0, 160); }
+  }
+  var needAny = jobs.some(function (j) { return !(j.stages && j.stages.length); });
+  parts.forEach(function (p) {
+    if (ai[p]) { res[p] = ai[p]; res.ai = true; return; }
+    if (p === 'steps' && !needAny) { res.steps = {}; return; }   // every job already has its stages: nothing to propose
+    res[p] = fb[p]; res.fb.push(p);
+  });
+  var based = {}; jobs.forEach(function (j) { var s = sims[j.jobId]; s.sm.jobs.concat(s.sm.briefings, s.sm.lessons, s.sm.surveys, s.sg).forEach(function (x) { if (x.id) based[x.id] = 1; }); });
+  res.basedOn = Object.keys(based).slice(0, 20);
+  return res;
 }
 
 // v244: a finished job (בוצע / להוציא חש) moved to any other status → clear the end date, and the invoice status when it is still
@@ -638,7 +1014,7 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 245 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 248 })).setMimeType(ContentService.MimeType.JSON);   // v244
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -1556,7 +1932,7 @@ if (action === 'getYoman') {
   // v239 SUBY PAYMENTS — done jobs whose subcontractor is not paid yet (+ whether the client already paid)
   if (action === 'listSubPayments') {
     try {
-      var _lpSh = _subSheet(ss, false), _lpOut = [], _lpMaps = {};
+      var _lpSh = _subSheet(ss, false), _lpOut = [], _lpMaps = {}, _lAll = String(e.parameter.all || '') === '1';
       if (_lpSh) {
         var _lpD = _lpSh.getDataRange().getValues();
         for (var _lp = 1; _lp < _lpD.length; _lp++) {
@@ -1582,9 +1958,11 @@ if (action === 'getYoman') {
             _lpMaps[_lCl] = _lm;
           }
           var _lJob = _lpMaps[_lCl][_lId];
-          if (!_lJob || _lJob.status !== 'בוצע') continue;
+          if (!_lJob) continue;
+          var _lDone = _lJob.status === 'בוצע';   // v248: all=1 also lists jobs still in execution, so "paid in advance" can be marked before the work is done
+          if (!_lDone && !(_lAll && ['בתהליך ביצוע', 'ממתין לביצוע', 'להוציא חש'].indexOf(_lJob.status) !== -1)) continue;
           _lpOut.push({ jobId: _lId, client: _lCl, name: String(_lpD[_lp][2] || ''), cost: _lCost, desc: _lJob.desc, income: _lJob.income,
-                        clientPaid: _subFmtDate(_lpD[_lp][9]) });
+                        clientPaid: _subFmtDate(_lpD[_lp][9]), done: _lDone, status: _lJob.status });
         }
       }
       return ContentService.createTextOutput(JSON.stringify({ rows: _lpOut })).setMimeType(ContentService.MimeType.JSON);
@@ -3774,10 +4152,12 @@ if (action === 'scanPOEmails') {
     var jDone = jArr('done').slice(0, 12), jCatTools = jArr('catTools').slice(0, 25), jAdded = jArr('addedTools').slice(0, 15);
     var sim = { jobs: [], briefings: [], lessons: [], surveys: [] };
     try { sim = ybJtSimilar(ss, jDesc, jCat, jClient, jId); } catch (eS) {}
+    var jStg = [], jOwnStg = [];   // v246: stages of similar jobs (real history) + the stages already on this job
+    try { jStg = ybStgSimilar(ss, jDesc, jCat, jClient, jId, 3); jOwnStg = ybStgOwn(ss, jId); } catch (eG) {}
     var kbText = (jDesc + ' ' + jNotes + ' ' + sim.briefings.map(function (b) { return b.materials; }).join(' ')).toLowerCase(), kbHits = [];
     Object.keys(YB_MATERIALS_KB).forEach(function (k) { if (kbText.indexOf(k) !== -1 && kbHits.length < 2) kbHits.push(YB_MATERIALS_KB[k].slice(0, 320)); });
     var pct = jEst > 0 ? Math.round(jAct / jEst * 100) : 0;
-    var anySim = sim.jobs.length + sim.briefings.length + sim.lessons.length + sim.surveys.length;
+    var anySim = sim.jobs.length + sim.briefings.length + sim.lessons.length + sim.surveys.length + jStg.length;
     var promptJ =
       'You are a field maintenance work coach for Yaniv Berg (one-man maintenance business in Israel). Give practical tips for ONE job he is working on now.\n' +
       'JOB: "' + jDesc + '". Category: ' + (jCat || 'unknown') + '. Client: ' + jClient + '.\n' +
@@ -3789,12 +4169,14 @@ if (action === 'scanPOEmails') {
       'BRIEFINGS of similar jobs (planned strategy/tools/materials; thisJob=true is the briefing of THIS job): ' + JSON.stringify(sim.briefings) + '\n' +
       'LESSONS LEARNED from similar finished jobs: ' + JSON.stringify(sim.lessons) + '\n' +
       'END-OF-JOB SURVEYS of similar jobs (issues, tools used): ' + JSON.stringify(sim.surveys) + '\n' +
+      (jStg.length ? 'REAL WORKING STAGES he did on similar jobs (done=true means he ticked it as really done; this is the best source for "stages.steps"): ' + JSON.stringify(jStg) + '\n' : '') +
+      (jOwnStg.length ? 'STAGES ALREADY ON THIS JOB (keep them, in order, and do not repeat them; done=true are finished): ' + JSON.stringify(jOwnStg.map(function (x) { return { t: x.t, done: x.done }; })) + '\n' : '') +
       (kbHits.length ? 'MATERIAL REFERENCE: ' + kbHits.join(' | ') + '\n' : '') +
       (jDone.length ? 'ALREADY DONE / ALREADY KNOWN — do not repeat these: ' + jDone.join(' ; ') + '\n' : '') +
       'RULES: Everything in Hebrew. Be specific to this job, no generic advice. ' +
       '"learned" must come ONLY from the similar jobs / briefings / lessons / surveys above and must name the job id(s) it is based on in "from"; ' +
       (anySim ? '' : 'there are NO similar records, so set learned.body to say that no similar earlier job was found and give the best general lesson for this kind of work, with from = []. ') +
-      'In "stages", "current" is the 1-based stage he is most likely at, judged from his notes and hours vs estimate (0 if unknown). ' +
+      'If REAL WORKING STAGES are given, base "stages.steps" on them (what he really did) and adapt to this job. In "stages", "current" is the 1-based stage he is most likely at, judged from his notes and hours vs estimate (0 if unknown). ' +
       'In "tools", list what the job needs: k="tool" for tools/equipment, k="material" for materials/consumables; n = short Hebrew name, p = what it is for here (2-6 words).\n' +
       'Return ONLY valid JSON, no markdown:\n' +
       '{"stages":{"steps":["3-6 short numbered working stages for this job, in order"],"current":0,"body":"1-2 lines: what to do next / what to watch at the current stage"},' +
@@ -3817,9 +4199,72 @@ if (action === 'scanPOEmails') {
     // keep only ids that really exist in the sources
     var known = {};
     ['jobs', 'briefings', 'lessons', 'surveys'].forEach(function (k) { sim[k].forEach(function (x) { if (x.id) known[x.id] = x.desc || ''; }); });
+    jStg.forEach(function (x) { if (x.id) known[x.id] = x.desc || ''; });   // v246
     if (parsedJ.learned) parsedJ.learned.from = (parsedJ.learned.from || []).filter(function (id) { return known[String(id).trim()] !== undefined; });
     return ybJson({ ok: true, parsed: parsedJ, sources: { jobs: sim.jobs.map(function (x) { return { id: x.id, client: x.client, desc: x.desc, act: x.act, est: x.est }; }), counts: { jobs: sim.jobs.length, briefings: sim.briefings.length, lessons: sim.lessons.length, surveys: sim.surveys.length }, known: known } });
   }
+
+  // ── v246: Job Stages ──
+  if (action === 'saveJobStages') {
+    var stgBody = null;
+    try { stgBody = JSON.parse((e.postData && e.postData.contents) || e.parameter.data || '{}'); } catch (eSB) { return ybJson({ ok: false, error: 'Invalid JSON' }); }
+    return ybJson(ybStgSave(ss, stgBody));
+  }
+
+  if (action === 'getJobStages') {
+    var gsId = String(e.parameter.jobId || '').trim();
+    var gsOwn = []; try { gsOwn = ybStgOwn(ss, gsId); } catch (eGO) {}
+    var gsSim = null;
+    if (e.parameter.similar === '1') {
+      try { var gsL = ybStgSimilar(ss, String(e.parameter.desc || ''), String(e.parameter.cat || ''), String(e.parameter.client || ''), gsId, 1);
+        if (gsL.length) gsSim = { id: gsL[0].id, client: gsL[0].client, desc: gsL[0].desc, stages: gsL[0].stages.filter(function (x) { return x.done; }).map(function (x) { return { t: x.t }; }) };
+      } catch (eGS) {}
+    }
+    return ybJson({ ok: true, own: gsOwn, similar: gsSim });
+  }
+
+  if (action === 'suggestJobStages') {
+    var sgKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+    var sgP = e.parameter, sgDesc = String(sgP.desc || '').slice(0, 200), sgCat = String(sgP.cat || ''), sgClient = String(sgP.client || ''), sgId = String(sgP.jobId || '').trim();
+    var sgHave = []; try { var sgA = JSON.parse(sgP.have || '[]'); if (Array.isArray(sgA)) sgHave = sgA.map(function (x) { return String(x).slice(0, 140); }).slice(0, 20); } catch (eH) {}
+    var sgNotes = String(sgP.notes || '').slice(0, 400);
+    var sgReal = []; try { sgReal = ybStgSimilar(ss, sgDesc, sgCat, sgClient, sgId, 3); } catch (eR) {}
+    var sgBrief = []; try { sgBrief = ybJtSimilar(ss, sgDesc, sgCat, sgClient, sgId).briefings; } catch (eB) {}
+    if (!sgKey) {   // no AI: the best real history, minus what is already there
+      var sgFlat = []; sgReal.forEach(function (j) { j.stages.forEach(function (x) { if (x.done && sgHave.indexOf(x.t) === -1 && sgFlat.indexOf(x.t) === -1) sgFlat.push(x.t); }); });
+      return ybJson({ ok: true, stages: sgFlat.slice(0, 6), basedOn: sgReal.map(function (j) { return j.id; }), ai: false });
+    }
+    var sgPrompt =
+      'You are a field maintenance work coach for Yaniv Berg (one-man maintenance business in Israel). Propose the WORKING STAGES of ONE job, in the order he would do them.\n' +
+      'JOB: "' + sgDesc + '". Category: ' + (sgCat || 'unknown') + '. Client: ' + sgClient + '.\n' +
+      (sgNotes ? 'His notes on this job: "' + sgNotes + '"\n' : '') +
+      (sgHave.length ? 'STAGES ALREADY ON THE CARD (do NOT repeat or reword them): ' + JSON.stringify(sgHave) + '\n' : '') +
+      (sgReal.length ? 'REAL STAGES he did on similar jobs (done=true = he ticked it as really done; use these as the main source): ' + JSON.stringify(sgReal) + '\n' : 'There is no real stage history for similar jobs yet.\n') +
+      (sgBrief.length ? 'Planned strategy of similar briefings: ' + JSON.stringify(sgBrief.map(function (b) { return { desc: b.desc, strategy: b.strategy }; })) + '\n' : '') +
+      'RULES: Hebrew only. 3 to 6 SHORT stages (up to 8 words each), concrete for THIS job, no generic filler like "הכנה". Only stages that are NOT already on the card. ' +
+      'Return ONLY valid JSON, no markdown: {"stages":["..."]}';
+    var sgResp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + sgKey, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 30,
+      payload: JSON.stringify({ contents: [{ parts: [{ text: sgPrompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 800, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
+    });
+    var sgRaw = sgResp.getContentText(), sgRes; try { sgRes = JSON.parse(sgRaw); } catch (eP) { return ybJson({ ok: false, error: 'Gemini: ' + sgRaw.slice(0, 200) }); }
+    if (sgRes.error) return ybJson({ ok: false, error: 'Gemini: ' + (sgRes.error.message || 'error') });
+    var sgTxt = ''; try { sgTxt = sgRes.candidates[0].content.parts[0].text || ''; } catch (eT) {}
+    var sgClean = sgTxt.replace(/```json|```/g, '').trim(), sg0 = sgClean.indexOf('{'), sg1 = sgClean.lastIndexOf('}');
+    if (sg0 !== -1 && sg1 !== -1) sgClean = sgClean.slice(sg0, sg1 + 1);
+    var sgOut = null; try { sgOut = JSON.parse(sgClean); } catch (eJ) { sgOut = null; }
+    if (!sgOut || !Array.isArray(sgOut.stages)) return ybJson({ ok: false, error: 'Could not read the answer' });
+    var sgSt = sgOut.stages.map(function (x) { return String(x).replace(/\s+/g, ' ').trim().slice(0, 140); }).filter(function (x) { return x && sgHave.indexOf(x) === -1; }).slice(0, 6);
+    return ybJson({ ok: true, stages: sgSt, basedOn: sgReal.map(function (j) { return j.id; }), ai: true });
+  }
+
+  // ── v247: Day Planner ──
+  if (action === 'planDay' || action === 'saveDayPlan') {
+    var pdB = null;
+    try { pdB = JSON.parse((e.postData && e.postData.contents) || e.parameter.data || '{}'); } catch (ePD) { return ybJson({ ok: false, error: 'Invalid JSON' }); }
+    return ybJson(action === 'planDay' ? ybPdPlan(ss, pdB) : ybPdSave(ss, pdB));
+  }
+  if (action === 'getDayPlans') { return ybJson(ybPdGet(ss, e.parameter || {})); }
 
   // ── v241: Profile / Security actions. Every one needs a valid signed session token (see ybRequireAuth). ──
   if (action === 'getProfile') {
@@ -6392,6 +6837,11 @@ function doPost(e) {
   var body = {};
   try { body = JSON.parse(e.postData && e.postData.contents || '{}'); action = action || body.action || ''; } catch(ex) {}
 
+
+  // v246: Job Stages are POSTed as text/plain JSON; the handler lives in doGet (keeps e.postData).
+  if (action === 'saveJobStages' || action === 'planDay' || action === 'saveDayPlan') {   // v247: + planDay, saveDayPlan
+    return doGet({ parameter: { action: action }, postData: e && e.postData });
+  }
 
   // Route AI actions (sent as POST with JSON body) through a synthetic e object to doGet
   var AI_ACTIONS = ['getProjectTips','getAISessionTips','getAIBriefing','getAIAnalysis','getAIDeepAnalysis','analyzeJobForPreSurvey','getWorkPatternAnalysis','sendTransactionLog'];
