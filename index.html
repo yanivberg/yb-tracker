@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1052</title>
+<title>י.ב אחזקות — v1053</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -542,17 +542,15 @@ input[id^="progSlider-"]::-moz-range-track {
       <div onclick="closeSetupDrawer();openCaspitOverlay('txlog');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">יומן תנועות</div><div style="font-size:11px;color:#888;margin-top:1px;">תנועות ושליחה לרואה חשבון</div></div></div>
       </div>
-      <!-- v1023: AI — Weekly Planning + AI Business Advisor, same accordion pattern. -->
+      <!-- v1023: AI — Plan Day + AI Business Advisor, same accordion pattern (Weekly Planning removed in v1053). -->
       <div id="aiHeader" onclick="_aiToggle()" style="background:#e0f7fa;border:1.5px solid #00838f;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🤖</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי · תכנון יום · יועץ עסקי</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום · יועץ עסקי</div></div>
         <span id="aiChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="aiBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #00838f;">
-      <div onclick="closeSetupDrawer();_openWeeklyPlanningDrawer();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">📅</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Weekly Planning</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון שבועי</div></div></div>
       <div onclick="closeSetupDrawer();openDayPlanner();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
-        <span style="font-size:24px;flex-shrink:0;">🗓️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Plan Day</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום — ציוד · חומרים · תיאום</div></div></div>
+        <span style="font-size:24px;flex-shrink:0;">🗓️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Plan Day</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום — ציוד · חומרים · תיאום · תצוגה שבועית</div></div></div>
       <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
       </div>
@@ -580,15 +578,6 @@ input[id^="progSlider-"]::-moz-range-track {
     </div>
   </div>
 
-  <div id="weeklyPlanBackdrop" onclick="closeWeeklyPlanning()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:10002;"></div>
-  <div id="weeklyPlanDrawer" style="display:none;position:fixed;top:0;right:0;bottom:0;width:100%;max-width:480px;z-index:10003;flex-direction:column;background:var(--color-background-primary,#fff);overflow:hidden;">
-    <div style="padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary,#e0e0e0);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
-      <span style="font-size:16px;font-weight:700;color:var(--color-text-primary,#111);">📅 Weekly Planning</span>
-      <button onclick="closeWeeklyPlanning()" style="border:none;background:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
-    </div>
-    <div id="caspitBody-weekly" style="flex:1;overflow-y:auto;padding:0 14px 16px;direction:rtl;"></div>
-  </div>
-
   <div id="appInfoOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:20000;align-items:center;justify-content:center;">
     <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:85vh;display:flex;flex-direction:column;font-family:Heebo,sans-serif;direction:rtl;">
       <div style="padding:16px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
@@ -598,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1052
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1053
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v249 expected — see the status line below)
@@ -609,6 +598,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1053 · 11/12/2026 · HTML בלבד (Apps Script v247+ ללא שינוי; v1053 כולל את v1037–v1052)
+• מגירה ראשית › AI: "Weekly Planning" נמחק (הפריט, המסך שלו — הלוח, הגרירה והצילום). הנתונים הישנים בגיליון ו-Apps Script לא נגעו.
+• 🗓️ תכנון יום › "📆 תצוגה שבועית" (כפתור בראש מסך הבחירה): השבוע כבלוקים, לפי תכניות היום ששמרת. בלוק לכל יום (ראשון–חמישי תמיד; שישי ושבת רק אם יש להם תכנית): כותרת היום עם מספר עבודות וסה"כ שעות משוערות, ומתחתיה כל עבודה עם לקוח, מספר עבודה, תיאור והערכת שעות. יום בלי תכנית מציג "לא תוכנן" וכפתור "＋ תכנן יום". לחיצה על בלוק פותחת את תכנית היום. חיצי שבוע קודם / הבא ו"השבוע". ימים שקיימים רק בשרת נטענים אוטומטית. בלי AI ובלי בקשות חדשות מלבד קריאת התכניות הקיימות.
+
 v1052 · 10/12/2026 · HTML בלבד (Apps Script v249 ללא שינוי; v1052 כולל את v1037–v1051)
 • ניהול עבודות › New Job: אפשר לסמן כבר ביצירה שהעבודה עם 🤝 קבלן משנה. מתג כבוי כברירת מחדל (אותו תיבה כתומה כמו בעריכת עבודה); כשמדליקים — שם הקבלן (עם רשימת שמות קודמים), עלות לפני מע"מ ושורת הרווח החיה (הכנסה − קבלן). הקבלן נשמר מיד אחרי שהעבודה נוצרה ומתחיל תמיד כ"לא שולם" — התשלום מסומן רק ב-Suby Payments. אם מדליקים את המתג חובה שם קבלן; העלות אפשר להשלים אחר כך בעריכת העבודה.
 
@@ -2108,7 +2101,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1052</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1053</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5957,15 +5950,6 @@ function silentSaveProjectsShortcut() {
 }
 function callSaveProjectsShortcut() { var active = projects.filter(function(p) { return !p.done; }); var list = active.length > 0 ? active.map(function(p) { var num = p.sessionNum || (projects.indexOf(p) + 1); var parts = [num + '.']; if (p.client) parts.push(p.client); parts.push(p.name); return parts.join(' '); }).join('. . . . . . ') : 'No active projects'; localStorage.setItem('yb_pendingToast', '✓ Siri list saved'); localStorage.setItem('yb_sessBackup', '1'); localStorage.setItem('yb_sessBackupTs', Date.now().toString()); var returnUrl = window.location.origin + window.location.pathname; var url = 'shortcuts://run-shortcut?name=Save%20Projects&input=text&text=' + encodeURIComponent(list) + '&x-success=' + encodeURIComponent(returnUrl); window.location.href = url; }
 
-function _openWeeklyPlanningDrawer() {
-  document.getElementById('weeklyPlanDrawer').style.display = 'flex';
-  document.getElementById('weeklyPlanBackdrop').style.display = 'block';
-  _renderWeeklyPlanTab();
-}
-function closeWeeklyPlanning() {
-  document.getElementById('weeklyPlanDrawer').style.display = 'none';
-  document.getElementById('weeklyPlanBackdrop').style.display = 'none';
-}
 function openSetupDrawer() { document.getElementById('setupDrawer').style.display = 'flex'; document.getElementById('setupDrawerBackdrop').style.display = 'block'; updateDrawerClock(); }
 function closeSetupDrawer() { document.getElementById('setupDrawer').style.display = 'none'; document.getElementById('setupDrawerBackdrop').style.display = 'none'; }
 function updateDrawerClock() { var d = new Date(); var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; var dateEl = document.getElementById('drawerDate'); if (dateEl) dateEl.textContent = days[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth()+1) + '.' + d.getFullYear(); var clockEl = document.getElementById('drawerClock'); if (clockEl) clockEl.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
@@ -7155,7 +7139,7 @@ function _pdLoadPast() {
 function _pdRender() {
   var o = document.getElementById('pdOverlay'); if (!o || o.style.display === 'none') return;
   var body = document.getElementById('pdBody'), st = body ? body.scrollTop : 0;
-  if (_pd.screen === 'pick') _pdRenderPick(); else _pdRenderPlan();
+  if (_pd.screen === 'pick') _pdRenderPick(); else if (_pd.screen === 'week') _pdRenderWeek(); else _pdRenderPlan();
   if (body) body.scrollTop = st;
 }
 function _pdHeadHtml(title, sub, back, pdf) {
@@ -7209,7 +7193,8 @@ function _pdRenderPick() {
   (_pd.past || []).forEach(function(d) { if (!days[d.day]) days[d.day] = d; });
   var past = Object.keys(days).sort().reverse().filter(function(k) { return k !== _pd.day; }).slice(0, 10);
   var body = document.getElementById('pdBody');
-  body.innerHTML = '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() +
+  body.innerHTML = '<button onclick="_pdWeekOpen()" style="width:100%;margin-bottom:10px;padding:10px;border:1.5px solid #00838f;border-radius:12px;background:#fff;color:#00838f;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">📆 תצוגה שבועית — מה מתוכנן השבוע</button>' +
+    '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() +
     (pl ? '<div style="background:#e0f7fa;border:1px solid #00838f66;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;display:flex;align-items:center;gap:8px;"><span style="flex:1;">כבר יש תכנית ל' + _pdDLabel(_pd.day) + ' (' + pl.jobs.length + ' עבודות).</span><button onclick="_pdOpenPlan()" style="background:#00838f;color:#fff;border:none;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;cursor:pointer;">פתח</button></div>' : '') +
     '<div style="font-size:11px;font-weight:900;color:#546e7a;margin:4px 0 4px;">אילו עבודות? (עד 8)</div>' +
     '<input id="pdSearch" type="text" value="' + _stgAttr(_pd.tq) + '" placeholder="חיפוש לפי תיאור, לקוח או מספר" oninput="_pd.tq=this.value;document.getElementById(\'pdTasks\').innerHTML=_pdTaskListHtml();" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd8dc;border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;margin-bottom:8px;background:#fff;">' +
@@ -7260,6 +7245,68 @@ function _pdFromRows(day, rows) {
   ['tools', 'materials'].forEach(function(f) { pl.mt[f].forEach(function(it) { if (it.jobs.length) it.done = it.jobs.every(function(i) { return it.dn[i]; }); }); });
   (rows.coord || []).forEach(function(r) { (pl.coord[r.jobId] || (pl.coord[r.jobId] = [])).push({ id: _stgId(), k: r.kind || 'client', t: r.t, done: !!r.done, src: r.src || 'manual' }); });
   return pl;
+}
+// ── v1053: weekly view — the week as blocks, derived from the saved day plans (nothing is asked of the AI) ──
+var _PD_MO = ['ינו', 'פבר', 'מרץ', 'אפר', 'מאי', 'יוני', 'יולי', 'אוג', 'ספט', 'אוק', 'נוב', 'דצמ'];
+function _pdWkDays(off) {
+  var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay() + (off || 0) * 7);
+  var out = []; for (var i = 0; i < 7; i++) { var x = new Date(d); x.setDate(d.getDate() + i); out.push(_pdDK(x)); } return out;
+}
+function _pdWkLabel(keys) {
+  var a = keys[0].split('-'), b = keys[4].split('-'), da = +a[2], db = +b[2], ma = +a[1] - 1, mb = +b[1] - 1;
+  return da + (ma !== mb ? ' ' + _PD_MO[ma] : '') + '–' + db + ' ' + _PD_MO[mb];
+}
+function _pdNJ(n) { return n === 1 ? 'עבודה אחת' : n + ' עבודות'; }
+function _pdHrs(n) { n = Math.round((+n || 0) * 10) / 10; return (n % 1 ? n.toFixed(1) : String(n)) + 'ש׳'; }
+function _pdWeekOpen() { _pd.screen = 'week'; _pd.wk = 0; _pdRender(); _pdWeekLoad(); }
+function _pdWeekNav(n) { _pd.wk = n === 0 ? 0 : (_pd.wk || 0) + n; _pdRender(); _pdWeekLoad(); }
+function _pdWeekPlan(k) { _pd.screen = 'pick'; _pdSetDay(k); }
+// days of this week that exist only on the server (planned on another device / cleared phone): fetched once and stored like "past plans"
+function _pdWeekLoad() {
+  var seq = _pd.wkSeq = (_pd.wkSeq || 0) + 1, keys = _pdWkDays(_pd.wk || 0), local = _pdAll();
+  var need = keys.filter(function(k) { return !local[k]; });
+  if (!need.length || !SHEETS_URL) { _pd.wkBusy = false; return; }
+  _pd.wkBusy = true; _pdRender();
+  fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+    var have = (j && j.ok && Array.isArray(j.days) ? j.days : []).filter(function(d) { return need.indexOf(d.day) !== -1 && d.jobs > 0; });
+    return Promise.all(have.map(function(d) {
+      return fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(d.day) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(r) {
+        if (r && r.ok && r.rows && r.rows.jobs && r.rows.jobs.length) { var all = _pdAll(); if (!all[d.day]) { all[d.day] = _pdFromRows(d.day, r.rows); _pdPut(all); } }
+      }).catch(function() {});
+    }));
+  }).catch(function() {}).then(function() { if (seq === _pd.wkSeq) { _pd.wkBusy = false; if (_pd.screen === 'week') _pdRender(); } });
+}
+function _pdRenderWeek() {
+  var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdAll(), todayK = _pdDK(new Date());
+  var days = keys.filter(function(k, i) { return i <= 4 || all[k]; });
+  var nJobs = 0, nHrs = 0;
+  days.forEach(function(k) { var pl = all[k]; if (pl) { nJobs += pl.jobs.length; pl.jobs.forEach(function(j) { nHrs += +j.est || 0; }); } });
+  document.getElementById('pdHead').innerHTML = _pdHeadHtml('📆 תכנית שבועית', _pdWkLabel(keys) + ' · ' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : ''), true);
+  var nb = 'flex:1;border:1.5px solid #cfd8dc;background:#fff;border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;color:#00838f;';
+  document.getElementById('pdTabs').innerHTML = '<div style="display:flex;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #cfd8dc;">' +
+    '<button onclick="_pdWeekNav(-1)" style="' + nb + '">▸ שבוע קודם</button>' +
+    '<button onclick="_pdWeekNav(0)" style="' + nb + (off === 0 ? 'background:#e0f7fa;border-color:#00838f;' : '') + '">השבוע</button>' +
+    '<button onclick="_pdWeekNav(1)" style="' + nb + '">שבוע הבא ◂</button></div>';
+  var html = _pd.wkBusy ? '<div style="font-size:11.5px;color:#00838f;margin-bottom:8px;">⏳ טוען ימים מהשרת…</div>' : '';
+  html += days.map(function(k) {
+    var pl = all[k], isT = k === todayK, past = k < todayK;
+    var hrs = pl ? pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0) : 0;
+    var head = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:' + (pl ? '7' : '2') + 'px;"><span style="font-size:14px;font-weight:900;color:' + (isT ? '#00838f' : '#263238') + ';">' + _pdDLabel(k) + '</span>' +
+      (isT ? '<span style="font-size:10px;font-weight:900;background:#00838f;color:#fff;border-radius:6px;padding:1px 6px;">היום</span>' : '') +
+      '<span style="flex:1;"></span>' + (pl ? '<span style="font-size:11.5px;font-weight:800;color:#546e7a;">' + _pdNJ(pl.jobs.length) + (hrs ? ' · ' + _pdHrs(hrs) : '') + '</span>' : '') + '</div>';
+    if (!pl) return '<div style="background:#fafafa;border:1.5px dashed #cfd8dc;border-radius:12px;padding:10px 12px;margin-bottom:9px;' + (past ? 'opacity:0.65;' : '') + '">' + head +
+      '<div style="display:flex;align-items:center;gap:8px;"><span style="flex:1;font-size:12px;color:#90a4ae;">לא תוכנן</span><button onclick="_pdWeekPlan(\'' + k + '\')" style="border:1.5px solid #00838f;background:#fff;color:#00838f;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">＋ תכנן יום</button></div></div>';
+    return '<div onclick="_pdOpenDay(\'' + k + '\')" style="background:#fff;border:1.5px solid ' + (isT ? '#00838f' : '#dfe7e9') + ';border-radius:12px;padding:10px 12px;margin-bottom:9px;cursor:pointer;' + (past && !isT ? 'opacity:0.8;' : '') + '">' + head +
+      pl.jobs.map(function(j) {
+        var cc = clientColor(j.client);
+        return '<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px solid #eef2f3;">' +
+          '<span style="flex:none;font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;margin-top:1px;">' + _pdE(j.client) + '</span>' +
+          '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 70)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + '</div></div>' +
+          (j.est ? '<span style="flex:none;font-size:11.5px;font-weight:800;color:#00838f;">' + _pdHrs(j.est) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+  }).join('');
+  document.getElementById('pdBody').innerHTML = html;
+  document.getElementById('pdBar').innerHTML = '';
 }
 // ── build ──
 function _pdBriefOf(j) {
@@ -14099,179 +14146,6 @@ function _saveLessonFromSurvey(p, survey, actualMs) {
     return k + '=' + encodeURIComponent(payload[k]);
   }).join('&')).catch(function(){});
 }
-// ── Weekly Planning v2 — Board + Drag + Photo ─────────────────────────────
-var _weeklyOffset = 0, _weeklyPlan = [], _weeklyTasks = [], _weeklySelectedTask = null, _weeklyDragState = null;
-function _getWeekSunday(o){var d=new Date();d.setDate(d.getDate()-d.getDay()+((o||0)*7));d.setHours(0,0,0,0);return d;}
-function _weekKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function _weekLabel(d){var e=new Date(d);e.setDate(d.getDate()+4);var mo=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];return d.getDate()+'–'+e.getDate()+' '+mo[d.getMonth()]+' '+d.getFullYear();}
-
-function _renderWeeklyPlanTab(offset){
-  var body=document.getElementById('caspitBody-weekly'); if(!body) return;
-  if(offset!==undefined) _weeklyOffset=offset;
-  var sun=_getWeekSunday(_weeklyOffset), wk=_weekKey(sun);
-  body.innerHTML='<div style="padding:20px;text-align:center;color:var(--color-text-secondary);font-size:13px;">⏳ טוען...</div>';
-  var tp=_weeklyTasks.length?Promise.resolve(_weeklyTasks):fetch(SHEETS_URL+'?action=getOpenTasksForWeekly&_t='+Date.now()).then(function(r){return r.json();});
-  Promise.all([fetch(SHEETS_URL+'?action=getWeeklyPlan&weekKey='+wk+'&_t='+Date.now()).then(function(r){return r.json();}),tp])
-  .then(function(res){
-    _weeklyPlan=Array.isArray(res[0])?res[0]:[];
-    if(res[1]&&!res[1].error)_weeklyTasks=Array.isArray(res[1])?res[1]:[];
-    _weeklySelectedTask=null;
-    _buildWeeklyUI(body,wk,sun);
-  }).catch(function(e){body.innerHTML='<div style="color:var(--color-text-danger);padding:10px;font-size:12px;">⚠️ '+(e.message||'שגיאה')+'</div>';});
-}
-
-function _buildWeeklyUI(body,weekKey,sun){
-  var DN=['ראשון','שני','שלישי','רביעי','חמישי'],today=new Date(),isTW=_weeklyOffset===0,tDow=today.getDay();
-  var totalJobs=_weeklyPlan.length;
-  var totalHrs=_weeklyPlan.reduce(function(acc,e){var t=_weeklyTasks.find(function(t){return t.jobId===e.jobId;});return acc+(t?parseFloat(t.hours||t.estHrs||0):0);},0);
-  function _wkTint(hex){ return (typeof hex==='string' && hex.charAt(0)==='#' && hex.length===7) ? hex+'22' : 'rgba(21,101,192,0.12)'; }
-  function _wkFmtHrs(n){ n=parseFloat(n)||0; return (Math.round(n*10)/10).toString(); }
-  var calCols=DN.map(function(name,i){
-    var dn=(function(){var d=new Date(sun);d.setDate(sun.getDate()+i);return d.getDate();})();
-    var isToday=isTW&&tDow===i;
-    var dayEntries=_weeklyPlan.filter(function(e){return e.dayIndex===i;});
-    var dayEst=dayEntries.reduce(function(acc,en){var t=_weeklyTasks.find(function(t){return t.jobId===en.jobId;});return acc+(t?(parseFloat(t.hours||t.estHrs||0)||0):(parseFloat(en.hours||0)||0));},0);
-    var blocks=dayEntries.map(function(en){
-      var cc=clientColor(en.client); var accent=(cc&&cc.solid)||'#1565c0';
-      var t=_weeklyTasks.find(function(t){return t.jobId===en.jobId;});
-      var hrs=t?(t.hours||t.estHrs||0):(en.hours||0);
-      var statusTxt=en.status==='בתהליך ביצוע'?'בביצוע':'ממתין';
-      return '<div style="display:flex;align-items:center;gap:8px;background:#fafbfc;border-right:5px solid '+accent+';border-radius:0 10px 10px 0;padding:8px 11px;margin-bottom:6px;">'+
-        '<div style="flex:1;min-width:0;">'+
-          '<div style="font-size:13px;font-weight:600;color:#111;direction:rtl;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">'+(en.desc||'').slice(0,28)+'</div>'+
-          '<div style="font-size:10px;color:#888;margin-top:2px;">הערכה '+(hrs?_wkFmtHrs(hrs)+'h':'—')+' · '+statusTxt+'</div>'+
-        '</div>'+
-        '<span style="background:'+_wkTint(accent)+';color:'+accent+';font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;flex-shrink:0;white-space:nowrap;">'+en.client+'</span>'+
-        '<button onclick="_removeWeeklyEntry(\''+weekKey+'\','+i+',\''+en.jobId.replace(/['"]/g,'')+'\')" style="width:18px;height:18px;border-radius:50%;background:#ffcdd2;color:#c62828;border:none;font-size:9px;cursor:pointer;padding:0;line-height:18px;text-align:center;flex-shrink:0;">✕</button>'+
-      '</div>';
-    }).join('');
-    var act=!!_weeklySelectedTask;
-    var addBtn='<button id="wday-btn-'+i+'" onclick="_weeklyDayTap('+i+',\''+weekKey+'\')" style="width:100%;border:1px dashed '+(act?'#1565c0':'#e0e0e0')+';border-radius:8px;background:'+(act?'rgba(21,101,192,0.07)':'none')+';padding:'+(act?'9px':'5px')+' 0;font-size:'+(act?'12px':'11px')+';color:'+(act?'#1565c0':'#ccc')+';cursor:pointer;font-family:Heebo,sans-serif;margin-top:'+(blocks?'2px':'0')+';">'+(act?'+ הוסף ליום זה':(blocks?'':'+'))+'</button>';
-    var dayTot=dayEntries.length?(' — '+_wkFmtHrs(dayEst)+'h'):'';
-    var dayHdr=isToday
-      ? '<div style="font-size:12px;font-weight:800;color:#1565c0;border-bottom:2px solid #1565c0;padding-bottom:3px;display:inline-block;margin-bottom:7px;">'+name+' '+dn+' · היום'+dayTot+'</div>'
-      : '<div style="font-size:12px;font-weight:800;color:'+(blocks?'#666':'#aaa')+';margin-bottom:7px;">'+name+' '+dn+dayTot+'</div>';
-    return '<div id="wday-col-'+i+'" style="margin-bottom:11px;padding:6px;border-radius:10px;'+(isToday?'background:rgba(21,101,192,0.04);':'')+'">'+
-      dayHdr+blocks+addBtn+'</div>';
-  }).join('');
-  var chips=_weeklyTasks.map(function(t,idx){
-    var cnt=_weeklyPlan.filter(function(e){return e.jobId===t.jobId;}).length;
-    var sel=_weeklySelectedTask&&_weeklySelectedTask.jobId===t.jobId;
-    var busy=t.status==='בתהליך ביצוע';
-    var hrs=t.hours||t.estHrs||0;
-    return '<div id="wtask-'+idx+'" ontouchstart="_weeklyTouchStart(event,'+idx+')" onclick="_weeklySelectTask('+idx+')" style="background:'+(sel?'rgba(21,101,192,0.1)':'var(--color-background-secondary)')+';border:1.5px solid '+(sel?'#1565c0':'var(--color-border-tertiary)')+';border-radius:8px;padding:8px;cursor:grab;touch-action:none;">'+
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2px;">'+
-        '<span style="font-size:9px;color:var(--color-text-secondary);">'+t.jobId+'</span>'+
-        '<span style="font-size:9px;padding:1px 5px;border-radius:20px;font-weight:500;background:'+(busy?'#e8f5e9':'#fff3e0')+';color:'+(busy?'#2e7d32':'#e65100')+';">'+(busy?'בביצוע':'ממתין')+'</span>'+
-      '</div>'+
-      '<div style="font-size:11px;font-weight:500;color:var(--color-text-primary);direction:rtl;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">'+(t.desc||'').slice(0,26)+'</div>'+
-      '<div style="font-size:9px;color:var(--color-text-secondary);">'+t.client+(hrs?' · '+hrs+'h':'')+(cnt?' · '+cnt+'✓':'')+'</div>'+
-    '</div>';
-  }).join('');
-  var hint=_weeklySelectedTask
-    ?'<div style="background:rgba(21,101,192,0.08);border-radius:8px;padding:6px 10px;font-size:11px;color:#1565c0;direction:rtl;text-align:center;margin-bottom:6px;">בחרת: <strong>'+(_weeklySelectedTask.desc||'').slice(0,26)+'</strong> — לחץ + ביום ↑</div>'
-    :'<div style="font-size:11px;color:var(--color-text-secondary);direction:rtl;text-align:center;margin-bottom:6px;">גרור משימה לעמודת הים • או: בחר → לחץ +</div>';
-  body.innerHTML='<div style="padding-top:8px;">'+
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'+
-      '<button onclick="_renderWeeklyPlanTab('+(_weeklyOffset-1)+')" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--color-text-secondary);padding:0 8px;">‹</button>'+
-      '<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">'+_weekLabel(sun)+'</span>'+
-      '<div style="display:flex;gap:4px;align-items:center;">'+
-        '<button onclick="_saveWeeklyPhoto()" style="border:0.5px solid var(--color-border-secondary);background:none;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--color-text-secondary);">📸</button>'+
-        '<button onclick="_renderWeeklyPlanTab('+(_weeklyOffset+1)+')" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--color-text-secondary);padding:0 8px;">›</button>'+
-      '</div>'+
-    '</div>'+
-    '<div id="weekly-capture-zone" style="background:var(--color-background-primary);border-radius:10px;padding:8px;">'+
-      '<div style="display:flex;gap:8px;margin-bottom:8px;">'+
-        '<div style="flex:1;background:var(--color-background-secondary);border-radius:8px;padding:8px;text-align:center;">'+
-          '<div style="font-size:10px;color:var(--color-text-secondary);">משימות שבועיות</div>'+
-          '<div style="font-size:18px;font-weight:500;color:var(--color-text-primary);">'+totalJobs+'</div></div>'+
-        '<div style="flex:1;background:var(--color-background-secondary);border-radius:8px;padding:8px;text-align:center;">'+
-          '<div style="font-size:10px;color:var(--color-text-secondary);">סה״כ הערכת שעות</div>'+
-          '<div style="font-size:18px;font-weight:500;color:var(--color-text-primary);">'+_wkFmtHrs(totalHrs)+'h</div></div>'+
-      '</div>'+
-      '<div id="weekly-cal-grid" style="padding:2px;">'+calCols+'</div>'+
-    '</div>'+
-    hint+
-    '<div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;">'+_weeklyTasks.length+' משימות פתוחות</div>'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">'+chips+'</div>'+
-  '</div>';
-}
-
-function _weeklyTouchStart(e,idx){
-  var task=_weeklyTasks[idx]; if(!task) return;
-  var el=document.getElementById('wtask-'+idx); if(!el) return;
-  var rect=el.getBoundingClientRect(), touch=e.touches[0];
-  var clone=el.cloneNode(true);
-  clone.style.cssText='position:fixed;width:'+rect.width+'px;left:'+rect.left+'px;top:'+rect.top+'px;opacity:0.85;z-index:9999;pointer-events:none;transform:scale(1.04) rotate(-1deg);box-shadow:0 8px 24px rgba(0,0,0,0.18);border-radius:8px;';
-  document.body.appendChild(clone);
-  _weeklyDragState={idx:idx,task:task,clone:clone,ox:touch.clientX-rect.left,oy:touch.clientY-rect.top};
-  document.addEventListener('touchmove',_weeklyTouchMove,{passive:false});
-  document.addEventListener('touchend',_weeklyTouchEnd);
-  e.preventDefault();
-}
-function _weeklyTouchMove(e){
-  if(!_weeklyDragState) return; e.preventDefault();
-  var t=e.touches[0];
-  _weeklyDragState.clone.style.left=(t.clientX-_weeklyDragState.ox)+'px';
-  _weeklyDragState.clone.style.top=(t.clientY-_weeklyDragState.oy)+'px';
-}
-function _weeklyTouchEnd(e){
-  if(!_weeklyDragState) return;
-  var touch=e.changedTouches[0];
-  if(_weeklyDragState.clone.parentNode) _weeklyDragState.clone.parentNode.removeChild(_weeklyDragState.clone);
-  document.removeEventListener('touchmove',_weeklyTouchMove);
-  document.removeEventListener('touchend',_weeklyTouchEnd);
-  var di=-1;
-  for(var i=0;i<5;i++){var col=document.getElementById('wday-col-'+i);if(col){var r=col.getBoundingClientRect();if(touch.clientX>=r.left&&touch.clientX<=r.right&&touch.clientY>=r.top&&touch.clientY<=r.bottom){di=i;break;}}}
-  var savedIdx=_weeklyDragState.idx; _weeklyDragState=null;
-  if(di>=0){_weeklySelectedTask=_weeklyTasks[savedIdx];_weeklyDayTap(di,_weekKey(_getWeekSunday(_weeklyOffset)));}
-}
-function _weeklySelectTask(idx){
-  var t=_weeklyTasks[idx];
-  _weeklySelectedTask=(_weeklySelectedTask&&_weeklySelectedTask.jobId===t.jobId)?null:t;
-  _buildWeeklyUI(document.getElementById('caspitBody-weekly'),_weekKey(_getWeekSunday(_weeklyOffset)),_getWeekSunday(_weeklyOffset));
-}
-function _weeklyDayTap(di,wk){
-  if(!_weeklySelectedTask){showToast('בחר משימה תחילה');return;}
-  var t=_weeklySelectedTask;
-  fetch(SHEETS_URL+'?action=saveWeeklyEntry&weekKey='+encodeURIComponent(wk)+'&dayIndex='+di+'&jobId='+encodeURIComponent(t.jobId)+'&client='+encodeURIComponent(t.client)+'&desc='+encodeURIComponent((t.desc||'').slice(0,100))+'&status='+encodeURIComponent(t.status))
-  .then(function(r){return r.json();}).then(function(d){
-    if(!d||!d.error){_weeklyPlan.push({dayIndex:di,jobId:t.jobId,client:t.client,desc:t.desc,status:t.status,hours:t.hours||t.estHrs||0});_weeklySelectedTask=null;_buildWeeklyUI(document.getElementById('caspitBody-weekly'),wk,_getWeekSunday(_weeklyOffset));}
-    else showToast('⚠️ '+d.error);
-  }).catch(function(){showToast('⚠️ שגיאת חיבור');});
-}
-function _removeWeeklyEntry(wk,di,jid){
-  fetch(SHEETS_URL+'?action=removeWeeklyEntry&weekKey='+encodeURIComponent(wk)+'&dayIndex='+di+'&jobId='+encodeURIComponent(jid))
-  .then(function(r){return r.json();}).then(function(){
-    for(var i=_weeklyPlan.length-1;i>=0;i--){if(_weeklyPlan[i].dayIndex===di&&_weeklyPlan[i].jobId===jid){_weeklyPlan.splice(i,1);break;}}
-    _buildWeeklyUI(document.getElementById('caspitBody-weekly'),wk,_getWeekSunday(_weeklyOffset));
-  }).catch(function(){showToast('⚠️ שגיאת חיבור');});
-}
-function _saveWeeklyPhoto(){
-  var el=document.getElementById('weekly-capture-zone'); if(!el){showToast('אין נתונים');return;}
-  showToast('מצלם...',1500);
-  function doCapture(){
-    html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false}).then(function(canvas){
-      canvas.toBlob(function(blob){
-        if(!blob){showToast('⚠️ שגיאה');return;}
-        var file=new File([blob],'weekly-'+_weekKey(_getWeekSunday(_weeklyOffset))+'.png',{type:'image/png'});
-        if(navigator.canShare&&navigator.canShare({files:[file]})){
-          navigator.share({files:[file],title:'תכנית שבועית — י.ב אחזקות',text:'תכנית שבועית '+_weekLabel(_getWeekSunday(_weeklyOffset))}).catch(function(){});
-        } else {
-          var url=URL.createObjectURL(blob);
-          var a=document.createElement('a');a.href=url;a.download='weekly-plan.png';a.click();URL.revokeObjectURL(url);
-          showToast('✓ שמור');
-        }
-      },'image/png');
-    }).catch(function(err){showToast('⚠️ '+err.message);});
-  }
-  if(typeof html2canvas==='undefined'){
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-    s.onload=doCapture; document.head.appendChild(s);
-  } else { doCapture(); }
-}
-// ── END Weekly Planning ────────────────────────────────────────────────────
 
 function _renderTransactionLogForm() {
   var body = document.getElementById('caspitBody-txlog');
