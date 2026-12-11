@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1053</title>
+<title>י.ב אחזקות — v1054</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1053
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1054
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v249 expected — see the status line below)
@@ -598,6 +598,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1054 · 11/12/2026 · HTML בלבד (Apps Script v249 ללא שינוי; v1054 כולל את v1037–v1053)
+• 🗓️ תכנון יום › 📆 תצוגה שבועית: פריסה חדשה (במקום רשימת הבלוקים) — פס ימים בראש עם אריח לכל יום (אות היום, התאריך, מספר עבודות ופס עומס בשעות — יום עמוס מעל 7 שעות מסומן בכתום), ומתחתיו פירוט היום שנבחר: כל עבודה עם לקוח, מספר ושעות, וכפתור "פתח את תכנית היום". לחיצה על אריח מחליפה את היום המוצג; ברירת מחדל — היום (או היום המתוכנן הראשון בשבוע). יום בלי תכנית מציג "לא תוכנן" וכפתור "＋ תכנן יום". שורת סיכום: סה"כ עבודות ושעות ושם היום העמוס. החיצים (שבוע קודם / השבוע / הבא) כמו קודם.
+
 v1053 · 11/12/2026 · HTML בלבד (Apps Script v247+ ללא שינוי; v1053 כולל את v1037–v1052)
 • מגירה ראשית › AI: "Weekly Planning" נמחק (הפריט, המסך שלו — הלוח, הגרירה והצילום). הנתונים הישנים בגיליון ו-Apps Script לא נגעו.
 • 🗓️ תכנון יום › "📆 תצוגה שבועית" (כפתור בראש מסך הבחירה): השבוע כבלוקים, לפי תכניות היום ששמרת. בלוק לכל יום (ראשון–חמישי תמיד; שישי ושבת רק אם יש להם תכנית): כותרת היום עם מספר עבודות וסה"כ שעות משוערות, ומתחתיה כל עבודה עם לקוח, מספר עבודה, תיאור והערכת שעות. יום בלי תכנית מציג "לא תוכנן" וכפתור "＋ תכנן יום". לחיצה על בלוק פותחת את תכנית היום. חיצי שבוע קודם / הבא ו"השבוע". ימים שקיימים רק בשרת נטענים אוטומטית. בלי AI ובלי בקשות חדשות מלבד קריאת התכניות הקיימות.
@@ -2101,7 +2104,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1053</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1054</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7258,8 +7261,9 @@ function _pdWkLabel(keys) {
 }
 function _pdNJ(n) { return n === 1 ? 'עבודה אחת' : n + ' עבודות'; }
 function _pdHrs(n) { n = Math.round((+n || 0) * 10) / 10; return (n % 1 ? n.toFixed(1) : String(n)) + 'ש׳'; }
-function _pdWeekOpen() { _pd.screen = 'week'; _pd.wk = 0; _pdRender(); _pdWeekLoad(); }
-function _pdWeekNav(n) { _pd.wk = n === 0 ? 0 : (_pd.wk || 0) + n; _pdRender(); _pdWeekLoad(); }
+function _pdWeekOpen() { _pd.screen = 'week'; _pd.wk = 0; _pd.wkSel = ''; _pdRender(); _pdWeekLoad(); }
+function _pdWeekNav(n) { _pd.wk = n === 0 ? 0 : (_pd.wk || 0) + n; _pd.wkSel = ''; _pdRender(); _pdWeekLoad(); }
+function _pdWkPick(k) { _pd.wkSel = k; _pdRender(); }
 function _pdWeekPlan(k) { _pd.screen = 'pick'; _pdSetDay(k); }
 // days of this week that exist only on the server (planned on another device / cleared phone): fetched once and stored like "past plans"
 function _pdWeekLoad() {
@@ -7276,35 +7280,49 @@ function _pdWeekLoad() {
     }));
   }).catch(function() {}).then(function() { if (seq === _pd.wkSeq) { _pd.wkBusy = false; if (_pd.screen === 'week') _pdRender(); } });
 }
-function _pdRenderWeek() {
+var _PD_DL = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar) and the picked day's jobs below
   var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdAll(), todayK = _pdDK(new Date());
   var days = keys.filter(function(k, i) { return i <= 4 || all[k]; });
-  var nJobs = 0, nHrs = 0;
-  days.forEach(function(k) { var pl = all[k]; if (pl) { nJobs += pl.jobs.length; pl.jobs.forEach(function(j) { nHrs += +j.est || 0; }); } });
+  var nJobs = 0, nHrs = 0, busy = '', busyH = 7;
+  var hrsOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0) : 0; };
+  days.forEach(function(k) { var pl = all[k]; if (pl) { nJobs += pl.jobs.length; var h = hrsOf(pl); nHrs += h; if (h > busyH) { busyH = h; busy = k; } } });
+  if (!_pd.wkSel || days.indexOf(_pd.wkSel) === -1) {
+    _pd.wkSel = days.indexOf(todayK) !== -1 ? todayK : (days.filter(function(k) { return all[k]; })[0] || days[0]);
+  }
+  var sel = _pd.wkSel, spl = all[sel];
   document.getElementById('pdHead').innerHTML = _pdHeadHtml('📆 תכנית שבועית', _pdWkLabel(keys) + ' · ' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : ''), true);
   var nb = 'flex:1;border:1.5px solid #cfd8dc;background:#fff;border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;color:#00838f;';
   document.getElementById('pdTabs').innerHTML = '<div style="display:flex;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #cfd8dc;">' +
     '<button onclick="_pdWeekNav(-1)" style="' + nb + '">▸ שבוע קודם</button>' +
     '<button onclick="_pdWeekNav(0)" style="' + nb + (off === 0 ? 'background:#e0f7fa;border-color:#00838f;' : '') + '">השבוע</button>' +
     '<button onclick="_pdWeekNav(1)" style="' + nb + '">שבוע הבא ◂</button></div>';
-  var html = _pd.wkBusy ? '<div style="font-size:11.5px;color:#00838f;margin-bottom:8px;">⏳ טוען ימים מהשרת…</div>' : '';
-  html += days.map(function(k) {
-    var pl = all[k], isT = k === todayK, past = k < todayK;
-    var hrs = pl ? pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0) : 0;
-    var head = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:' + (pl ? '7' : '2') + 'px;"><span style="font-size:14px;font-weight:900;color:' + (isT ? '#00838f' : '#263238') + ';">' + _pdDLabel(k) + '</span>' +
-      (isT ? '<span style="font-size:10px;font-weight:900;background:#00838f;color:#fff;border-radius:6px;padding:1px 6px;">היום</span>' : '') +
-      '<span style="flex:1;"></span>' + (pl ? '<span style="font-size:11.5px;font-weight:800;color:#546e7a;">' + _pdNJ(pl.jobs.length) + (hrs ? ' · ' + _pdHrs(hrs) : '') + '</span>' : '') + '</div>';
-    if (!pl) return '<div style="background:#fafafa;border:1.5px dashed #cfd8dc;border-radius:12px;padding:10px 12px;margin-bottom:9px;' + (past ? 'opacity:0.65;' : '') + '">' + head +
-      '<div style="display:flex;align-items:center;gap:8px;"><span style="flex:1;font-size:12px;color:#90a4ae;">לא תוכנן</span><button onclick="_pdWeekPlan(\'' + k + '\')" style="border:1.5px solid #00838f;background:#fff;color:#00838f;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">＋ תכנן יום</button></div></div>';
-    return '<div onclick="_pdOpenDay(\'' + k + '\')" style="background:#fff;border:1.5px solid ' + (isT ? '#00838f' : '#dfe7e9') + ';border-radius:12px;padding:10px 12px;margin-bottom:9px;cursor:pointer;' + (past && !isT ? 'opacity:0.8;' : '') + '">' + head +
-      pl.jobs.map(function(j) {
-        var cc = clientColor(j.client);
-        return '<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px solid #eef2f3;">' +
-          '<span style="flex:none;font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;margin-top:1px;">' + _pdE(j.client) + '</span>' +
-          '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 70)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + '</div></div>' +
-          (j.est ? '<span style="flex:none;font-size:11.5px;font-weight:800;color:#00838f;">' + _pdHrs(j.est) + '</span>' : '') + '</div>';
-      }).join('') + '</div>';
-  }).join('');
+  var html = _pd.wkBusy ? '<div style="font-size:11.5px;color:#00838f;margin-bottom:6px;">⏳ טוען ימים מהשרת…</div>' : '';
+  html += '<div style="display:flex;gap:6px;margin-bottom:6px;">' + days.map(function(k) {
+    var pl = all[k], h = hrsOf(pl), isT = k === todayK, isS = k === sel, past = k < todayK, di = keys.indexOf(k);
+    return '<div onclick="_pdWkPick(\'' + k + '\')" style="flex:1;min-width:0;text-align:center;cursor:pointer;background:' + (isS ? '#e0f7fa' : '#fff') + ';border:1.5px solid ' + (isS ? '#00838f' : '#dfe7e9') + ';border-radius:12px;padding:7px 1px 7px;' + (past && !isS && !isT ? 'opacity:0.75;' : '') + '">' +
+      '<div style="font-size:10.5px;font-weight:800;color:#78909c;">' + _PD_DL[di] + '</div>' +
+      '<div style="font-size:17px;font-weight:900;line-height:1.2;color:' + (isT ? '#00838f' : '#263238') + ';">' + (+k.split('-')[2]) + '</div>' +
+      '<div style="font-size:11px;font-weight:800;color:#546e7a;">' + (pl ? pl.jobs.length : '—') + '</div>' +
+      '<div style="height:6px;border-radius:3px;background:#e3eaec;margin:5px 6px 0;overflow:hidden;"><div style="height:100%;width:' + Math.min(100, Math.round(h / 9 * 100)) + '%;border-radius:3px;background:' + (h > 7 ? '#e65100' : '#00838f') + ';"></div></div></div>';
+  }).join('') + '</div>';
+  html += '<div style="font-size:11.5px;font-weight:800;color:#546e7a;margin:0 2px 10px;">' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : '') + (busy ? ' · <span style="color:#e65100;">יום עמוס: ' + _PD_DN[keys.indexOf(busy)] + '</span>' : '') + '</div>';
+  var sh = hrsOf(spl);
+  html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:15px;font-weight:900;">' + _pdDLabel(sel) + '</span>' +
+    (sel === todayK ? '<span style="font-size:10px;font-weight:900;background:#00838f;color:#fff;border-radius:6px;padding:1px 6px;">היום</span>' : '') +
+    '<span style="flex:1;"></span>' + (spl ? '<span style="font-size:12px;font-weight:800;color:#546e7a;">' + _pdNJ(spl.jobs.length) + (sh ? ' · ' + _pdHrs(sh) : '') + '</span>' : '') + '</div>';
+  if (!spl) {
+    html += '<div style="background:#fafafa;border:1.5px dashed #cfd8dc;border-radius:12px;padding:16px 12px;text-align:center;"><div style="font-size:13px;color:#90a4ae;margin-bottom:10px;">לא תוכנן</div>' +
+      '<button onclick="_pdWeekPlan(\'' + sel + '\')" style="border:none;background:#00838f;color:#fff;border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:900;font-family:inherit;cursor:pointer;">＋ תכנן יום</button></div>';
+  } else {
+    html += spl.jobs.map(function(j) {
+      var cc = clientColor(j.client);
+      return '<div style="display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dfe7e9;border-radius:11px;padding:9px 11px;margin-bottom:7px;">' +
+        '<span style="flex:none;font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;margin-top:2px;">' + _pdE(j.client) + '</span>' +
+        '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + '</div></div>' +
+        (j.est ? '<span style="flex:none;font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + '</span>' : '') + '</div>';
+    }).join('') + '<button onclick="_pdOpenDay(\'' + sel + '\')" style="width:100%;margin-top:4px;padding:12px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">פתח את תכנית היום</button>';
+  }
   document.getElementById('pdBody').innerHTML = html;
   document.getElementById('pdBar').innerHTML = '';
 }
