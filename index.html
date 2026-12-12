@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1056</title>
+<title>י.ב אחזקות — v1057</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1056
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1057
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v249 expected — see the status line below)
@@ -598,6 +598,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1057 · 12/12/2026 · HTML בלבד (Apps Script v249 ללא שינוי; v1057 כולל את v1037–v1056)
+• 💸 התראת "לשלם לקבלן" ממוזערת כברירת מחדל (במסך הראשי ובמסך היום): פס ירוק דק בשורה אחת — "💸 לשלם לקבלנים (2) · ₪2,000 ▾". לחיצה עליו פותחת את הבאנר המלא (רשימה + "פתח תשלומי קבלנים"); כפתור ▴ בבאנר המלא מקטין שוב. כשמתווספת עבודה חדשה שמחכה לתשלום (קבוצה שונה) — הבאנר נפתח מעצמו פעם אחת. אחרי סגירה/פתיחה מחדש של האפליקציה הוא חוזר להיות ממוזער. ✕ בבאנר המלא עדיין מסתיר את ההתראה עד שהקבוצה משתנה. התראת ה-PO לא השתנתה. בלי שינוי בשרת.
+
 v1056 · 12/12/2026 · HTML בלבד (Apps Script v249 ללא שינוי; v1056 כולל את v1037–v1055)
 • 💸 התראת "הלקוח שילם — לשלם לקבלן" מופיעה עכשיו גם במסך הראשי (לפני "Start Work Session"), מתחת לכותרת — אותו באנר ירוק (סה"כ ₪, עד 3 שורות קבלן/לקוח/עבודה/סכום, "ועוד N", "פתח תשלומי קבלנים"). עד עכשיו הבאנר הופיע רק במסך היום והבדיקה התחילה רק אחרי לחיצה על Start. עכשיו הבדיקה מתחילה בפתיחת האפליקציה (כל 10 דקות וכשחוזרים אליה). ✕ מסתיר את הבאנר בשני המסכים עד שקבוצת העבודות לתשלום משתנה; סימון "שולם" מסיר אותו. בלי שינוי בשרת.
 
@@ -2110,7 +2113,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1056</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1057</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6161,6 +6164,8 @@ function _spRefreshUi() {
   if (ov && ov.style.display !== 'none') _spRender();
 }
 function _spSig() { return _spReady().map(function(r) { return r.client + '|' + r.jobId; }).sort().join(','); }
+var _spExpSig = null, _spExpanded = false;   // v1057: banner is minimized by default; opens by itself once when a NEW set of payable jobs appears
+function _spBannerToggle() { _spExpanded = !_spExpanded; _spBannerRender(); }
 function _spBannerRender() {
   var els = ['subPayBanner', 'subPayBannerSetup'].map(function(i) { return document.getElementById(i); }).filter(Boolean);   // v1056: Day screen + first screen
   if (!els.length) return;
@@ -6168,6 +6173,18 @@ function _spBannerRender() {
   try { dismissed = localStorage.getItem('yb_subPayDismissed') || ''; } catch (e) {}
   if (!ready.length || sig === dismissed) { els.forEach(function(el) { el.style.display = 'none'; el.innerHTML = ''; }); return; }
   var total = ready.reduce(function(a, r) { return a + (r.cost || 0); }, 0);
+  if (sig !== _spExpSig) {   // first render of this set in this session: pop open only if it has never been shown before
+    _spExpSig = sig;
+    var seen = ''; try { seen = localStorage.getItem('yb_subPaySeen') || ''; localStorage.setItem('yb_subPaySeen', sig); } catch (e) {}
+    _spExpanded = (seen !== sig);
+  }
+  if (!_spExpanded) {
+    var _bar = '<div onclick="_spBannerToggle()" role="button" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e8f5e9;border:1.5px solid #66bb6a;border-radius:10px;padding:7px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;">' +
+      '<span style="font-size:13px;font-weight:900;color:#2e7d32;">💸 ' + (ready.length === 1 ? 'לשלם לקבלן' : 'לשלם לקבלנים (' + ready.length + ')') + ' · ' + _spMoney(total) + '</span>' +
+      '<span style="font-size:14px;color:#2e7d32;">▾</span></div>';
+    els.forEach(function(el) { el.innerHTML = _bar; el.style.display = 'block'; });
+    return;
+  }
   var rows = ready.slice(0, 3).map(function(r) {
     return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px solid #c8e6c9;">' +
       '<span style="font-weight:800;">' + _geEsc(r.name || 'קבלן') + '</span>' +
@@ -6176,7 +6193,8 @@ function _spBannerRender() {
   var _html = '<div style="background:#e8f5e9;border:1.5px solid #66bb6a;border-radius:12px;padding:10px 12px;direction:rtl;font-family:Heebo,sans-serif;">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
       '<div style="font-size:14px;font-weight:900;color:#2e7d32;">💸 הלקוח שילם — לשלם לקבלן (' + _spMoney(total) + ')</div>' +
-      '<button onclick="_spBannerDismiss()" style="background:none;border:none;font-size:18px;color:#999;cursor:pointer;padding:0 4px;" aria-label="הסתר">✕</button></div>' +
+      '<div style="display:flex;align-items:center;"><button onclick="_spBannerToggle()" style="background:none;border:none;font-size:16px;color:#2e7d32;cursor:pointer;padding:0 6px;" aria-label="מזער">▴</button>' +
+      '<button onclick="_spBannerDismiss()" style="background:none;border:none;font-size:18px;color:#999;cursor:pointer;padding:0 4px;" aria-label="הסתר">✕</button></div></div>' +
     rows +
     '<button onclick="_spOpen()" style="width:100%;margin-top:8px;padding:10px;background:#2e7d32;border:none;border-radius:10px;font-size:13px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">פתח תשלומי קבלנים ←</button></div>';
   els.forEach(function(el) { el.innerHTML = _html; el.style.display = 'block'; });
