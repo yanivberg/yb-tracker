@@ -1,4 +1,16 @@
-// Apps Script – v248
+// Apps Script – v251
+// v251: INVOICE ADJUST (HTML v1060+). New action invoiceAdjust&jobId&client&total[&desc][&note] — called by the app ONLY after a Caspit document
+//       was created with an edited job line (new total and/or description). It (1) sets the job's total: unit price = total / qty (qty kept,
+//       empty → 1) so the הכנסה formula recomputes; a hand-typed הכנסה value (no formula) is overwritten with the total as well; a sheet with no
+//       unit-price column gets the total in הכנסה; (2) replaces תיאור when desc is sent; (3) adds the note line to הערות, kept ABOVE the 🤝
+//       subcontractor line (which stays last). Answers JSON {ok, oldTotal, newTotal, oldDesc, desc, qty, price}; {ok:false,error} otherwise.
+//       Nothing else changed.
+// v250: listSubPayments rows carry `ended` = the job's end date (the "תאריך סיום" cell of its client sheet, dd/MM/yyyy when it is a real date, else the cell text,
+//       '' when empty) so the app can list the subcontractor whose job ended FIRST at the top (HTML v1059+). Nothing else changed; an older app ignores the field.
+// v249: "subcontractor was paid" is marked ONLY from Suby Payments (HTML v1051+), with an undo. (1) listSubPayments&all=1 also returns
+//       `paid`: subcontractors marked paid in the last 30 days (by paid date or by the time of marking), newest first, so the app can offer
+//       "↩ בטל תשלום" (setSubPaid&paid=0, unchanged). (2) setJobSub&keepPaid=1 keeps the stored paid flag + date of an existing row, so saving
+//       the job (name/cost) can never un-pay or re-pay a subcontractor; without keepPaid it behaves exactly as before.
 // v248: SUBY PAYMENTS "paid in advance" (HTML v1050+). listSubPayments takes an optional all=1: besides finished jobs (status בוצע) it also lists
 //       jobs still being executed (בתהליך ביצוע / ממתין לביצוע / להוציא חש) that have a subcontractor cost and are not paid yet, so the app can
 //       mark "paid in advance" (setSubPaid, unchanged) before the work is done. Every row now carries done:true/false and status.
@@ -1014,7 +1026,7 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 248 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 251 })).setMimeType(ContentService.MimeType.JSON);   // v244
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -1916,6 +1928,10 @@ if (action === 'getYoman') {
       var _sjCost = parseFloat(String(e.parameter.cost || '').replace(/[^0-9.\-]/g, '')) || 0;
       var _sjPaid = String(e.parameter.paid || '') === '1';
       var _sjPD   = _sjPaid ? String(e.parameter.paidDate || '') || Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy') : '';
+      if (String(e.parameter.keepPaid || '') === '1') {       // v249: paid is changed only from Suby Payments — keep what the sheet already says
+        if (_sjRow) { var _sjOP = _sjSh.getRange(_sjRow, 5, 1, 2).getValues()[0]; _sjPaid = !!_sjOP[0] && String(_sjOP[0]) !== 'false'; _sjPD = _sjPaid ? _subFmtDate(_sjOP[1]) : ''; }
+        else { _sjPaid = false; _sjPD = ''; }
+      }
       var _sjVals = [_sjId, _sjCl, String(e.parameter.name || '').trim(), _sjCost, _sjPaid ? 'true' : '', _sjPD, String(e.parameter.note || ''), 0, new Date().toISOString()];
       if (_sjRow) {
         var _sjOld = _sjSh.getRange(_sjRow, 8).getValue();       // keep `counted` — the sync below moves it
@@ -1932,15 +1948,23 @@ if (action === 'getYoman') {
   // v239 SUBY PAYMENTS — done jobs whose subcontractor is not paid yet (+ whether the client already paid)
   if (action === 'listSubPayments') {
     try {
-      var _lpSh = _subSheet(ss, false), _lpOut = [], _lpMaps = {}, _lAll = String(e.parameter.all || '') === '1';
+      var _lpSh = _subSheet(ss, false), _lpOut = [], _lpMaps = {}, _lAll = String(e.parameter.all || '') === '1', _lpPaid = [], _lpNow = new Date().getTime();
       if (_lpSh) {
         var _lpD = _lpSh.getDataRange().getValues();
         for (var _lp = 1; _lp < _lpD.length; _lp++) {
           var _lId = String(_lpD[_lp][0] || '').trim(), _lCl = String(_lpD[_lp][1] || '').trim();
           if (!_lId || !_lCl) continue;
           var _lPaid = !!_lpD[_lp][4] && String(_lpD[_lp][4]) !== 'false';
-          if (_lPaid) continue;
           var _lCost = parseFloat(_lpD[_lp][3]) || 0;
+          if (_lPaid) {
+            // v249: recently paid (last 30 days by the paid date OR by when it was marked) — for the undo list
+            if (_lAll && _lCost) {
+              var _lpdS = _subFmtDate(_lpD[_lp][5]), _lpm = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(_lpdS), _lpT = _lpm ? new Date(+_lpm[3], +_lpm[2] - 1, +_lpm[1]).getTime() : 0;
+              var _lpU = Date.parse(String(_lpD[_lp][8] || '')) || 0, _lpRecent = Math.max(_lpT, _lpU);
+              if (!_lpRecent || _lpNow - _lpRecent <= 30 * 86400000) _lpPaid.push({ jobId: _lId, client: _lCl, name: String(_lpD[_lp][2] || ''), cost: _lCost, paidDate: _lpdS, _t: _lpRecent });
+            }
+            continue;
+          }
           if (!_lCost) continue;
           if (!_lpMaps[_lCl]) {
             var _lcs = ss.getSheetByName(_lCl), _lm = {};
@@ -1951,7 +1975,8 @@ if (action === 'getYoman') {
                   var _lj = String(_ldat[_lr][_lcols.jobId] || '').trim(); if (!_lj) continue;
                   _lm[_lj] = { status: _lcols.status !== -1 ? String(_ldat[_lr][_lcols.status] || '').trim() : '',
                                desc: _lcols.desc !== -1 ? String(_ldat[_lr][_lcols.desc] || '') : '',
-                               income: _lcols.income !== -1 ? (parseFloat(_ldat[_lr][_lcols.income]) || 0) : 0 };
+                               income: _lcols.income !== -1 ? (parseFloat(_ldat[_lr][_lcols.income]) || 0) : 0,
+                               ended: _lcols.dateEnd !== -1 ? _subFmtDate(_ldat[_lr][_lcols.dateEnd]) : '' };   // v250
                 }
               }
             }
@@ -1962,10 +1987,31 @@ if (action === 'getYoman') {
           var _lDone = _lJob.status === 'בוצע';   // v248: all=1 also lists jobs still in execution, so "paid in advance" can be marked before the work is done
           if (!_lDone && !(_lAll && ['בתהליך ביצוע', 'ממתין לביצוע', 'להוציא חש'].indexOf(_lJob.status) !== -1)) continue;
           _lpOut.push({ jobId: _lId, client: _lCl, name: String(_lpD[_lp][2] || ''), cost: _lCost, desc: _lJob.desc, income: _lJob.income,
-                        clientPaid: _subFmtDate(_lpD[_lp][9]), done: _lDone, status: _lJob.status });
+                        clientPaid: _subFmtDate(_lpD[_lp][9]), done: _lDone, status: _lJob.status, ended: _lJob.ended || '' });
         }
       }
-      return ContentService.createTextOutput(JSON.stringify({ rows: _lpOut })).setMimeType(ContentService.MimeType.JSON);
+      var _lpPOut = [];
+      if (_lAll) {   // v249: describe the paid ones from their job row (same per-client cache), newest first
+        _lpPaid.sort(function(a, b) { return b._t - a._t; });
+        _lpPaid.forEach(function(x) {
+          if (!_lpMaps[x.client]) {
+            var _pcs = ss.getSheetByName(x.client), _pm = {};
+            if (_pcs) {
+              var _pdat = _pcs.getDataRange().getValues(), _pcols = findColumns(_pdat);
+              if (_pcols.headerRow !== -1 && _pcols.jobId !== -1) {
+                for (var _pr = _pcols.headerRow + 1; _pr < _pdat.length; _pr++) {
+                  var _pj = String(_pdat[_pr][_pcols.jobId] || '').trim(); if (!_pj) continue;
+                  _pm[_pj] = { status: _pcols.status !== -1 ? String(_pdat[_pr][_pcols.status] || '').trim() : '', desc: _pcols.desc !== -1 ? String(_pdat[_pr][_pcols.desc] || '') : '', income: 0 };
+                }
+              }
+            }
+            _lpMaps[x.client] = _pm;
+          }
+          var _pJ = _lpMaps[x.client][x.jobId]; if (!_pJ) return;
+          _lpPOut.push({ jobId: x.jobId, client: x.client, name: x.name, cost: x.cost, desc: _pJ.desc, paidDate: x.paidDate, done: _pJ.status === 'בוצע', status: _pJ.status });
+        });
+      }
+      return ContentService.createTextOutput(JSON.stringify({ rows: _lpOut, paid: _lpPOut })).setMimeType(ContentService.MimeType.JSON);
     } catch (elp) { return ContentService.createTextOutput(JSON.stringify({ rows: [], error: String(elp) })).setMimeType(ContentService.MimeType.JSON); }
   }
   // v239 SUBY PAYMENTS — the client paid (receipt created / ticked by hand); on=0 clears it
@@ -2072,6 +2118,50 @@ if (action === 'getYoman') {
     return ContentService.createTextOutput('Not found').setMimeType(ContentService.MimeType.TEXT);
   }
 
+
+  // v251 INVOICE ADJUST — see header. Price / description / note on one job row, after the Caspit document exists.
+  if (action === 'invoiceAdjust') {
+    var _iaLock = LockService.getScriptLock();
+    try {
+      _iaLock.waitLock(20000);
+      var _iaId = String(e.parameter.jobId || '').trim(), _iaCl = String(e.parameter.client || '').trim();
+      var _iaTot = parseFloat(String(e.parameter.total || '').replace(/[^0-9.\-]/g, ''));
+      var _iaDesc = typeof e.parameter.desc === 'undefined' ? null : String(e.parameter.desc);
+      var _iaNote = String(e.parameter.note || '').trim();
+      var _iaSh = ss.getSheetByName(_iaCl);
+      if (!_iaId || !_iaSh) return ybJson({ ok: false, error: 'job or sheet not found' });
+      if (!(_iaTot > 0)) return ybJson({ ok: false, error: 'bad total' });
+      var _iaDat = _iaSh.getDataRange().getValues(), _iaC = findColumns(_iaDat);
+      if (_iaC.headerRow === -1) return ybJson({ ok: false, error: 'no header' });
+      for (var _iaR = _iaC.headerRow + 1; _iaR < _iaDat.length; _iaR++) {
+        if (String(_iaDat[_iaR][_iaC.jobId] || '').trim() !== _iaId) continue;
+        var _iaRow = _iaR + 1, _iaV = _iaDat[_iaR];
+        var _iaQty = _iaC.qty !== -1 ? (parseFloat(_iaV[_iaC.qty]) || 1) : 1;
+        var _iaOldPr = _iaC.price !== -1 ? (parseFloat(_iaV[_iaC.price]) || 0) : 0;
+        var _iaOldInc = _iaC.income !== -1 ? (parseFloat(String(_iaV[_iaC.income]).replace(/[^0-9.\-]/g, '')) || 0) : 0;
+        var _iaOld = _iaOldInc || (_iaOldPr * _iaQty);
+        var _iaOldDesc = _iaC.desc !== -1 ? String(_iaV[_iaC.desc] || '') : '';
+        var _iaUnit = Math.round(_iaTot / _iaQty * 1e6) / 1e6;
+        if (_iaC.price !== -1) _iaSh.getRange(_iaRow, _iaC.price + 1).setValue(_iaUnit);
+        if (_iaC.income !== -1) {
+          var _iaIncCell = _iaSh.getRange(_iaRow, _iaC.income + 1);
+          if (String(_iaIncCell.getFormula() || '') === '' && (_iaC.price === -1 || String(_iaV[_iaC.income]) !== '')) _iaIncCell.setValue(_iaTot);
+        }
+        try { ybWriteDerived(_iaSh, _iaC, _iaRow); } catch (_iaD) {}
+        if (_iaDesc !== null && _iaDesc.trim() && _iaC.desc !== -1) _iaSh.getRange(_iaRow, _iaC.desc + 1).setValue(_iaDesc.trim());
+        if (_iaNote && _iaC.notes !== -1) {
+          var _iaNc = _iaSh.getRange(_iaRow, _iaC.notes + 1), _iaLines = String(_iaNc.getValue() || '').split('\n');
+          var _iaSub = _iaLines.filter(function (l) { return l.indexOf('🤝') === 0; });
+          var _iaKeep = _iaLines.filter(function (l) { return l.indexOf('🤝') !== 0; });
+          while (_iaKeep.length && !String(_iaKeep[_iaKeep.length - 1]).trim()) _iaKeep.pop();
+          _iaNc.setValue(_iaKeep.concat([_iaNote]).concat(_iaSub).join('\n'));
+        }
+        return ybJson({ ok: true, oldTotal: _iaOld, newTotal: _iaTot, oldDesc: _iaOldDesc, desc: _iaDesc !== null && _iaDesc.trim() ? _iaDesc.trim() : _iaOldDesc, qty: _iaQty, price: _iaC.price !== -1 ? _iaUnit : null });
+      }
+      return ybJson({ ok: false, error: 'job not found' });
+    } catch (_iaE) { return ybJson({ ok: false, error: String(_iaE) }); }
+    finally { try { _iaLock.releaseLock(); } catch (_iaL) {} }
+  }
 
   if (action === 'addNote') {
     var jobId = e.parameter.jobId; var client = e.parameter.client; var note = e.parameter.note;

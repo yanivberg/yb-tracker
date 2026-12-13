@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1058</title>
+<title>י.ב אחזקות — v1060</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,10 +587,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1058
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1060
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v249 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v251 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -598,6 +598,15 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1060 · 13/12/2026 · דורש Apps Script v251 (כולל v250; v1060 כולל את v1037–v1059)
+• 💼 מנהל חשבונות › יצירת חשבונית: כפתור ✏️ ליד כל עבודה ברשימת "להוציא חש" (בתוך הקבוצה של הלקוח). נפתח חלון קטן: תיאור לחשבונית + סה"כ לפני מע"מ (₪), ממולאים בערכים הנוכחיים; ההנחה מחושבת אוטומטית (₪ ו-%). "שמור" מסמן את העבודה לחשבונית ומציג בשורה את המחיר המקורי מחוק, המחיר החדש, אחוז ההנחה ותג "✏️ נערך". "↺ חזרה למקור" מבטל.
+• ב-Caspit: שורת החשבונית יוצאת עם התיאור והמחיר החדשים בלבד — בלי שורת הנחה ובלי המילה "הנחה".
+• בגיליון — רק אחרי שהמסמך נוצר ב-Caspit: בשורה של העבודה מתעדכן המחיר (מחיר ליחידה = הסה"כ החדש ÷ כמות, כך שההכנסה והרווח הגולמי מתעדכנים), התיאור מוחלף בחדש, ונוספת שורה בהערות: "💸 הנחה בחשבונית <מספר>: ₪5,000 → ₪4,500 (−10%) · תאריך" (+ "תיאור קודם" אם התיאור שונה). אם המסמך לא נוצר — לא נכתב כלום. אם Apps Script ישן מ-v251 — הודעה שהגיליון לא עודכן.
+
+v1059 · 13/12/2026 · דורש Apps Script v250 לסדר לפי תאריך סיום (בלעדיו האפליקציה עובדת ומסדרת לפי תאריך תשלום הלקוח); v1059 כולל את v1037–v1058
+• 💸 הפס הממוזער של "לשלם לקבלן" מציג עכשיו את שם הקבלן: "💸 לשלם לדוד חשמלאי · ₪1,200"; כשיש כמה קבלנים — שם הראשון ו-"+N" (כמה קבלנים נוספים) והסכום הכולל: "💸 לשלם לדוד חשמלאי +2 · ₪3,500". קבלן עם כמה עבודות נספר פעם אחת (לפי שם). הראשון = הקבלן שהעבודה שלו הסתיימה הכי מוקדם (תאריך סיום). אותו סדר גם בבאנר המורחב וברשימת "מוכנים לתשלום" ב-Suby Payments. עבודה בלי תאריך סיום יורדת לסוף; שוויון — לפי תאריך תשלום הלקוח.
+• Apps Script v250: listSubPayments מחזיר לכל שורה גם ended (תאריך הסיום של העבודה). שינוי קטן, בלי שינוי אחר.
+
 v1058 · 12/12/2026 · HTML בלבד (Apps Script v249 ללא שינוי; v1058 כולל את v1037–v1057)
 • 💸 התראת "לשלם לקבלן": תמיד ממוזערת כברירת מחדל — גם בפעם הראשונה וגם כשמתווספת עבודה חדשה לתשלום (אז רק הסכום והמספר בפס מתעדכנים; היא כבר לא נפתחת מעצמה). פתיחה בלחיצה על הפס; ▴ מקטין שוב. פתיחה ידנית נשמרת עד שהקבוצה משתנה או עד שסוגרים את האפליקציה. בלי שינוי בשרת.
 
@@ -2116,7 +2125,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1058</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1060</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6150,7 +6159,20 @@ function _spFetch(cb) {
     .then(function(d) { _spRows = (d && d.rows) || []; _spPaid = (d && d.paid) || []; _spRefreshUi(); if (cb) cb(); })
     .catch(function() { if (cb) cb(); });
 }
-function _spReady()   { return _spRows.filter(function(r) { return r.clientPaid; }); }
+function _spDay(str) {   // v1059: dd/mm/yyyy, d.m.yy, d-m-yyyy or yyyy-mm-dd -> yyyymmdd number (0 when it is not a real date)
+  var t = String(str || '').trim(), m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t), d, mo, y;
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else { m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})/.exec(t); if (!m) return 0; d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
+  return (mo >= 1 && mo <= 12 && d >= 1 && d <= 31 && y >= 2000) ? y * 10000 + mo * 100 + d : 0;
+}
+function _spOrder(a, b) {   // longest waiting first = the job that ENDED first; no end date -> last; tie -> the earlier client payment, then client / job
+  var ea = _spDay(a.ended) || 99999999, eb = _spDay(b.ended) || 99999999;
+  if (ea !== eb) return ea - eb;
+  var pa = _spDay(a.clientPaid) || 99999999, pb = _spDay(b.clientPaid) || 99999999;
+  if (pa !== pb) return pa - pb;
+  return String(a.client).localeCompare(String(b.client), 'he') || String(a.jobId).localeCompare(String(b.jobId));
+}
+function _spReady()   { return _spRows.filter(function(r) { return r.clientPaid; }).sort(_spOrder); }
 function _spWaiting() { return _spRows.filter(function(r) { return !r.clientPaid && r.done !== false; }); }
 function _spProgress() { return _spRows.filter(function(r) { return !r.clientPaid && r.done === false; }); }   // v1050: still being executed (AS v248 all=1)
 function _spMoney(n)  { return '₪' + Math.round(n || 0).toLocaleString('he-IL'); }
@@ -6178,9 +6200,13 @@ function _spBannerRender() {
   var total = ready.reduce(function(a, r) { return a + (r.cost || 0); }, 0);
   if (sig !== _spExpSig) { _spExpSig = sig; _spExpanded = false; }   // v1058: always minimized by default (a changed set only updates the bar's count/total)
   if (!_spExpanded) {
-    var _bar = '<div onclick="_spBannerToggle()" role="button" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e8f5e9;border:1.5px solid #66bb6a;border-radius:10px;padding:7px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;">' +
-      '<span style="font-size:13px;font-weight:900;color:#2e7d32;">💸 ' + (ready.length === 1 ? 'לשלם לקבלן' : 'לשלם לקבלנים (' + ready.length + ')') + ' · ' + _spMoney(total) + '</span>' +
-      '<span style="font-size:14px;color:#2e7d32;">▾</span></div>';
+    var _grp = [], _gi = {};   // v1059: group by subcontractor name; the groups keep the (end-date) order of their first job
+    ready.forEach(function(r) { var k = String(r.name || 'קבלן').trim().toLowerCase(); if (_gi[k] === undefined) { _gi[k] = _grp.length; _grp.push({ name: String(r.name || 'קבלן').trim() }); } });
+    var _bar = '<div onclick="_spBannerToggle()" role="button" style="display:flex;align-items:center;gap:8px;background:#e8f5e9;border:1.5px solid #66bb6a;border-radius:10px;padding:7px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#2e7d32;">' +
+      '<span style="flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💸 לשלם ל' + _geEsc(_grp[0].name) + '</span>' +
+      (_grp.length > 1 ? '<span style="white-space:nowrap;direction:ltr;unicode-bidi:isolate;">+' + (_grp.length - 1) + '</span>' : '') +
+      '<span style="white-space:nowrap;margin-right:auto;">' + _spMoney(total) + '</span>' +
+      '<span style="font-size:14px;">▾</span></div>';
     els.forEach(function(el) { el.innerHTML = _bar; el.style.display = 'block'; });
     return;
   }
@@ -6223,7 +6249,7 @@ function _spCard(r, ready) {
 }
 function _spRender() {
   var l = document.getElementById('subPayList'); if (!l) return;
-  var ready = _spReady().sort(function(a, b) { return String(a.clientPaid).split('/').reverse().join('').localeCompare(String(b.clientPaid).split('/').reverse().join('')); });
+  var ready = _spReady();   // v1059: ordered by the job's end date (oldest first)
   var _srt = function(a, b) { return String(a.client).localeCompare(String(b.client), 'he') || String(a.jobId).localeCompare(String(b.jobId)); };
   var wait = _spWaiting().sort(_srt), prog = _spProgress().sort(_srt);
   if (!ready.length && !wait.length && !prog.length && !_spPaid.length) { l.innerHTML = '<div style="text-align:center;padding:30px 10px;color:#aaa;font-size:14px;">אין קבלנים שמחכים לתשלום 👌</div>'; return; }
@@ -9114,7 +9140,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 249 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 249 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 249 ? '' : ' — האפליקציה מצפה ל-v249'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 251 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 251 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 251 ? '' : ' — האפליקציה מצפה ל-v251'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -9889,6 +9915,7 @@ var _caspitGroupMode = 'client'; // 'client' or 'job'
 function _caspitSetGroupMode(mode) { _caspitGroupMode = mode; _renderCaspitInvoiceTab(); }
 function _caspitSetDocType(type)   { _caspitDocType = type;   _renderCaspitInvoiceTab(); }
 var _caspitSelected = {};
+var _caspitEdits    = {};   // v1060: client|jobId → {income, desc, origIncome, origDesc} — invoice-only edits, written to the sheet after the document exists
 var _caspitJobList  = [];
 var _caspitContacts = [];
 var _caspitMatchMap = {};
@@ -9951,7 +9978,7 @@ function toggleCaspitAccordion(tab) {
 }
 
 function openCaspitOverlay(tab) {
-  _caspitSelected = {}; _caspitDocType = 1;
+  _caspitSelected = {}; _caspitDocType = 1; _caspitEdits = {};   // v1060
   var c = document.getElementById('caspitComments'); if(c) { c.value=''; _cqDetFit(c); }   // v1008
   var d = document.getElementById('caspitDetails');  if(d) { d.value=''; _cqDetFit(d); }   // v1008
   document.getElementById('caspitOverlay').style.display = 'flex';
@@ -10434,7 +10461,7 @@ function _renderCaspitInvoiceTab() {
 
   _caspitJobList = _caspitInvoiceJobs.map(function(j) {
     return { id: j.id, client: j.client, gp: parseFloat(j.grossProfit)||0, income: parseFloat(j.income)||parseFloat(j.price)||parseFloat(j.grossProfit)||0, price: parseFloat(j.price)||0, qty: parseFloat(j.qty)||1, desc: j.desc||'', po: j.poNumber||j.po||'', dateEnd: j.dateEnd||'' };
-  });
+  }).map(_cjApplyEdit);   // v1060
 
   var html = '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
     '<button onclick="_caspitSetDocType(1)" style="flex:1;padding:9px;border-radius:10px;border:2px solid ' + (_caspitDocType===1?'#0d47a1':'#ddd') + ';background:' + (_caspitDocType===1?'#e8f0fe':'#fff') + ';font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitDocType===1?'#0d47a1':'#555') + ';">חשבונית מס</button>' +
@@ -10490,18 +10517,137 @@ function _renderCaspitInvoiceTab() {
       '</div>';
     groups[client].forEach(function(job) {
       var sel = !!_caspitSelected[job.id];
-      var jobInc = job.income || 0;
-      var priceTag = jobInc > 0
-        ? '<span style="color:#2e7d32;font-weight:700;">₪' + Math.round(jobInc).toLocaleString() + '</span>'
-        : '<input id="cprice' + job._idx + '" type="number" onclick="event.stopPropagation()" placeholder="₪ הזן מחיר" style="width:90px;padding:3px 6px;border:1.5px solid #e53935;border-radius:6px;font-size:12px;font-family:Heebo,sans-serif;color:#111;background:#fff5f5;">';
-      html += '<div id="cjr' + job._idx + '" onclick="_caspitTap(' + job._idx + ')" style="padding:12px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:12px;cursor:pointer;background:' + (sel?'#e8f0fe':'#fff') + ';">' +
-        '<div id="cdot' + job._idx + '" style="width:24px;height:24px;border-radius:50%;border:2px solid ' + (sel?'#0d47a1':'#ccc') + ';background:' + (sel?'#0d47a1':'#fff') + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:#fff;font-weight:700;">' + (sel?'✓':'') + '</div>' +
-        '<div style="flex:1;"><div style="font-size:14px;font-weight:700;color:#111;">' + (job.desc||job.id) + '</div>' +
-        '<div style="font-size:12px;color:#888;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + (job.po?'<span>מ.רכש: '+job.po+'</span>':'') + priceTag + '</div></div></div>';
+      html += '<div id="cjr' + job._idx + '" onclick="_caspitTap(' + job._idx + ')" style="padding:12px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:12px;cursor:pointer;background:' + (sel?'#e8f0fe':'#fff') + ';">' + _cjRowInner(job, sel) + '</div>' +
+        '<div id="cedit' + job._idx + '" style="display:none;"></div>';   // v1060: edit panel (outside the tappable row)
     });
     html += '</div>';
   });
   body.innerHTML = html;
+}
+
+// ── v1060: edit a job's total / description for THIS invoice (Caspit gets only the final line; the sheet is updated after the document exists) ──
+function _cjKey(job) { return (job.client || '') + '|' + (job.id || ''); }
+function _cjApplyEdit(job) {
+  var ed = _caspitEdits[_cjKey(job)];
+  if (ed) { job.income = ed.income; job.desc = ed.desc; job.qty = 1; job._ed = ed; } else { delete job._ed; }
+  return job;
+}
+function _cjMoney(n) { return '₪' + (Math.round((+n || 0) * 100) / 100).toLocaleString('he-IL'); }
+function _cjPct(orig, now) { if (!(orig > 0)) return ''; var p = Math.round((now - orig) / orig * 1000) / 10; return (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p) + '%'; }
+function _cjRowInner(job, sel) {
+  var esc = function(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var ed = job._ed, jobInc = job.income || 0, priceTag;
+  if (ed) {
+    priceTag = (ed.origIncome > 0 && ed.origIncome !== ed.income ? '<span style="color:#999;text-decoration:line-through;">' + _cjMoney(ed.origIncome) + '</span>' : '') +
+      '<span style="color:#2e7d32;font-weight:900;">' + _cjMoney(ed.income) + '</span>' +
+      (ed.origIncome > 0 && ed.origIncome !== ed.income ? '<span style="color:' + (ed.income < ed.origIncome ? '#c62828' : '#e65100') + ';font-weight:700;direction:ltr;unicode-bidi:isolate;">(' + _cjPct(ed.origIncome, ed.income) + ')</span>' : '') +
+      '<span style="background:#ede7f6;color:#5e35b1;border-radius:6px;padding:0 6px;font-size:10.5px;font-weight:800;">✏️ נערך</span>';
+  } else if (jobInc > 0) {
+    priceTag = '<span style="color:#2e7d32;font-weight:700;">₪' + Math.round(jobInc).toLocaleString() + '</span>';
+  } else {
+    priceTag = '<input id="cprice' + job._idx + '" type="number" onclick="event.stopPropagation()" placeholder="₪ הזן מחיר" style="width:90px;padding:3px 6px;border:1.5px solid #e53935;border-radius:6px;font-size:12px;font-family:Heebo,sans-serif;color:#111;background:#fff5f5;">';
+  }
+  return '<div id="cdot' + job._idx + '" style="width:24px;height:24px;border-radius:50%;border:2px solid ' + (sel?'#0d47a1':'#ccc') + ';background:' + (sel?'#0d47a1':'#fff') + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:#fff;font-weight:700;">' + (sel?'✓':'') + '</div>' +
+    '<div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:700;color:#111;">' + esc(job.desc||job.id) + '</div>' +
+    '<div style="font-size:12px;color:#888;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + (job.po?'<span>מ.רכש: '+esc(job.po)+'</span>':'') + priceTag + '</div></div>' +
+    '<button onclick="event.stopPropagation();_cjEditOpen(' + job._idx + ')" aria-label="ערוך מחיר ותיאור" style="flex-shrink:0;width:36px;height:36px;border:1.5px solid #d1c4e9;background:#fff;border-radius:10px;font-size:16px;cursor:pointer;">✏️</button>';
+}
+function _cjRedrawRow(idx) {
+  var job = _caspitJobList[idx]; if (!job) return;
+  var row = document.getElementById('cjr' + idx); if (!row) return;
+  var sel = !!_caspitSelected[job.id];
+  row.style.background = sel ? '#e8f0fe' : '#fff';
+  row.innerHTML = _cjRowInner(job, sel);
+}
+function _cjEditOpen(idx) {
+  var job = _caspitJobList[idx]; if (!job) return;
+  document.querySelectorAll('[id^="cedit"]').forEach(function(p) { if (p.id !== 'cedit' + idx) { p.style.display = 'none'; p.innerHTML = ''; } });
+  var pan = document.getElementById('cedit' + idx); if (!pan) return;
+  if (pan.style.display !== 'none') { pan.style.display = 'none'; pan.innerHTML = ''; return; }
+  var ed = job._ed, origInc = ed ? ed.origIncome : (job.income || 0), origDesc = ed ? ed.origDesc : (job.desc || '');
+  var typed = document.getElementById('cprice' + idx), curInc = job.income || (typed ? (parseFloat(typed.value) || 0) : 0);
+  var escA = function(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var inp = 'width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #d1c4e9;border-radius:9px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;';
+  pan.innerHTML = '<div style="padding:10px 12px 12px;background:#f7f3fc;border-bottom:1px solid #e0d7f0;direction:rtl;font-family:Heebo,sans-serif;">' +
+    '<div style="font-size:11.5px;font-weight:800;color:#5e35b1;margin-bottom:4px;">תיאור בחשבונית</div>' +
+    '<textarea id="cedDesc' + idx + '" rows="2" style="' + inp + 'resize:vertical;">' + escA(job.desc || '') + '</textarea>' +
+    '<div style="font-size:11.5px;font-weight:800;color:#5e35b1;margin:8px 0 4px;">סה״כ לפני מע״מ (₪)' + (origInc > 0 ? ' · מקור: ' + _cjMoney(origInc) : '') + '</div>' +
+    '<input id="cedTot' + idx + '" type="number" inputmode="decimal" min="0" step="any" value="' + (curInc > 0 ? (Math.round(curInc * 100) / 100) : '') + '" oninput="_cjEditInfo(' + idx + ')" style="' + inp + 'direction:ltr;text-align:right;">' +
+    '<div id="cedInfo' + idx + '" style="font-size:12px;font-weight:800;min-height:16px;margin-top:5px;"></div>' +
+    '<div style="display:flex;gap:8px;margin-top:9px;">' +
+      '<button onclick="_cjEditSave(' + idx + ')" style="flex:1;padding:10px;border:none;border-radius:10px;background:#5e35b1;color:#fff;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">שמור</button>' +
+      (ed ? '<button onclick="_cjEditReset(' + idx + ')" style="padding:10px 12px;border:1.5px solid #bbb;border-radius:10px;background:#fff;color:#555;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">↺ חזרה למקור</button>' : '') +
+      '<button onclick="_cjEditOpen(' + idx + ')" style="padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;background:#fff;color:#777;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">ביטול</button>' +
+    '</div>' +
+    '<div style="font-size:10.5px;color:#888;margin-top:7px;line-height:1.5;">ב-Caspit תופיע רק השורה הסופית (תיאור + מחיר). המחיר, התיאור והערה יעודכנו בשורת העבודה בגיליון רק אחרי שהמסמך נוצר.</div>' +
+  '</div>';
+  pan.style.display = 'block';
+  pan.dataset.orig = String(origInc || 0);
+  _cjEditInfo(idx);
+}
+function _cjEditInfo(idx) {
+  var pan = document.getElementById('cedit' + idx), el = document.getElementById('cedInfo' + idx), t = document.getElementById('cedTot' + idx);
+  if (!pan || !el || !t) return;
+  var orig = parseFloat(pan.dataset.orig) || 0, now = parseFloat(t.value) || 0;
+  if (!(now > 0)) { el.style.color = '#c62828'; el.textContent = now ? 'הסכום חייב להיות גדול מ-0' : ''; return; }
+  if (!(orig > 0) || Math.abs(now - orig) < 0.005) { el.style.color = '#777'; el.textContent = orig > 0 ? 'ללא שינוי במחיר' : ''; return; }
+  var d = orig - now;
+  el.style.color = d > 0 ? '#c62828' : '#e65100';
+  el.innerHTML = (d > 0 ? 'הנחה ' : 'תוספת ') + _cjMoney(Math.abs(d)) + ' <span style="direction:ltr;unicode-bidi:isolate;">(' + _cjPct(orig, now) + ')</span>';
+}
+function _cjEditSave(idx) {
+  var job = _caspitJobList[idx]; if (!job) return;
+  var tEl = document.getElementById('cedTot' + idx), dEl = document.getElementById('cedDesc' + idx);
+  var now = Math.round((parseFloat(tEl && tEl.value) || 0) * 100) / 100;
+  if (!(now > 0)) { showToast('⚠️ הזן סה״כ גדול מ-0'); if (tEl) tEl.focus(); return; }
+  var ed = job._ed, origInc = ed ? ed.origIncome : (job.income || 0), origDesc = ed ? ed.origDesc : (job.desc || '');
+  var desc = String(dEl && dEl.value || '').trim() || origDesc;
+  var key = _cjKey(job);
+  if (Math.abs(now - origInc) < 0.005 && desc === origDesc) { delete _caspitEdits[key]; job.income = origInc; job.desc = origDesc; delete job._ed; }
+  else { _caspitEdits[key] = { income: now, desc: desc, origIncome: origInc, origDesc: origDesc }; _cjApplyEdit(job); }
+  _caspitSelected[job.id] = job;   // an edited job is meant for this invoice
+  var pan = document.getElementById('cedit' + idx); if (pan) { pan.style.display = 'none'; pan.innerHTML = ''; }
+  _cjRedrawRow(idx);
+  showToast(job._ed ? '✏️ ' + job.id + ': ' + _cjMoney(now) : '✓ ללא שינוי');
+}
+function _cjEditReset(idx) {
+  var job = _caspitJobList[idx]; if (!job || !job._ed) return;
+  var ed = job._ed;
+  delete _caspitEdits[_cjKey(job)];
+  job.income = ed.origIncome; job.desc = ed.origDesc; job.qty = 1; delete job._ed;
+  var pan = document.getElementById('cedit' + idx); if (pan) { pan.style.display = 'none'; pan.innerHTML = ''; }
+  _cjRedrawRow(idx);
+  showToast('↺ ' + job.id + ' חזר למקור');
+}
+function _cjDocNum(result) { return (result && (result.DocNo || result.docNo || result.DocumentNumber || result.documentNumber || result.number || result.Number || result.DocNumber)) || ''; }
+function _cjNoteFor(job, docNum) {
+  var ed = job._ed; if (!ed) return '';
+  var d = new Date(), ds = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+  var doc = (_caspitDocType === 1 ? 'בחשבונית' : 'במסמך') + (docNum ? ' ' + docNum : '');
+  var priceChanged = Math.abs(ed.income - ed.origIncome) >= 0.005, descChanged = ed.desc !== ed.origDesc;
+  var head;
+  if (priceChanged && ed.origIncome > 0) head = '💸 ' + (ed.income < ed.origIncome ? 'הנחה' : 'שינוי מחיר') + ' ' + doc + ': ' + _cjMoney(ed.origIncome) + ' → ' + _cjMoney(ed.income) + ' (' + _cjPct(ed.origIncome, ed.income) + ')';
+  else if (priceChanged) head = '💸 מחיר נקבע ' + doc + ': ' + _cjMoney(ed.income);
+  else head = '✏️ תיאור עודכן ' + doc;
+  return head + ' · ' + ds + (descChanged ? ' · תיאור קודם: "' + String(ed.origDesc || '—').slice(0, 80) + '"' : '');
+}
+// after the document exists: write the edited jobs to their sheet rows (price, description, note). Never before.
+function _cjApplyAdjust(jobs, result) {
+  var todo = (jobs || []).filter(function(j) { return j && j._ed; }); if (!todo.length || !SHEETS_URL) return;
+  var docNum = _cjDocNum(result), bad = [];
+  Promise.all(todo.map(function(job) {
+    var ed = job._ed;
+    var url = SHEETS_URL + '?action=invoiceAdjust&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) +
+      '&total=' + encodeURIComponent(ed.income) + (ed.desc !== ed.origDesc ? '&desc=' + encodeURIComponent(ed.desc) : '') +
+      '&note=' + encodeURIComponent(_cjNoteFor(job, docNum));
+    return fetch(url).then(function(r) { return r.text(); }).then(function(t) {
+      var j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (j && j.ok) { delete _caspitEdits[_cjKey(job)]; } else bad.push(job.id + (j && j.error ? ' (' + j.error + ')' : ''));
+    }).catch(function() { bad.push(job.id); });
+  })).then(function() {
+    if (bad.length) showToast('⚠️ הגיליון לא עודכן עבור ' + bad.join(', ') + ' — נדרש Apps Script v251. המסמך ב-Caspit נוצר.', 8000);
+    else showToast('✓ ' + todo.length + ' עבודות עודכנו בגיליון (מחיר / תיאור / הערה)', 3500);
+  });
 }
 
 function _caspitSetManualContact(clientName, contactId) {
@@ -10540,6 +10686,7 @@ function _caspitTap(idx) {
 function createCaspitInvoice() {
   var selectedJobs = Object.values(_caspitSelected);
   if (!selectedJobs.length) { showToast('בחר לפחות עבודה אחת'); return; }
+  selectedJobs.forEach(_cjApplyEdit);   // v1060: an object picked before a re-render still gets its edit
 
   // Apply any manually-entered prices (for jobs with income=0)
   selectedJobs.forEach(function(job) {
@@ -10629,7 +10776,7 @@ function createCaspitInvoice() {
           _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
           }).then(function(r){ return r.json(); }).then(function(r2) {
-            if (r2 && (r2.DocumentNumber || r2.number || r2.Id)) { created++; _caspitShowSuccess(r2); }
+            if (r2 && (r2.DocumentNumber || r2.number || r2.Id)) { created++; _cjApplyAdjust(g.jobs, r2); _caspitShowSuccess(r2); }
             processNext(i+1);
           }).catch(function(){ processNext(i+1); });
         });
@@ -10657,6 +10804,7 @@ function createCaspitInvoice() {
         ).catch(function(){});
         showCaspitLog(result);
         window._lastInvoiceClient = g.jobs && g.jobs[0] ? (g.jobs[0].client||'') : '';
+        _cjApplyAdjust(g.jobs, result);   // v1060: edited price / description → sheet row + note, only now that the document exists
         _caspitShowSuccess(result);
       } else {
         showToast('⚠️ ' + g.clientName + ': ' + (result.error || result.Message || result.ErrorMessage || 'Caspit error'), 5000);
