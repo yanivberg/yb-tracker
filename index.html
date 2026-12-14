@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1060</title>
+<title>י.ב אחזקות — v1061</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1060
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1061
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v251 expected — see the status line below)
@@ -598,6 +598,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1061 · 14/12/2026 · HTML בלבד (Apps Script v251 ללא שינוי; v1061 כולל את v1037–v1060)
+• ⚙️ קיצור לניהול העבודה מתוך כרטיס היום: כפתור ⚙️ בכותרת של כל כרטיס עם מספר עבודה (פעיל, מושהה וגם כרטיס שהסתיים). לחיצה פותחת ישר את טופס "עריכת עבודה" של אותה עבודה (פרטים, תמחור, קבלן משנה, שעות ותאריכים, מסמכים, הערות, תגיות) — בלי לחפש בניהול עבודות. כפתור המחיקה מוסתר כשהטופס נפתח מכרטיס.
+• אחרי "שמור שינויים" חוזרים ישר למסך היום והכרטיס מתעדכן: תיאור, מספר רכש, קטגוריה, הערכת שעות ומחיר. הטיימר ומצב הכרטיס (פעיל / מושהה / הסתיים) לא משתנים — כרטיס שהסתיים נשאר מסומן כהסתיים. ✕ סוגר בלי שינוי.
+
 v1060 · 13/12/2026 · דורש Apps Script v251 (כולל v250; v1060 כולל את v1037–v1059)
 • 💼 מנהל חשבונות › יצירת חשבונית: כפתור ✏️ ליד כל עבודה ברשימת "להוציא חש" (בתוך הקבוצה של הלקוח). נפתח חלון קטן: תיאור לחשבונית + סה"כ לפני מע"מ (₪), ממולאים בערכים הנוכחיים; ההנחה מחושבת אוטומטית (₪ ו-%). "שמור" מסמן את העבודה לחשבונית ומציג בשורה את המחיר המקורי מחוק, המחיר החדש, אחוז ההנחה ותג "✏️ נערך". "↺ חזרה למקור" מבטל.
 • ב-Caspit: שורת החשבונית יוצאת עם התיאור והמחיר החדשים בלבד — בלי שורת הנחה ובלי המילה "הנחה".
@@ -2125,7 +2129,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1060</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1061</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2689,7 +2693,7 @@ SHEET SYNC
     <div id="mjForm" style="overflow-y:auto;padding:16px 20px;flex:1;"></div>
     <div style="padding:12px 20px;border-top:1px solid #eee;display:flex;gap:10px;flex-shrink:0;background:#fff;">
       <button onclick="mjSave()" style="flex:1;padding:14px;background:#00695c;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💾 שמור שינויים</button>
-      <button onclick="mjAskDelete()" style="padding:14px 16px;background:#fff;color:#c62828;border:1.5px solid #ef9a9a;border-radius:12px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">🗑️ מחק</button>
+      <button id="mjDelBtn" onclick="mjAskDelete()" style="padding:14px 16px;background:#fff;color:#c62828;border:1.5px solid #ef9a9a;border-radius:12px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">🗑️ מחק</button>
     </div>
   </div>
 </div>
@@ -4752,6 +4756,7 @@ function _mjRow(a, b) { return '<div style="display:flex;gap:10px;">'+a+b+'</div
 function _mjGrp(t, first) { return '<div style="font-size:11px;font-weight:900;color:#00695c;text-transform:uppercase;letter-spacing:0.5px;margin:'+(first?'0':'6px')+' 0 9px;'+(first?'':'border-top:1px solid #eee;padding-top:12px;')+'">'+t+'</div>'; }
 function mjOpenEdit(i) {
   _mjIdx = i; var j = _mjJobs[i]; if (!j) return;
+  var _delB = document.getElementById('mjDelBtn'); if (_delB) _delB.style.display = _dcEditCard ? 'none' : '';   // v1061: no delete from a day card
   document.getElementById('mjEditId').textContent = j.id + ' · ' + (j.client || _mjClient);
   var gross = j.grossProfit !== '' && j.grossProfit != null ? j.grossProfit : ((parseFloat(j.income)||0) - (parseFloat(j.costs)||0));
   var pph = j.profitPerHour;
@@ -4820,7 +4825,10 @@ function mjOpenEdit(i) {
   }
   document.getElementById('mjEditOverlay').style.display = 'flex';
 }
-function mjCloseEdit() { document.getElementById('mjEditOverlay').style.display = 'none'; }
+function mjCloseEdit() {
+  document.getElementById('mjEditOverlay').style.display = 'none';
+  if (_dcEditCard) { _dcEditCard = null; if (_dcPrev) { _mjJobs = _dcPrev.jobs; _mjClient = _dcPrev.client; _mjIdx = _dcPrev.idx; _dcPrev = null; } }   // v1061
+}
 /* ===== v965 TAGS ===== stored in the 'Tags' sheet via AS v215 (getTags/setJobTags). */
 var _tagsAll = [], _tagsByJob = {}, _tagSel = [];
 /* v966: per-LINE tags while building a Caspit quote. _cqTags[lineIndex] = [tags] */
@@ -5199,9 +5207,11 @@ function mjSave() {
   var qs = '?action=updateJobFull&rv=1&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient);   // v1037: rv=1
   for (var k in params) qs += '&' + k + '=' + encodeURIComponent(params[k]);
   var _subQs = null; try { _subQs = _mjSubParams(); } catch (_eSubP) {}   // v1017
+  var _dc = _dcEditCard;   // v1061: opened from a day card → update that card after a good save, no list reload
   mjCloseEdit();
   fetch(SHEETS_URL + qs).then(function(r){ return r.text(); }).then(function(raw){
     var pr = _ybParseRv(raw), res = pr.ok ? 'OK' : raw;   // v1037
+    if (res === 'OK' && _dc) { try { _dcApplyToCard(_dc, params); } catch (_eDc) {} }
     if (pr.ok && pr.reopen) _ybReopenShow(j.id, pr.reopen); else showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
     // v1017: the subcontractor is saved AFTER the job (the server handles one request at a time; its cost sync reads the new status)
     if (res === 'OK' && _subQs) {
@@ -5209,7 +5219,7 @@ function mjSave() {
         .then(function(r){ return r.text(); })
         .then(function(sr){ showToast(sr === 'OK' ? '💾 ' + j.id + ' — נשמר · 🤝' : '⚠️ הקבלן לא נשמר: ' + sr); });
     }
-  }).then(function(){ mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
+  }).then(function(){ if (!_dc) mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
 }
 var _mjAutoInv = false;
 var _mjReopenSaved = null;   // v1037
@@ -5498,6 +5508,54 @@ function mjDoBulkDelete() {
   }
   showToast('⏳ מוחק ' + total + ' עבודות…');
   next(0);
+}
+
+// ── v1061: ⚙️ on a day card → that job's own edit form (Manage Jobs), then back to the day with the card refreshed ──
+var _dcEditCard = null, _dcPrev = null, _dcBusy = false;
+function _dcGearHtml(i, p, onDone) {
+  if (!p || !p.jobId) return '';
+  var st = onDone
+    ? 'background:#efefef;color:#555;border:none;border-radius:8px;width:28px;height:26px;font-size:14px;'
+    : 'background:rgba(255,255,255,0.3);color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:14px;';
+  return '<button onclick="event.stopPropagation();_dcOpenJob(' + i + ')" aria-label="ניהול עבודה" title="ניהול עבודה" style="' + st + 'cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;-webkit-tap-highlight-color:transparent;">⚙️</button>';
+}
+function _dcOpenJob(i) {
+  var p = projects[i]; if (!p) return;
+  if (!p.jobId) { showToast('לכרטיס הזה אין מספר עבודה'); return; }
+  if (!SHEETS_URL) { showToast('⚠️ אין חיבור לשרת'); return; }
+  if (_dcBusy) return;
+  _dcBusy = true;
+  var client = p.jobClient || p.client, jid = String(p.jobId).trim();
+  showToast('⏳ פותח את ' + jid + '…');
+  var jobsP = fetch(SHEETS_URL + '?action=getClientJobs&client=' + encodeURIComponent(client)).then(function(r) { return r.json(); });
+  var tagsP = new Promise(function(res) { try { tagsLoad(res); } catch (e) { res(); } });   // tags must be loaded first, or saving would clear them
+  Promise.all([jobsP, tagsP]).then(function(rs) {
+    _dcBusy = false;
+    var j = (rs[0] || []).filter(function(x) { return String(x.id || '').trim() === jid; })[0];
+    if (!j) { showToast('⚠️ העבודה ' + jid + ' לא נמצאה בגיליון ' + client); return; }
+    j.client = client;
+    if (!_dcEditCard) _dcPrev = { jobs: _mjJobs, client: _mjClient, idx: _mjIdx };
+    _dcEditCard = { jobId: jid, client: client };
+    _mjJobs = [j]; _mjClient = client;
+    mjOpenEdit(0);
+    var idEl = document.getElementById('mjEditId'); if (idEl) idEl.textContent = j.id + ' · ' + client + ' · מכרטיס היום';
+    var fm = document.getElementById('mjForm'); if (fm) fm.scrollTop = 0;
+  }).catch(function() { _dcBusy = false; showToast('⚠️ לא ניתן לטעון את העבודה — אין חיבור לשרת'); });
+}
+// a good save → refresh the card's job fields. Never the timer, never active / paused / finished.
+function _dcApplyToCard(dc, params) {
+  var p = null;
+  projects.forEach(function(x) { if (!p && String(x.jobId || '').trim() === dc.jobId && (x.jobClient || x.client) === dc.client) p = x; });
+  if (!p) return;
+  var desc = String(params.desc || '').trim();
+  if (desc) { p.name = desc; p.title = desc; }
+  p.jobPO = String(params.po || '').trim();
+  if (typeof params.category !== 'undefined') p.category = params.category;
+  if (String(params.hours).trim() !== '') p.estHours = parseFloat(params.hours) || 0;
+  if (String(params.price).trim() !== '') p.jobPrice = parseFloat(params.price) || 0;
+  if (String(params.income).trim() !== '') p.jobIncome = parseFloat(params.income) || 0;
+  saveState();
+  try { renderProjectBtns(); } catch (e) {}
 }
 
 function mjAskDelete() {
@@ -6572,7 +6630,7 @@ function renderProjectBtns() {
         '<div style="border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,0.15);filter:grayscale(1);opacity:0.75;">' +
           '<div style="background:' + headerBg + ';padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">' +
             '<span style="font-size:13px;font-weight:900;color:#fff;">' + (p.client||'—') + '</span>' +
-            (jobId ? '<span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;">' + jobId + '</span>' : '') +
+            (jobId ? '<span style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;">' + jobId + '</span>' + _dcGearHtml(i, p) + '</span>' : '') +
           '</div>' +
           '<div style="background:' + bodyBg + ';padding:8px 12px;">' +
             '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
@@ -6635,6 +6693,7 @@ function renderProjectBtns() {
             (jobId ? '<span style="font-size:11px;color:#bbb;background:#efefef;padding:2px 7px;border-radius:6px;flex-shrink:0;">' + jobId + '</span>' : '') +
             (po ? '<span style="font-size:11px;color:#bbb;background:#efefef;padding:2px 7px;border-radius:6px;flex-shrink:0;">' + po + '</span>' : '') +
             '<span style="font-size:12px;font-weight:900;color:#4caf50;flex-shrink:0;white-space:nowrap;">✓ Finished</span>' +
+            _dcGearHtml(i, p, true) +
           '</div>' +
         '</div>';
       continue;
@@ -6742,6 +6801,7 @@ function renderProjectBtns() {
         '</div>' +
         '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
           (p.active && !p.done ? '<button onclick="event.stopPropagation();toggleMinimizeCard('+i+')" style="background:rgba(255,255,255,0.25);border:none;color:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;">' + (isMin ? '▼' : '▲') + '</button>' : '') +
+          _dcGearHtml(i, p) +
           '<button onclick="showProjectInfo('+i+')" style="background:rgba(255,255,255,0.3);border:none;color:#fff;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">ℹ</button>' +
         '</div>' +
       '</div>' +
