@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1064</title>
+<title>י.ב.אחזקות — v1065</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,17 +587,23 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1064
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1065
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v253 expected — see the status line below)
-Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
+Apps Script: AKfycbxqbXK…exec (v254 expected — see the status line below)
+Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
 
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1065 · 16/12/2026 · דורש Apps Script v254 + Worker v31 (v1065 כולל את v1037–v1064)
+• 🧾 מייל הקבלה: הנושא היה תמיד "הצעת מחיר מ-Y.B. אחזקות" (טקסט קבוע ב-Worker לכל סוגי המסמכים). מעכשיו הנושא לפי סוג המסמך ומספרו: "קבלה 01/30243 | י.ב.אחזקות", "חשבונית מס 01/… | י.ב.אחזקות", "הצעת מחיר 01/… | י.ב.אחזקות".
+• 💳 אמצעי תשלום בקבלה: האפליקציה שלחה לכספית קוד 4 = "ויזה לאומי", ולכן כל קבלה שנוצרה מהאפליקציה מאז 06/2026 הודפסה כוויזה. מעכשיו נשלח קוד 9 = העברה בנקאית (כמו הקבלות הידניות שלך, למשל 01/30198 "העברה חלקית").
+• ✏️ שם העסק נכתב "י.ב.אחזקות" בכל מקום: כותרת האפליקציה, תמונת תכנון היום ושיתופה, וב-Apps Script v254 בכל נושאי המיילים, שם השולח, גוף המיילים והדפים המודפסים.
+• ⚠️ הכותרת בתוך ה-PDF של כספית ("י.ב אחזקות") מגיעה מפרטי העסק בכספית — יש לשנות שם: הגדרות → פרטי העסק.
+
 v1064 · 15/12/2026 · HTML בלבד (Apps Script v253 ללא שינוי; v1064 כולל את v1037–v1063)
 • 🚗 מעקב הנסיעות הוסר: אין יותר זיהוי נסיעה אוטומטי לפי מהירות ה-GPS, אין שורת "Driving" עם הטיימר וכפתור ההשהיה מתחת לזמן ההתארגנות, ואין "נסיעות" בסיכום היום, בסיכום המועתק, בציר הזמן ובהיסטוריית הימים.
 • המיקום נשאר כמו שהיה: 📍 הכתובת בכותרת, ושמירת המיקום בגיליון כשזזים יותר מ-200 מ'.
@@ -2142,7 +2148,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1064</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1065</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7915,7 +7921,7 @@ function _pdPdfSub(t) { return '<div style="font-size:13px;font-weight:900;color
 function _pdPdfBlocks(pl) {
   var B = [], names = { client: 'מה לתאם עם הלקוח', sub: 'קבלן / עוזר', order: 'הזמנות ואיסופים' };
   B.push('<div style="border-bottom:2px solid #00838f;padding-bottom:8px;margin-bottom:6px;"><div style="font-size:26px;font-weight:900;color:#00838f;">תכנון יום — ' + _pdDLabel(pl.day) + '</div>' +
-    '<div style="font-size:12px;color:#546e7a;margin-top:4px;">י.ב אחזקות · ' + pl.jobs.length + ' עבודות</div>' +
+    '<div style="font-size:12px;color:#546e7a;margin-top:4px;">י.ב.אחזקות · ' + pl.jobs.length + ' עבודות</div>' +
     pl.jobs.map(function(j) { return '<div style="font-size:13px;padding:2px 0;">• <b>' + _pdE(j.client) + '</b> — ' + _pdE(j.desc) + ' <span style="color:#78909c;font-size:11px;">' + _pdE(j.jobId) + '</span></div>'; }).join('') + '</div>');
   // 1 · tools & materials
   var first = true;   // v1047: one block per job
@@ -8028,7 +8034,7 @@ function _pdPdfCard(blob, name, nPages) {
   var close = function() { try { URL.revokeObjectURL(url); } catch (e) {} c.remove(); };
   document.getElementById('pdPdfClose').onclick = close;
   var sh = document.getElementById('pdShare');
-  if (sh) sh.onclick = function() { navigator.share({ files: [file], title: 'תכנון יום — י.ב אחזקות' }).catch(function() {}); };
+  if (sh) sh.onclick = function() { navigator.share({ files: [file], title: 'תכנון יום — י.ב.אחזקות' }).catch(function() {}); };
 }
 
 function toggleSetupNotes(i) { projects[i]._notesOpen = !projects[i]._notesOpen; reRender(); if (projects[i]._notesOpen) setTimeout(function() { var el = document.getElementById('noteInp-'+i); if(el) el.focus(); }, 60); }
@@ -9199,7 +9205,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 253 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 253 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 253 ? '' : ' — האפליקציה מצפה ל-v253'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 254 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 254 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 254 ? '' : ' — האפליקציה מצפה ל-v254'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -9220,7 +9226,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v249 (10/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v254 (16/12/2026) — י.ב.אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
@@ -9255,7 +9261,7 @@ function copyAppScript() {
 function copyCaspitInfo() {
   var btn = document.getElementById('copyCaspitBtn');
   var origText = btn.textContent;
-  var text = '=== CASPIT API INFO ===\n\nWorker URL: ' + CASPIT_PROXY_URL + '\nWorker version: worker-proxy-v30\n\nActions:\n  GET  ?action=getContacts\n  POST ?action=createDocument\n  POST ?action=createContact\n  GET  ?action=getDocument&documentId=\n  GET  ?action=listDocuments&number=\n  GET  ?action=testAuth\n  GET  ?action=getDocPdf&docNumber=&trxTypeId=16&docId=\n  GET  ?action=health\n\nTrxTypeId:\n  1  = חשבונית מס (invoice)\n  2  = קבלה (receipt) — DISABLED\n  16 = הצעת מחיר (quote)\n\nNotes:\n  - Token lives 10 min (sliding) - cache 8 min max\n  - app.caspit.biz blocks Cloudflare IPs -> worker routes via app1/app2\n  - EmailDocument API returns 500 always - quotes are emailed via Gmail (AS emailQuote)\n  - getDocPdf docNumber MUST include the branch prefix (e.g. 01/900195)\n\nCaspitDocument fields:\n  DocumentId (YB-Q-{ts}), TrxTypeId, DocumentNumberBranch: 1, TrxCodeNumber: 3\n  ContactId, CustomerBusinessName\n  Comments — הערות שכן מוצגות ללקוח (max 5000)\n  Details  — פרטים שלא מוצגים ללקוח (max 1000)\n  DocumentLines[]: ProductName, Details, Qty, UnitPrice, ChargeVAT\n\nAuth: POST /api/v1/token/ with UserName+Password+OsekMorshe → Caspit-Token header\nToken cache: 8 min. Auto-refresh on 401/403.\n\n=== WORKER SCRIPT v8 ===\n\nconst CASPIT_BASE_URL = \'https://app.caspit.biz/api/v1\';\n\nlet tokenCache = { token: \'\', expiresAt: 0 };\n\nconst CORS_HEADERS = {\n  \'Access-Control-Allow-Origin\': \'*\',\n  \'Access-Control-Allow-Methods\': \'GET, POST, OPTIONS\',\n  \'Access-Control-Allow-Headers\': \'Content-Type, Accept\',\n  \'Access-Control-Max-Age\': \'86400\'\n};\n\nexport default {\n  async fetch(request, env) {\n    // ... see full script in Cloudflare dashboard\n    // yb-caspit-proxy.sunroof-dictate-39.workers.dev\n  }\n};\n\nKey build functions:\n- getCaspitToken(env, forceRefresh) — 8min cache\n- caspitFetch(env, path, options) — auto-retry on 401\n- createDocument(env, input) → buildCaspitDocument → POST /documents/\n- buildCaspitDocument: Details+Comments at doc level, DocumentLines at line level\n- createContact(env, input) → POST /Contacts\n- getContacts(env) — paginated, sorted by name\n- getDocument(env, documentId)\n- listDocuments(env, number, page)\n\nSecrets (Cloudflare env vars):\n  CASPIT_USER, CASPIT_PWD, CASPIT_OSEK_MORSHE';
+  var text = '=== CASPIT API INFO ===\n\nWorker URL: ' + CASPIT_PROXY_URL + '\nWorker version: worker-proxy-v31\n\nActions:\n  GET  ?action=getContacts\n  POST ?action=createDocument\n  POST ?action=createContact\n  GET  ?action=getDocument&documentId=\n  GET  ?action=listDocuments&number=\n  GET  ?action=testAuth\n  GET  ?action=getDocPdf&docNumber=&trxTypeId=16&docId=\n  GET  ?action=health\n\nTrxTypeId:\n  1  = חשבונית מס (invoice)\n  2  = קבלה (receipt) — DISABLED\n  16 = הצעת מחיר (quote)\n\nNotes:\n  - Token lives 10 min (sliding) - cache 8 min max\n  - app.caspit.biz blocks Cloudflare IPs -> worker routes via app1/app2\n  - EmailDocument API returns 500 always - quotes are emailed via Gmail (AS emailQuote)\n  - getDocPdf docNumber MUST include the branch prefix (e.g. 01/900195)\n\nCaspitDocument fields:\n  DocumentId (YB-Q-{ts}), TrxTypeId, DocumentNumberBranch: 1, TrxCodeNumber: 3\n  ContactId, CustomerBusinessName\n  Comments — הערות שכן מוצגות ללקוח (max 5000)\n  Details  — פרטים שלא מוצגים ללקוח (max 1000)\n  DocumentLines[]: ProductName, Details, Qty, UnitPrice, ChargeVAT\n\nAuth: POST /api/v1/token/ with UserName+Password+OsekMorshe → Caspit-Token header\nToken cache: 8 min. Auto-refresh on 401/403.\n\n=== WORKER SCRIPT v8 ===\n\nconst CASPIT_BASE_URL = \'https://app.caspit.biz/api/v1\';\n\nlet tokenCache = { token: \'\', expiresAt: 0 };\n\nconst CORS_HEADERS = {\n  \'Access-Control-Allow-Origin\': \'*\',\n  \'Access-Control-Allow-Methods\': \'GET, POST, OPTIONS\',\n  \'Access-Control-Allow-Headers\': \'Content-Type, Accept\',\n  \'Access-Control-Max-Age\': \'86400\'\n};\n\nexport default {\n  async fetch(request, env) {\n    // ... see full script in Cloudflare dashboard\n    // yb-caspit-proxy.sunroof-dictate-39.workers.dev\n  }\n};\n\nKey build functions:\n- getCaspitToken(env, forceRefresh) — 8min cache\n- caspitFetch(env, path, options) — auto-retry on 401\n- createDocument(env, input) → buildCaspitDocument → POST /documents/\n- buildCaspitDocument: Details+Comments at doc level, DocumentLines at line level\n- createContact(env, input) → POST /Contacts\n- getContacts(env) — paginated, sorted by name\n- getDocument(env, documentId)\n- listDocuments(env, number, page)\n\nSecrets (Cloudflare env vars):\n  CASPIT_USER, CASPIT_PWD, CASPIT_OSEK_MORSHE';
   function onCopied() { btn.textContent = '✓ Copied!'; setTimeout(function() { btn.textContent = origText; }, 2500); }
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(onCopied).catch(function() { fallbackCopy(text, onCopied); }); } else { fallbackCopy(text, onCopied); }
 }
@@ -10470,10 +10476,10 @@ function _createReceiptForInvoice() {
     CustomerBusinessName: inv.CustomerBusinessName || undefined,
     Details: 'קבלה עבור חשבונית ' + (inv.Number||''),
     TrxCodeNumber: 2,          // receipt transaction code (Caspit: receipts require TrxCode 2)
-    PaymentTypeId: 4,          // bank transfer (העברה בנקאית) — change here if Caspit uses a different id
+    PaymentTypeId: 9,          // v1065: bank transfer (העברה בנקאית). 4 was Visa Leumi in Caspit — every app receipt since 06/2026 printed "ויזה לאומי"
     Payment: amt,
     PaymentDate: pdate,
-    // Worker's createDocument auto-emails the created doc when these two are present
+    // Worker's createDocument auto-emails the created doc when these two are present (worker v31: subject "קבלה <number> | י.ב.אחזקות")
     SendByEmail: true,
     Email: 'yanivberg@icloud.com',
     // Link to the source invoice as preceding document (מסמך מקדים) → invoice shows it as follow-on
