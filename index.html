@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1069</title>
+<title>י.ב.אחזקות — v1070</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1069
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1070
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v254 expected — see the status line below)
@@ -598,6 +598,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1070 · 17/12/2026 · HTML בלבד (v1070 כולל את v1037–v1069)
+• 📆 תכנית היום נפתחת במסך היום: לפני "Start Work Session", העבודות שתוכננו להיום נכנסות אוטומטית ל-Today's Projects (פעם ביום, בפתיחת האפליקציה או מיד כששומרים תכנית להיום). מדלגים על עבודות שכבר שם ועל עבודות שכבר לא פתוחות בגיליון (בוצע). אפשר להוסיף ולהסיר כרגיל לפני ההתחלה.
+• אופציה: מתג "לפתוח את תכנית היום במסך היום" בראש מסך תכנון יום (דלוק כברירת מחדל).
+• עבודה שהסתיימה לפני הזמן — ✓ Done בכרטיס היום, או סטטוס בוצע בגיליון (נבדק בפתיחת האפליקציה ובתכנון יום) — נמחקת מכל ימי התכנון שאחרי היום, עם הודעה קצרה ("הוסרה מתכנון יום ב׳ 22.12 ו-יום ג׳ 23.12"). יום שנשאר בלי עבודות נמחק. ימים שעברו לא משתנים.
+• עבודה שלא הסתיימה ביום שלה — לא זזה בתכנון (נשארת ב-Today's Projects כמו תמיד).
+
 v1069 · 17/12/2026 · HTML בלבד (v1069 כולל את v1037–v1068)
 • 📆 עבודה על כמה ימים: כפתורי − / + ליד השעות של כל יום (שעה בכל לחיצה). כשהימים כבר מגיעים להערכה, + לוקח את השעה מהיום הבא שיש בו שעות — הסה״כ נשאר כמו ההערכה. − לא יורד מתחת ל-0. אפשר עדיין גם להקליד.
 
@@ -2166,7 +2172,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1069</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1070</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3807,6 +3813,8 @@ function init() {
   try { _nowCmdInit(); } catch(e){}   // v1063: switches / pauses from the widget
   try { _spInit(); } catch(e){}   // v1056: suby-payment watch from the first screen on (was: only after Start Work Session)
   try { _alInit(); } catch(e){}   // v1066: invoices over ₪5,000 still without מספר הקצאה
+  setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
+  document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible' && !dayStartTime) { try { _pdAutoLoad(false); } catch(e){} } });
   try { _poAlertInit(); } catch(e){}   // v1055: watch for PO mails from the first screen on (was: only after Start Work Session)
 
   // Restore Caspit drawer only if user is on setup screen (not day/accumulation)
@@ -7348,6 +7356,83 @@ function _pdClearDay(d) {   // a day left with no jobs: empty its rows on the se
     fetch(SHEETS_URL + '?action=saveDayPlan', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ day: d, part: part, items: [] }) }).catch(function() {});
   });
 }
+// ── v1070: today's plan → Today's Projects, and finished jobs leave the upcoming plan days ─────────────
+// Option (on by default, switch on the Plan Day screen): before the work session starts, the jobs of TODAY's plan are added to Today's
+// Projects automatically — once per day (yb_pdAutoLoaded), skipping jobs already there and jobs that are no longer open in the sheet.
+// A job marked ✓ Done on its day card, or no longer open in the sheet (status בוצע …), is removed from every plan day AFTER today.
+function _pdAutoOn() { try { return localStorage.getItem('yb_pdAutoDay') !== '0'; } catch (e) { return true; } }
+function _pdAutoToggle() { try { localStorage.setItem('yb_pdAutoDay', _pdAutoOn() ? '0' : '1'); } catch (e) {} _pdRender(); if (_pdAutoOn() && !dayStartTime) _pdAutoLoad(true); }
+function _pdOpenIds(list) { var o = {}; (list || []).forEach(function(t) { if (t && t.jobId) o[String(t.jobId)] = 1; }); return o; }
+function _pdFetchOpen() {   // → Promise<array|null>
+  if (!SHEETS_URL) return Promise.resolve(null);
+  return fetch(SHEETS_URL + '?action=getOpenTasksForWeekly&_t=' + Date.now()).then(function(r) { return r.json(); })
+    .then(function(a) { return Array.isArray(a) ? a : null; }).catch(function() { return null; });
+}
+function _pdRemoveUpcoming(ids) {   // → {jobId: [days removed]}
+  var today = _pdDK(new Date()), all = _pdAll(), hit = {}, touched = {};
+  Object.keys(all).forEach(function(d) {
+    var p = all[d];
+    ids.forEach(function(id) {
+      if (d > today && p.jobs.some(function(j) { return j.jobId === id; })) { _pdDropJob(all, d, id); (hit[id] || (hit[id] = [])).push(d); touched[d] = 1; }
+    });
+  });
+  Object.keys(all).forEach(function(d) {   // today / past days of a span: forget the removed later days
+    all[d].jobs.forEach(function(j) {
+      if (ids.indexOf(j.jobId) === -1 || !j.spDays || !hit[j.jobId]) return;
+      var keep = j.spDays.filter(function(x) { return x <= today; });
+      if (keep.length > 1) { var h = {}; keep.forEach(function(x) { h[x] = (j.spHrs || {})[x] || 0; }); j.spDays = keep; j.spHrs = h; j.spEst = keep.reduce(function(a, x) { return a + (+h[x] || 0); }, 0); }
+      else { delete j.spDays; delete j.spHrs; delete j.spEst; }
+      touched[d] = 1;
+    });
+  });
+  if (!Object.keys(touched).length) return hit;
+  _pdPut(all);
+  Object.keys(touched).forEach(function(d) { var p = _pdPlan(d); if (!p) return; if (!p.jobs.length) _pdClearDay(d); else ['jobs', 'mt', 'coord', 'steps'].forEach(function(x) { _pdTouch(d, x); }); });
+  if (document.getElementById('pdOverlay') && document.getElementById('pdOverlay').style.display !== 'none') _pdRender();
+  return hit;
+}
+function _pdRemovedMsg(hit, names) {
+  var ids = Object.keys(hit); if (!ids.length) return;
+  if (ids.length === 1) { var id = ids[0]; showToast('📆 ' + String(names[id] || id).slice(0, 30) + ' הסתיימה — הוסרה מתכנון ' + hit[id].map(_pdDLabel).join(' ו-'), 6000); }
+  else showToast('📆 ' + ids.length + ' עבודות שהסתיימו הוסרו מהימים הבאים בתכנון', 6000);
+}
+function _pdJobDone(jobId, name) { var n = {}; n[jobId] = name; _pdRemovedMsg(_pdRemoveUpcoming([String(jobId)]), n); }
+function _pdSweepFinished(openList) {   // jobs on later plan days that are no longer open in the sheet
+  if (!openList || !openList.length) return;
+  var open = _pdOpenIds(openList), today = _pdDK(new Date()), all = _pdAll(), ids = [], names = {};
+  Object.keys(all).forEach(function(d) { if (d <= today) return; all[d].jobs.forEach(function(j) { if (!open[j.jobId] && ids.indexOf(j.jobId) === -1) { ids.push(j.jobId); names[j.jobId] = j.desc; } }); });
+  if (ids.length) _pdRemovedMsg(_pdRemoveUpcoming(ids), names);
+}
+function _pdAutoLoad(force, openList) {
+  if (!_pdAutoOn() || dayStartTime) return;   // only before Start Work Session
+  var k = _pdDK(new Date()), was = ''; try { was = localStorage.getItem('yb_pdAutoLoaded') || ''; } catch (e) {}
+  if (was === k && !force) return;
+  var go = function(pl, open) {
+    if (!pl || !pl.jobs || !pl.jobs.length || dayStartTime) return;
+    try { localStorage.setItem('yb_pdAutoLoaded', k); } catch (e) {}
+    var ids = open && open.length ? _pdOpenIds(open) : null, n = 0;
+    pl.jobs.forEach(function(j) {
+      if (projects.some(function(p) { return p.jobId === j.jobId; })) return;
+      if (ids && !ids[j.jobId]) return;   // finished / closed in the sheet
+      _doAddJobAsProject({ id: j.jobId, desc: j.desc, client: j.client, hours: +j.spEst || +j.est || 0, title: String(j.desc || '').substring(0, 30) });
+      n++;
+    });
+    if (n) { try { renderSetup(); } catch (e) {} showToast('📆 נוספו ' + (n === 1 ? 'עבודה אחת' : n + ' עבודות') + ' מתכנון היום', 4000); }
+  };
+  var withOpen = function(pl) { if (openList !== undefined) go(pl, openList); else _pdFetchOpen().then(function(o) { go(pl, o); }); };
+  var pl = _pdPlan(k);
+  if (pl) { withOpen(pl); return; }
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(k) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+    if (!j || !j.ok || !j.rows || !j.rows.jobs || !j.rows.jobs.length) return;
+    var all = _pdAll(); if (!all[k]) { all[k] = _pdFromRows(k, j.rows); _pdPut(all); }
+    withOpen(all[k]);
+  }).catch(function() {});
+}
+function _pdStartup() {   // app open / back to the app: one sheet read serves both
+  _pdFetchOpen().then(function(open) { try { _pdSweepFinished(open); } catch (e) {} try { _pdAutoLoad(false, open); } catch (e) {} });
+}
+
 function _pdSpanSig(jobs) { return (jobs || []).map(function(j) { return j.jobId + ':' + (j.spDays || []).map(function(d) { return d + '=' + ((j.spHrs || {})[d] || 0); }).join(','); }).sort().join('|'); }
 // after this day's plan was saved: put span jobs on their other days, take them off days no longer ticked
 function _pdSpanSync(day, newJobs, oldJobs) {
@@ -7440,7 +7525,7 @@ function _pdLoadTasks() {
   if (!SHEETS_URL) { _pd.tasksErr = 'אין חיבור לשרת'; _pdRender(); return; }
   _pd.tasksErr = '';
   fetch(SHEETS_URL + '?action=getOpenTasksForWeekly&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(a) {
-    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; } else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
+    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; try { _pdSweepFinished(a); } catch (_eSw) {} }   // v1070 else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
     if (_pd.screen === 'pick') _pdRender();
   }).catch(function() { _pd.tasksErr = 'אין חיבור — לא ניתן לטעון עבודות'; if (_pd.screen === 'pick') _pdRender(); });
 }
@@ -7509,6 +7594,9 @@ function _pdRenderPick() {
   var past = Object.keys(days).sort().reverse().filter(function(k) { return k !== _pd.day; }).slice(0, 10);
   var body = document.getElementById('pdBody');
   body.innerHTML = '<button onclick="_pdWeekOpen()" style="width:100%;margin-bottom:10px;padding:10px;border:1.5px solid #00838f;border-radius:12px;background:#fff;color:#00838f;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">📆 תצוגה שבועית — מה מתוכנן השבוע</button>' +
+    (function() { var on = _pdAutoOn(); return '<div onclick="_pdAutoToggle()" role="switch" aria-checked="' + on + '" style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe7e9;border-radius:12px;padding:9px 11px;margin-bottom:10px;cursor:pointer;">' +
+      '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;">לפתוח את תכנית היום במסך היום</div><div style="font-size:11px;color:#78909c;">העבודות של היום נכנסות אוטומטית ל-Today\'s Projects (רק עבודות שלא הסתיימו)</div></div>' +
+      '<span style="flex:none;width:46px;height:26px;border-radius:13px;background:' + (on ? '#00838f' : '#cfd8dc') + ';position:relative;"><span style="position:absolute;top:3px;' + (on ? 'left:3px;' : 'right:3px;') + 'width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span></span></div>'; })() +
     '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() +
     (pl ? '<div style="background:#e0f7fa;border:1px solid #00838f66;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;display:flex;align-items:center;gap:8px;"><span style="flex:1;">כבר יש תכנית ל' + _pdDLabel(_pd.day) + ' (' + pl.jobs.length + ' עבודות).</span><button onclick="_pdOpenPlan()" style="background:#00838f;color:#fff;border:none;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;cursor:pointer;">פתח</button></div>' : '') +
     '<div style="font-size:11px;font-weight:900;color:#546e7a;margin:4px 0 4px;">אילו עבודות? (עד 8)</div>' +
@@ -7689,6 +7777,7 @@ function _pdBuildClick(full) {
   else if (incremental && aiAdded.length) _pdBuild(['mt', 'steps', 'coord'], aiAdded);
   else showToast(aiIds.length ? '✓ התכנית עודכנה' : '✓ התכנית נשמרה — ציוד ותיאום ביום הראשון של כל עבודה');
   if (nSync) setTimeout(function() { showToast('📆 העבודות נוספו גם ל-' + nSync + ' ימים נוספים'); }, 1600);
+  if (_pd.day === _pdDK(new Date()) && !dayStartTime) setTimeout(function() { try { _pdAutoLoad(true, _pd.tasks || null); } catch (e) {} }, 2400);   // v1070
 }
 function _pdPayload(pl, parts, only) {
   return { day: pl.day, parts: parts, toolbox: (function() { try { return getMyToolbox().slice(0, 60); } catch (e) { return []; } })(),
@@ -8565,6 +8654,7 @@ function deleteNote(i, n) {
 
 function toggleDone(i) {
   var p = projects[i]; p.done = !p.done;
+  if (p.done && p.jobId) setTimeout(function() { try { _pdJobDone(p.jobId, p.title || p.name); } catch (e) {} }, 1500);   // v1070: off the later plan days
   if (p.done && p.active) { p.totalMs += Date.now() - p.activeStart; p.active = false; p.activeStart = null; arrangementStart = Date.now(); localStorage.setItem('yb_arrangementStart', arrangementStart); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
   if (p.done) { showToast('✓ ' + p.name + ' — ' + formatMs(p.totalMs)); if (p.jobId) { syncDoneJobToSheets(p); setInvoiceStatusOnDone(p); if (p._endFormDone) _saveLessonOnComplete(p); else openProjectSurvey(i, { postDone: true }); /* v1006: was _showClosingCapture(i) — the second form */ } silentSaveProjectsShortcut(); }
   else { showToast('↩ ' + p.name + ' — Restored'); if (p.jobId) _reopenDayJob(p); silentSaveProjectsShortcut(); }
