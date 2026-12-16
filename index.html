@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב אחזקות — v1062</title>
+<title>י.ב אחזקות — v1064</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,10 +587,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1062
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1064
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v252 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v253 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -598,10 +598,19 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v30 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
-v1062 · 14/12/2026 · דורש Apps Script v252 (בלעדיו האפליקציה עובדת כרגיל, והווידג׳ט מציג שאין עדיין רשימת עבודות; v1062 כולל את v1037–v1061)
-• 📱 ווידג׳ט "Working On Now" במסך הבית של האייפון: האפליקציה שולחת ל-Apps Script את רשימת העבודות של היום ואיזו עבודה רצה — אחרי כל Start / Pause / ✓ סיום, בתחילת היום ובסוף היום (רק כשמשהו השתנה).
-• Start / Pause שנלחצו בווידג׳ט נשמרים בשרת עם שעת הלחיצה. כשיום עבודה פתוח באפליקציה היא בודקת כל 30 שניות וגם כשחוזרים אליה, ומחילה כל לחיצה לפי השעה שבה נלחצה: העבודה הקודמת נעצרת והחדשה מתחילה מאותה דקה. הודעה: "📱 עודכן מהווידג׳ט".
-• לחיצה באפליקציה שנעשתה אחרי הלחיצה בווידג׳ט — האפליקציה קובעת. לחיצה מלפני תחילת היום לא מוחלת. רק המכשיר שדיווח אחרון (בדרך כלל האייפון) מחיל לחיצות מהווידג׳ט.
+v1064 · 15/12/2026 · HTML בלבד (Apps Script v253 ללא שינוי; v1064 כולל את v1037–v1063)
+• 🚗 מעקב הנסיעות הוסר: אין יותר זיהוי נסיעה אוטומטי לפי מהירות ה-GPS, אין שורת "Driving" עם הטיימר וכפתור ההשהיה מתחת לזמן ההתארגנות, ואין "נסיעות" בסיכום היום, בסיכום המועתק, בציר הזמן ובהיסטוריית הימים.
+• המיקום נשאר כמו שהיה: 📍 הכתובת בכותרת, ושמירת המיקום בגיליון כשזזים יותר מ-200 מ'.
+• ימים קודמים שנשמרו בטלפון לא נמחקים; זמן הנסיעה שבהם פשוט לא מוצג ולא נשלח. המפתחות הישנים yb_drivingMs / yb_drivingStart נמחקים מהטלפון.
+
+v1063 · 14/12/2026 · דורש Apps Script v253 (כולל v252; v1063 כולל את v1037–v1062)
+• 📱 ווידג'ט "עובד עכשיו": האפליקציה שולחת לשרת גם את רשימת העבודות של היום (הכרטיסים שבחרת כשהתחלת את היום — פתוחות וגם שהסתיימו), עם סימון של מה שרץ.
+• החלפה / השהיה מהווידג'ט: לחיצה על עבודה בווידג'ט (או על "השהה") נרשמת בשרת עם השעה המדויקת. כשהאפליקציה נפתחת (או כל 30 שניות כשהיא פתוחה) היא מבצעת את זה: משהה את העבודה שרצה ומתחילה את החדשה מהשעה שבה לחצת בווידג'ט — בלי לאבד דקות. הודעה קטנה מראה מה בוצע. פקודה ישנה מ-12 שעות או כשאין יום עבודה פעיל — נמחקת בלי לבצע.
+• toggleProject מקבל זמן אופציונלי (לא מוקדם מתחילת הריצה / מסיום הסידור).
+
+v1062 · 14/12/2026 · דורש Apps Script v252 (כולל v251; v1062 כולל את v1037–v1061)
+• 📱 "עובד עכשיו על" לווידג'ט במסך הבית של האייפון: האפליקציה מדווחת לשרת איזו עבודה רצה עכשיו (תיאור, לקוח, מספר עבודה) — בכל התחלה / השהיה / סיום עבודה / סיום יום, ופעם אחת כשהאפליקציה נפתחת. כשאין עבודה רצה (הכל מושהה, היום לא התחיל או הסתיים) — "לא עובד עכשיו". נשלח רק כשמשהו משתנה.
+• Apps Script v252: saveNowState / getNowState (מאפיין סקריפט אחד, בלי גיליון).
 
 v1061 · 14/12/2026 · HTML בלבד (Apps Script v251 ללא שינוי; v1061 כולל את v1037–v1060)
 • ⚙️ קיצור לניהול העבודה מתוך כרטיס היום: כפתור ⚙️ בכותרת של כל כרטיס עם מספר עבודה (פעיל, מושהה וגם כרטיס שהסתיים). לחיצה פותחת ישר את טופס "עריכת עבודה" של אותה עבודה (פרטים, תמחור, קבלן משנה, שעות ותאריכים, מסמכים, הערות, תגיות) — בלי לחפש בניהול עבודות. כפתור המחיקה מוסתר כשהטופס נפתח מכרטיס.
@@ -1576,12 +1585,11 @@ SCREEN 2 — DAY
 - Tap to start/pause — multiple simultaneous
 - Notes synced to sheet
 - Location saved on first tap
-- 🚗 Driving tracker (auto + manual)
 - ⏱ Pre-project timer block
 
 SCREEN 3 — SUMMARY (Timeline)
 - Vertical timeline per session
-- Driving / Setup blocks
+- Setup blocks
 - Copy + Save
 
 💼 CASPIT OVERLAY
@@ -2134,7 +2142,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1062</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1064</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2194,13 +2202,6 @@ SHEET SYNC
     <div style="background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;">
       <span style="font-size:18px;font-weight:700;color:#555;">⏳ Setup Time</span>
       <span style="font-size:32px;font-weight:900;color:#111;letter-spacing:1px;" id="arrangementTime">00:00:00</span>
-    </div>
-    <div class="arrangement-row" id="drivingRow" style="display:none;">
-      <span class="arrangement-label" style="color:#1565c0;">🚗 Driving</span>
-      <span style="display:flex;align-items:center;gap:8px;">
-        <span class="arrangement-time" id="drivingTime" style="color:#1565c0;">00:00:00</span>
-        <button id="drivingOverrideBtn" onclick="toggleDrivingOverride()" style="font-size:10px;padding:2px 7px;border:1px solid #1565c0;border-radius:8px;background:transparent;color:#1565c0;cursor:pointer;">⏸</button>
-      </span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:8px;padding-top:4px;">
       <div style="display:flex;gap:8px;">
@@ -3212,13 +3213,9 @@ let dayStartTime = localStorage.getItem('yb_dayStart') ? parseInt(localStorage.g
 let arrangementMs = parseInt(localStorage.getItem('yb_arrangement') || '0');
 let arrangementStart = null;
 
-// ── Driving tracker ────────────────────────────────────
-let drivingMs = parseInt(localStorage.getItem('yb_drivingMs') || '0');
-let drivingStart = null;
-let drivingManualOverride = false; // true = user manually paused auto-driving
+// v1064: the driving tracker was removed (no GPS speed detection, no Driving row, no "נסיעות" in summaries). Location tracking stays.
 var _lastSpeed = 0;
-var DRIVING_SPEED_THRESHOLD = 4.17; // m/s ≈ 15 km/h
-var DRIVING_STOP_THRESHOLD  = 2.5;  // m/s ≈ 9 km/h — hysteresis
+try { localStorage.removeItem('yb_drivingMs'); localStorage.removeItem('yb_drivingStart'); } catch (e) {}
 
 // ── Location change tracking ───────────────────────────
 var _lastSavedCoords = JSON.parse(localStorage.getItem('yb_lastSavedCoords') || 'null');
@@ -3780,6 +3777,8 @@ function init() {
     }
   } else { showScreen('setup'); renderSetup(); }
   try { loadLatestNotes(); } catch(e){}
+  try { _nowSync(true); } catch(e){}   // v1062: widget state on app open
+  try { _nowCmdInit(); } catch(e){}   // v1063: switches / pauses from the widget
   try { _spInit(); } catch(e){}   // v1056: suby-payment watch from the first screen on (was: only after Start Work Session)
   try { _poAlertInit(); } catch(e){}   // v1055: watch for PO mails from the first screen on (was: only after Start Work Session)
 
@@ -6064,15 +6063,6 @@ function onLocationUpdate(pos) {
   var speed = pos.coords.speed || 0;
   _lastSpeed = speed;
 
-  // Driving detection
-  if (!drivingManualOverride && dayStartTime) {
-    if (speed >= DRIVING_SPEED_THRESHOLD && !drivingStart) {
-      startDriving();
-    } else if (speed < DRIVING_STOP_THRESHOLD && drivingStart) {
-      stopDriving();
-    }
-  }
-
   // Check if moved >200m from last saved location
   var moved = false;
   if (_lastSavedCoords) {
@@ -6121,152 +6111,69 @@ function onLocationUpdate(pos) {
 }
 function updateLocationDisplay(loc) { var el = document.getElementById('headerLocation'); if (!el) return; if (loc) { el.style.display = 'block'; el.textContent = '📍 ' + loc; } else { el.style.display = 'none'; } }
 
-// ── Driving timer ──────────────────────────────────────
-function startDriving() {
-  if (drivingStart) return;
-  drivingStart = Date.now();
-  localStorage.setItem('yb_drivingStart', drivingStart);
-  var row = document.getElementById('drivingRow');
-  var btn = document.getElementById('drivingOverrideBtn');
-  if (row) row.style.display = 'flex';
-  if (btn) btn.textContent = '⏸';
-}
-
-function stopDriving() {
-  if (!drivingStart) return;
-  drivingMs += Date.now() - drivingStart;
-  drivingStart = null;
-  localStorage.setItem('yb_drivingMs', drivingMs);
-  localStorage.removeItem('yb_drivingStart');
-  var btn = document.getElementById('drivingOverrideBtn');
-  if (btn) btn.textContent = '▶';
-}
-
-function toggleDrivingOverride() {
-  if (drivingStart) {
-    // Currently running — user manually pauses
-    stopDriving();
-    drivingManualOverride = true;
-  } else {
-    // Currently stopped — user manually starts
-    drivingManualOverride = false;
-    startDriving();
-  }
-}
 function appendLocationToSheet(project, loc) { if (!loc || !SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=appendLocation&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&loc=' + encodeURIComponent(loc)).catch(function() {}); }
 function addLocationNote(project, loc) { if (!loc || !SHEETS_URL || !project.jobId) return; var d = new Date(); var h = String(d.getHours()).padStart(2,'0'); var m = String(d.getMinutes()).padStart(2,'0'); var day = d.getDate() + '.' + (d.getMonth()+1); var noteNum = (project.notes ? project.notes.length : 0) + 1; var noteText = noteNum + '. (' + day + ' - ' + h + ':' + m + ') 📍 ' + loc; if (!project.notes) project.notes = []; project.notes.push(noteText); saveState(); fetch(SHEETS_URL + '?action=addNote&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&note=' + encodeURIComponent(noteText)).catch(function() {}); }
 function saveLocationToSheet(project) { if (!currentLocation || !SHEETS_URL || !project.jobId) return; appendLocationToSheet(project, currentLocation); }
 
-function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.setItem('yb_projects', JSON.stringify(projects)); } catch(e) {} try { _nowSchedulePush(); } catch(e) {} }
-
-// ── v1062: "Working On Now" Home Screen widget ──
-// The widget reads getNowState and queues its Start / Pause taps with nowCommand (Apps Script v252). This device pushes the widget's part of
-// its state (setNowState) whenever it changes, and while a day runs it fetches the queued taps (getNowCommands) shortly after opening, when
-// it comes back to the front and every 30 s, applying each tap at the TIME OF THE TAP. Only the device that pushed last applies taps.
-var _nowPushTimer = null, _nowPollTimer = null, _nowBusy = false, _nowSeenDay = false;
-function _nowLoad(key) { try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
-function _nowKeep(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch(e) {} }
-function _nowDev() { var d = localStorage.getItem('yb_nowDev'); if (!d) { d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem('yb_nowDev', d); } catch(e) {} } return d; }
-function _nowLocal() { try { localStorage.setItem('yb_nowLocal', String(Date.now())); } catch(e) {} }   // a Start / Pause / ✓ made in the app
-function _nowKey(p) { return p.jobId ? 'j:' + String(p.jobId) : 'n:' + String(p.name || '').slice(0, 60); }
-function _nowDayRunning() { return !!dayStartTime && !dayEnded; }
+function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.setItem('yb_projects', JSON.stringify(projects)); } catch(e) {} try { _nowSync(); } catch(e) {} }
+// ── v1062: tell the server which job is running now (for the Home Screen widget). Sent only when it changes. ──
+var _nowSig = null, _nowTimer = null;
+function _nowKey(p, i) { return String(p.jobId || ('n' + (p.sessionNum || (i + 1)))); }   // v1063: a card's key for the widget
 function _nowState() {
-  if (!_nowDayRunning()) return { s: 'none', jobs: [] };
-  var cur = null;
-  var jobs = projects.map(function(p) {
-    if (p.active && !p.done && (!cur || (p.activeStart || 0) > (cur.activeStart || 0))) cur = p;
-    return { k: _nowKey(p), jobId: String(p.jobId || ''), client: String(p.client || ''), title: String(p.title || p.name || ''), done: !!p.done, run: !!p.active && !p.done };
-  });
-  if (!cur) return { s: 'none', jobs: jobs };
-  return { s: 'running', jobId: String(cur.jobId || ''), client: String(cur.client || ''), title: String(cur.title || cur.name || ''), since: cur.activeStart || 0, jobs: jobs };
+  if (dayEnded || !dayStartTime) return { s: 'none', jobs: [] };
+  var jobs = projects.map(function(x, i) { return { k: _nowKey(x, i), jobId: String(x.jobId || ''), client: String(x.client || x.jobClient || ''), title: String(x.title || x.name || '').slice(0, 120), done: !!x.done, run: !!(x.active && !x.done) }; });
+  var p = projects.filter(function(x) { return x && x.active && !x.done; })[0];
+  if (!p) return { s: 'none', jobs: jobs };
+  return { s: 'running', jobId: String(p.jobId || ''), client: String(p.client || p.jobClient || ''), title: String(p.title || p.name || ''), since: p.activeStart || Date.now(), jobs: jobs };
 }
-// a device that has no day running pushes only to clear a day IT reported (End Day, or yesterday's day reset at opening)
-function _nowHadDay() { try { var s = JSON.parse(localStorage.getItem('yb_nowSig') || 'null'); return !!(s && s.jobs && s.jobs.length); } catch(e) { return false; } }
-function _nowSchedulePush() {
-  if (window.__ybIsDuplicate || !SHEETS_URL) return;
-  if (_nowDayRunning()) _nowSeenDay = true; else if (!_nowSeenDay && !_nowHadDay()) return;
-  clearTimeout(_nowPushTimer); _nowPushTimer = setTimeout(_nowPush, 1500);
+function _nowSync(force) {
+  try {
+    if (!SHEETS_URL || window.__ybIsDuplicate) return;
+    var st = _nowState(), sig = JSON.stringify(st);
+    if (!force && sig === _nowSig) return;
+    _nowSig = sig;
+    clearTimeout(_nowTimer);
+    _nowTimer = setTimeout(function() {
+      var b = { action: 'saveNowState', s: st.s, jobs: st.jobs };   // v1063: POST (the day's list is too long for a link)
+      if (st.s === 'running') { b.jobId = st.jobId; b.client = st.client; b.title = st.title.slice(0, 200); b.since = st.since; }
+      fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(b) }).catch(function() { _nowSig = null; });   // a failed send is retried at the next change
+    }, 800);
+  } catch (e) {}
 }
-function _nowPush() {
-  var st = _nowState(), sig = JSON.stringify(st), ack = _nowLoad('yb_nowAck');
-  if (sig === localStorage.getItem('yb_nowSig') && !ack.length) return;
-  st.action = 'setNowState'; st.ack = ack; st.dev = _nowDev();
-  fetch(SHEETS_URL + '?action=setNowState', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(st) })
-    .then(function(r) { return r.text(); })
-    .then(function(t) {
-      var j = null; try { j = JSON.parse(t); } catch(e) {}
-      if (!j || !j.ok) return;   // Apps Script older than v252 answers 'OK': nothing was stored, the next change tries again
-      try { localStorage.setItem('yb_nowSig', sig); } catch(e) {}
-      _nowKeep('yb_nowAck', _nowLoad('yb_nowAck').filter(function(id) { return ack.indexOf(id) === -1; }));
-    })
-    .catch(function() { setTimeout(_nowSchedulePush, 60000); });
+// v1063: switches / pauses tapped in the widget wait on the server; apply them here with their own time, then remove them
+var _nowCmdBusy = false, _nowCmdTimer = null;
+function _nowCmdPoll() {
+  if (!SHEETS_URL || window.__ybIsDuplicate || _nowCmdBusy) return;
+  _nowCmdBusy = true;
+  fetch(SHEETS_URL + '?action=getNowCommands&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(d) {
+    var cmds = (d && d.cmds) || []; if (!cmds.length) { _nowCmdBusy = false; return; }
+    var upto = 0, done = [], live = !!dayStartTime && !dayEnded;
+    cmds.forEach(function(c) {
+      upto = Math.max(upto, +c.id || 0);
+      if (!live || !(+c.at > 0) || Date.now() - c.at > 12 * 3600000) return;   // no work session, or too old: drop it
+      var at = Math.min(+c.at, Date.now());
+      if (c.cmd === 'pause') {
+        var any = false; projects.forEach(function(p, i) { if (p.active && !p.done) { toggleProject(i, at); any = true; } });
+        if (any) done.push('⏸ ' + new Date(at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }));
+      } else {
+        var ti = -1; projects.forEach(function(p, i) { if (ti === -1 && _nowKey(p, i) === c.k) ti = i; });
+        if (ti === -1 || projects[ti].done) return;
+        projects.forEach(function(p, i) { if (i !== ti && p.active && !p.done) toggleProject(i, at); });
+        if (!projects[ti].active) toggleProject(ti, at);
+        done.push('▶ ' + (projects[ti].title || projects[ti].name) + ' · ' + new Date(at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }));
+      }
+    });
+    return fetch(SHEETS_URL + '?action=ackNowCommands&upto=' + upto).then(function() {
+      _nowCmdBusy = false;
+      if (done.length) { try { _nowSync(true); } catch (e) {} showToast('📱 מהווידג׳ט: ' + done.join(' · '), 4500); }
+    });
+  }).catch(function() { _nowCmdBusy = false; });
 }
-function _nowInit() {
-  if (_nowPollTimer || window.__ybIsDuplicate || !SHEETS_URL) return;
-  setTimeout(_nowPoll, 4000);   // after the PO / subcontractor checks of the start, so Apps Script never gets them all at once
-  _nowPollTimer = setInterval(_nowPoll, 30000);
-  document.addEventListener('visibilitychange', function() { if (!document.hidden) setTimeout(_nowPoll, 2500); });
-}
-function _nowPoll() {
-  if (window.__ybIsDuplicate || !SHEETS_URL || _nowBusy || !_nowDayRunning() || document.hidden) return;
-  _nowBusy = true;
-  fetch(SHEETS_URL + '?action=getNowCommands&_t=' + Date.now())
-    .then(function(r) { return r.text(); })
-    .then(function(t) {
-      var j = null; try { j = JSON.parse(t); } catch(e) {}
-      if (!j || !j.ok) return;
-      var mine = !j.dev || j.dev === _nowDev();
-      if (!mine && !j.day) { try { localStorage.removeItem('yb_nowSig'); } catch(e) {} mine = true; }   // the device that reported last has no day: this one takes over
-      if (mine && Array.isArray(j.cmds) && j.cmds.length) _nowApply(j.cmds);
-      if (j && j.ok && (JSON.stringify(_nowState()) !== localStorage.getItem('yb_nowSig') || _nowLoad('yb_nowAck').length)) _nowSchedulePush();
-    })
-    .catch(function() {})
-    .then(function() { _nowBusy = false; });
-}
-function _nowApply(cmds) {
-  var now = Date.now(), seen = _nowLoad('yb_nowDone'), ack = _nowLoad('yb_nowAck'), changed = false;
-  var local = parseInt(localStorage.getItem('yb_nowLocal') || '0', 10) || 0;
-  cmds.slice().sort(function(a, b) { return (+a.t || 0) - (+b.t || 0); }).forEach(function(c) {
-    var id = String(c && c.id || ''); if (!id) return;
-    if (ack.indexOf(id) === -1) ack.push(id);
-    if (seen.indexOf(id) !== -1) return;   // applied before, only the acknowledgement was lost
-    seen.push(id);
-    var t = Math.min(+c.t || now, now);
-    if (t < local || t < (dayStartTime || 0)) return;   // a tap made in the app after it wins; a tap from before this day is dropped
-    if (c.cmd === 'pause') { if (_nowStopAll(t, null)) changed = true; return; }
-    if (c.cmd !== 'switch') return;
-    var target = null; projects.forEach(function(p) { if (!target && _nowKey(p) === String(c.k || '')) target = p; });
-    if (!target || target.done) return;
-    if (_nowStopAll(t, target)) changed = true;
-    if (_nowStartAt(target, t)) changed = true;
-  });
-  _nowKeep('yb_nowDone', seen.slice(-60)); _nowKeep('yb_nowAck', ack.slice(-60));
-  if (!changed) return;
-  var el = document.getElementById('statusValue');
-  if (el) { var names = projects.filter(function(p) { return p.active; }).map(function(p) { return p.name; }); el.innerHTML = '<span class="status-dot"></span>'; el.appendChild(document.createTextNode(names.length ? names.join(', ') : 'Setup')); }
-  saveState(); renderProjectBtns();
-  showToast('📱 עודכן מהווידג׳ט');
-}
-// stop every running project except `keep` at time t (never before its own start); the same session record as a Pause in the app
-function _nowStopAll(t, keep) {
-  var any = false;
-  projects.forEach(function(p) {
-    if (p === keep || !p.active || !p.activeStart) return;
-    var end = Math.max(t, p.activeStart), ms = end - p.activeStart;
-    if (!p.sessions) p.sessions = [];
-    p.sessions.push({ start: p.activeStart, end: end, startStr: formatTime(p.activeStart), endStr: formatTime(end), dateStr: formatDate(end), ms: ms });
-    p.totalMs += ms; p.active = false; p.activeStart = null; any = true;
-  });
-  if (any && !projects.some(function(p) { return p.active; })) { arrangementStart = t; localStorage.setItem('yb_arrangementStart', t); }
-  return any;
-}
-// start p at time t, as a Start in the app does (setup time closed, first start sets the job's start date and status); no location is saved
-function _nowStartAt(p, t) {
-  if (p.active) return false;
-  if (arrangementStart && !projects.some(function(q) { return q.active; })) { arrangementMs += Math.max(0, t - arrangementStart); arrangementStart = null; localStorage.setItem('yb_arrangement', arrangementMs); localStorage.removeItem('yb_arrangementStart'); }
-  p.active = true; p.activeStart = t;
-  if (p.jobId && !p.jobDateStart) { p.jobDateStart = new Date(t).toLocaleDateString('he-IL'); if (!p.jobStarted) { p.jobStarted = true; setJobStatus(p, 'בתהליך ביצוע'); } }
-  return true;
+function _nowCmdInit() {
+  if (_nowCmdTimer) return;
+  setTimeout(_nowCmdPoll, 1500);
+  _nowCmdTimer = setInterval(function() { if (!document.hidden) _nowCmdPoll(); }, 30000);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) _nowCmdPoll(); });
 }
 
 // ── Main loop ─────────────────────────────────────────
@@ -6560,7 +6467,7 @@ function _spAskApply() {
   }).catch(function() { _spAskClose(); showToast('⚠️ השמירה נכשלה'); });
 }
 
-function startMainLoop() { if (window.__ybIsDuplicate) return; if (mainInterval) clearInterval(mainInterval); mainInterval = setInterval(tick, 500); try { _poAlertInit(); } catch(e) {} try { _spInit(); } catch(e) {} try { _nowInit(); } catch(e) {} }
+function startMainLoop() { if (window.__ybIsDuplicate) return; if (mainInterval) clearInterval(mainInterval); mainInterval = setInterval(tick, 500); try { _poAlertInit(); } catch(e) {} try { _spInit(); } catch(e) {} }
 
 function tick() {
   const now = Date.now();
@@ -6570,13 +6477,6 @@ function tick() {
   if (!anyActive && arrangementStart) dispArrangement = arrangementMs + (now - arrangementStart);
   document.getElementById('arrangementTime').textContent = formatMs(dispArrangement);
 
-  // Update driving timer display
-  var dispDriving = drivingMs;
-  if (drivingStart) dispDriving = drivingMs + (now - drivingStart);
-  var drivingEl = document.getElementById('drivingTime');
-  if (drivingEl) drivingEl.textContent = formatMs(dispDriving);
-  var drivingRow = document.getElementById('drivingRow');
-  if (drivingRow) drivingRow.style.display = (dispDriving > 0 || drivingStart) ? 'flex' : 'none';
   // Don't re-render if user is typing in a note or any expense panel is open
   var focusedEl = document.activeElement;
   var isTypingNote = focusedEl && focusedEl.id && focusedEl.id.indexOf('noteInp-') === 0;
@@ -6669,10 +6569,10 @@ function _tePanelHtml(i, p) {
 }
 
 // ── Project toggle ─────────────────────────────────────
-function toggleProject(i) {
-  const now = Date.now(); const proj = projects[i];
+function toggleProject(i, _at) {   // v1063: _at = the time of a switch / pause made in the widget (never before the run or the set-up started)
+  const proj = projects[i]; let now = Date.now();
+  if (proj && _at && _at < now) now = proj.active ? Math.max(_at, proj.activeStart || 0) : Math.max(_at, arrangementStart || 0);
   if (proj.done) { showToast('Remove ✓ to reactivate'); return; }
-  _nowLocal();   // v1062
   if (!proj.sessions) proj.sessions = [];
   if (proj.active) {
     const sessionMs = now - proj.activeStart;
@@ -8462,7 +8362,6 @@ function deleteNote(i, n) {
 }
 
 function toggleDone(i) {
-  _nowLocal();   // v1062
   var p = projects[i]; p.done = !p.done;
   if (p.done && p.active) { p.totalMs += Date.now() - p.activeStart; p.active = false; p.activeStart = null; arrangementStart = Date.now(); localStorage.setItem('yb_arrangementStart', arrangementStart); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
   if (p.done) { showToast('✓ ' + p.name + ' — ' + formatMs(p.totalMs)); if (p.jobId) { syncDoneJobToSheets(p); setInvoiceStatusOnDone(p); if (p._endFormDone) _saveLessonOnComplete(p); else openProjectSurvey(i, { postDone: true }); /* v1006: was _showClosingCapture(i) — the second form */ } silentSaveProjectsShortcut(); }
@@ -8475,10 +8374,8 @@ function endDay() {
   const now = Date.now();
   projects.forEach(p => { if (p.active) { if (!p.sessions) p.sessions = []; const sessionMs = now - p.activeStart; p.sessions.push({ start: p.activeStart, end: now, startStr: formatTime(p.activeStart), endStr: formatTime(now), dateStr: formatDate(now), ms: sessionMs }); p.totalMs += sessionMs; p.active = false; p.activeStart = null; } });
   if (arrangementStart) { arrangementMs += now - arrangementStart; arrangementStart = null; }
-  if (drivingStart) { drivingMs += now - drivingStart; drivingStart = null; }
-  localStorage.setItem('yb_drivingMs', drivingMs);
   clearInterval(mainInterval); cancelNotification();
-  dayEnded = true; localStorage.setItem('yb_dayEnded', 'true'); localStorage.setItem('yb_dayEndTime', now.toString()); localStorage.setItem('yb_arrangement', arrangementMs);
+  dayEnded = true; try { _nowSync(); } catch(e) {} localStorage.setItem('yb_dayEnded', 'true'); localStorage.setItem('yb_dayEndTime', now.toString()); localStorage.setItem('yb_arrangement', arrangementMs);
   saveState(); autoSaveSummary();
   // Save session to structured history
   saveSessionToHistory();
@@ -8492,7 +8389,7 @@ function autoSaveSummary() {
   var totalMs = dayStartTime ? (Date.now() - dayStartTime) : 0;
   var text = 'Work Summary — ' + date + ' ' + time + '\n─────────────────\n';
   projects.forEach(function(p) { text += (p.done ? '✓ ' : '  ') + p.name; if (p.client) text += ' (' + p.client + ')'; text += '\t' + formatMs(p.totalMs) + '\n'; if (p.sessions && p.sessions.length > 0) { p.sessions.forEach(function(s) { text += '    ' + s.dateStr + ' ' + s.startStr + ' → ' + s.endStr + '\t' + formatMs(s.ms) + '\n'; }); } (p.adjustments || []).forEach(function(a) { if (!dayStartTime || a.at >= dayStartTime) text += '    \u270F\uFE0F \u05EA\u05D9\u05E7\u05D5\u05DF \u05D9\u05D3\u05E0\u05D9 ' + a.timeStr + '\tמ-' + formatMsHHMM(a.fromMs) + ' ל-' + formatMsHHMM(a.toMs) + '\n'; }); });
-  text += '─────────────────\nזמן התארגנות\t' + formatMs(arrangementMs) + (drivingMs > 0 ? '\nנסיעות\t' + formatMs(drivingMs) : '') + '\nסה"כ\t' + formatMs(totalMs);
+  text += '─────────────────\nזמן התארגנות\t' + formatMs(arrangementMs) + '\nסה"כ\t' + formatMs(totalMs);
   var history = JSON.parse(localStorage.getItem('yb_history') || '[]');
   history.unshift({ date: date, time: time, text: text });
   if (history.length > 30) history = history.slice(0, 30);
@@ -8532,8 +8429,7 @@ function saveSessionToHistory() {
         adjustments: (p.adjustments || []).filter(function(a){ return a.at >= sessionStart; }).map(function(a){ return { at: a.at, fromMs: a.fromMs, toMs: a.toMs }; })
       };
     }),
-    arrangementMs: arrangementMs,
-    drivingMs:     drivingMs
+    arrangementMs: arrangementMs
   };
 
   var history = JSON.parse(localStorage.getItem('yb_sessionHistory') || '[]');
@@ -8681,7 +8577,6 @@ function renderTimelineSection() {
   });
   allSessions.sort(function(a,b){ return a.start - b.start; });
 
-  // Interleave with driving (we'll use drivingMs total — no per-segment data yet, show as one block if exists)
   // For now build events from sessions, detect gaps as setup
   var MIN_BLK = 55; // min block height px
   var PX_PER_MS = 4 / 60000; // 4px per minute
@@ -8735,18 +8630,6 @@ function renderTimelineSection() {
     }
   });
 
-  // Driving block
-  if (drivingMs > 0) {
-    var dh = blockH(drivingMs);
-    var driveLoc = currentLocation ? currentLocation : '';
-    blocksHtml += '<div style="display:flex;gap:4px;flex-shrink:0;margin-bottom:4px;">' +
-      '<div style="flex:1;background:repeating-linear-gradient(45deg,#1565c0,#1565c0 4px,#1e88e5 4px,#1e88e5 8px);border-radius:6px;padding:6px 9px;display:flex;flex-direction:column;justify-content:flex-start;min-height:' + Math.max(40, dh) + 'px;">' +
-      '<div style="font-size:9px;font-weight:900;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:0.06em;">🚗 נסיעות</div>' +
-      (driveLoc ? '<div style="font-size:10px;color:rgba(255,255,255,0.8);margin-top:1px;">📍 ' + driveLoc + '</div>' : '') +
-      '<div style="font-size:14px;font-weight:900;color:#fff;margin-top:2px;">' + msToH(drivingMs) + ' שעות</div>' +
-      '</div></div>';
-  }
-
   // Setup block
   if (arrangementMs > 0) {
     blocksHtml += '<div style="flex:1;border:1.5px dashed #ccc;background:#fafafa;border-radius:6px;padding:8px 10px;min-height:60px;margin-bottom:4px;">' +
@@ -8796,7 +8679,6 @@ function copySummary() {
     }
   });
   text += R + 'זמן התארגנות ' + formatMs(arrangementMs) + '\n';
-  if (drivingMs > 0) text += R + 'נסיעות ' + formatMs(drivingMs) + '\n';
   text += R + 'סה"כ ' + formatMs(dayStartTime ? Date.now() - dayStartTime : 0);
   function onCopied() { btn.textContent = '✓ Copied!'; btn.classList.add('copied'); setTimeout(function() { btn.textContent = '💾 שמור Work Summary'; btn.classList.remove('copied'); }, 2000); }
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(onCopied).catch(function() { fallbackCopy(text, onCopied); }); } else { fallbackCopy(text, onCopied); }
@@ -8805,7 +8687,7 @@ function copySummary() {
 function fallbackCopy(text, callback) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.focus(); ta.select(); try { document.execCommand('copy'); if (callback) callback(); } catch(e) { showToast('Copy failed — copy manually'); } document.body.removeChild(ta); }
 
 function newDay() {
-  dayStartTime = null; arrangementStart = null; dayEnded = false;
+  dayStartTime = null; arrangementStart = null; dayEnded = false; try { _nowSync(); } catch(e) {}
   localStorage.removeItem('yb_dayStart');
   localStorage.removeItem('yb_dayEndTime');
   localStorage.removeItem('yb_arrangementStart');
@@ -8937,8 +8819,8 @@ function startDay() {
   var activeProjects = projects.filter(function(p) { return !p.done; });
   if (activeProjects.length === 0) return;
   requestNotificationPermission();
-  dayStartTime = Date.now(); arrangementStart = Date.now(); arrangementMs = 0; drivingMs = 0; drivingStart = null; drivingManualOverride = false; _lastSavedCoords = null;
-  localStorage.setItem('yb_arrangement', '0'); localStorage.setItem('yb_drivingMs', '0'); localStorage.removeItem('yb_drivingStart'); localStorage.removeItem('yb_lastSavedCoords'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
+  dayStartTime = Date.now(); arrangementStart = Date.now(); arrangementMs = 0; _lastSavedCoords = null;
+  localStorage.setItem('yb_arrangement', '0'); localStorage.removeItem('yb_lastSavedCoords'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
   projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; } });
   saveState();
   projects.forEach(function(p, i) { if (!p.done) p.sessionNum = i + 1; });
@@ -8958,7 +8840,7 @@ function hardReset() {
   closeSetupDrawer();
   if (mainInterval) { clearInterval(mainInterval); mainInterval = null; }
   localStorage.clear();
-  projects = []; dayStartTime = null; arrangementMs = 0; arrangementStart = null; drivingMs = 0; drivingStart = null; drivingManualOverride = false; dayEnded = false;
+  projects = []; dayStartTime = null; arrangementMs = 0; arrangementStart = null; dayEnded = false; try { _nowSync(); } catch(e) {}
   renderSetup(); showToast('✓ Cleared');
 }
 
@@ -9317,7 +9199,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 252 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 252 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 252 ? '' : ' — האפליקציה מצפה ל-v252'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 253 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 253 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 253 ? '' : ' — האפליקציה מצפה ל-v253'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -9338,7 +9220,7 @@ function copyAppScript() {
   var btn = document.getElementById('copyScriptBtn');
   var origText = btn.textContent;
   var text = [
-    '// Apps Script notes — the app EXPECTS v252 (14/12/2026) — י.ב אחזקות',
+    '// Apps Script notes — the app EXPECTS v249 (10/12/2026) — י.ב אחזקות',
     '// This is a short summary of the actions, NOT the code. The real version running on Google is shown in the status line above this button.',
     '// Deploy: Web App → Anyone → NEW VERSION on the EXISTING deployment (never a new deployment - it changes the exec URL)',
     '// Spreadsheet: 1Wn2-Yzx08H2NKmJLsMs2xrYIBPLzJJqvRo-Su8jWlgA',
@@ -9354,7 +9236,6 @@ function copyAppScript() {
     'getJobTips (&jobId,&desc,&cat,&client,&notes,&actualHrs,&estHrs,&income,&done,&catTools,&addedTools) — v245: job-card tips {stages,learned,tools,efficiency} + sources',
     'saveJobStages (POST text/plain JSON {jobId,client,cat,desc,stages:[{t,done,doneAt,src}]}) / getJobStages (&jobId[,&similar=1&desc&cat&client]) / suggestJobStages (&desc,&cat,&client,&jobId,&notes,&have) — v246: job stages learned (sheet Job Stages)',
     'planDay (POST text/plain JSON {day,parts[mt|steps|coord],jobs[],toolbox[]}) / saveDayPlan (POST {day,part,items[]}) / getDayPlans (&day= or &list=1) — v247: day planner (sheet Day Plans)',
-    'getNowState / nowCommand (POST &cmd=switch&k= | &cmd=pause) — the Home Screen widget; setNowState (POST text/plain JSON) / getNowCommands — the app — v252: Working On Now (Script Properties YB_NOW, YB_NOW_CMDS)',
     'moveJob (&jobId, &client, &newClient) — v242: new id in the target client series, linked sheets follow, original row cleared/deleted',
     'saveCaspitDocument (&jobIds, &docNumber, &trxTypeId, &total, &pdfLink, &note)',
     'createClient, updateClientCaspitId, getClients[&full=1]',
