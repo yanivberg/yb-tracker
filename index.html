@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1065</title>
+<title>י.ב.אחזקות — v1066</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1065
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1066
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v254 expected — see the status line below)
@@ -598,6 +598,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1066 · 16/12/2026 · HTML בלבד (Apps Script v254 ו-Worker v31 ללא שינוי; v1066 כולל את v1037–v1065)
+• 📋 תזכורת מספר הקצאה: כשיוצרים באפליקציה חשבונית מס או חשבונית מס קבלה מעל ₪5,000 לפני מע״מ וכספית לא החזירה מספר הקצאה — חלון אדום מיד אחרי היצירה ("צריך מספר הקצאה", מספר החשבונית, הלקוח והסכום, "פתח את כספית").
+• החשבונית נשארת בתזכורת אדומה במסך הראשי ובמסך היום ("⚠️ בלי מספר הקצאה: 01/… ▾"); לחיצה פותחת רשימה עם "🔄 בדוק" ו"✓ בוצע".
+• פעם ביום (בפתיחה הראשונה של היום) האפליקציה בודקת בכספית כל חשבונית ברשימה; חשבונית שקיבלה מספר הקצאה יוצאת מהרשימה לבד עם הודעה.
+• רק חשבוניות שנוצרו באפליקציה, מעכשיו והלאה. הרשימה נשמרת בטלפון.
+
 v1065 · 16/12/2026 · דורש Apps Script v254 + Worker v31 (v1065 כולל את v1037–v1064)
 • 🧾 מייל הקבלה: הנושא היה תמיד "הצעת מחיר מ-Y.B. אחזקות" (טקסט קבוע ב-Worker לכל סוגי המסמכים). מעכשיו הנושא לפי סוג המסמך ומספרו: "קבלה 01/30243 | י.ב.אחזקות", "חשבונית מס 01/… | י.ב.אחזקות", "הצעת מחיר 01/… | י.ב.אחזקות".
 • 💳 אמצעי תשלום בקבלה: האפליקציה שלחה לכספית קוד 4 = "ויזה לאומי", ולכן כל קבלה שנוצרה מהאפליקציה מאז 06/2026 הודפסה כוויזה. מעכשיו נשלח קוד 9 = העברה בנקאית (כמו הקבלות הידניות שלך, למשל 01/30198 "העברה חלקית").
@@ -2148,7 +2154,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1065</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1066</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2160,6 +2166,7 @@ SHEET SYNC
     </div>
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="subPayBannerSetup" style="display:none;margin:0 8px 12px;"></div>
+    <div id="allocPendBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="latestNotesCard" style="background:#fff;border:1px solid #e8eef3;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.06);margin:0 8px 12px;overflow:hidden;">
       <div onclick="toggleLatestNotes()" style="display:flex;align-items:center;gap:7px;padding:11px 13px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;">
         <span style="font-size:13px;font-weight:900;color:#0d47a1;">📓 יומן</span>
@@ -2191,6 +2198,7 @@ SHEET SYNC
     </div>
     <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="subPayBanner" style="display:none;margin:8px 12px 12px;"></div>
+    <div id="allocPendBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="voiceFeedback" style="display:none"></div>
     <div class="projects-label">Projects — tap to start/stop</div>
     <div class="project-btns" id="projectBtns"></div>
@@ -3786,6 +3794,7 @@ function init() {
   try { _nowSync(true); } catch(e){}   // v1062: widget state on app open
   try { _nowCmdInit(); } catch(e){}   // v1063: switches / pauses from the widget
   try { _spInit(); } catch(e){}   // v1056: suby-payment watch from the first screen on (was: only after Start Work Session)
+  try { _alInit(); } catch(e){}   // v1066: invoices over ₪5,000 still without מספר הקצאה
   try { _poAlertInit(); } catch(e){}   // v1055: watch for PO mails from the first screen on (was: only after Start Work Session)
 
   // Restore Caspit drawer only if user is on setup screen (not day/accumulation)
@@ -10841,7 +10850,7 @@ function createCaspitInvoice() {
           _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
           }).then(function(r){ return r.json(); }).then(function(r2) {
-            if (r2 && (r2.DocumentNumber || r2.number || r2.Id)) { created++; _cjApplyAdjust(g.jobs, r2); _caspitShowSuccess(r2); }
+            if (r2 && (r2.DocumentNumber || r2.number || r2.Id)) { created++; _cjApplyAdjust(g.jobs, r2); r2.__ybPayload = payload; _caspitShowSuccess(r2); }
             processNext(i+1);
           }).catch(function(){ processNext(i+1); });
         });
@@ -10870,6 +10879,7 @@ function createCaspitInvoice() {
         showCaspitLog(result);
         window._lastInvoiceClient = g.jobs && g.jobs[0] ? (g.jobs[0].client||'') : '';
         _cjApplyAdjust(g.jobs, result);   // v1060: edited price / description → sheet row + note, only now that the document exists
+        result.__ybPayload = payload;   // v1066
         _caspitShowSuccess(result);
       } else {
         showToast('⚠️ ' + g.clientName + ': ' + (result.error || result.Message || result.ErrorMessage || 'Caspit error'), 5000);
@@ -10889,6 +10899,7 @@ function _caspitShowSuccess(result) {
   showToast('✓ מסמך ' + docNum + ' | ' + status, 4000);
   showCaspitLog(result);
   _renderAllocation(result);
+  try { _alCheckNew(result); } catch (_eAl) {}   // v1066: over ₪5,000 before VAT and no מספר הקצאה → popup + main-screen reminder
   // Show expense summary step for this client
   setTimeout(function() { _showInvoiceExpenseStep(); }, 600);
 }
@@ -11008,6 +11019,115 @@ function _renderAllocation(result) {
   }
   if (banner) sum.innerHTML = banner + sum.innerHTML;
 }
+// ── v1066: מספר הקצאה reminder ─────────────────────────────────────────────────────────────────
+// A tax invoice (1) or tax invoice-receipt (3) created IN THE APP whose amount before VAT is over ₪5,000 and that came back from
+// Caspit without an AllocationNumber → a popup right away, and a red reminder on the first screen and the Day screen until it has one.
+// Once a day (first app open of the day) the app asks Caspit (getDocument) for each one; an invoice that got its number leaves the list
+// by itself. Each row also has "בדוק" (ask now) and "בוצע" (remove by hand). Kept on this phone (yb_allocPending).
+var AL_MIN = 5000, _alExpanded = false;
+function _alList() { try { return JSON.parse(localStorage.getItem('yb_allocPending') || '[]') || []; } catch (e) { return []; } }
+function _alSave(l) { try { localStorage.setItem('yb_allocPending', JSON.stringify(l)); } catch (e) {} _alRender(); }
+function _alBeforeVat(raw, payload) {
+  var n = Number(raw && raw.TotalBeforeVAT);
+  if (n > 0) return n;
+  var lines = (raw && raw.DocumentLines && raw.DocumentLines.length) ? raw.DocumentLines : ((payload && payload.DocumentLines) || []);
+  var sum = lines.reduce(function(a, l) { return a + (Number(l.Qty || l.Quantity || 1) * Number(l.UnitPrice || l.Price || 0)); }, 0);
+  if (sum > 0) return sum;
+  var t = Number(raw && (raw.Total || raw.TotalWithVat));
+  return t > 0 ? t / 1.18 : 0;
+}
+function _alCheckNew(result) {
+  var raw = (result && result.rawResponse) || {}, pl = (result && result.__ybPayload) || {};
+  var trx = Number(raw.TrxTypeId != null ? raw.TrxTypeId : (pl.TrxTypeId != null ? pl.TrxTypeId : _caspitDocType));
+  if (trx !== 1 && trx !== 3) return;
+  if (String(raw.AllocationNumber || result.AllocationNumber || '').trim()) return;   // Caspit already allocated one
+  var bv = _alBeforeVat(raw, pl);
+  if (!(bv > AL_MIN)) return;
+  var num = String(result.number || result.DocumentNumber || raw.Number || '');
+  var item = { id: String(result.documentId || raw.DocumentId || result.Id || ''), num: num, trx: trx,
+    client: String(raw.CustomerBusinessName || pl.CustomerBusinessName || window._lastInvoiceClient || ''),
+    bv: Math.round(bv), date: new Date().toLocaleDateString('he-IL'), at: Date.now() };
+  var l = _alList().filter(function(x) { return !(x.num && x.num === item.num) && !(x.id && x.id === item.id); });
+  l.unshift(item); _alSave(l);
+  _alPopup(item);
+}
+function _alMoney(n) { return '₪' + Math.round(n || 0).toLocaleString('he-IL'); }
+function _alPopup(it) {
+  var old = document.getElementById('allocPopup'); if (old) old.remove();
+  var d = document.createElement('div'); d.id = 'allocPopup';
+  d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;font-family:Heebo,sans-serif;';
+  d.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:360px;width:100%;padding:20px;border-top:6px solid #c62828;box-shadow:0 10px 30px rgba(0,0,0,0.3);">' +
+    '<div style="font-size:18px;font-weight:900;color:#c62828;margin-bottom:8px;">📋 צריך מספר הקצאה</div>' +
+    '<div style="font-size:14px;color:#222;line-height:1.7;">' + (it.trx === 3 ? 'חשבונית מס קבלה ' : 'חשבונית מס ') + '<b style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(it.num) + '</b>' +
+      (it.client ? ' ל<b>' + _geEsc(it.client) + '</b>' : '') + '<br>' + _alMoney(it.bv) + ' לפני מע״מ — מעל ₪5,000.<br>' +
+      '<b>הוסף מספר הקצאה בכספית</b> לפני שהחשבונית נשלחת ללקוח.</div>' +
+    '<div style="font-size:12px;color:#777;margin-top:8px;">החשבונית תופיע בתזכורת האדומה במסך הראשי עד שיהיה לה מספר הקצאה.</div>' +
+    '<div style="display:flex;gap:8px;margin-top:16px;">' +
+      '<a href="https://app.caspit.biz/" target="_blank" rel="noopener" onclick="document.getElementById(\'allocPopup\').remove()" style="flex:2;text-align:center;text-decoration:none;padding:12px;background:#c62828;color:#fff;border-radius:10px;font-size:14px;font-weight:900;">פתח את כספית ↗</a>' +
+      '<button onclick="document.getElementById(\'allocPopup\').remove()" style="flex:1;padding:12px;background:#f0f0f0;color:#333;border:none;border-radius:10px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">הבנתי</button>' +
+    '</div></div>';
+  document.body.appendChild(d);
+}
+function _alToggle() { _alExpanded = !_alExpanded; _alRender(); }
+function _alRender() {
+  var els = ['allocPendBanner', 'allocPendBannerSetup'].map(function(i) { return document.getElementById(i); }).filter(Boolean);
+  if (!els.length) return;
+  var l = _alList();
+  if (!l.length) { els.forEach(function(el) { el.style.display = 'none'; el.innerHTML = ''; }); return; }
+  var html;
+  if (!_alExpanded) {
+    html = '<div onclick="_alToggle()" role="button" style="display:flex;align-items:center;gap:8px;background:#ffebee;border:1.5px solid #e53935;border-radius:10px;padding:7px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#c62828;">' +
+      '<span style="flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⚠️ בלי מספר הקצאה: <span style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(l[0].num) + '</span></span>' +
+      (l.length > 1 ? '<span style="white-space:nowrap;direction:ltr;unicode-bidi:isolate;">+' + (l.length - 1) + '</span>' : '') +
+      '<span style="white-space:nowrap;margin-right:auto;">' + _alMoney(l[0].bv) + '</span><span style="font-size:14px;">▾</span></div>';
+  } else {
+    html = '<div style="background:#ffebee;border:1.5px solid #e53935;border-radius:12px;padding:10px 12px;direction:rtl;font-family:Heebo,sans-serif;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+        '<div style="font-size:14px;font-weight:900;color:#c62828;">⚠️ חשבוניות בלי מספר הקצאה (' + l.length + ')</div>' +
+        '<button onclick="_alToggle()" style="background:none;border:none;font-size:16px;color:#c62828;cursor:pointer;padding:0 6px;" aria-label="מזער">▴</button></div>' +
+      '<div style="font-size:11.5px;color:#8e2424;margin-bottom:4px;">מעל ₪5,000 לפני מע״מ — יש להוסיף מספר הקצאה בכספית.</div>' +
+      l.map(function(x, i) {
+        return '<div style="display:flex;align-items:center;gap:6px;font-size:12px;padding:6px 0;border-top:1px solid #ffcdd2;">' +
+          '<div style="flex:1;min-width:0;"><b style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(x.num) + '</b> · ' + _geEsc(x.client || '—') +
+            '<div style="color:#666;font-size:11px;">' + _alMoney(x.bv) + ' לפני מע״מ · ' + _geEsc(x.date) + '</div></div>' +
+          '<button onclick="_alCheckOne(' + i + ',this)" style="padding:6px 9px;background:#fff;border:1.5px solid #e53935;color:#c62828;border-radius:8px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">🔄 בדוק</button>' +
+          '<button onclick="_alDone(' + i + ')" style="padding:6px 9px;background:#c62828;border:none;color:#fff;border-radius:8px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✓ בוצע</button></div>';
+      }).join('') +
+      '<a href="https://app.caspit.biz/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px;padding:10px;background:#c62828;border-radius:10px;font-size:13px;font-weight:900;color:#fff;">פתח את כספית ↗</a></div>';
+  }
+  els.forEach(function(el) { el.innerHTML = html; el.style.display = 'block'; });
+}
+function _alDone(i) { var l = _alList(); if (!l[i]) return; l.splice(i, 1); _alSave(l); showToast('✓ הוסר מהתזכורת'); }
+function _alFetchAlloc(x) {   // → Promise<string> ('' when still none)
+  var q = x.id ? ('documentId=' + encodeURIComponent(x.id)) : '';
+  q += (q ? '&' : '') + 'number=' + encodeURIComponent(x.num || '') + '&trxTypeId=' + (x.trx || 1) + '&_t=' + Date.now();
+  return _caspitFetch(CASPIT_PROXY_URL + '?action=getDocument&' + q).then(function(r) { return r.json(); }).then(function(resp) {
+    var d = (resp && resp.rawResponse) ? resp.rawResponse : resp;
+    return String((d && d.AllocationNumber) || '').trim();
+  });
+}
+function _alGotIt(x, alloc) {
+  var l = _alList().filter(function(y) { return !(y.num === x.num && y.id === x.id); }); _alSave(l);
+  showToast('📋 ' + x.num + ' קיבלה מספר הקצאה ' + alloc.slice(-9), 6000);
+}
+function _alCheckOne(i, btn) {
+  var x = _alList()[i]; if (!x) return;
+  if (btn) { btn.textContent = '⏳'; btn.disabled = true; }
+  _alFetchAlloc(x).then(function(alloc) {
+    if (alloc) _alGotIt(x, alloc);
+    else { showToast('⚠️ ' + x.num + ' עדיין בלי מספר הקצאה — יש להוסיף בכספית', 5000); if (btn) { btn.textContent = '🔄 בדוק'; btn.disabled = false; } }
+  }).catch(function(e) { showToast('⚠️ ' + e.message); if (btn) { btn.textContent = '🔄 בדוק'; btn.disabled = false; } });
+}
+function _alDailyCheck() {
+  var today = new Date().toLocaleDateString('he-IL'), last = '';
+  try { last = localStorage.getItem('yb_allocLastCheck') || ''; } catch (e) {}
+  var l = _alList();
+  if (!l.length || last === today) return;
+  try { localStorage.setItem('yb_allocLastCheck', today); } catch (e) {}
+  l.forEach(function(x) { _alFetchAlloc(x).then(function(alloc) { if (alloc) _alGotIt(x, alloc); }).catch(function() {}); });
+}
+function _alInit() { _alRender(); setTimeout(_alDailyCheck, 4000); }
+
 function _refreshAllocation(docId, btn) {
   if (btn) { btn.textContent = '🔄 בודק…'; btn.disabled = true; }
   showToast('🔄 בודק מספר הקצאה…');
