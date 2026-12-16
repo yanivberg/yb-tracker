@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1068</title>
+<title>י.ב.אחזקות — v1069</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1068
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1069
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v254 expected — see the status line below)
@@ -598,6 +598,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1069 · 17/12/2026 · HTML בלבד (v1069 כולל את v1037–v1068)
+• 📆 עבודה על כמה ימים: כפתורי − / + ליד השעות של כל יום (שעה בכל לחיצה). כשהימים כבר מגיעים להערכה, + לוקח את השעה מהיום הבא שיש בו שעות — הסה״כ נשאר כמו ההערכה. − לא יורד מתחת ל-0. אפשר עדיין גם להקליד.
+
 v1068 · 17/12/2026 · HTML בלבד (v1068 כולל את v1037–v1067)
 • 📆 עבודה על כמה ימים: סה״כ השעות של הימים לא יכול לעבור את הערכת השעות של העבודה. כשמקלידים יותר — השדה יורד למה שנשאר (ההערכה פחות שאר הימים) ומופיעה הודעה. פחות מההערכה מותר. עבודה בלי הערכת שעות — אין הגבלה.
 
@@ -2163,7 +2166,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1068</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1069</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7278,6 +7281,23 @@ function _pdSpanHrs(id, k, v, el) {
   sp.hrs[k] = h; sp.man = 1;
   var el = document.getElementById('pdSpTot'); if (el) el.textContent = _pdHrs(sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0));
 }
+// v1069: − / + one hour on a day. Over the estimate, + takes the hour from the next day that still has hours (the total stays at the estimate)
+function _pdSpanStep(id, k, delta) {
+  var sp = _pd.span[id]; if (!sp) return;
+  var r1 = function(x) { return Math.round(x * 10) / 10; };
+  var cur = +sp.hrs[k] || 0;
+  if (delta < 0) { if (cur <= 0) return; sp.hrs[k] = r1(Math.max(0, cur - 1)); sp.man = 1; _pdRender(); return; }
+  var add = 1;
+  if (+sp.est > 0) {
+    var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0), room = Math.max(0, r1(sp.est - tot)), need = r1(add - Math.min(add, room));
+    var i0 = sp.days.indexOf(k), order = [];
+    for (var n = 1; n < sp.days.length; n++) order.push(sp.days[(i0 + n) % sp.days.length]);
+    order.forEach(function(d) { if (need <= 0) return; var h = +sp.hrs[d] || 0; if (h <= 0) return; var take = Math.min(need, h); sp.hrs[d] = r1(h - take); need = r1(need - take); });
+    add = r1(add - need);
+    if (add <= 0) { showToast('כל ההערכה (' + _pdHrs(sp.est) + ') כבר ביום הזה'); return; }
+  }
+  sp.hrs[k] = r1(cur + add); sp.man = 1; _pdRender();
+}
 function _pdSpanEven(id) { var sp = _pd.span[id]; if (!sp) return; sp.hrs = _pdSplit(sp.est, sp.days); sp.man = 0; _pdRender(); }
 function _pdSpanCtl(t) {
   var id = t.jobId, sp = _pd.span[id], open = _pd.spOpen === id, est = sp ? sp.est : _pdTaskEst(id);
@@ -7299,8 +7319,10 @@ function _pdSpanCtl(t) {
       var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0);
       html += '<div style="font-size:11.5px;font-weight:900;color:#546e7a;margin:10px 0 4px;">שעות בכל יום</div>' +
         sp.days.map(function(d, i) {
-          return '<div style="display:flex;align-items:center;gap:8px;padding:3px 0;"><span style="flex:1;font-size:13px;font-weight:700;">יום ' + (i + 1) + ' · ' + _pdDLabel(d) + '</span>' +
-            '<input type="number" inputmode="decimal" min="0" step="0.5" value="' + (+sp.hrs[d] || 0) + '" oninput="_pdSpanHrs(\'' + qid + '\',\'' + d + '\',this.value,this)" style="width:64px;border:1.5px solid #cfd8dc;border-radius:8px;padding:6px;font-size:15px;text-align:center;font-family:inherit;"><span style="font-size:12px;color:#78909c;">ש׳</span></div>';
+          return '<div style="display:flex;align-items:center;gap:6px;padding:3px 0;"><span style="flex:1;min-width:0;font-size:13px;font-weight:700;">יום ' + (i + 1) + ' · ' + _pdDLabel(d) + '</span>' +
+            '<button onclick="_pdSpanStep(\'' + qid + '\',\'' + d + '\',-1)" aria-label="פחות שעה" style="flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid #00838f;background:#fff;color:#00838f;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;">−</button>' +
+            '<input type="number" inputmode="decimal" min="0" step="0.5" value="' + (+sp.hrs[d] || 0) + '" oninput="_pdSpanHrs(\'' + qid + '\',\'' + d + '\',this.value,this)" style="width:54px;border:1.5px solid #cfd8dc;border-radius:8px;padding:6px;font-size:15px;text-align:center;font-family:inherit;">' +
+            '<button onclick="_pdSpanStep(\'' + qid + '\',\'' + d + '\',1)" aria-label="עוד שעה" style="flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid #00838f;background:#00838f;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;">+</button><span style="font-size:12px;color:#78909c;">ש׳</span></div>';   // v1069: − / +
         }).join('') +
         '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#455a64;"><span style="flex:1;">סה״כ <b id="pdSpTot">' + _pdHrs(tot) + '</b>' + (est ? ' מתוך הערכה ' + _pdHrs(est) + ' (לא יותר)' : '') + '</span>' +
         '<button onclick="_pdSpanEven(\'' + qid + '\')" style="border:1px solid #00838f;background:#fff;color:#00838f;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">חלק שווה</button></div>';
