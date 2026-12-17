@@ -1,4 +1,8 @@
-// Apps Script – v255
+// Apps Script – v256
+// v256: QUOTE → CLIENT (HTML v1075). emailQuote takes toClient=1: the quote email goes to the CLIENT's address (after Yaniv reviewed his copy)
+//       and is sent FROM yanivberg@icloud.com when that address is a Gmail "Send mail as" alias of this account (GmailApp.getAliases());
+//       otherwise from the Gmail account as before. The reply says which: {ok, mailSent, from}. toClient needs a valid address in `to`.
+//       The review copy (no toClient) is unchanged.
 // v255: PO-TO-ME (HTML v1074 + gmail-po-import.gs of 18/12/2026). New action getPOPdf&msg=<messageId>&att=<attachment index> → {ok, name, b64}:
 //       the PDF of a GOLMAT/ROLLMAT PO that is NOT addressed to י.ב.אחזקות, so the app can share it on WhatsApp. Read-only (Gmail).
 //       Only PDF attachments of messages that carry a POG/POR PO file ("הדפסת" in the name) are served.
@@ -1041,7 +1045,7 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 255 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 256 })).setMimeType(ContentService.MimeType.JSON);   // v244
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -5760,7 +5764,7 @@ function getCaspitToken() {
 // (worker getDocPdf → base64 PDF → GmailApp attachment). Caspit's own EmailDocument API 500s
 // on every call, so we never touch it. Returns {ok, error?}. trxTypeId fixed to 16 (quote).
 // A 2s pause lets Caspit regenerate the PDF after the client's line-Details cleanup PUT.
-function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg) {
+function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg, opts) {   // v256: opts.fromIcloud
   var wb = 'https://yb-caspit-proxy.sunroof-dictate-39.workers.dev';
   var toAddr = to || 'yanivberg@icloud.com';
   Utilities.sleep(2000); // let Caspit regenerate the PDF after the cleanup PUT
@@ -5784,8 +5788,16 @@ function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg) {
                  : ('הצעת מחיר ' + (docNum ? (docNum + ' ') : '') + '| י.ב.אחזקות');
     var bodyText = (bodyArg && String(bodyArg).trim()) ? String(bodyArg)
                  : ('מצורפת הצעת מחיר ' + (docNum||'') + ' | י.ב.אחזקות');
-    GmailApp.sendEmail(toAddr, subject, bodyText, { attachments: [Utilities.newBlob(bytes, 'application/pdf', fname)] });
-    return { ok:true };
+    var mailOpts = { attachments: [Utilities.newBlob(bytes, 'application/pdf', fname)] };
+    var fromUsed = 'gmail';
+    if (opts && opts.fromIcloud) {   // v256: send as the iCloud address when Gmail has it as a "Send mail as" alias
+      try {
+        var als = GmailApp.getAliases() || [];
+        for (var ai = 0; ai < als.length; ai++) { if (String(als[ai]).toLowerCase() === 'yanivberg@icloud.com') { mailOpts.from = als[ai]; fromUsed = 'icloud'; break; } }
+      } catch(_alE) {}
+    }
+    GmailApp.sendEmail(toAddr, subject, bodyText, mailOpts);
+    return { ok:true, from: fromUsed };
   } catch(e) { return { ok:false, error: 'send: ' + (e.message||e) }; }
 }
 
@@ -7132,9 +7144,12 @@ function doPost(e) {
     var subjEQ   = (e.parameter && e.parameter.subject) || body.subject || '';   // v207: optional custom subject
     var bodyEQ   = (e.parameter && e.parameter.body)    || body.body    || '';   // v207: optional custom body
     if (!docIdEQ && !docNumEQ) return ContentService.createTextOutput(JSON.stringify({ok:false,error:'docId or docNum required'})).setMimeType(ContentService.MimeType.JSON);
+    var tcEQ = (e.parameter && e.parameter.toClient) || body.toClient || '';   // v256: send to the client (from iCloud when possible)
+    var toClientEQ = (tcEQ === 1 || tcEQ === true || tcEQ === '1' || tcEQ === 'true');
+    if (toClientEQ && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String((e.parameter && e.parameter.to) || body.to || '').trim())) return ContentService.createTextOutput(JSON.stringify({ok:false,error:'client email address required'})).setMimeType(ContentService.MimeType.JSON);
     try {
-      var eqRes = emailQuotePdfViaGmail(docIdEQ, docNumEQ, toEQ, subjEQ, bodyEQ);
-      return ContentService.createTextOutput(JSON.stringify({ok: eqRes.ok, mailSent: eqRes.ok, error: eqRes.error||undefined})).setMimeType(ContentService.MimeType.JSON);
+      var eqRes = emailQuotePdfViaGmail(docIdEQ, docNumEQ, String(toEQ).trim(), subjEQ, bodyEQ, toClientEQ ? { fromIcloud: true } : null);
+      return ContentService.createTextOutput(JSON.stringify({ok: eqRes.ok, mailSent: eqRes.ok, from: eqRes.from||undefined, error: eqRes.error||undefined})).setMimeType(ContentService.MimeType.JSON);
     } catch(errEQ){ return ContentService.createTextOutput(JSON.stringify({ok:false,error:errEQ.message})).setMimeType(ContentService.MimeType.JSON); }
   }
 

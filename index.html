@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1074</title>
+<title>י.ב.אחזקות — v1075</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,10 +587,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1074
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1075
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v255 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v256 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -598,6 +598,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1075 · 18/12/2026 · דורש Apps Script v256 (+ gmail-po-import.gs של v1074 אם עוד לא הודבק) (v1075 כולל את v1037–v1074)
+• 📤 הצעת מחיר ללקוח בלי Forward: בחלון "📧 שליחת הצעה במייל" נוסף "מייל הלקוח" (נשמר לכל לקוח). העותק לבדיקה עדיין מגיע אליך ל-iCloud.
+• אחרי הבדיקה — כרטיס כחול במסך הראשי "📤 הצעות ממתינות לשליחה ללקוח" (ממוזער): "📤 שלח ללקוח" פותח את אותו מייל (אל / נושא / תוכן — אפשר לתקן) ושולח ישר ללקוח, עם ה-PDF והברכה בראש. ✕ מסיר מהרשימה.
+• גם בעריכת הצעה: לכל הצעה ברשימה "📤 שלח ללקוח" / "שלח שוב", וסימון "✅ נשלחה ללקוח dd/mm". עריכה ששולחת עותק — נכנסת לרשימת הממתינות.
+• Apps Script v256: emailQuote&toClient=1 — נשלח מ-yanivberg@icloud.com אם הוא מוגדר ב-Gmail כ"שלח דואר בתור" (Send mail as), אחרת מכתובת ה-Gmail.
+
 v1074 · 18/12/2026 · דורש Apps Script v255 + קובץ gmail-po-import.gs החדש (v1074 כולל את v1037–v1073)
 • 📧 ייבוא הזמנות רכש — גולמט/רולמט נכנסות רק אם ההזמנה מיועדת ל-י.ב.אחזקות: מתחת ל"לכבוד" מופיע אחד מאלה — י.ב.אחזקות / י.ב אחזקות / ברג אחזקת מבנים / יניב ברג, או עוסק מורשה 060139755, או טלפון 054-3452684, או הקציר 9 הדר עם (רווחים, נקודות ומקפים לא משנים). פל ים — ללא שינוי.
 • הזמנות שגולמט שלחה לספק אחר (העתק אליך) לא נכנסות למערכת: מופיעות בייבוא תחת "🚫 לא מיועד לי.ב.אחזקות" עם "לכבוד: <שם הספק>", ו"📤 שלח ב-WhatsApp" (מכין את ה-PDF, ואז "שתף עכשיו" פותח את השיתוף של הטלפון → WhatsApp → בוחרים איש קשר) או "✓ סמן כטופל". אחרי שליחה / סימון — המייל מסומן כמטופל ולא חוזר.
@@ -2191,7 +2197,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1074</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1075</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2204,6 +2210,7 @@ SHEET SYNC
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="subPayBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="allocPendBannerSetup" style="display:none;margin:0 8px 12px;"></div>
+    <div id="quoteSendBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="latestNotesCard" style="background:#fff;border:1px solid #e8eef3;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.06);margin:0 8px 12px;overflow:hidden;">
       <div onclick="toggleLatestNotes()" style="display:flex;align-items:center;gap:7px;padding:11px 13px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;">
         <span style="font-size:13px;font-weight:900;color:#0d47a1;">📓 יומן</span>
@@ -2236,6 +2243,7 @@ SHEET SYNC
     <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="subPayBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="allocPendBanner" style="display:none;margin:8px 12px 12px;"></div>
+    <div id="quoteSendBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="voiceFeedback" style="display:none"></div>
     <div class="projects-label">Projects — tap to start/stop</div>
     <div class="project-btns" id="projectBtns"></div>
@@ -3832,6 +3840,7 @@ function init() {
   try { _nowCmdInit(); } catch(e){}   // v1063: switches / pauses from the widget
   try { _spInit(); } catch(e){}   // v1056: suby-payment watch from the first screen on (was: only after Start Work Session)
   try { _alInit(); } catch(e){}   // v1066: invoices over ₪5,000 still without מספר הקצאה
+  try { _qsRender(); } catch(e){}   // v1075: quotes waiting to be sent to the client
   setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
   document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible' && !dayStartTime) { try { _pdAutoLoad(false); } catch(e){} } });
   try { _poAlertInit(); } catch(e){}   // v1055: watch for PO mails from the first screen on (was: only after Start Work Session)
@@ -9688,7 +9697,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 255 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 255 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 255 ? '' : ' — האפליקציה מצפה ל-v255'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 256 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 256 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 256 ? '' : ' — האפליקציה מצפה ל-v256'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -12176,6 +12185,10 @@ function _renderQuoteList(docs, filter) {
         '<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">₪'+tot+'</span>'+
       '</div>'+
       '<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">'+(d.CustomerBusinessName||'')+(lines?' · '+lines.slice(0,30):'')+(dt?' · '+dt:'')+'</div>'+
+      (function(){ var si = _qsSentInfo(d.Number);   /* v1075 */
+        return '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;">' +
+          (si ? '<span style="font-size:10.5px;color:#2e7d32;font-weight:700;">✅ נשלחה ללקוח ' + _qsDate(si.at) + '</span>' : '') +
+          '<button onclick="event.stopPropagation();_qsFromDoc(\''+d.Number+'\')" style="margin-right:auto;padding:4px 10px;background:#fff;border:1.5px solid #0d47a1;color:#0d47a1;border-radius:8px;font-size:11px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + (si ? '📤 שלח שוב ללקוח' : '📤 שלח ללקוח') + '</button></div>'; })()+
     '</div>';
   }).join('');
 }
@@ -12216,7 +12229,8 @@ function _renderEditForm(d) {
     '<div style="margin-bottom:7px;"><div style="font-size:10px;color:#888;margin-bottom:3px;">פרטים</div><input id="eqDetails" value="'+(d.Details||'').replace(/"/g,'&quot;')+'" style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;"></div>' +
     '<div style="margin-bottom:10px;"><div style="font-size:10px;color:#888;margin-bottom:3px;">הערות</div><input id="eqComments" value="'+(d.Comments||'').replace(/"/g,'&quot;')+'" style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;"></div>' +
     '<button id="editSaveBtn" onclick="_saveEditedQuote()" style="width:100%;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">💾 שמור ושלח PDF</button>' +
-    '<div style="font-size:10px;color:#888;text-align:center;margin-top:4px;">עדכון כספית + גיליון → PDF ל-yanivberg@icloud.com</div>';
+    '<div style="font-size:10px;color:#888;text-align:center;margin-top:4px;">עדכון כספית + גיליון → PDF ל-yanivberg@icloud.com</div>' +
+    '<button onclick="_qsFromDoc(\''+d.Number+'\')" style="width:100%;margin-top:10px;padding:11px;background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">📤 שלח ללקוח (ההצעה השמורה)</button>';   // v1075
 }
 
 // v920: Caspit auto-fills each DocumentLine's Details from ProductName on CREATE
@@ -12340,11 +12354,13 @@ function _composeAndEmailQuote(docId, docNum, client, jobTitle) {
           '<input id="qmJobTitle" value="' + _qmEsc(jobT) + '" oninput="_qmRefresh()" placeholder="לקיבוע מכסה ביוב מבטון..." style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">ההצעה הוזמנה על ידי <span style="font-weight:400;color:#aaa;">(רשות — ריק = בלי השורה)</span></div>' +
           '<input id="qmOrderedBy" value="" oninput="_qmRefresh()" placeholder="שם המזמין..." style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
+        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">📤 מייל הלקוח <span style="font-weight:400;color:#aaa;">(לשליחה אחרי שבדקת — נשמר ללקוח)</span></div>' +
+          '<input id="qmTo" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + _qmEsc(_qsToFor(client)) + '" placeholder="name@company.co.il" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:ltr;text-align:left;"></div>' +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">נושא</div>' +
           '<input id="qmSubject" oninput="_qmSubjDirty=true" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
         '<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">תוכן המייל</div>' +
           '<textarea id="qmBody" oninput="_qmBodyDirty=true" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;line-height:1.6;resize:vertical;"></textarea></div>' +
-        '<div style="font-size:11px;color:#999;margin-bottom:12px;">📎 מצורפת הצעת המחיר (PDF) · נשלח ל: yanivberg@icloud.com</div>' +
+        '<div style="font-size:11px;color:#999;margin-bottom:12px;line-height:1.6;">📎 מצורפת הצעת המחיר (PDF) · נשלח קודם אליך לבדיקה: yanivberg@icloud.com<br>אחרי הבדיקה: <b>📤 שלח ללקוח</b> בכרטיס במסך הראשי — בלי העברה (Forward).</div>' +
         '<div style="display:flex;gap:8px;">' +
           '<button onclick="_sendQuoteMail()" style="flex:1;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✉️ שלח</button>' +
           '<button onclick="_skipQuoteMail()" style="padding:13px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">דלג</button>' +
@@ -12379,14 +12395,167 @@ function _sendQuoteMail(){
       localStorage.setItem('quoteMailTemplates', JSON.stringify(learned));
     } catch(e){}
   }
+  var toC = ((document.getElementById('qmTo') || {}).value || '').trim();   // v1075
+  if (toC && _qsValid(toC)) _qsSetTo(ctx.client, toC);
   _quoteMailCtx = null;
   var ov = document.getElementById('quoteMailOverlay'); if (ov) ov.style.display = 'none';
   _emailCleanedQuote(ctx.docId, ctx.docNum, subject, body);
+  _qsAdd({ docId: ctx.docId, docNum: ctx.docNum, client: ctx.client, to: _qsValid(toC) ? toC : '', subject: subject, body: body });   // v1075
 }
 function _skipQuoteMail(){
   var ctx = _quoteMailCtx; _quoteMailCtx = null;
+  // v1075: keep what the box showed for the client email (the review copy still uses the old default)
+  var subjS = ((document.getElementById('qmSubject') || {}).value || '').trim();
+  var bodyS = (document.getElementById('qmBody') || {}).value || '';
+  var toS = ((document.getElementById('qmTo') || {}).value || '').trim();
   var ov = document.getElementById('quoteMailOverlay'); if (ov) ov.style.display = 'none';
-  if (ctx) _emailCleanedQuote(ctx.docId, ctx.docNum);   // send with the AS default subject/body
+  if (ctx) {
+    _emailCleanedQuote(ctx.docId, ctx.docNum);   // send with the AS default subject/body
+    if (toS && _qsValid(toS)) _qsSetTo(ctx.client, toS);
+    _qsAdd({ docId: ctx.docId, docNum: ctx.docNum, client: ctx.client, to: _qsValid(toS) ? toS : '', subject: subjS, body: bodyS });
+  }
+}
+
+// ── v1075 QUOTE → CLIENT: no more Forward from iCloud ─────────────────────────────────────────────
+// The review copy still goes to yanivberg@icloud.com. The quote then waits in "📤 הצעות ממתינות לשליחה ללקוח"
+// (home card, yb_quoteSend). "📤 שלח ללקוח" opens the same email (To / subject / text, editable) and Apps Script
+// emailQuote&toClient=1 (v256) sends it straight to the client — from yanivberg@icloud.com when Gmail has it as a
+// "Send mail as" address, otherwise from Gmail. Every quote in Edit Quote also has the button (send or send again).
+// The client's address is remembered per client (quoteMailTo). Sent quotes: yb_quoteSent {docNum: {to, at}}.
+var _qsExpanded = false, _qsCtx = null;
+function _qsValid(a) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(a || '').trim()); }
+function _qsKey(c) {   // a sheet client (GOLMAT) or a Caspit name (גולמט בע"מ) → one key
+  var t = String(c || '').trim(), u = t.toUpperCase();
+  if (/גולמט|GOLMAT/.test(u)) return 'GOLMAT';
+  if (/רולמט|ROLLMAT/.test(u)) return 'ROLLMAT';
+  if (/פל[\s\-־]?ים|PAL[\s\-]?YAM|ט\.?פ\.?י/.test(u)) return 'PAL YAM';
+  if (/בילינסקי|BILLINSKY/.test(u)) return 'BILLINSKY';
+  return u;
+}
+function _qsLoadJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+function _qsSaveJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function _qsToFor(client) { var m = _qsLoadJ('quoteMailTo', {}); return m[_qsKey(client)] || ''; }
+function _qsSetTo(client, to) { var k = _qsKey(client); if (!k) return; var m = _qsLoadJ('quoteMailTo', {}); m[k] = String(to).trim(); _qsSaveJ('quoteMailTo', m); }
+function _qsList() { var l = _qsLoadJ('yb_quoteSend', []); return Array.isArray(l) ? l : []; }
+function _qsSave(l) { _qsSaveJ('yb_quoteSend', l); _qsRender(); }
+function _qsNumKey(n) { return String(n || '').trim().replace(/^.*\//, ''); }
+function _qsAdd(e) {
+  if (!e || (!e.docId && !e.docNum)) return;
+  var l = _qsList().filter(function(x) { return _qsNumKey(x.docNum) !== _qsNumKey(e.docNum) || !e.docNum; });
+  e.ts = Date.now(); if (!e.to) e.to = _qsToFor(e.client);
+  l.unshift(e); _qsSave(l.slice(0, 20));
+}
+function _qsSentInfo(num) { var m = _qsLoadJ('yb_quoteSent', {}); return m[_qsNumKey(num)] || null; }
+function _qsDate(ts) { var d = new Date(ts); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function _qsToggle() { _qsExpanded = !_qsExpanded; _qsRender(); }
+function _qsRemove(i) { var l = _qsList(); if (!l[i]) return; l.splice(i, 1); _qsSave(l); showToast('✓ הוסר מהרשימה'); }
+function _qsRender() {
+  var els = ['quoteSendBanner', 'quoteSendBannerSetup'].map(function(i) { return document.getElementById(i); }).filter(Boolean);
+  if (!els.length) return;
+  var l = _qsList();
+  if (!l.length) { els.forEach(function(el) { el.style.display = 'none'; el.innerHTML = ''; }); return; }
+  var who = function(x) { var t = _quoteMailTemplateFor(x.client); return (t && t.name) || x.client || '—'; };
+  var html;
+  if (!_qsExpanded) {
+    html = '<div onclick="_qsToggle()" role="button" style="display:flex;align-items:center;gap:8px;background:#e3f2fd;border:1.5px solid #1e88e5;border-radius:10px;padding:7px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#0d47a1;">' +
+      '<span style="flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📤 לשליחה ללקוח: ' + _geEsc(who(l[0])) + ' <span style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(l[0].docNum) + '</span></span>' +
+      (l.length > 1 ? '<span style="white-space:nowrap;direction:ltr;unicode-bidi:isolate;">+' + (l.length - 1) + '</span>' : '') +
+      '<span style="font-size:14px;margin-right:auto;">▾</span></div>';
+  } else {
+    html = '<div style="background:#e3f2fd;border:1.5px solid #1e88e5;border-radius:12px;padding:10px 12px;direction:rtl;font-family:Heebo,sans-serif;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+        '<div style="font-size:14px;font-weight:900;color:#0d47a1;">📤 הצעות ממתינות לשליחה ללקוח (' + l.length + ')</div>' +
+        '<button onclick="_qsToggle()" style="background:none;border:none;font-size:16px;color:#0d47a1;cursor:pointer;padding:0 6px;" aria-label="מזער">▴</button></div>' +
+      '<div style="font-size:11.5px;color:#37474f;margin-bottom:4px;">בדקת את העותק במייל? שלח ללקוח מכאן — בלי Forward.</div>' +
+      l.map(function(x, i) {
+        return '<div style="display:flex;align-items:center;gap:6px;font-size:12px;padding:6px 0;border-top:1px solid #bbdefb;">' +
+          '<div style="flex:1;min-width:0;"><b>' + _geEsc(who(x)) + '</b> · <b style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(x.docNum) + '</b>' +
+            '<div style="color:#666;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (x.to ? 'אל: <span style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(x.to) + '</span>' : '<span style="color:#e65100;">חסר מייל לקוח</span>') + ' · ' + _qsDate(x.ts) + '</div></div>' +
+          '<button onclick="_qsOpenPending(' + i + ')" style="padding:6px 10px;background:#0d47a1;border:none;color:#fff;border-radius:8px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;white-space:nowrap;">📤 שלח ללקוח</button>' +
+          '<button onclick="_qsRemove(' + i + ')" aria-label="הסר" style="padding:6px 8px;background:#fff;border:1.5px solid #90caf9;color:#0d47a1;border-radius:8px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✕</button></div>';
+      }).join('') + '</div>';
+  }
+  els.forEach(function(el) { el.innerHTML = html; el.style.display = 'block'; });
+}
+function _qsOpenPending(i) { var x = _qsList()[i]; if (x) _qsOpen(x); }
+function _qsEntryFromDoc(d) {   // a quote from Caspit (Edit Quote) → the client email, from the waiting list or the client's template
+  if (!d) return null;
+  var num = d.Number || '';
+  var w = _qsList().filter(function(x) { return _qsNumKey(x.docNum) === _qsNumKey(num); })[0];
+  if (w) return w;
+  var cust = d.CustomerBusinessName || d.CustomerName || '';
+  var tpl = _quoteMailTemplateFor(_qsKey(cust)) || _quoteMailTemplateFor(cust);
+  var name = (tpl && tpl.name) || cust;
+  var l0 = (d.DocumentLines || [])[0] || {};
+  var jt = String(l0.Details || l0.ProductName || '').trim(); if (jt === '—') jt = '';
+  return { docId: d.DocumentId || '', docNum: num, client: _qsKey(cust), to: _qsToFor(cust),
+           subject: _quoteMailSubject(name, num, jt), body: _quoteMailBody((tpl && tpl.greeting) || '', name, '', jt) };
+}
+function _qsFromDoc(num) {
+  var d = (_recentQuotes || []).filter(function(x) { return x.Number === num; })[0] || (_editQuoteDoc && _editQuoteDoc.Number === num ? _editQuoteDoc : null);
+  if (!d) { showToast('הצעה לא נמצאה: ' + num); return; }
+  _qsOpen(_qsEntryFromDoc(d));
+}
+function _qsOpen(x) {
+  if (!x) return;
+  _qsCtx = x;
+  var sent = _qsSentInfo(x.docNum);
+  var ov = document.getElementById('quoteSendOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'quoteSendOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20065;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
+  var inp = 'width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;';
+  ov.innerHTML =
+    '<div style="background:#fff;border-radius:18px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;direction:rtl;">' +
+      '<div style="background:#0d47a1;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">' +
+        '<div style="font-size:16px;font-weight:900;">📤 שליחת הצעה ללקוח</div>' +
+        '<div style="font-size:12px;opacity:0.85;direction:ltr;unicode-bidi:isolate;">' + _qmEsc(x.docNum) + '</div></div>' +
+      '<div style="padding:16px 18px;">' +
+        (sent ? '<div style="background:#e8f5e9;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#2e7d32;">✅ כבר נשלחה ללקוח ב-' + _qsDate(sent.at) + ' אל <span style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(sent.to) + '</span> — שליחה נוספת תשלח שוב.</div>' : '') +
+        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">אל (מייל הלקוח)</div>' +
+          '<input id="qsTo" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + _qmEsc(x.to || '') + '" oninput="_qsBtn()" placeholder="name@company.co.il" style="' + inp + 'direction:ltr;text-align:left;"></div>' +
+        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">נושא</div>' +
+          '<input id="qsSubject" value="' + _qmEsc(x.subject || '') + '" style="' + inp + 'direction:rtl;"></div>' +
+        '<div style="margin-bottom:12px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">תוכן המייל</div>' +
+          '<textarea id="qsBody" rows="6" style="' + inp + 'direction:rtl;line-height:1.6;resize:vertical;">' + _geEsc(x.body || '') + '</textarea></div>' +
+        '<div style="font-size:11px;color:#999;margin-bottom:12px;">📎 הצעת המחיר (PDF) מצורפת · נשלח מ-yanivberg@icloud.com אם הוא מוגדר ב-Gmail כ"שלח דואר בתור", אחרת מ-Gmail.</div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button id="qsSendBtn" onclick="_qsSend()" style="flex:1;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></button>' +
+          '<button onclick="_qsClose()" style="padding:13px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>' +
+        '</div></div></div>';
+  ov.style.display = 'flex';
+  _qsBtn();
+}
+function _qsBtn() {
+  var b = document.getElementById('qsSendBtn'); if (!b) return;
+  var to = ((document.getElementById('qsTo') || {}).value || '').trim();
+  var ok = _qsValid(to);
+  b.textContent = ok ? '📤 שלח ל-' + to : '📤 הזן מייל לקוח';
+  b.style.opacity = ok ? '1' : '0.55';
+}
+function _qsClose() { _qsCtx = null; var ov = document.getElementById('quoteSendOverlay'); if (ov) ov.style.display = 'none'; }
+function _qsSend() {
+  var x = _qsCtx; if (!x) return;
+  var to = ((document.getElementById('qsTo') || {}).value || '').trim();
+  if (!_qsValid(to)) { showToast('📧 הזן מייל לקוח תקין'); try { document.getElementById('qsTo').focus(); } catch (e) {} return; }
+  var subject = ((document.getElementById('qsSubject') || {}).value || '').trim();
+  var body = (document.getElementById('qsBody') || {}).value || '';
+  var b = document.getElementById('qsSendBtn'); if (b) { b.disabled = true; b.textContent = '⏳ שולח ללקוח…'; }
+  var payload = { action: 'emailQuote', docId: x.docId || '', docNum: x.docNum || '', to: to, toClient: 1 };
+  if (subject) payload.subject = subject;
+  if (body.trim()) payload.body = body;
+  fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+    .then(function(r) { return r.json(); }).then(function(d) {
+      if (!d || !d.mailSent) throw new Error((d && d.error) || 'המייל לא נשלח');
+      _qsSetTo(x.client, to);
+      var m = _qsLoadJ('yb_quoteSent', {}); m[_qsNumKey(x.docNum)] = { to: to, at: Date.now() }; _qsSaveJ('yb_quoteSent', m);
+      _qsSave(_qsList().filter(function(y) { return _qsNumKey(y.docNum) !== _qsNumKey(x.docNum); }));
+      _qsClose();
+      showToast('✅ ההצעה נשלחה ל-' + to + (d.from === 'icloud' ? ' (מ-iCloud)' : d.from === 'gmail' ? ' (מ-Gmail)' : ''));
+      try { if (_recentQuotes) _renderQuoteList(_recentQuotes, (document.getElementById('editQuoteSearch') || {}).value || ''); } catch (e2) {}
+    }).catch(function(e) {
+      showToast('⚠️ ' + e.message);
+      if (b) { b.disabled = false; _qsBtn(); }
+    });
 }
 
 function _saveEditedQuote() {
@@ -12433,6 +12602,7 @@ function _saveEditedQuote() {
     if (btn) { btn.disabled=false; btn.textContent='💾 שמור ושלח PDF'; }
     if (d.ok) {
       showToast(d.mailSent ? '✓ עודכן ונשלח PDF' : '✓ עודכן בכספית');
+      if (d.mailSent) { try { var _qsE = _qsEntryFromDoc(Object.assign({}, _editQuoteDoc, updDoc)); if (_qsE) { _qsE = Object.assign({}, _qsE); _qsAdd(_qsE); } } catch (_eQs) {} }   // v1075
       _editQuoteDoc = null; _recentQuotes = null; _quoteMode = 'new';
       _renderCaspitQuoteTab();
     } else showToast('⚠️ '+(d.error||'שגיאה'));
