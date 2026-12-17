@@ -1,4 +1,19 @@
-// Apps Script – v251
+// Apps Script – v255
+// v255: PO-TO-ME (HTML v1074 + gmail-po-import.gs of 18/12/2026). New action getPOPdf&msg=<messageId>&att=<attachment index> → {ok, name, b64}:
+//       the PDF of a GOLMAT/ROLLMAT PO that is NOT addressed to י.ב.אחזקות, so the app can share it on WhatsApp. Read-only (Gmail).
+//       Only PDF attachments of messages that carry a POG/POR PO file ("הדפסת" in the name) are served.
+//       POHOURLYCHECK remembers all unprocessed PO threads (not only the scan's threadIds), so other suppliers' POs do not force a re-scan every hour.
+// v254: COMPANY NAME — every email subject, email body, sender name, printed page and AI prompt now writes the name as "י.ב.אחזקות"
+//       (was "י.ב אחזקות"): monthly documents email, expense report, quote email, transaction-log email and its pages. Nothing else changed.
+// v253: WIDGET — TODAY'S JOBS + SWITCH / PAUSE (HTML v1063+). saveNowState also takes `jobs` (the day's cards: [{k, jobId, client, title,
+//       done, run}], as a JSON string in a parameter or in a POSTed JSON body) and stores it in YB_NOW_STATE. New: nowCommand (POST from
+//       the Home Screen widget; cmd=switch&k=<card> or cmd=pause) queues {id, cmd, k, at} in YB_NOW_CMDS (30 at most) and updates
+//       YB_NOW_STATE at once so the widget shows the change; getNowCommands (the app reads the queue) and ackNowCommands&upto=<id>
+//       (the app removes what it applied). The timer itself stays in the app: it applies each command with its time when it is open.
+//       doPost forwards saveNowState and nowCommand to doGet. Nothing else changed.
+// v252: NOW WORKING ON (HTML v1062+, Home Screen widget). saveNowState&s=running|none[&jobId&client&title&since] stores what the app
+//       is timing right now in ONE script property (YB_NOW_STATE, JSON {s, jobId, client, title, since, ts}); getNowState returns it
+//       as JSON ({s:'none'} when never set). Read-only for everything else; no sheet is touched. Nothing else changed.
 // v251: INVOICE ADJUST (HTML v1060+). New action invoiceAdjust&jobId&client&total[&desc][&note] — called by the app ONLY after a Caspit document
 //       was created with an edited job line (new total and/or description). It (1) sets the job's total: unit price = total / qty (qty kept,
 //       empty → 1) so the הכנסה formula recomputes; a hand-typed הכנסה value (no formula) is overwritten with the total as well; a sheet with no
@@ -231,7 +246,7 @@
 // v192: added getClientJobs (list all rows for a client), updateJobFull (edit every editable field; never touches computed columns), deleteJob (delete row) — powers Manage Jobs screen (HTML v806)
 // v191: added setProgress action (writes "אחוז התקדמות" column, auto-creates it if missing) + getJobDetails now returns progress — powers persistent progress meter (HTML v803)
 // v190: getOpenTasksForWeekly now returns hours (הערכת שעות / estimate) per task — powers Weekly Planning estimated-hours display (HTML v801)
-// Google Sheets backend for י.ב אחזקות time tracker
+// Google Sheets backend for י.ב.אחזקות time tracker
 // Deploy as Web App → Anyone → New deployment each update
 // v47: saveWorkLog + searchWorkLog
 // v48: dateStart added to getJobs, getPendingQuote, getCompletedJobs, getInvoices
@@ -1026,7 +1041,7 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 251 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 255 })).setMimeType(ContentService.MimeType.JSON);   // v244
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -2205,7 +2220,7 @@ if (action === 'getYoman') {
   // than a regular tradesman BECAUSE he is more skilled — that is priced UP, never used to
   // justify a discount for "fewer hours worked". Approved by Yaniv 24/07/2026.
   var PRICING_PHILOSOPHY_PROMPT =
-    'You are pricing labor for a ONE-MAN technical operation (Yaniv Berg, י.ב אחזקות) — not a construction company. ' +
+    'You are pricing labor for a ONE-MAN technical operation (Yaniv Berg, י.ב.אחזקות) — not a construction company. ' +
     'There is no crew, no employees, no subcontracted labor markup: every hour billed is Yaniv\'s own hour. ' +
     'BASE RATE: Yaniv\'s target is ₪500/hour, before tax, for LABOR ONLY. This is the anchor, not a starting point to negotiate down from. ' +
     'MATERIALS: excluded from the labor price by default — billed to the client separately — unless explicitly told otherwise for this job. ' +
@@ -2704,6 +2719,71 @@ if (action === 'getGrossProfitSummary') {
   }
 
 
+  // v252 NOW WORKING ON — see header (v253: + jobs)
+  if (action === 'saveNowState') {
+    var _nsP = {}; Object.keys(body || {}).forEach(function (k) { _nsP[k] = body[k]; }); Object.keys(e.parameter || {}).forEach(function (k) { _nsP[k] = e.parameter[k]; });
+    var _nsS = String(_nsP.s || '') === 'running' ? 'running' : 'none';
+    var _ns = { s: _nsS, ts: new Date().getTime() };
+    if (_nsS === 'running') {
+      _ns.jobId = String(_nsP.jobId || '').slice(0, 40);
+      _ns.client = String(_nsP.client || '').slice(0, 80);
+      _ns.title = String(_nsP.title || '').slice(0, 200);
+      _ns.since = parseInt(_nsP.since, 10) || _ns.ts;
+    }
+    var _nsJ = _nsP.jobs; if (typeof _nsJ === 'string') { try { _nsJ = JSON.parse(_nsJ); } catch (_nsE) { _nsJ = null; } }
+    if (Array.isArray(_nsJ)) _ns.jobs = _nsJ.slice(0, 20).map(function (j) { return { k: String(j.k || '').slice(0, 40), jobId: String(j.jobId || '').slice(0, 40), client: String(j.client || '').slice(0, 80), title: String(j.title || '').slice(0, 120), done: !!j.done, run: !!j.run }; });
+    PropertiesService.getScriptProperties().setProperty('YB_NOW_STATE', JSON.stringify(_ns));
+    return ybJson({ ok: true });
+  }
+  // v253 — a switch / pause from the widget: queued for the app, shown at once in YB_NOW_STATE
+  if (action === 'nowCommand') {
+    var _ncL = LockService.getScriptLock();
+    try {
+      _ncL.waitLock(10000);
+      var _ncProps = PropertiesService.getScriptProperties(), _ncNow = new Date().getTime();
+      var _ncCmd = String(e.parameter.cmd || '') === 'pause' ? 'pause' : 'switch', _ncK = String(e.parameter.k || '').slice(0, 40);
+      var _ncSt = { s: 'none' }; try { _ncSt = JSON.parse(_ncProps.getProperty('YB_NOW_STATE') || '{"s":"none"}'); } catch (_ncE1) {}
+      var _ncJobs = Array.isArray(_ncSt.jobs) ? _ncSt.jobs : [];
+      if (_ncCmd === 'switch') {
+        var _ncT = _ncJobs.filter(function (j) { return j.k === _ncK; })[0];
+        if (!_ncT) return ybJson({ ok: false, error: 'job not on today\'s list' });
+        if (_ncT.done) return ybJson({ ok: false, error: 'job is finished' });
+      }
+      var _ncQ = []; try { _ncQ = JSON.parse(_ncProps.getProperty('YB_NOW_CMDS') || '[]'); } catch (_ncE2) { _ncQ = []; }
+      var _ncId = (_ncQ.length ? _ncQ[_ncQ.length - 1].id : (parseInt(_ncProps.getProperty('YB_NOW_CMD_LAST') || '0', 10) || 0)) + 1;
+      _ncQ.push({ id: _ncId, cmd: _ncCmd, k: _ncK, at: _ncNow });
+      if (_ncQ.length > 30) _ncQ = _ncQ.slice(_ncQ.length - 30);
+      _ncProps.setProperty('YB_NOW_CMDS', JSON.stringify(_ncQ));
+      _ncProps.setProperty('YB_NOW_CMD_LAST', String(_ncId));
+      _ncJobs.forEach(function (j) { j.run = _ncCmd === 'switch' && j.k === _ncK; });
+      if (_ncCmd === 'switch') { var _ncJ = _ncJobs.filter(function (j) { return j.k === _ncK; })[0]; _ncSt = { s: 'running', jobId: _ncJ.jobId, client: _ncJ.client, title: _ncJ.title, since: _ncNow, ts: _ncNow, jobs: _ncJobs, pending: true }; }
+      else _ncSt = { s: 'none', ts: _ncNow, jobs: _ncJobs, pending: true };
+      _ncProps.setProperty('YB_NOW_STATE', JSON.stringify(_ncSt));
+      return ybJson(_ncSt);
+    } catch (_ncE) { return ybJson({ ok: false, error: String(_ncE) }); }
+    finally { try { _ncL.releaseLock(); } catch (_ncE3) {} }
+  }
+  if (action === 'getNowCommands') {
+    var _gcQ = []; try { _gcQ = JSON.parse(PropertiesService.getScriptProperties().getProperty('YB_NOW_CMDS') || '[]'); } catch (_gcE) {}
+    return ybJson({ ok: true, cmds: _gcQ });
+  }
+  if (action === 'ackNowCommands') {
+    var _akL = LockService.getScriptLock();
+    try {
+      _akL.waitLock(10000);
+      var _akUp = parseInt(e.parameter.upto, 10) || 0, _akP = PropertiesService.getScriptProperties(), _akQ = [];
+      try { _akQ = JSON.parse(_akP.getProperty('YB_NOW_CMDS') || '[]'); } catch (_akE) {}
+      _akQ = _akQ.filter(function (c) { return c.id > _akUp; });
+      _akP.setProperty('YB_NOW_CMDS', JSON.stringify(_akQ));
+      return ybJson({ ok: true, left: _akQ.length });
+    } finally { try { _akL.releaseLock(); } catch (_akE2) {} }
+  }
+  if (action === 'getNowState') {
+    var _ngRaw = PropertiesService.getScriptProperties().getProperty('YB_NOW_STATE') || '';
+    var _ng = { s: 'none' }; try { if (_ngRaw) _ng = JSON.parse(_ngRaw); } catch (_ngE) {}
+    return ybJson(_ng);
+  }
+
   if (action === 'getProjectsList') {
     var props = PropertiesService.getScriptProperties();
     var list = props.getProperty('YB_PROJECTS_LIST') || 'No active projects';
@@ -2980,6 +3060,17 @@ if (action === 'scanPOEmails') {
     }
   }
 
+
+  // v255 PO-TO-ME: the PDF of a PO that is not addressed to Yaniv, for the app's WhatsApp share (read-only)
+  if (action === 'getPOPdf') {
+    try {
+      var _gm = GmailApp.getMessageById(String(e.parameter.msg || ''));
+      var _ga = _gm ? _gm.getAttachments()[parseInt(e.parameter.att, 10)] : null;
+      var _gn = _ga ? String(_ga.getName() || '') : '';
+      if (!_ga || !/\.pdf$/i.test(_gn) || !(/הדפסת/.test(_gn) || /P(?:OG|OR)\d+/i.test(_gn))) return ybJson({ ok: false, error: 'PDF not found' });
+      return ybJson({ ok: true, name: _gn, b64: Utilities.base64Encode(_ga.getBytes()) });
+    } catch (_gpE) { return ybJson({ ok: false, error: String(_gpE.message || _gpE) }); }
+  }
 
   if (action === 'labelPOEmails') {
     try {
@@ -3339,7 +3430,7 @@ if (action === 'scanPOEmails') {
     var akCtx = String(e.parameter.ctx || '').slice(0, 300);
     var akHist = String(e.parameter.history || '').slice(0, 2000);
     var akRules =
-      'You are the in-app business assistant for י.ב אחזקות, a one-man field-maintenance business in Israel (owner: Yaniv Berg). ' +
+      'You are the in-app business assistant for י.ב.אחזקות, a one-man field-maintenance business in Israel (owner: Yaniv Berg). ' +
       'You are given the COMPLETE job history and expense data below — every job of every client. Answer from it. ' +
       'RULES: ' +
       '(1) NEVER invent a number. Every figure must come from the data below or from the aggregates provided. If the data does not contain the answer, say exactly: אין לי את הנתון הזה. ' +
@@ -4039,7 +4130,7 @@ if (action === 'scanPOEmails') {
 
 
     var prompt =
-      'You are a field maintenance project planner for an Israeli contractor (י.ב אחזקות). ' +
+      'You are a field maintenance project planner for an Israeli contractor (י.ב.אחזקות). ' +
       'A new quotation has ' + lines.length + ' separate line items for client "' + (client||'unknown') + '" (category: ' + (cat||'general') + '). ' +
       'Line items:\n' + numbered + '\n\n' +
       (_subMode ? ('IMPORTANT — this work will be EXECUTED BY A SUBCONTRACTOR' + (_subName ? ' (' + _subName + ')' : '') + ' while the contractor (the user) only supervises and coordinates. ' +
@@ -4790,8 +4881,8 @@ if (action === 'scanPOEmails') {
 
 
       var total = allDocs.reduce(function(s,d){ return s + (parseFloat(d.Total||d.TotalPayment||0)||0); }, 0);
-      var subject = (clientFilter ? (clientFilter + ' | ') : '') + 'מסמכי ' + month + ' | י.ב אחזקות (' + attachments.length + ' מסמכים)';
-      var bodyText = 'מצורפים מסמכי חודש ' + month + ' | י.ב אחזקות\n' +
+      var subject = (clientFilter ? (clientFilter + ' | ') : '') + 'מסמכי ' + month + ' | י.ב.אחזקות (' + attachments.length + ' מסמכים)';
+      var bodyText = 'מצורפים מסמכי חודש ' + month + ' | י.ב.אחזקות\n' +
         'כל מסמך כקובץ PDF נפרד.\n' +
         attachments.length + ' מסמכים | סה"כ: ₪' + total.toLocaleString() + '\n\n' +
         allDocs.map(function(d){ return (d._typeName||'') + ' ' + (d.Number||'') + ' — ' + (d.CustomerBusinessName||d.Customer||'') + ' — ₪' + (d.Total||d.TotalPayment||0); }).join('\n') +
@@ -4867,7 +4958,7 @@ if (action === 'scanPOEmails') {
       });
       bodyText += '══════════════════════\n';
       bodyText += 'סה"כ הוצאות חודש ' + displayMonth + ': ₪' + parseFloat(meTotal).toLocaleString() + '\n\n';
-      bodyText += 'בברכה,\nי.ב אחזקות';
+      bodyText += 'בברכה,\nי.ב.אחזקות';
  
       // HTML body
       var htmlBody = '<div dir="rtl" style="font-family:Arial,sans-serif;max-width:600px;">' +
@@ -4897,11 +4988,11 @@ if (action === 'scanPOEmails') {
       htmlBody += '<div style="background:#fff3e0;border-radius:8px;padding:12px 16px;margin-top:16px;display:flex;justify-content:space-between;">' +
         '<strong>סה"כ הוצאות חודש ' + displayMonth + ':</strong>' +
         '<strong style="color:#c62828;">₪' + parseFloat(meTotal).toLocaleString() + '</strong></div>' +
-        '<p style="color:#aaa;font-size:11px;margin-top:20px;">נשלח מ-YB Tracker | י.ב אחזקות</p></div>';
+        '<p style="color:#aaa;font-size:11px;margin-top:20px;">נשלח מ-YB Tracker | י.ב.אחזקות</p></div>';
  
-      var subject = 'דוח הוצאות ' + displayMonth + ' | ' + meClient + ' | י.ב אחזקות';
+      var subject = 'דוח הוצאות ' + displayMonth + ' | ' + meClient + ' | י.ב.אחזקות';
       GmailApp.sendEmail(meEmail, subject, bodyText, {
-        name: 'י.ב אחזקות',
+        name: 'י.ב.אחזקות',
         htmlBody: htmlBody,
         replyTo: 'yanivberg@icloud.com'
       });
@@ -4999,7 +5090,7 @@ function _buildTransactionLogPdf(allDocs, displayFrom, displayTo, fromDate, toDa
       '<h1>כרטסת תנועות</h1>'+
       '<div class="subtitle">התנועות מקובצות לפי סוג התנועה (כלומר, סוג ה"מסמך". ראה פירוט סוגי מסמכים בסוף הדו"ח) ואז לפי סיווג התנועה (=ה"סוג" של ההוצאה או ההכנסה).</div>'+
       '<div class="subtitle">'+filterStr+'</div>'+
-      '<div class="meta"><span>י.ב אחזקות 060139755</span><span>'+today+'</span></div>'+
+      '<div class="meta"><span>י.ב.אחזקות 060139755</span><span>'+today+'</span></div>'+
       '<table width="100%"><colgroup>'+
           '<col width="4%"><col width="9%"><col width="8%"><col width="20%">'+
           '<col width="15%"><col width="11%"><col width="9%"><col width="8%">'+
@@ -5077,7 +5168,7 @@ function _buildMonthlyListPdf(allDocs, month) {
         '.meta{font-size:9pt;color:#777;margin-bottom:14px;}' +
       '</style></head><body>' +
       '<h1>דוח מסמכים — ' + month + '</h1>' +
-      '<div class="meta">י.ב אחזקות | הופק: ' + Utilities.formatDate(new Date(),'Asia/Jerusalem','dd/MM/yyyy HH:mm') + '</div>';
+      '<div class="meta">י.ב.אחזקות | הופק: ' + Utilities.formatDate(new Date(),'Asia/Jerusalem','dd/MM/yyyy HH:mm') + '</div>';
 
 
     order.forEach(function(typeName) {
@@ -5283,7 +5374,7 @@ function _buildMonthlyListPdf(allDocs, month) {
     var html =
       '<div dir="rtl" style="font-family:Arial,sans-serif;max-width:900px;margin:0 auto;">' +
       '<h2 style="color:#0d47a1;border-bottom:2px solid #0d47a1;padding-bottom:8px;">📊 יומן תנועות — ' + displayFrom + ' עד ' + displayTo + '</h2>' +
-      '<p style="color:#666;font-size:13px;">' + allDocs.length + ' תנועות | י.ב אחזקות</p>' +
+      '<p style="color:#666;font-size:13px;">' + allDocs.length + ' תנועות | י.ב.אחזקות</p>' +
       '<table style="width:100%;border-collapse:collapse;margin-top:16px;">' +
         '<thead><tr style="background:#0d47a1;color:#fff;">' +
           '<th style="padding:9px 10px;text-align:right;font-size:12px;">תאריך</th>' +
@@ -5310,12 +5401,12 @@ function _buildMonthlyListPdf(allDocs, month) {
 
 
     // Build כרטסת תנועות PDF (Caspit-style report) and email it
-    var subject2 = 'כרטסת תנועות ' + displayFrom + ' – ' + displayTo + ' | י.ב אחזקות';
+    var subject2 = 'כרטסת תנועות ' + displayFrom + ' – ' + displayTo + ' | י.ב.אחזקות';
     var pdfBlob2 = _buildTransactionLogPdf(allDocs, displayFrom, displayTo, fromDate, toDate, typeNames);
-    var mailOpts2 = { name: 'י.ב אחזקות — כרטסת תנועות' };
+    var mailOpts2 = { name: 'י.ב.אחזקות — כרטסת תנועות' };
     if (pdfBlob2) mailOpts2.attachments = [pdfBlob2];
     var bodyText2 = 'מצורפת כרטסת תנועות ' + displayFrom + ' – ' + displayTo +
-      ' | ' + allDocs.length + ' תנועות | י.ב אחזקות';
+      ' | ' + allDocs.length + ' תנועות | י.ב.אחזקות';
     GmailApp.sendEmail(toEmail, subject2, bodyText2, mailOpts2);
     return ContentService.createTextOutput(JSON.stringify({
       ok: true, mailSent: true, count: allDocs.length, toEmail: toEmail,
@@ -5690,9 +5781,9 @@ function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg) {
     var bytes = Utilities.base64Decode(got.pdf);
     var fname = 'הצעת מחיר ' + (docNum||'') + '.pdf';
     var subject  = (subjArg && String(subjArg).trim()) ? String(subjArg)
-                 : ('הצעת מחיר ' + (docNum ? (docNum + ' ') : '') + '| י.ב אחזקות');
+                 : ('הצעת מחיר ' + (docNum ? (docNum + ' ') : '') + '| י.ב.אחזקות');
     var bodyText = (bodyArg && String(bodyArg).trim()) ? String(bodyArg)
-                 : ('מצורפת הצעת מחיר ' + (docNum||'') + ' | י.ב אחזקות');
+                 : ('מצורפת הצעת מחיר ' + (docNum||'') + ' | י.ב.אחזקות');
     GmailApp.sendEmail(toAddr, subject, bodyText, { attachments: [Utilities.newBlob(bytes, 'application/pdf', fname)] });
     return { ok:true };
   } catch(e) { return { ok:false, error: 'send: ' + (e.message||e) }; }
@@ -6932,6 +7023,11 @@ function doPost(e) {
   if (action === 'saveJobStages' || action === 'planDay' || action === 'saveDayPlan') {   // v247: + planDay, saveDayPlan
     return doGet({ parameter: { action: action }, postData: e && e.postData });
   }
+  // v253: the day's job list (app) and switch / pause (widget) arrive as POST
+  if (action === 'saveNowState' || action === 'nowCommand') {
+    var _nwP = { action: action }; if (e && e.parameter) Object.keys(e.parameter).forEach(function (k) { _nwP[k] = e.parameter[k]; });
+    return doGet({ parameter: _nwP, postData: e && e.postData });
+  }
 
   // Route AI actions (sent as POST with JSON body) through a synthetic e object to doGet
   var AI_ACTIONS = ['getProjectTips','getAISessionTips','getAIBriefing','getAIAnalysis','getAIDeepAnalysis','analyzeJobForPreSurvey','getWorkPatternAnalysis','sendTransactionLog'];
@@ -7480,7 +7576,7 @@ function POHOURLYCHECK(force) {
   var pos = order.map(function (k) { var p = by[k]; p.total = Math.round(p.total * 100) / 100; p.isNew = !oldPOs[k]; return p; });
   var alert = {
     ts: now.toISOString(), lastCheck: now.toISOString(),
-    known: (res.threadIds || cur).slice().sort(),
+    known: cur.slice(),   // v255: all unprocessed threads (incl. other suppliers' POs, which the scan leaves out of threadIds) — no re-scan every hour
     pos: pos,
     sig: order.slice().sort().join('|')
   };

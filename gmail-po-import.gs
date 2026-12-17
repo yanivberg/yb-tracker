@@ -4,6 +4,14 @@
 //          PAL-YAM          (from shira@t-p-y.co.il)
 // No Drive advanced service — pure UrlFetchApp
 // ═══════════════════════════════════════════════════════════════════
+// PO-TO-ME (18/12/2026, with Apps Script Code.gs v255 + HTML v1074):
+// Golmat sends Yaniv copies of POs issued to OTHER suppliers (e.g. POG2603235 to שילת מעבדות אש,
+// POG2603245 to חנוך זיסו, POG2603052 to פנחס היישריק). A GOLMAT/ROLLMAT PO is imported ONLY if the
+// block under "לכבוד" names Yaniv's business: י.ב אחזקות / י.ב.אחזקות / ברג אחזקת מבנים / יניב ברג,
+// or tax no. 060139755, or phone 054-3452684, or address הקציר 9 + הדר עם (spaces, dots, dashes and
+// RTL marks ignored). Other POs are returned to the app as `notMine` (never imported, never written);
+// their thread is NOT put in threadIds, so it is labelled only when the app marks it handled
+// (after sharing the PDF on WhatsApp, or "סמן כטופל"). PAL-YAM is unchanged.
 
 var PO_LABEL_NAME = 'PO_Processed';
 
@@ -14,15 +22,15 @@ var PO_LABEL_NAME = 'PO_Processed';
    its POs arrive as standalone forwards (message 1 IS the PO). Verified in Gmail:
    POG2602220/POG2602219 match ONLY on the purchasing1@golmat.co.il reply. */
 function POALLMSG(t) {
-  var ms = t.getMessages(), atts = [], froms = [], subjs = [], bodies = [], seen = {};
+  var ms = t.getMessages(), atts = [], metas = [], froms = [], subjs = [], bodies = [], seen = {};
   ms.forEach(function(m) {
     /* dedupe: Golmat's reply re-attaches the original quote, so the same PDF appears
        twice on the thread. Each duplicate costs a ~4s Drive conversion, and a repeated
        PO PDF would parse twice into duplicate rows. Key on name+size. */
-    try { m.getAttachments().forEach(function(a) {
+    try { m.getAttachments().forEach(function(a, ai) {
       var k = a.getName() + '|' + a.getSize();
       if (seen[k]) return;
-      seen[k] = true; atts.push(a);
+      seen[k] = true; atts.push(a); metas.push({ msgId: m.getId(), att: ai });   // PO-TO-ME: where the PDF lives (for the app's WhatsApp share)
     }); } catch (e) {}
     try { froms.push(m.getFrom() || ''); } catch (e) {}
     try { subjs.push(m.getSubject() || ''); } catch (e) {}
@@ -35,9 +43,30 @@ function POALLMSG(t) {
     getFrom: function() { return froms.join(' '); },
     getSubject: function() { return subjs.join(' | '); },
     getPlainBody: function() { return bodies.join('\n'); },
-    getAttachments: function() { return atts; }
+    getAttachments: function() { return atts; },
+    getAttMeta: function(i) { return metas[i] || null; }
   };
 }
+
+// ── PO-TO-ME: is this GOLMAT/ROLLMAT PO addressed to Yaniv? ─────────
+function POTOBLOCK(text) {
+  var t = String(text || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+  var i = t.indexOf('לכבוד');
+  if (i === -1) return { found: false, block: t.slice(0, 1500) };   // no "לכבוד" in the extracted text: look at the top of the PDF instead
+  var rest = t.slice(i + 5), j = rest.indexOf('הזמנת רכש');
+  return { found: true, block: rest.slice(0, j > 0 && j < 400 ? j : 400) };
+}
+function POADDRESSEDTOME(text) {
+  var b = POTOBLOCK(text), raw = b.block;
+  var n = raw.replace(/[^\u05d0-\u05eaA-Za-z0-9]/g, '');            // letters and digits only
+  var d = raw.replace(/[^0-9]/g, '');
+  var ok = /יבאחזקות/.test(n) || /ברגאחזקתמבנים/.test(n) || /יניבברג/.test(n) ||
+           /0?60139755/.test(d) || /0?543452684/.test(d) ||
+           (/הקציר9/.test(n) && /הדרעם/.test(n));
+  var to = raw.split(/\n/).map(function(s) { return s.replace(/^[\s:]+|[\s:]+$/g, ''); }).filter(function(s) { return s.length > 1; })[0] || '';
+  return { ok: ok, to: to.slice(0, 60), hasHeader: b.found };
+}
+function POISTOME(client, text) { return client === 'PAL-YAM' ? true : POADDRESSEDTOME(text).ok; }
 
 function POSCAN() {
   Logger.log('=== PO SCAN ===');
@@ -60,7 +89,8 @@ function POSCAN() {
         var client = PODETECTCLIENT(text, sender);
         var po     = POEXTRACTPO(text);
         var items  = POPARSEITEMSLOCAL(text);
-        Logger.log('  → Client: '+client+' | PO: '+po+' | Items: '+items.length);
+        var me     = POADDRESSEDTOME(text);
+        Logger.log('  → Client: '+client+' | PO: '+po+' | Items: '+items.length+' | To: '+me.to+' | Mine: '+(client==='PAL-YAM'||me.ok));
         Logger.log('  → Sample (1500 chars):');
         Logger.log(text.slice(0,1500).replace(/\n/g,'|'));
       } catch(e) { Logger.log('  → ERROR: '+e); }
@@ -95,6 +125,7 @@ function POIMPORT_RETURN() {
   var done  = {}, results = [];
 
   POGETTHREADS().forEach(function(thread) {
+    var notMineOnly = true, sawPO = false;   // PO-TO-ME: a thread with only other suppliers' POs is not labelled here
     thread.getMessages().forEach(function(msg) {
       var sender = msg.getFrom();
       msg.getAttachments().forEach(function(att) {
@@ -108,6 +139,9 @@ function POIMPORT_RETURN() {
           var text   = POREADPDF(att.copyBlob());
           var sName  = PODETECTCLIENT(text, sender);
           var po     = POEXTRACTPO(text);
+          sawPO = true;
+          if (!POISTOME(sName, text)) { Logger.log('⛔ '+po+' not addressed to י.ב.אחזקות — not imported'); return; }
+          notMineOnly = false;
           if (!po) { Logger.log('❌ No PO# in '+fn+'\n'+text.slice(0,300)); return; }
           if (done[po]) { Logger.log('⚠️ '+po+' duplicate'); return; }
           var sheet = ss.getSheetByName(sName);
@@ -132,22 +166,22 @@ function POIMPORT_RETURN() {
         } catch(e) { Logger.log('❌ '+fn+': '+e); }
       });
     });
-    thread.addLabel(label);
+    if (!(sawPO && notMineOnly)) thread.addLabel(label);
   });
   return results;
 }
 
 // ── Called by doGet scanPOEmails action ────────────────────────────
 function POSCAN_RETURN() {
-  var found = [], threadIds = [], seenPO = {};
+  var found = [], threadIds = [], notMine = [], seenPO = {};
   var threads = POGETTHREADS();
   var allG = GmailApp.search('subject:"הדפסת הזמנת רכש" has:attachment', 0, 50);
   var allP = GmailApp.search('from:yanivberg@icloud.com "t-p-y" has:attachment', 0, 50);
   threads.forEach(function(t) {
-    threadIds.push(t.getId());
     var msg = POALLMSG(t);
     var sender = msg.getFrom();
-    msg.getAttachments().forEach(function(att) {
+    var mineHere = false, otherHere = false;
+    msg.getAttachments().forEach(function(att, ai) {
       var ct=att.getContentType(), fn=att.getName();
       if (ct.indexOf('pdf')===-1 && fn.toLowerCase().indexOf('.pdf')===-1) return;
         var _subj=(msg.getSubject()||''); var _meta=fn+' '+_subj+' '+sender;
@@ -158,8 +192,22 @@ function POSCAN_RETURN() {
         var text   = POREADPDF(att.copyBlob());
         var client = PODETECTCLIENT(text, sender);
         var po     = POEXTRACTPO(text);
-        if (!po || seenPO[po]) return;
-        seenPO[po] = true;
+        if (!po) return;
+        if (seenPO[po]) { if (seenPO[po] === 'mine') mineHere = true; else otherHere = true; return; }   // the same PO again (another email): settles this thread the same way
+        seenPO[po] = 'mine';
+        if (client !== 'PAL-YAM') {   // PO-TO-ME: GOLMAT / ROLLMAT only when addressed to Yaniv
+          var me = POADDRESSEDTOME(text);
+          if (!me.ok) {
+            seenPO[po] = 'other';
+            var mt = msg.getAttMeta(ai) || {};
+            var tot = 0; POPARSEITEMSLOCAL(text).forEach(function(it) { tot += (it.total || ((it.qty||1)*it.price)); });
+            notMine.push({ poNumber:po, client:client, to:me.to, hasHeader:me.hasHeader, fileName:fn,
+              threadId:t.getId(), msgId:mt.msgId || '', att:(mt.att !== undefined ? mt.att : -1), total:Math.round(tot*100)/100 });
+            otherHere = true;
+            return;
+          }
+        }
+        mineHere = true;
         var items  = POPARSEITEMSLOCAL(text);
         // One entry per line item — poNumber/desc/price match modal expectations
         items.forEach(function(item) {
@@ -167,10 +215,11 @@ function POSCAN_RETURN() {
             desc:item.description, qty:(item.qty||1), price:item.price, total:(item.total||((item.qty||1)*item.price)) });
         });
         if (!items.length) found.push({ poNumber:po, client:client, desc:'—', price:0 });
-      } catch(e) { found.push({ poNumber:'?', client:'?', desc:String(e), price:0 }); }
+      } catch(e) { mineHere = true; found.push({ poNumber:'?', client:'?', desc:String(e), price:0 }); }
     });
+    if (mineHere || !otherHere) threadIds.push(t.getId());   // a thread with only other suppliers' POs waits for the app's "handled"
   });
-  return { found:found, threadIds:threadIds,
+  return { found:found, threadIds:threadIds, notMine:notMine,
     unprocessed:threads.length, total:allG.length+allP.length };
 }
 

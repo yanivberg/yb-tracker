@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1073</title>
+<title>י.ב.אחזקות — v1074</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,10 +587,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1073
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1074
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v254 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v255 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -598,6 +598,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1074 · 18/12/2026 · דורש Apps Script v255 + קובץ gmail-po-import.gs החדש (v1074 כולל את v1037–v1073)
+• 📧 ייבוא הזמנות רכש — גולמט/רולמט נכנסות רק אם ההזמנה מיועדת ל-י.ב.אחזקות: מתחת ל"לכבוד" מופיע אחד מאלה — י.ב.אחזקות / י.ב אחזקות / ברג אחזקת מבנים / יניב ברג, או עוסק מורשה 060139755, או טלפון 054-3452684, או הקציר 9 הדר עם (רווחים, נקודות ומקפים לא משנים). פל ים — ללא שינוי.
+• הזמנות שגולמט שלחה לספק אחר (העתק אליך) לא נכנסות למערכת: מופיעות בייבוא תחת "🚫 לא מיועד לי.ב.אחזקות" עם "לכבוד: <שם הספק>", ו"📤 שלח ב-WhatsApp" (מכין את ה-PDF, ואז "שתף עכשיו" פותח את השיתוף של הטלפון → WhatsApp → בוחרים איש קשר) או "✓ סמן כטופל". אחרי שליחה / סימון — המייל מסומן כמטופל ולא חוזר.
+• Apps Script v255: getPOPdf (קריאה בלבד מ-Gmail) — ה-PDF של הזמנה כזו לשיתוף.
+
 v1073 · 18/12/2026 · HTML בלבד (v1073 כולל את v1037–v1072)
 • 📆 עבודה על כמה ימים — מחיקת יום מוחקת רק אותו: שאר הימים נשארים עם אותן שעות (לא מתחלק מחדש). אפשר להוריד גם את היום שמתכננים עכשיו (או להסיר את העבודה ממנו) — שאר הימים לא משתנים. בחלון הימים מופיע "⏳ נשארו Xש׳ לתזמון — סמן יום נוסף כשתצטרך".
 • הוספת יום: מקבל את השעות שעוד לא תוזמנו (עד 8 ש׳ ועד המקום הפנוי ביום), בלי לשנות ימים אחרים. "חלק שווה" מחלק מחדש רק כשלוחצים עליו.
@@ -2186,7 +2191,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1073</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1074</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9683,7 +9688,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 254 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 254 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 254 ? '' : ' — האפליקציה מצפה ל-v254'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 255 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 255 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 255 ? '' : ' — האפליקציה מצפה ל-v255'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -9748,6 +9753,73 @@ function copyCaspitInfo() {
 var _poAttachData = [];
 var _poAttachThreadIds = [];
 var _poAttachSelections = {}; // {idx: 'new'|jobId}
+// ── v1074 PO-TO-ME: GOLMAT/ROLLMAT POs that are NOT addressed to י.ב.אחזקות (Golmat's copies of POs to other suppliers) ──
+// The scan (gmail-po-import.gs of 18/12/2026) returns them as `notMine`; they are never imported. Kept on this phone (yb_poNotMine)
+// until handled: "📤 WhatsApp" shares the PDF (Apps Script v255 getPOPdf) through the phone's share sheet, then the email is labelled
+// as handled; "✓ סמן כטופל" labels it without sharing.
+var _poNm = [], _poNmFile = {};
+function _poNmLoad() { try { _poNm = JSON.parse(localStorage.getItem('yb_poNotMine') || '[]') || []; } catch (e) { _poNm = []; } return _poNm; }
+function _poNmSave() { try { localStorage.setItem('yb_poNotMine', JSON.stringify(_poNm)); } catch (e) {} }
+function _poNmKey(x) { return (x.msgId || '') + '|' + x.att + '|' + (x.poNumber || ''); }
+function _poNmMerge(list) {
+  _poNmLoad(); var have = {}; _poNm.forEach(function(x) { have[_poNmKey(x)] = 1; });
+  (list || []).forEach(function(x) { if (!have[_poNmKey(x)]) { _poNm.push(x); have[_poNmKey(x)] = 1; } });
+  _poNmSave();
+}
+function _poNmHtml() {
+  if (!_poNm.length) return '';
+  return '<div style="padding:12px 16px;background:#fff8e1;border-bottom:2px solid #ffe082;font-family:Heebo,sans-serif;direction:rtl;">' +
+    '<div style="font-size:14px;font-weight:900;color:#e65100;margin-bottom:2px;">🚫 לא מיועד לי.ב.אחזקות (' + _poNm.length + ')</div>' +
+    '<div style="font-size:11.5px;color:#795548;margin-bottom:6px;">הזמנות שגולמט/רולמט שלחו לספק אחר — לא ייכנסו למערכת.</div>' +
+    _poNm.map(function(x, i) {
+      var cc = clientColor(x.client || 'GOLMAT'), ready = !!_poNmFile[_poNmKey(x)];
+      return '<div style="background:#fff;border:1px solid #ffe0b2;border-radius:10px;padding:9px 10px;margin-top:7px;">' +
+        '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10.5px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 8px;border-radius:6px;">' + _geEsc(x.client) + '</span>' +
+          '<span style="font-size:12.5px;font-weight:800;direction:ltr;unicode-bidi:isolate;">' + _geEsc(x.poNumber) + '</span><span style="flex:1;"></span>' +
+          (x.total ? '<span style="font-size:12px;font-weight:800;color:#555;">₪' + Math.round(x.total).toLocaleString('he-IL') + '</span>' : '') + '</div>' +
+        '<div style="font-size:12.5px;margin-top:4px;">לכבוד: <b>' + _geEsc(x.to || '—') + '</b></div>' +
+        '<div style="display:flex;gap:6px;margin-top:8px;">' +
+          '<button onclick="' + (ready ? '_poNmShare(' + i + ')' : '_poNmPrep(' + i + ',this)') + '" style="flex:2;padding:9px;border:none;border-radius:9px;background:#25d366;color:#fff;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + (ready ? '📤 שתף עכשיו ב-WhatsApp' : '📤 שלח ב-WhatsApp') + '</button>' +
+          '<button onclick="_poNmDone(' + i + ')" style="flex:1;padding:9px;border:1.5px solid #bdbdbd;border-radius:9px;background:#fff;color:#555;font-size:12.5px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✓ סמן כטופל</button></div></div>';
+    }).join('') + '</div>';
+}
+function _poNmRender() {
+  var list = document.getElementById('poAttachList'); if (!list) return;
+  if (_poAttachData.length) { renderPOAttachList(); return; }
+  list.innerHTML = _poNmHtml() || '<div style="padding:32px;text-align:center;font-family:Heebo,sans-serif;"><div style="font-size:32px;margin-bottom:10px;">✅</div><div style="font-size:15px;font-weight:700;color:#2e7d32;">No new PO emails</div></div>';
+}
+function _poNmPrep(i, btn) {   // step 1: get the PDF (an iPhone only shares from a fresh tap, so sharing is a second tap)
+  var x = _poNm[i]; if (!x) return;
+  if (!x.msgId || x.att < 0) { showToast('⚠️ לא נמצא ה-PDF של ההזמנה'); return; }
+  if (btn) { btn.textContent = '⏳ מכין PDF…'; btn.disabled = true; }
+  fetch(SHEETS_URL + '?action=getPOPdf&msg=' + encodeURIComponent(x.msgId) + '&att=' + encodeURIComponent(x.att) + '&_t=' + Date.now())
+    .then(function(r) { return r.json(); }).then(function(j) {
+      if (!j || !j.ok || !j.b64) throw new Error((j && j.error) || 'ה-Apps Script עוד לא עודכן ל-v255');
+      var b = atob(j.b64), u = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) u[k] = b.charCodeAt(k);
+      _poNmFile[_poNmKey(x)] = { blob: new Blob([u], { type: 'application/pdf' }), name: j.name || (x.poNumber + '.pdf') };
+      _poNmRender(); showToast('✓ ה-PDF מוכן — לחץ "שתף עכשיו"');
+    }).catch(function(e) { showToast('⚠️ ' + e.message); if (btn) { btn.textContent = '📤 שלח ב-WhatsApp'; btn.disabled = false; } });
+}
+function _poNmShare(i) {   // step 2: the phone's share sheet → WhatsApp → pick the contact
+  var x = _poNm[i]; if (!x) return; var f = _poNmFile[_poNmKey(x)]; if (!f) return;
+  var file = null; try { file = new File([f.blob], f.name, { type: 'application/pdf' }); } catch (e) {}
+  var text = 'הזמנת רכש ' + x.poNumber + (x.to ? ' — לכבוד ' + x.to : '') + ' (נשלחה ל-י.ב.אחזקות בטעות)';
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], text: text }).then(function() { _poNmDone(i, true); }).catch(function() {});
+  } else {   // no file sharing here (computer): download the PDF and open WhatsApp with the text
+    var a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    showToast('ה-PDF ירד — צרף אותו בהודעה ב-WhatsApp', 5000);
+  }
+}
+function _poNmDone(i, sent) {   // label the email as handled (only when no other not-mine PO of the same email is still open)
+  var x = _poNm[i]; if (!x) return;
+  _poNm.splice(i, 1); delete _poNmFile[_poNmKey(x)]; _poNmSave();
+  var still = _poNm.some(function(y) { return y.threadId === x.threadId; });
+  if (x.threadId && !still && SHEETS_URL) fetch(SHEETS_URL + '?action=labelPOEmails&threadIds=' + encodeURIComponent(JSON.stringify([x.threadId]))).catch(function() {});
+  showToast(sent ? '✓ נשלח — ' + x.poNumber + ' סומן כטופל' : '✓ ' + x.poNumber + ' סומן כטופל');
+  _poNmRender();
+}
 var _poAttachPendingJobs = [];
 
 // ── Gross Profit Summary ──────────────────────────────
@@ -10106,11 +10178,9 @@ function runPOImportScan() {
     if (scanData.error) { list.innerHTML = '<div style="padding:32px;text-align:center;color:#c62828;">' + scanData.error + '</div>'; return; }
     _poAttachData = scanData.found || [];
     _poAttachThreadIds = scanData.threadIds || [];
+    _poNmMerge(scanData.notMine || []);   // v1074
     _poAttachPendingJobs = Array.isArray(pendingJobs) ? pendingJobs : [];
-    if (_poAttachData.length === 0) {
-      list.innerHTML = '<div style="padding:32px;text-align:center;font-family:Heebo,sans-serif;"><div style="font-size:32px;margin-bottom:10px;">✅</div><div style="font-size:15px;font-weight:700;color:#2e7d32;">No new PO emails</div></div>';
-      return;
-    }
+    if (_poAttachData.length === 0) { _poNmRender(); return; }   // v1074: may still list POs that are not addressed to you
     // Default all to "existing"
     _poAttachData.forEach(function(po, idx) { _poAttachSelections[idx] = ''; });
     renderPOAttachList();
@@ -10176,7 +10246,7 @@ function renderPOAttachList() {
         '</div>' +
       '</div>';
   });
-  list.innerHTML = bulkBar + html;
+  list.innerHTML = _poNmHtml() + bulkBar + html;   // v1074
 }
 
 // v940: keep the line-ID badge next to the PO number in sync with the current pick
