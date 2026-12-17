@@ -47,5 +47,11 @@ The copy page (Version 33) has the 4 sections: https://claude.ai/artifact/9YKHxG
 - testAS256: 6/6. No alias → Gmail; alias → iCloud; no address refused; review copy never uses the alias; v256.
 - Regressions: test1074 13/14 and testAS255 7/8 (version checks only); test1061 20/20. Acorn and node --check OK.
 
+## v1076 (HTML only, 18/12/2026)
+- Yaniv asked for a shortcut to his iCloud mail on the waiting-quotes card, with these choices: open the iPhone Mail app, header only.
+- The open card's header has "✉️ פתח את המייל", a link to `message://` that opens iOS Mail at the inbox. It doesn't show on the minimized line.
+- test1076 5/5. The copy page (Version 34) has index v1076.
+- Deploy order is unchanged: AS v256 (+ gmail-po-import.gs) → index.html v1076.
+
 ## Note for Yaniv
 To have clients see the email from iCloud, add yanivberg@icloud.com in Gmail settings → Accounts → "Send mail as". iCloud needs an app-specific password for SMTP smtp.mail.me.com:587. After that the app uses it automatically; until then, clients see it from the Gmail address.

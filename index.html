@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1075</title>
+<title>י.ב.אחזקות — v1076</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1075
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1076
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v256 expected — see the status line below)
@@ -598,6 +598,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1076 · 18/12/2026 · HTML בלבד — דורש Apps Script v256 כמו v1075 (v1076 כולל את v1037–v1075)
+• 📤 הצעות ממתינות לשליחה ללקוח: בכותרת הכרטיס הפתוח — "✉️ פתח את המייל" פותח את אפליקציית Mail באייפון, לבדוק את העותק לפני השליחה.
+
 v1075 · 18/12/2026 · דורש Apps Script v256 (+ gmail-po-import.gs של v1074 אם עוד לא הודבק) (v1075 כולל את v1037–v1074)
 • 📤 הצעת מחיר ללקוח בלי Forward: בחלון "📧 שליחת הצעה במייל" נוסף "מייל הלקוח" (נשמר לכל לקוח). העותק לבדיקה עדיין מגיע אליך ל-iCloud.
 • אחרי הבדיקה — כרטיס כחול במסך הראשי "📤 הצעות ממתינות לשליחה ללקוח" (ממוזער): "📤 שלח ללקוח" פותח את אותו מייל (אל / נושא / תוכן — אפשר לתקן) ושולח ישר ללקוח, עם ה-PDF והברכה בראש. ✕ מסיר מהרשימה.
@@ -2197,7 +2200,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1075</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1076</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -12464,7 +12467,8 @@ function _qsRender() {
   } else {
     html = '<div style="background:#e3f2fd;border:1.5px solid #1e88e5;border-radius:12px;padding:10px 12px;direction:rtl;font-family:Heebo,sans-serif;">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
-        '<div style="font-size:14px;font-weight:900;color:#0d47a1;">📤 הצעות ממתינות לשליחה ללקוח (' + l.length + ')</div>' +
+        '<div style="font-size:14px;font-weight:900;color:#0d47a1;flex:1;min-width:0;">📤 הצעות ממתינות לשליחה ללקוח (' + l.length + ')</div>' +
+        '<a href="message://" onclick="event.stopPropagation()" aria-label="פתח את אפליקציית המייל" style="flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;text-decoration:none;background:#fff;border:1.5px solid #1e88e5;color:#0d47a1;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap;">✉️ פתח את המייל</a>' +   // v1076: iPhone Mail app (review copies are in iCloud)
         '<button onclick="_qsToggle()" style="background:none;border:none;font-size:16px;color:#0d47a1;cursor:pointer;padding:0 6px;" aria-label="מזער">▴</button></div>' +
       '<div style="font-size:11.5px;color:#37474f;margin-bottom:4px;">בדקת את העותק במייל? שלח ללקוח מכאן — בלי Forward.</div>' +
       l.map(function(x, i) {
