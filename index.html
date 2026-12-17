@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1076</title>
+<title>י.ב.אחזקות — v1077</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1076
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1077
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v256 expected — see the status line below)
@@ -598,6 +598,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1077 · 18/12/2026 · HTML בלבד (v1077 כולל את v1037–v1076)
+• 💬 הצעת מחיר ב-WhatsApp: בחלון "📤 שליחת הצעה ללקוח" — "💬 שלח PDF ב-WhatsApp" מכין את ה-PDF הנקי מכספית, ואז "שתף עכשיו" פותח את חלון השיתוף עם הקובץ (YB-Quote-01-xxxxxx.pdf) והתוכן; בוחרים WhatsApp ואיש קשר. התוכן מועתק גם ללוח.
+• אחרי השיתוף ההצעה מסומנת "✅ נשלחה ללקוח (WhatsApp)" ויוצאת מרשימת הממתינות.
+
 v1076 · 18/12/2026 · HTML בלבד — דורש Apps Script v256 כמו v1075 (v1076 כולל את v1037–v1075)
 • 📤 הצעות ממתינות לשליחה ללקוח: בכותרת הכרטיס הפתוח — "✉️ פתח את המייל" פותח את אפליקציית Mail באייפון, לבדוק את העותק לפני השליחה.
 
@@ -2200,7 +2204,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1076</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1077</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -12190,7 +12194,7 @@ function _renderQuoteList(docs, filter) {
       '<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">'+(d.CustomerBusinessName||'')+(lines?' · '+lines.slice(0,30):'')+(dt?' · '+dt:'')+'</div>'+
       (function(){ var si = _qsSentInfo(d.Number);   /* v1075 */
         return '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;">' +
-          (si ? '<span style="font-size:10.5px;color:#2e7d32;font-weight:700;">✅ נשלחה ללקוח ' + _qsDate(si.at) + '</span>' : '') +
+          (si ? '<span style="font-size:10.5px;color:#2e7d32;font-weight:700;">✅ נשלחה ללקוח ' + (si.via === 'wa' ? '(WhatsApp) ' : '') + _qsDate(si.at) + '</span>' : '') +
           '<button onclick="event.stopPropagation();_qsFromDoc(\''+d.Number+'\')" style="margin-right:auto;padding:4px 10px;background:#fff;border:1.5px solid #0d47a1;color:#0d47a1;border-radius:8px;font-size:11px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + (si ? '📤 שלח שוב ללקוח' : '📤 שלח ללקוח') + '</button></div>'; })()+
     '</div>';
   }).join('');
@@ -12514,7 +12518,7 @@ function _qsOpen(x) {
         '<div style="font-size:16px;font-weight:900;">📤 שליחת הצעה ללקוח</div>' +
         '<div style="font-size:12px;opacity:0.85;direction:ltr;unicode-bidi:isolate;">' + _qmEsc(x.docNum) + '</div></div>' +
       '<div style="padding:16px 18px;">' +
-        (sent ? '<div style="background:#e8f5e9;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#2e7d32;">✅ כבר נשלחה ללקוח ב-' + _qsDate(sent.at) + ' אל <span style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(sent.to) + '</span> — שליחה נוספת תשלח שוב.</div>' : '') +
+        (sent ? '<div style="background:#e8f5e9;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#2e7d32;">✅ כבר נשלחה ללקוח ב-' + _qsDate(sent.at) + (sent.via === 'wa' ? ' ב-WhatsApp' : ' אל <span style="direction:ltr;unicode-bidi:isolate;">' + _geEsc(sent.to) + '</span>') + ' — שליחה נוספת תשלח שוב.</div>' : '') +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">אל (מייל הלקוח)</div>' +
           '<input id="qsTo" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + _qmEsc(x.to || '') + '" oninput="_qsBtn()" placeholder="name@company.co.il" style="' + inp + 'direction:ltr;text-align:left;"></div>' +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">נושא</div>' +
@@ -12525,9 +12529,13 @@ function _qsOpen(x) {
         '<div style="display:flex;gap:8px;">' +
           '<button id="qsSendBtn" onclick="_qsSend()" style="flex:1;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></button>' +
           '<button onclick="_qsClose()" style="padding:13px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>' +
-        '</div></div></div>';
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin:12px 0 8px;color:#aaa;font-size:11px;"><span style="flex:1;height:1px;background:#e0e0e0;"></span>או<span style="flex:1;height:1px;background:#e0e0e0;"></span></div>' +   // v1077
+        '<button id="qsWaBtn" onclick="_qsWa()" style="width:100%;padding:12px;background:#25d366;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;"></button>' +
+        '<div style="font-size:11px;color:#999;margin-top:6px;">ה-PDF והתוכן למעלה נשלחים דרך חלון השיתוף — בוחרים WhatsApp ואת איש הקשר. התוכן מועתק גם ללוח, אם צריך להדביק.</div>' +
+        '</div></div>';
   ov.style.display = 'flex';
-  _qsBtn();
+  _qsBtn(); _qsWaBtn();
 }
 function _qsBtn() {
   var b = document.getElementById('qsSendBtn'); if (!b) return;
@@ -12537,6 +12545,54 @@ function _qsBtn() {
   b.style.opacity = ok ? '1' : '0.55';
 }
 function _qsClose() { _qsCtx = null; var ov = document.getElementById('quoteSendOverlay'); if (ov) ov.style.display = 'none'; }
+// ── v1077: send the quote on WhatsApp — the PDF + the email text through the phone's share sheet ─────────────
+// Tap 1 fetches the clean PDF from the Caspit worker (getDocPdf); tap 2 shares it (an iPhone shares only from a fresh tap).
+// After sharing: marked sent (yb_quoteSent … via:'wa') and removed from the waiting list.
+var _qsWaFile = {};
+function _qsPdfName(num) { return 'YB-Quote-' + (String(num || '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'doc') + '.pdf'; }
+function _qsWaBtn(state) {
+  var b = document.getElementById('qsWaBtn'); if (!b || !_qsCtx) return;
+  var ready = !!_qsWaFile[_qsNumKey(_qsCtx.docNum)];
+  b.disabled = state === 'busy';
+  b.textContent = state === 'busy' ? '⏳ מכין PDF…' : ready ? '💬 שתף עכשיו ב-WhatsApp' : '💬 שלח PDF ב-WhatsApp';
+}
+function _qsWa() {
+  var x = _qsCtx; if (!x) return;
+  var k = _qsNumKey(x.docNum), f = _qsWaFile[k];
+  if (!f) {   // step 1: get the PDF
+    if (!x.docNum) { showToast('⚠️ חסר מספר הצעה'); return; }
+    _qsWaBtn('busy');
+    _caspitFetch(CASPIT_PROXY_URL + '?action=getDocPdf&docNumber=' + encodeURIComponent(x.docNum) + '&trxTypeId=16&docId=' + encodeURIComponent(x.docId || ''))
+      .then(function(r) { return r.json(); }).then(function(j) {
+        if (!j || !j.ok || !j.pdf) throw new Error((j && j.error) || 'ה-PDF לא התקבל מכספית');
+        var bin = atob(j.pdf), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        _qsWaFile[k] = { blob: new Blob([u], { type: 'application/pdf' }), name: _qsPdfName(x.docNum) };
+        if (_qsCtx === x) _qsWaBtn();
+        showToast('✓ ה-PDF מוכן — לחץ "שתף עכשיו"');
+      }).catch(function(e) { showToast('⚠️ ' + e.message); if (_qsCtx === x) _qsWaBtn(); });
+    return;
+  }
+  // step 2: share
+  var text = ((document.getElementById('qsBody') || {}).value || x.body || '').trim();
+  try { if (text && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function() {}); } catch (e0) {}
+  var file = null; try { file = new File([f.blob], f.name, { type: 'application/pdf' }); } catch (e1) {}
+  var done = function() { _qsWaSent(x); };
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], text: text }).then(done).catch(function() {});   // cancelled → nothing changes
+  } else {   // no file sharing (computer): download the PDF and open WhatsApp with the text
+    var a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {}
+    done();
+  }
+}
+function _qsWaSent(x) {
+  var m = _qsLoadJ('yb_quoteSent', {}); m[_qsNumKey(x.docNum)] = { to: 'WhatsApp', at: Date.now(), via: 'wa' }; _qsSaveJ('yb_quoteSent', m);
+  _qsSave(_qsList().filter(function(y) { return _qsNumKey(y.docNum) !== _qsNumKey(x.docNum); }));
+  delete _qsWaFile[_qsNumKey(x.docNum)];
+  if (_qsCtx === x) _qsClose();
+  showToast('✅ ההצעה ' + x.docNum + ' סומנה כנשלחה (WhatsApp)');
+  try { if (_recentQuotes) _renderQuoteList(_recentQuotes, (document.getElementById('editQuoteSearch') || {}).value || ''); } catch (e3) {}
+}
 function _qsSend() {
   var x = _qsCtx; if (!x) return;
   var to = ((document.getElementById('qsTo') || {}).value || '').trim();
