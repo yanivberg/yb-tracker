@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1080</title>
+<title>י.ב.אחזקות — v1081</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -557,7 +557,7 @@ input[id^="progSlider-"]::-moz-range-track {
       <!-- v1026: Profile — personal / business / security / accounts. Sits above Reset All. -->
       <div id="profHeader" onclick="_profToggle()" style="background:#fce4ec;border:1.5px solid #c2185b;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">👤</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Profile</div><div style="font-size:11px;color:#888;margin-top:1px;">Personal · Business · Security · Accounts</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Profile</div><div style="font-size:11px;color:#888;margin-top:1px;">Personal · Business · Security · Accounts · Data</div></div>
         <span id="profChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="profBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #c2185b;">
@@ -569,6 +569,8 @@ input[id^="progSlider-"]::-moz-range-track {
         <span style="font-size:24px;flex-shrink:0;">🔐</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Security</div><div style="font-size:11px;color:#888;margin-top:1px;">Password · 2-step verification</div></div></div>
       <div onclick="openProfile('accounts');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Accounts</div><div style="font-size:11px;color:#888;margin-top:1px;">Goal per hour · hours · workers</div></div></div>
+      <div onclick="openProfile('data');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+        <span style="font-size:24px;flex-shrink:0;">🗂</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Data</div><div style="font-size:11px;color:#888;margin-top:1px;">Invoices · sketches · Google Sheet</div></div></div>
       </div>
       <div onclick="hardReset();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗑</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ccc;">Reset All</span></div>
@@ -587,10 +589,10 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1080
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1081
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v259 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v260 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -598,6 +600,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1081 · 19/12/2026 · דורש Apps Script v260 (v1081 כולל את v1037–v1080)
+• 🗂 Profile → Data: התיקיות הראשיות ב-Google Drive — 🧾 Invoices ("YB Tracker — Receipts") ו-📐 Sketches ("YB Tracker — Sketches") — עם הכתובת, "Open in Drive" ו-"Copy link"; וגם קישור לגיליון הראשי. תיקייה שעוד לא קיימת נוצרת כשפותחים את Data.
+
 v1080 · 19/12/2026 · דורש Apps Script v259 (v1080 כולל את v1037–v1079)
 • 🧾 חשבוניות הוצאה: בעבודה שההוצאות שלה "🏢 על הלקוח" — "📷 צלם חשבונית" (מצלמה) או "🖼 מהתמונות" (תמונה / PDF). אפשר לצלם לפני שמוסיפים את ההוצאה (ה-AI ממלא ₪ וספק — אפשר לתקן, ויש כפתורים ל"סה״כ" ול"לפני מע״מ"), או אחרי — "📷 חסרה" אדום בשורה.
 • הצילום נשמר ב-Google Drive בתיקייה "YB Tracker — Receipts/<לקוח>/<מספר עבודה>", והקישור בעמודת הקבלה של ההוצאה. 🧾 בשורה פותח אותו באפליקציה, עם "💬 שלח ב-WhatsApp" (התמונה + שורה: עבודה · לקוח · קטגוריה · ₪ · תיאור).
@@ -2220,7 +2225,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1080</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1081</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9981,7 +9986,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 259 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 259 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 259 ? '' : ' — האפליקציה מצפה ל-v259'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 260 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 260 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 260 ? '' : ' — האפליקציה מצפה ל-v260'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -12877,11 +12882,12 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
+var YB_AS_NEED = 260;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
       var tt = String(t || '').trim(), plain = tt.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      var err = new Error(tt === 'OK' ? 'ה-Apps Script לא מכיר את פעולת הסקיצות — צריך v258' : 'תשובה לא צפויה מהשרת (' + r.status + '): ' + (plain.slice(0, 120) || 'ריקה'));
+      var err = new Error(tt === 'OK' ? 'ה-Apps Script שפועל לא מכיר את הפעולה הזאת — צריך v' + YB_AS_NEED : 'תשובה לא צפויה מהשרת (' + r.status + '): ' + (plain.slice(0, 120) || 'ריקה'));
       err.skRaw = tt; throw err;
     }
   });
@@ -12891,7 +12897,7 @@ function _skWhy(e) {   // → Promise<string>: the error + the live Apps Script 
   if (!SHEETS_URL) return Promise.resolve(msg);
   return fetch(SHEETS_URL + '?action=ybVersion&_t=' + Date.now()).then(function(r) { return r.text(); }).then(function(t) {
     var v = null; try { v = JSON.parse(t).v; } catch (e2) {}
-    return msg + (v ? ' · Apps Script פעיל: v' + v + (v < 258 ? ' (צריך v258 — New version על ה-deployment הקיים)' : '') : '');
+    return msg + (v ? ' · Apps Script פעיל: v' + v + (v < YB_AS_NEED ? ' (צריך v' + YB_AS_NEED + ' — New version על ה-deployment הקיים)' : '') : '');
   }).catch(function() { return msg; });
 }
 function _skIdx() { try { return JSON.parse(localStorage.getItem('yb_skIdx') || '{}') || {}; } catch (e) { return {}; } }
@@ -16303,7 +16309,7 @@ function _ybLoadProfile() {
   }).catch(function() { return false; });
 }
 var _PROF_TITLES = { personal: ['👤', 'Personal Info', 'Name · mail · country · phone'], business: ['🏢', 'Business Info', 'Title · role · what you do · address'],
-                     security: ['🔐', 'Security', 'Password · 2-step verification'], accounts: ['📊', 'Accounts', 'Goal per hour · hours · workers'] };
+                     security: ['🔐', 'Security', 'Password · 2-step verification'], accounts: ['📊', 'Accounts', 'Goal per hour · hours · workers'], data: ['🗂', 'Data', 'Invoices · sketches · Google Sheet'] };
 function openProfile(section) {
   try { closeSetupDrawer(); } catch (e) {}
   _profSection = section || 'personal'; _profView = { v: 'main' };
@@ -16314,7 +16320,46 @@ function openProfile(section) {
   document.getElementById('profileOverlay').style.display = 'flex';
   var body = document.getElementById('profileBody');
   body.innerHTML = '<div style="text-align:center;color:#aaa;padding:40px 0;">Loading…</div>';
+  if (_profSection === 'data') { _dataLoad(); return; }   // v1081: no profile needed
   _ybLoadProfile().then(function() { _profRender(); });
+}
+// ── v1081 Profile → Data: where the invoices, sketches and the sheet live (Apps Script v260 getDataFolders) ──
+var _dataInfo = null;
+function _dataLoad() {
+  if (!SHEETS_URL) { _dataRender('No server connection'); return; }
+  fetch(SHEETS_URL + '?action=getDataFolders&_t=' + Date.now()).then(function(r) { return (typeof _skJson === 'function') ? _skJson(r) : r.json(); })
+    .then(function(j) { if (!j || !j.ok) throw new Error((j && j.error) || 'Apps Script v260 needed'); _dataInfo = j; _dataRender(); })
+    .catch(function(e) { (typeof _skWhy === 'function' ? _skWhy(e) : Promise.resolve(e.message)).then(function(m) { _dataRender(m); }); });
+}
+function _dataCard(icon, title, sub, info, key) {
+  var url = info && info.url ? info.url : '';
+  return '<div style="background:#fff;border:1px solid #f3c6d6;border-radius:14px;padding:14px 16px;margin-bottom:12px;">' +
+    '<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:22px;">' + icon + '</span><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#c2185b;">' + title + '</div><div style="font-size:11.5px;color:#888;">' + sub + '</div></div></div>' +
+    '<div style="margin-top:10px;font-size:11px;font-weight:700;color:#999;">Address</div>' +
+    '<div dir="auto" style="font-size:13.5px;font-weight:700;color:#333;margin-top:2px;word-break:break-word;">' + _geEsc((info && (info.path || info.name)) || '—') + '</div>' +
+    (url ? '<div style="font-size:11px;color:#1565c0;margin-top:4px;word-break:break-all;direction:ltr;">' + _geEsc(url) + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;">' +
+        '<a href="' + _geEsc(url) + '" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px;background:#c2185b;border-radius:10px;font-size:14px;font-weight:900;color:#fff;">' + (key === 'sheet' ? 'Open sheet ↗' : 'Open in Drive ↗') + '</a>' +
+        '<button onclick="_dataCopy(\'' + key + '\')" style="padding:11px 14px;background:#fff;border:1.5px solid #c2185b;border-radius:10px;font-size:13px;font-weight:800;color:#c2185b;cursor:pointer;font-family:Heebo,sans-serif;">Copy link</button></div>' : '') +
+    '</div>';
+}
+function _dataRender(err) {
+  var body = document.getElementById('profileBody'); if (!body) return;
+  var d = _dataInfo;
+  if (err && !d) { body.innerHTML = '<div style="background:#fce4ec;border-radius:14px;padding:18px;direction:ltr;text-align:left;font-size:13px;color:#c62828;line-height:1.6;">⚠️ ' + _geEsc(err) + '</div><button onclick="_dataLoad()" style="' + _PF_BTN2 + '">Try again</button>'; return; }
+  if (!d) return;
+  body.innerHTML = '<div style="direction:ltr;text-align:left;">' +
+    _dataCard('🧾', 'Invoices', 'Expense invoice photos · one folder per client and job', d.receipts, 'receipts') +
+    _dataCard('📐', 'Sketches', 'Job sketches · one folder per client and job', d.sketches, 'sketches') +
+    _dataCard('📊', 'Google Sheet', 'Jobs, expenses, sketches list', { path: d.sheet && d.sheet.name, url: d.sheet && d.sheet.url }, 'sheet') +
+    '<div style="font-size:11px;color:#999;line-height:1.5;margin-top:4px;">Folders are in your Google Drive. "Open in Drive" opens the Drive app when it is installed.</div></div>';
+}
+function _dataCopy(key) {
+  var d = _dataInfo; if (!d) return;
+  var url = key === 'sheet' ? (d.sheet && d.sheet.url) : (d[key] && d[key].url); if (!url) return;
+  var ok = function() { showToast('✓ Link copied'); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(ok).catch(function() { prompt('Copy the link:', url); }); return; } } catch (e) {}
+  prompt('Copy the link:', url);
 }
 function closeProfile() { document.getElementById('profileOverlay').style.display = 'none'; }
 function _profMsg(text, good) {
