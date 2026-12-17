@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1071</title>
+<title>י.ב.אחזקות — v1073</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -587,7 +587,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1071
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1073
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v254 expected — see the status line below)
@@ -598,6 +598,17 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1073 · 18/12/2026 · HTML בלבד (v1073 כולל את v1037–v1072)
+• 📆 עבודה על כמה ימים — מחיקת יום מוחקת רק אותו: שאר הימים נשארים עם אותן שעות (לא מתחלק מחדש). אפשר להוריד גם את היום שמתכננים עכשיו (או להסיר את העבודה ממנו) — שאר הימים לא משתנים. בחלון הימים מופיע "⏳ נשארו Xש׳ לתזמון — סמן יום נוסף כשתצטרך".
+• הוספת יום: מקבל את השעות שעוד לא תוזמנו (עד 8 ש׳ ועד המקום הפנוי ביום), בלי לשנות ימים אחרים. "חלק שווה" מחלק מחדש רק כשלוחצים עליו.
+• מראה: הערכת השעות של העבודה תמיד מגיליון העבודות — התכנון לא משנה אותה, רק מראה איך היא מחולקת ומה נשאר.
+• כשמוחקים את היום הראשון של עבודה — הציוד, החומרים, התיאום ופרטי הקשר שלה עוברים ליום הראשון החדש שלה.
+
+v1072 · 17/12/2026 · HTML בלבד (v1072 כולל את v1037–v1071)
+• ⏱️ יום עבודה = 8 שעות בתכנון יום: עבודה עם הערכה מעל 8 ש׳ מתחלקת מיד כשבוחרים אותה ליום הזה ולימי העבודה הבאים, כל יום עד המקום הפנוי בו (למשל 12 ש׳ → 8 + 4), עם הודעה; אפשר לשנות ימים ושעות. בכל יום — עד 8 ש׳ לעבודה ועד מה שנשאר פנוי אחרי עבודות אחרות (מוצג "עוד 3ש׳ של עבודות אחרות · פנוי 5ש׳"). יום מלא לא ניתן לסימון.
+• סה״כ היום מוצג מעל הכפתור ("סה״כ יום ראשון 20.12: 7ש׳ / 8"). מעל 8 — אדום, והתכנית לא נשמרת עד שמורידים שעות או מפזרים עבודה. גם לעבודה של יום אחד אפשר להוריד שעות (פחות מההערכה) כדי שהיום ייכנס ב-8.
+• 📄 PDF שבועי: כל יום הוא טור של 8 משבצות ממוספרות 1–8 (שעות עבודה, בלי שעות שעון), וכל עבודה היא בלוק בגובה השעות שלה באותו יום. עבודה בלי הערכה — בלוק מקווקו קטן "ללא הערכה". תכנית ישנה עם יותר מ-8 ש׳ ביום — הבלוקים ממשיכים מתחת לקו 8 על רקע אדום עם "+Xש׳ מעבר ל-8".
+
 v1071 · 17/12/2026 · HTML בלבד (v1071 כולל את v1037–v1070)
 • 📄 PDF של התצוגה השבועית: כפתור "📄 PDF" בכותרת של "📆 תכנית שבועית" (בתכנון יום). עמוד A4 לרוחב — טור לכל יום (א׳–ה׳, ושישי/שבת אם תוכננו): שם היום והתאריך, מספר עבודות, שעות ופס עומס (כתום מעל 7 ש׳), ומתחת כל עבודה — לקוח, תיאור, מספר עבודה, שעות ו"📆 יום 2/3". בראש העמוד: טווח השבוע, סה״כ עבודות ושעות, ויום עמוס. נשמר בשם "תכנית שבועית dd-mm-yyyy.pdf" (תאריך יום ראשון), עם שתף / הורד / פתח.
 
@@ -2175,7 +2186,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1071</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1073</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7251,10 +7262,36 @@ function _pdWorkDays(fromK, n) {
   for (var i = 0; out.length < n && i < 60; i++) { var x = new Date(d); x.setDate(d.getDate() + i); if (i === 0 || x.getDay() <= 4) out.push(_pdDK(x)); }
   return out;
 }
-function _pdSplit(est, days) {
+var PD_DAY_MAX = 8;   // v1072: a work day is 8 hours
+function _pdSplit(est, days, capOf) {   // even split; with capOf(day) each day is capped and what does not fit goes to the days with room
   var n = days.length, h = {}, acc = 0, share = n ? Math.round((+est || 0) / n * 2) / 2 : 0;
   days.forEach(function(k, i) { var v = i < n - 1 ? share : Math.round(((+est || 0) - acc) * 10) / 10; if (v < 0) v = 0; h[k] = v; acc += v; });
+  if (capOf) {
+    var left = 0;
+    days.forEach(function(k) { var c = Math.max(0, capOf(k)); if (h[k] > c) { left += h[k] - c; h[k] = c; } });
+    days.forEach(function(k) { if (left <= 0) return; var room = Math.max(0, capOf(k)) - h[k]; if (room > 0) { var t = Math.min(room, left); h[k] = Math.round((h[k] + t) * 10) / 10; left = Math.round((left - t) * 10) / 10; } });
+  }
   return h;
+}
+// v1072: hours of a picked job on the planned day, the load of a day without one job, and the room it leaves (≤ 8)
+function _pdHoursToday(id) { var sp = _pd.span[id]; return sp ? (+sp.hrs[_pd.day] || 0) : _pdTaskEst(id); }
+function _pdLoadOn(d, exceptId) {
+  if (d === _pd.day) return Object.keys(_pd.sel).reduce(function(a, id) { return id === exceptId ? a : a + _pdHoursToday(id); }, 0);
+  var pl = _pdPlan(d); return pl ? pl.jobs.reduce(function(a, j) { return j.jobId === exceptId ? a : a + (+j.est || 0); }, 0) : 0;
+}
+function _pdFree(d, id) { return Math.max(0, Math.round((PD_DAY_MAX - _pdLoadOn(d, id)) * 10) / 10); }
+function _pdDayTotal() { return Math.round(Object.keys(_pd.sel).reduce(function(a, id) { return a + _pdHoursToday(id); }, 0) * 10) / 10; }
+function _pdAutoSpread(id) {   // a job over 8 hours: the planned day and the next work days, each filled up to its free room
+  var est = _pdTaskEst(id); if (!(est > PD_DAY_MAX)) return false;
+  var days = [], hrs = {}, left = est, cand = _pdWorkDays(_pd.day, 15);
+  for (var i = 0; i < cand.length && left > 0; i++) {
+    var d = cand[i], room = _pdFree(d, id);
+    if (d !== _pd.day && room <= 0) continue;
+    var h = Math.min(room, left); days.push(d); hrs[d] = Math.round(h * 10) / 10; left = Math.round((left - h) * 10) / 10;
+  }
+  _pd.span[id] = { days: days, hrs: hrs, est: est, man: 1 }; _pd.spOpen = id;
+  showToast('מעל 8 ש׳ — חולק ל-' + days.length + ' ימים · אפשר לשנות', 4000);
+  return true;
 }
 function _pdDShort(k) { var p = String(k).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return _PD_DL[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
 function _pdSpanTag(j, day) {
@@ -7264,7 +7301,10 @@ function _pdSpanTag(j, day) {
 function _pdIsCont(j, day) { return !!(j && j.spDays && j.spDays.length > 1 && j.spDays[0] !== day); }   // a later day of a job that started earlier
 function _pdSpanFromPlan(pl) {
   _pd.span = {}; _pd.spOpen = '';
-  if (pl) pl.jobs.forEach(function(j) { if (j.spDays && j.spDays.length > 1) _pd.span[j.jobId] = { days: j.spDays.slice(), hrs: Object.assign({}, j.spHrs || {}), est: +j.spEst || 0, man: 1 }; });
+  if (pl) pl.jobs.forEach(function(j) {
+    if (j.spDays && j.spDays.length > 1) _pd.span[j.jobId] = { days: j.spDays.slice(), hrs: Object.assign({}, j.spHrs || {}), est: _pdTaskEst(j.jobId) || +j.spEst || 0, man: 1 };
+    else if (+j.spEst > 0 && +j.spEst !== +j.est) { var h = {}; h[pl.day] = +j.est || 0; _pd.span[j.jobId] = { days: [pl.day], hrs: h, est: +j.spEst, man: 1 }; }   // v1072: one day, fewer hours than the estimate
+  });
 }
 function _pdTaskEst(id) {
   var t = (_pd.tasks || []).filter(function(x) { return x.jobId === id; })[0];
@@ -7273,71 +7313,99 @@ function _pdTaskEst(id) {
   return j ? (+j.spEst || +j.est || 0) : 0;
 }
 function _pdSpanToggle(id) { _pd.spOpen = _pd.spOpen === id ? '' : id; _pdRender(); }
-function _pdSpanDay(id, k) {
-  if (k === _pd.day) { showToast('זה היום שאתה מתכנן — כדי לבטל אותו הסר את העבודה מהיום'); return; }
-  var sp = _pd.span[id] || { days: [_pd.day], hrs: {}, est: _pdTaskEst(id), man: 0 };
-  var i = sp.days.indexOf(k); if (i === -1) sp.days.push(k); else sp.days.splice(i, 1);
-  sp.days.sort();
-  if (sp.days.length < 2) { delete _pd.span[id]; _pdRender(); return; }
-  sp.hrs = _pdSplit(sp.est, sp.days); sp.man = 0;   // a changed set of days is split evenly again
-  _pd.span[id] = sp; _pdRender();
+function _pdDayTotalPaint() {   // after typing hours: refresh the day total line and the button without re-rendering (keeps the keyboard)
+  var t = _pdDayTotal(), el = document.getElementById('pdDayTot'); if (!el) return;
+  el.textContent = 'סה״כ ' + _pdDLabel(_pd.day) + ': ' + _pdHrs(t) + ' / 8'; el.style.color = t > PD_DAY_MAX ? '#c62828' : '#546e7a';
+  var b = el.nextElementSibling; if (b && b.tagName === 'BUTTON') { var ok = t <= PD_DAY_MAX; b.disabled = !ok; b.style.background = ok ? '#00838f' : '#b0bec5'; if (!ok) b.textContent = '⛔ היום עובר 8 ש׳ — הורד שעות או פזר עבודה'; else if (/⛔/.test(b.textContent)) _pdRender(); }
+}
+function _pdSpanDay(id, k) {   // v1073: removing a day removes only that day (other days keep their hours); an added day gets the hours still unscheduled
+  var est = _pdTaskEst(id), sp = _pd.span[id];
+  if (!sp) { var h0 = {}; h0[_pd.day] = est; sp = { days: [_pd.day], hrs: h0, est: est, man: 1 }; }
+  var i = sp.days.indexOf(k);
+  if (i !== -1) {
+    sp.days.splice(i, 1); delete sp.hrs[k];
+    if (k === _pd.day) { delete _pd.sel[id]; sp.off = 1; }   // not on the day being planned any more; its other days stay
+    if (!sp.days.length) { delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = ''; _pdRender(); return; }
+  } else {
+    var free = Math.min(PD_DAY_MAX, _pdFree(k, id));
+    if (k !== _pd.day && free <= 0) { showToast(_pdDLabel(k) + ' כבר מלא (8 ש׳)'); return; }
+    if (k === _pd.day && !_pd.sel[id] && Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; }
+    var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0), left = Math.max(0, Math.round(((+sp.est || 0) - tot) * 10) / 10);
+    sp.days.push(k); sp.days.sort(); sp.hrs[k] = Math.max(0, Math.min(free, left));
+    if (k === _pd.day) { _pd.sel[id] = 1; delete sp.off; }
+  }
+  sp.man = 1;
+  if (!sp.off && sp.days.length === 1 && sp.days[0] === _pd.day && +sp.hrs[_pd.day] === +sp.est) delete _pd.span[id]; else _pd.span[id] = sp;
+  _pdRender();
 }
 function _pdSpanHrs(id, k, v, el) {
-  var sp = _pd.span[id]; if (!sp) return;
-  var h = Math.max(0, parseFloat(v) || 0);
+  var sp = _pd.span[id] || (k === _pd.day ? _pdSpanOne(id) : null); if (!sp) return;
+  var h = Math.max(0, parseFloat(v) || 0), free = Math.min(PD_DAY_MAX, _pdFree(k, id));
+  if (h > free) { h = free; if (el) el.value = free; showToast('ביום הזה נשארו ' + _pdHrs(free) + ' (עד 8 ש׳ ביום)'); }   // v1072
   if (+sp.est > 0) {   // v1068: the days may add up to LESS than the estimate, never more
     var others = sp.days.reduce(function(a, d) { return d === k ? a : a + (+sp.hrs[d] || 0); }, 0), room = Math.max(0, Math.round((sp.est - others) * 10) / 10);
     if (h > room) { h = room; if (el) el.value = room; showToast('סה״כ השעות לא יכול לעבור את ההערכה (' + _pdHrs(sp.est) + ')'); }
   }
   sp.hrs[k] = h; sp.man = 1;
-  var el = document.getElementById('pdSpTot'); if (el) el.textContent = _pdHrs(sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0));
+  var el2 = document.getElementById('pdSpTot'); if (el2) el2.textContent = _pdHrs(sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0));
+  _pdDayTotalPaint();
 }
 // v1069: − / + one hour on a day. Over the estimate, + takes the hour from the next day that still has hours (the total stays at the estimate)
 function _pdSpanStep(id, k, delta) {
-  var sp = _pd.span[id]; if (!sp) return;
+  var sp = _pd.span[id] || (k === _pd.day ? _pdSpanOne(id) : null); if (!sp) return;
   var r1 = function(x) { return Math.round(x * 10) / 10; };
   var cur = +sp.hrs[k] || 0;
   if (delta < 0) { if (cur <= 0) return; sp.hrs[k] = r1(Math.max(0, cur - 1)); sp.man = 1; _pdRender(); return; }
-  var add = 1;
+  var add = 1, free = Math.min(PD_DAY_MAX, _pdFree(k, id));
+  if (cur >= free) { showToast(cur >= PD_DAY_MAX ? 'מקסימום 8 ש׳ ביום' : 'ביום הזה אין יותר מקום (8 ש׳ ביום)'); return; }   // v1072
+  add = Math.min(add, Math.round((free - cur) * 10) / 10);
   if (+sp.est > 0) {
-    var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0), room = Math.max(0, r1(sp.est - tot)), need = r1(add - Math.min(add, room));
+    var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0), room = Math.max(0, r1(sp.est - tot)), need = r1(add - Math.min(add, room)), want = add;
     var i0 = sp.days.indexOf(k), order = [];
     for (var n = 1; n < sp.days.length; n++) order.push(sp.days[(i0 + n) % sp.days.length]);
     order.forEach(function(d) { if (need <= 0) return; var h = +sp.hrs[d] || 0; if (h <= 0) return; var take = Math.min(need, h); sp.hrs[d] = r1(h - take); need = r1(need - take); });
-    add = r1(add - need);
+    add = r1(want - need);
     if (add <= 0) { showToast('כל ההערכה (' + _pdHrs(sp.est) + ') כבר ביום הזה'); return; }
   }
   sp.hrs[k] = r1(cur + add); sp.man = 1; _pdRender();
 }
-function _pdSpanEven(id) { var sp = _pd.span[id]; if (!sp) return; sp.hrs = _pdSplit(sp.est, sp.days); sp.man = 0; _pdRender(); }
+function _pdSpanEven(id) { var sp = _pd.span[id]; if (!sp) return; sp.hrs = _pdSplit(sp.est, sp.days, function(d) { return Math.min(PD_DAY_MAX, _pdFree(d, id)); }); sp.man = 0; _pdRender(); }
+function _pdSpanOne(id) {   // v1072: a one-day job's hours can be lowered too (to fit the 8-hour day)
+  if (!_pd.span[id]) { var h = {}; h[_pd.day] = _pdTaskEst(id); _pd.span[id] = { days: [_pd.day], hrs: h, est: _pdTaskEst(id), man: 1 }; }
+  return _pd.span[id];
+}
 function _pdSpanCtl(t) {
   var id = t.jobId, sp = _pd.span[id], open = _pd.spOpen === id, est = sp ? sp.est : _pdTaskEst(id);
   var qid = _stgAttr(id).replace(/'/g, '');
-  var sum = sp ? sp.days.length + ' ימים: ' + sp.days.map(_pdDShort).join(', ') : 'יום אחד';
+  var sum = sp && sp.off ? 'לא ב' + _pdDLabel(_pd.day) + ' · ' + sp.days.map(_pdDShort).join(', ') : sp && sp.days.length > 1 ? sp.days.length + ' ימים: ' + sp.days.map(_pdDShort).join(', ') : 'יום אחד' + (sp && +sp.hrs[_pd.day] !== +sp.est ? ' · ' + _pdHrs(sp.hrs[_pd.day]) + ' מתוך' : '');
   var html = '<div style="margin:-3px 0 7px;padding:0 6px 0 0;">' +
     '<button onclick="_pdSpanToggle(\'' + qid + '\')" style="border:1.5px dashed #00838f;background:' + (sp ? '#e0f7fa' : '#fff') + ';color:#00838f;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;max-width:100%;text-align:right;">📆 ' + _pdE(sum) + (est ? ' · ' + _pdHrs(est) : '') + ' ' + (open ? '▴' : '▾') + '</button>';
   if (open) {
     var base = sp && sp.days[0] < _pd.day ? sp.days[0] : _pd.day, list = _pdWorkDays(base, 10);
     (sp ? sp.days : []).forEach(function(d) { if (list.indexOf(d) === -1) list.push(d); }); list.sort();
-    var days = sp ? sp.days : [_pd.day];
+    var days = sp ? sp.days : [_pd.day], spv = sp || { days: [_pd.day], hrs: (function() { var o = {}; o[_pd.day] = est; return o; })(), est: est };
     html += '<div style="background:#fff;border:1.5px solid #00838f;border-radius:11px;padding:9px 10px;margin-top:6px;">' +
       '<div style="font-size:11.5px;font-weight:900;color:#546e7a;margin-bottom:6px;">באילו ימים? (א׳–ה׳)</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + list.map(function(d) {
         var on = days.indexOf(d) !== -1, me = d === _pd.day;
         return '<button onclick="_pdSpanDay(\'' + qid + '\',\'' + d + '\')" style="border-radius:14px;padding:5px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;border:1.5px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#00838f') + ';' + (me ? 'box-shadow:0 0 0 2px #ffca28;' : '') + '">' + (on ? '✓ ' : '') + _pdDShort(d) + '</button>';
       }).join('') + '</div>';
-    if (sp) {
+    if (true) { var sp0 = sp; sp = spv;
       var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0);
       html += '<div style="font-size:11.5px;font-weight:900;color:#546e7a;margin:10px 0 4px;">שעות בכל יום</div>' +
         sp.days.map(function(d, i) {
-          return '<div style="display:flex;align-items:center;gap:6px;padding:3px 0;"><span style="flex:1;min-width:0;font-size:13px;font-weight:700;">יום ' + (i + 1) + ' · ' + _pdDLabel(d) + '</span>' +
+          var other = Math.round(_pdLoadOn(d, id) * 10) / 10;
+          return '<div style="display:flex;align-items:center;gap:6px;padding:3px 0;"><span style="flex:1;min-width:0;font-size:13px;font-weight:700;">' + (sp.days.length > 1 ? 'יום ' + (i + 1) + ' · ' : '') + _pdDLabel(d) + (other ? '<span style="display:block;font-size:10.5px;font-weight:600;color:' + (other + (+sp.hrs[d] || 0) > PD_DAY_MAX ? '#c62828' : '#78909c') + ';">עוד ' + _pdHrs(other) + ' של עבודות אחרות · פנוי ' + _pdHrs(_pdFree(d, id)) + '</span>' : '') + '</span>' +
             '<button onclick="_pdSpanStep(\'' + qid + '\',\'' + d + '\',-1)" aria-label="פחות שעה" style="flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid #00838f;background:#fff;color:#00838f;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;">−</button>' +
             '<input type="number" inputmode="decimal" min="0" step="0.5" value="' + (+sp.hrs[d] || 0) + '" oninput="_pdSpanHrs(\'' + qid + '\',\'' + d + '\',this.value,this)" style="width:54px;border:1.5px solid #cfd8dc;border-radius:8px;padding:6px;font-size:15px;text-align:center;font-family:inherit;">' +
             '<button onclick="_pdSpanStep(\'' + qid + '\',\'' + d + '\',1)" aria-label="עוד שעה" style="flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid #00838f;background:#00838f;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;">+</button><span style="font-size:12px;color:#78909c;">ש׳</span></div>';   // v1069: − / +
         }).join('') +
         '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#455a64;"><span style="flex:1;">סה״כ <b id="pdSpTot">' + _pdHrs(tot) + '</b>' + (est ? ' מתוך הערכה ' + _pdHrs(est) + ' (לא יותר)' : '') + '</span>' +
-        '<button onclick="_pdSpanEven(\'' + qid + '\')" style="border:1px solid #00838f;background:#fff;color:#00838f;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">חלק שווה</button></div>';
-    } else html += '<div style="font-size:11.5px;color:#90a4ae;margin-top:8px;">סמן עוד ימים — שעות ההערכה' + (est ? ' (' + _pdHrs(est) + ')' : '') + ' יתחלקו ביניהם.</div>';
+        (sp.days.length > 1 ? '<button onclick="_pdSpanEven(\'' + qid + '\')" style="border:1px solid #00838f;background:#fff;color:#00838f;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">חלק שווה</button>' : '') + '</div>' +
+        (est > tot + 0.01 ? '<div style="font-size:11.5px;font-weight:800;color:#e65100;margin-top:4px;">⏳ נשארו ' + _pdHrs(est - tot) + ' לתזמון — סמן יום נוסף כשתצטרך</div>' : '') +
+        (sp.days.length < 2 ? '<div style="font-size:11.5px;color:#90a4ae;margin-top:6px;">סמן עוד ימים — שעות ההערכה יתחלקו ביניהם (עד 8 ש׳ ביום).</div>' : '');
+      sp = sp0;
+    }
     html += '</div>';
   }
   return html + '</div>';
@@ -7436,29 +7504,50 @@ function _pdStartup() {   // app open / back to the app: one sheet read serves b
   _pdFetchOpen().then(function(open) { try { _pdSweepFinished(open); } catch (e) {} try { _pdAutoLoad(false, open); } catch (e) {} });
 }
 
-function _pdSpanSig(jobs) { return (jobs || []).map(function(j) { return j.jobId + ':' + (j.spDays || []).map(function(d) { return d + '=' + ((j.spHrs || {})[d] || 0); }).join(','); }).sort().join('|'); }
+function _pdMoveJobData(all, fromD, toD, id) {   // v1073: the job's first day was removed → its tools, materials, coordination and contact info go to its new first day
+  var f = all[fromD], t = all[toD] || (all[toD] = _pdNew(toD)); if (!f || !t || fromD === toD) return;
+  if (f.coord && (f.coord[id] || []).length) t.coord[id] = (t.coord[id] || []).concat(f.coord[id].filter(function(c) { return !(t.coord[id] || []).some(function(x) { return x.t === c.t; }); }));
+  if (f.info && f.info[id] && !t.info[id]) t.info[id] = f.info[id];
+  if (f.stepsSug && f.stepsSug[id] && !(t.stepsSug || {})[id]) { t.stepsSug = t.stepsSug || {}; t.stepsSug[id] = f.stepsSug[id]; }
+  ['tools', 'materials'].forEach(function(fl) {
+    (f.mt[fl] || []).forEach(function(it) {
+      if ((it.jobs || []).indexOf(id) === -1) return;
+      var ex = t.mt[fl].filter(function(x) { return _efLoose(x.n) === _efLoose(it.n); })[0];
+      if (ex) { if (ex.jobs.indexOf(id) === -1) ex.jobs.push(id); }
+      else t.mt[fl].push({ id: _stgId(), n: it.n, q: it.q || '', jobs: [id], why: it.why || '', done: false, dn: {}, src: it.src || 'manual' });
+    });
+  });
+}
+function _pdSpanSig(jobs) { return (jobs || []).map(function(j) { return j.jobId + ':' + (Math.round((+j.est || 0) * 10) / 10) + ':' + (j.spDays || []).map(function(d) { return d + '=' + ((j.spHrs || {})[d] || 0); }).join(','); }).sort().join('|'); }
 // after this day's plan was saved: put span jobs on their other days, take them off days no longer ticked
-function _pdSpanSync(day, newJobs, oldJobs) {
-  var all = _pdAll(), touched = {}, cur = all[day] || { info: {} }, byOld = {}, newIds = newJobs.map(function(j) { return j.jobId; });
+function _pdSpanSync(day, newJobs, oldJobs, offJobs) {   // v1073: offJobs = jobs taken off THIS day that keep their other days (hours untouched)
+  offJobs = offJobs || [];
+  var all = _pdAll(), touched = {}, cur = all[day] || { info: {} }, byOld = {}, done = {};
   oldJobs.forEach(function(j) { byOld[j.jobId] = j; });
-  newJobs.forEach(function(j) {
-    var nd = j.spDays && j.spDays.length > 1 ? j.spDays : [day], o = byOld[j.jobId], od = o && o.spDays && o.spDays.length > 1 ? o.spDays : [day];
+  newJobs.concat(offJobs).forEach(function(j) {
+    done[j.jobId] = 1;
+    var isOff = offJobs.indexOf(j) !== -1;
+    var nd = isOff ? (j.spDays || []).slice() : (j.spDays && j.spDays.length > 1 ? j.spDays.slice() : [day]);
+    var o = byOld[j.jobId], od = o ? (o.spDays && o.spDays.length > 1 ? o.spDays : [day]) : (j.__od || []);
+    if (od.length && nd.length && od[0] < nd[0] && nd.indexOf(od[0]) === -1 && od[0] !== day) { _pdMoveJobData(all, od[0], nd[0], j.jobId); touched[nd[0]] = 1; }   // first day removed (another day)
     nd.forEach(function(d) {
       if (d === day) return;
       var p = all[d] || (all[d] = _pdNew(d)), e = p.jobs.filter(function(x) { return x.jobId === j.jobId; })[0];
-      var rec = { jobId: j.jobId, client: j.client, desc: j.desc, cat: j.cat, status: j.status, est: +j.spHrs[d] || 0, spDays: nd.slice(), spHrs: Object.assign({}, j.spHrs), spEst: j.spEst };
-      if (e) Object.assign(e, rec); else { p.jobs.push(rec); if (!p.coord[j.jobId]) p.coord[j.jobId] = []; if (cur.info && cur.info[j.jobId]) p.info[j.jobId] = cur.info[j.jobId]; }
+      var rec = { jobId: j.jobId, client: j.client, desc: j.desc, cat: j.cat, status: j.status, est: +(j.spHrs || {})[d] || 0, spEst: j.spEst };
+      if (nd.length > 1) { rec.spDays = nd.slice(); rec.spHrs = Object.assign({}, j.spHrs); }
+      if (e) { Object.assign(e, rec); if (nd.length < 2) { delete e.spDays; delete e.spHrs; } }
+      else { p.jobs.push(rec); if (!p.coord[j.jobId]) p.coord[j.jobId] = []; if (cur.info && cur.info[j.jobId] && !p.info[j.jobId]) p.info[j.jobId] = cur.info[j.jobId]; }
       touched[d] = 1;
     });
     od.forEach(function(d) { if (d === day || nd.indexOf(d) !== -1) return; _pdDropJob(all, d, j.jobId); touched[d] = 1; });
   });
-  oldJobs.forEach(function(o) {   // taken off THIS day: the other days keep the job, without this day
-    if (newIds.indexOf(o.jobId) !== -1 || !o.spDays || o.spDays.length < 2) return;
+  oldJobs.forEach(function(o) {   // taken off THIS day without its span state: the other days keep the job and their hours
+    if (done[o.jobId] || !o.spDays || o.spDays.length < 2) return;
     var rest = o.spDays.filter(function(d) { return d !== day; }), h = Object.assign({}, o.spHrs || {}); delete h[day];
     rest.forEach(function(d) {
       var p = all[d]; if (!p) return; var e = p.jobs.filter(function(x) { return x.jobId === o.jobId; })[0]; if (!e) return;
-      if (rest.length > 1) { e.spDays = rest.slice(); e.spHrs = Object.assign({}, h); e.spEst = rest.reduce(function(a, k) { return a + (+h[k] || 0); }, 0); }
-      else { delete e.spDays; delete e.spHrs; delete e.spEst; }
+      if (rest.length > 1) { e.spDays = rest.slice(); e.spHrs = Object.assign({}, h); } else { delete e.spDays; delete e.spHrs; }
+      e.spEst = o.spEst;   // the job's estimate is not changed by planning
       touched[d] = 1;
     });
   });
@@ -7528,7 +7617,7 @@ function _pdLoadTasks() {
   if (!SHEETS_URL) { _pd.tasksErr = 'אין חיבור לשרת'; _pdRender(); return; }
   _pd.tasksErr = '';
   fetch(SHEETS_URL + '?action=getOpenTasksForWeekly&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(a) {
-    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; try { _pdSweepFinished(a); } catch (_eSw) {} }   // v1070 else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
+    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; try { _pdSweepFinished(a); } catch (_eSw) {} Object.keys(_pd.span || {}).forEach(function(id) { var t = a.filter(function(x) { return x.jobId === id; })[0], h = t ? (parseFloat(t.hours || 0) || 0) : 0; if (h) _pd.span[id].est = h; }); }   // v1070 / v1073: the job's estimate is the sheet's else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
     if (_pd.screen === 'pick') _pdRender();
   }).catch(function() { _pd.tasksErr = 'אין חיבור — לא ניתן לטעון עבודות'; if (_pd.screen === 'pick') _pdRender(); });
 }
@@ -7583,7 +7672,7 @@ function _pdTaskListHtml() {
         return '<div onclick="_pdTogglePick(\'' + _stgAttr(t.jobId).replace(/'/g, '') + '\')" style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid ' + (on ? '#00838f' : '#dfe7e9') + ';border-right:5px solid ' + accent + ';border-radius:10px;padding:9px 11px;margin-bottom:6px;cursor:pointer;">' +
           '<span style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:#fff;font-weight:900;text-align:center;line-height:20px;">' + (on ? '✓' : '') + '</span>' +
           '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;line-height:1.35;">' + _pdE(t.desc) + '</div>' +
-          '<div style="font-size:10.5px;color:#78909c;margin-top:1px;">' + _pdE(t.jobId) + ' · ' + (t._inPlan ? 'בתכנית' : (t.status === 'בתהליך ביצוע' ? 'בביצוע' : 'ממתין')) + (hrs ? ' · הערכה ' + (Math.round(hrs * 10) / 10) + ' ש׳' : '') + '</div></div></div>' + (on ? _pdSpanCtl(t) : '');   // v1067
+          '<div style="font-size:10.5px;color:#78909c;margin-top:1px;">' + _pdE(t.jobId) + ' · ' + (t._inPlan ? 'בתכנית' : (t.status === 'בתהליך ביצוע' ? 'בביצוע' : 'ממתין')) + (hrs ? ' · הערכה ' + (Math.round(hrs * 10) / 10) + ' ש׳' : '') + '</div></div></div>' + (on || (_pd.span[t.jobId] && _pd.span[t.jobId].off) ? _pdSpanCtl(t) : '');   // v1067 / v1073
       }).join('') + '</div>';
   }).join('');
 }
@@ -7611,14 +7700,22 @@ function _pdRenderPick() {
   var same = pl && pl.jobs.map(function(j) { return j.jobId; }).sort().join('|') === Object.keys(_pd.sel).sort().join('|');
   var oldIds = pl ? pl.jobs.map(function(j) { return j.jobId; }) : [], cur = Object.keys(_pd.sel);
   var nAdd = cur.filter(function(i) { return oldIds.indexOf(i) === -1; }).length, nRem = oldIds.filter(function(i) { return cur.indexOf(i) === -1; }).length;
-  var spCh = pl && _pdSpanSig(pl.jobs) !== _pdSpanSig(cur.map(function(id) { var sp = _pd.span[id]; return sp && sp.days.length > 1 ? { jobId: id, spDays: sp.days, spHrs: sp.hrs } : { jobId: id }; }));   // v1067
+  var spCh = pl && _pdSpanSig(pl.jobs) !== _pdSpanSig(cur.map(function(id) { var sp = _pd.span[id]; return sp && sp.days.length > 1 ? { jobId: id, est: _pdHoursToday(id), spDays: sp.days, spHrs: sp.hrs } : { jobId: id, est: _pdHoursToday(id) }; }));   // v1067 / v1072
   var lab = !n ? 'בחר לפחות עבודה אחת' : !pl ? '✨ בנה תכנית (' + n + ' עבודות)' : (same && spCh) ? '📆 שמור את הימים ופתח (' + n + ' עבודות)' : same ? 'פתח את התכנית (' + n + ' עבודות)' : '✏️ עדכן תכנית' + ' · ' + [nAdd ? '+' + nAdd : '', nRem ? '−' + nRem : ''].filter(Boolean).join(' / ');
+  var nOff = Object.keys(_pd.span || {}).filter(function(id) { var sp = _pd.span[id]; return !_pd.sel[id] && sp && sp.off && sp.days.length; }).length;   // v1073
+  if (nOff) { lab = '📆 שמור את השינוי בימים' + (n ? ' (' + n + ' עבודות)' : ''); if (!n) n = nOff; }
+  var dayTot = _pdDayTotal(), over = dayTot > PD_DAY_MAX;   // v1072: the planned day may hold up to 8 hours
+  if (over) lab = '⛔ היום עובר 8 ש׳ — הורד שעות או פזר עבודה';
   document.getElementById('pdBar').innerHTML = '<div style="padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(255,255,255,0.95);border-top:1px solid #cfd8dc;">' +
-    '<button onclick="_pdBuildClick()" ' + (n ? '' : 'disabled') + ' style="width:100%;height:48px;border:none;border-radius:24px;background:' + (n ? '#00838f' : '#b0bec5') + ';color:#fff;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;">' + lab + '</button>' +
+    (n ? '<div id="pdDayTot" style="font-size:12.5px;font-weight:900;text-align:center;margin-bottom:6px;color:' + (over ? '#c62828' : '#546e7a') + ';">סה״כ ' + _pdDLabel(_pd.day) + ': ' + _pdHrs(dayTot) + ' / 8</div>' : '') +
+    '<button onclick="_pdBuildClick()" ' + (n && !over ? '' : 'disabled') + ' style="width:100%;height:48px;border:none;border-radius:24px;background:' + (n && !over ? '#00838f' : '#b0bec5') + ';color:#fff;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;">' + lab + '</button>' +
     (pl && n ? '<button onclick="_pdBuildClick(true)" style="width:100%;margin-top:6px;height:34px;border:none;background:none;color:#00838f;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;">🔄 בנה הכול מחדש (בקשה אחת ל-AI)</button>' : '') + '</div>';
 }
 function _pdTogglePick(id) {
-  if (_pd.sel[id]) { delete _pd.sel[id]; delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = ''; } else { if (Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; } _pd.sel[id] = 1; }
+  var spx = _pd.span[id];
+  if (_pd.sel[id] && spx && spx.days.some(function(d) { return d !== _pd.day; })) { _pdSpanDay(id, _pd.day); return; }   // v1073: its other days stay as they are
+  if (!_pd.sel[id] && spx && spx.off) { _pdSpanDay(id, _pd.day); return; }
+  if (_pd.sel[id]) { delete _pd.sel[id]; delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = ''; } else { if (Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; } _pd.sel[id] = 1; if (!_pd.span[id]) _pdAutoSpread(id); }   // v1072
   _pdRender();
 }
 function _pdBack() { if (_stg.drag) _stgDragEnd(true); _pd.form = null; _pd.ord = null; _pd.screen = 'pick'; var pl = _pdPlan(); _pd.sel = {}; if (pl) pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; }); _pdSpanFromPlan(pl); _pdRender(); }
@@ -7740,8 +7837,16 @@ function _pdBriefOf(j) {
   return { s: s, b: { tools: _pdArr(s.tools), materials: _pdArr(s.materials), steps: steps, keys: _pdArr(s.keys).join(', '), sub: _pdStr(s.sub), height: _pdStr(s.heightWork), workers: _pdStr(s.workers), agreement: _pdStr(s.needAgreement), power: _pdStr(s.powerSupply), location: _pdStr(s.location) } };
 }
 function _pdBuildClick(full) {
-  var ids = Object.keys(_pd.sel); if (!ids.length) return;
-  var tasks = _pd.tasks || [], all = _pdAll(), pl = all[_pd.day];
+  var ids = Object.keys(_pd.sel), tasks = _pd.tasks || [], all = _pdAll(), pl = all[_pd.day];
+  var offIds = Object.keys(_pd.span || {}).filter(function(id) { var sp = _pd.span[id]; return !_pd.sel[id] && sp && sp.off && sp.days.length; });   // v1073
+  if (!ids.length && !offIds.length) return;
+  var offJobs = offIds.map(function(id) {
+    var sp = _pd.span[id], t = tasks.filter(function(x) { return x.jobId === id; })[0] || {}, o = null;
+    [_pd.day].concat(sp.days).some(function(d) { var p = all[d]; o = p ? p.jobs.filter(function(x) { return x.jobId === id; })[0] : null; return !!o; });
+    o = o || {};
+    var od = o.spDays && o.spDays.length > 1 ? o.spDays.slice() : (pl && pl.jobs.some(function(x) { return x.jobId === id; }) ? [_pd.day] : []);
+    return { jobId: id, client: t.client || o.client || '', desc: t.desc || o.desc || id, cat: o.cat || '', status: t.status || o.status || '', est: 0, spDays: sp.days.slice(), spHrs: Object.assign({}, sp.hrs), spEst: sp.est, __od: od };
+  });
   var same = pl && pl.jobs.map(function(j) { return j.jobId; }).sort().join('|') === ids.slice().sort().join('|');
   var old = {}; if (pl) pl.jobs.forEach(function(j) { old[j.jobId] = j; });
   var jobs = ids.map(function(id) {
@@ -7750,17 +7855,26 @@ function _pdBuildClick(full) {
     if (!j.cat) { var b = _pdBriefOf(j); if (b.s && b.s.cat) j.cat = String(b.s.cat); }
     var sp = _pd.span[id];   // v1067: this day's share of a job over several days
     if (sp && sp.days.length > 1) { j.spDays = sp.days.slice(); j.spHrs = Object.assign({}, sp.hrs); j.spEst = sp.est; j.est = +sp.hrs[_pd.day] || 0; }
+    else if (sp) { j.spEst = sp.est; j.est = +sp.hrs[_pd.day] || 0; }   // v1072: one day, fewer hours than the estimate
     return j;
   });
+  var dt = jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0);   // v1072: no day over 8 hours
+  if (dt > PD_DAY_MAX + 0.01) { showToast('⛔ ' + _pdDLabel(_pd.day) + ': ' + _pdHrs(dt) + ' — מעל 8 ש׳'); return; }
+  var badDay = '';
+  jobs.forEach(function(j) { (j.spDays || []).forEach(function(d) { if (d === _pd.day || badDay) return; if (_pdLoadOn(d, j.jobId) + (+j.spHrs[d] || 0) > PD_DAY_MAX + 0.01) badDay = d; }); });
+  if (badDay) { showToast('⛔ ' + _pdDLabel(badDay) + ' יעבור 8 ש׳ — הורד שעות באותו יום'); return; }
   var oldJobs = pl ? pl.jobs.slice() : [], spanChanged = _pdSpanSig(oldJobs) !== _pdSpanSig(jobs);
   if (same && !full && spanChanged) {
     pl.jobs = jobs; all[_pd.day] = pl; _pdPut(all); _pdTouch(_pd.day, 'jobs');
-    var nd = _pdSpanSync(_pd.day, jobs, oldJobs);
+    var nd = _pdSpanSync(_pd.day, jobs, oldJobs, offJobs);
     showToast('✓ הימים עודכנו' + (nd ? ' (' + nd + ' ימים נוספים)' : ''));
     _pdOpenPlan(); return;
   }
   if (!pl) pl = _pdNew(_pd.day);
-  if (same && !full) { _pdOpenPlan(); return; }
+  if (same && !full && !offJobs.length) { _pdOpenPlan(); return; }
+  offJobs.forEach(function(j) {   // v1073: the job's first day was THIS day → its tools / materials / coordination move to its new first day (before this day lets go of them)
+    if (j.__od.length && j.__od[0] === _pd.day && j.spDays[0] > _pd.day) _pdMoveJobData(all, _pd.day, j.spDays[0], j.jobId);
+  });
   var added = ids.filter(function(i) { return !old[i]; }), incremental = !!Object.keys(old).length && !full;   // v1045: an existing plan is only extended / trimmed
   pl.jobs = jobs;
   Object.keys(pl.coord).forEach(function(k) { if (ids.indexOf(k) === -1) delete pl.coord[k]; });
@@ -7771,7 +7885,11 @@ function _pdBuildClick(full) {
   });
   all[_pd.day] = pl; _pdPut(all);
   ['jobs', 'mt', 'coord', 'steps'].forEach(function(p) { _pdTouch(_pd.day, p); });
-  var nSync = _pdSpanSync(_pd.day, jobs, oldJobs);   // v1067
+  var nSync = _pdSpanSync(_pd.day, jobs, oldJobs, offJobs);   // v1067 / v1073
+  if (!jobs.length) {   // every job left this day (their other days stay)
+    _pdClearDay(_pd.day); _pd.span = {}; _pd.spOpen = ''; _pd.screen = 'pick'; _pdRender();
+    showToast('✓ ' + _pdDLabel(_pd.day) + ' הוסר מהתכנון — שאר הימים לא השתנו'); return;
+  }
   _pd.screen = 'plan'; _pd.tab = 'mt'; _pd.form = null; _pd.ord = null;
   _pdEnsureStages(); _pdRender();
   var aiIds = jobs.filter(function(j) { return !_pdIsCont(j, _pd.day); }).map(function(j) { return j.jobId; });   // later days of a span: nothing new to build
@@ -8313,28 +8431,44 @@ function _pdWeekPdfPage() {
   days.forEach(function(k) { var pl = all[k]; if (pl) { nJobs += pl.jobs.length; var h = hrsOf(pl); nHrs += h; if (h > busyH) { busyH = h; busy = k; } } });
   var W = 1123, H = 794, PAD = 34, FONT = "Heebo,Arial,'Segoe UI',sans-serif";
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-14000px;top:0;width:' + W + 'px;'; document.body.appendChild(host);
+  var dispOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + ((+j.est || 0) || 0.5); }, 0) : 0; };   // height in hours (no estimate = ½)
+  var maxH = PD_DAY_MAX; days.forEach(function(k) { maxH = Math.max(maxH, dispOf(all[k])); });
+  var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14) / Math.ceil(maxH));   // px per hour
   var cols = days.map(function(k) {
     var pl = all[k], h = hrsOf(pl), di = keys.indexOf(k), d = k.split('-');
-    var head = '<div style="background:' + (h > 7 ? '#e65100' : '#00838f') + ';color:#fff;border-radius:10px 10px 0 0;padding:8px 10px;">' +
+    var head = '<div style="background:' + (h > PD_DAY_MAX ? '#c62828' : '#00838f') + ';color:#fff;border-radius:10px 10px 0 0;padding:8px 10px;">' +
       '<div style="font-size:17px;font-weight:900;">' + _PD_DN[di] + ' ' + (+d[2]) + '.' + (+d[1]) + (k === todayK ? ' · היום' : '') + '</div>' +
-      '<div style="font-size:12px;opacity:0.9;">' + (pl ? _pdNJ(pl.jobs.length) + (h ? ' · ' + _pdHrs(h) : '') : 'לא תוכנן') + '</div>' +
-      '<div style="height:6px;border-radius:3px;background:rgba(255,255,255,0.35);margin-top:5px;overflow:hidden;"><div style="height:100%;width:' + Math.min(100, Math.round(h / 9 * 100)) + '%;background:#fff;"></div></div></div>';
-    var body = !pl ? '<div style="padding:18px 8px;text-align:center;color:#b0bec5;font-size:13px;">—</div>' : pl.jobs.map(function(j) {
+      '<div style="font-size:12px;opacity:0.9;">' + (pl ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div></div>';
+    // v1072: the day as 8 numbered hour slots (no clock times); each job a block as tall as its hours that day (no estimate: a dashed ½-hour block)
+    var jobs = pl ? pl.jobs : [], scale = PXH, top = 0;
+    var blocks = jobs.map(function(j) {
+      var hh = +j.est || 0, noEst = !hh, ht = (noEst ? 0.5 : hh) * scale;
       var cc = null; try { cc = clientColor(j.client); } catch (e) {}
-      var col = (cc && cc.solid) || '#00838f';
-      return '<div style="border:1px solid #dfe7e9;border-right:5px solid ' + col + ';border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff;">' +
-        '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:900;color:#fff;background:' + col + ';border-radius:5px;padding:1px 6px;">' + _pdE(j.client) + '</span><span style="flex:1;"></span>' +
-          (j.est ? '<span style="font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + '</span>' : '') + '</div>' +
-        '<div style="font-size:12.5px;font-weight:700;line-height:1.35;margin-top:3px;">' + _pdE(String(j.desc || '').slice(0, 70)) + '</div>' +
-        '<div style="font-size:10px;color:#78909c;margin-top:1px;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + '</div></div>';
+      var col = (cc && cc.solid) || '#00838f', small = ht < 52, tiny = ht < 30;
+      var b = '<div style="position:absolute;top:' + (top + 1) + 'px;right:22px;left:3px;height:' + Math.max(12, ht - 3) + 'px;box-sizing:border-box;overflow:hidden;background:' + (noEst ? '#fff' : '#fff') + ';border:1px ' + (noEst ? 'dashed #90a4ae' : 'solid #cfd8dc') + ';border-right:5px solid ' + col + ';border-radius:6px;padding:' + (tiny ? '1px 5px' : '3px 6px') + ';">' +
+        '<div style="display:flex;align-items:center;gap:4px;white-space:nowrap;"><span style="font-size:9.5px;font-weight:900;color:#fff;background:' + col + ';border-radius:4px;padding:0 5px;">' + _pdE(j.client) + '</span>' +
+          (tiny ? '<span style="font-size:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;">' + _pdE(String(j.desc || '').slice(0, 30)) + '</span>' : '') + '<span style="flex:1;"></span>' +
+          '<span style="font-size:11px;font-weight:900;color:' + (noEst ? '#90a4ae' : '#00838f') + ';">' + (noEst ? 'ללא הערכה' : _pdHrs(hh)) + '</span></div>' +
+        (tiny ? '' : '<div style="font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px;' + (small ? 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : '') + '">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div>' +
+          (small ? '' : '<div style="font-size:9.5px;color:#78909c;margin-top:1px;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + '</div>')) + '</div>';
+      top += ht; return b;
     }).join('');
-    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + '<div style="padding:7px 6px 2px;">' + body + '</div></div>';
+    var gridH = Math.ceil(maxH) * scale, lines = '';
+    for (var q = 0; q < Math.ceil(Math.max(dispOf(pl), PD_DAY_MAX)); q++) {
+      lines += '<div style="position:absolute;top:' + (q * scale) + 'px;right:0;left:0;height:' + scale + 'px;box-sizing:border-box;border-top:1px solid ' + (q === PD_DAY_MAX ? '#c62828' : '#dfe7e9') + ';' + (q >= PD_DAY_MAX ? 'background:repeating-linear-gradient(45deg,#ffebee,#ffebee 6px,#fff 6px,#fff 12px);' : '') + '">' +
+        '<span style="position:absolute;top:2px;right:4px;font-size:10px;font-weight:800;color:' + (q >= PD_DAY_MAX ? '#c62828' : '#90a4ae') + ';">' + (q + 1) + '</span></div>';
+    }
+    lines += '<div style="position:absolute;top:' + (PD_DAY_MAX * scale) + 'px;right:0;left:0;border-top:2px solid ' + (h > PD_DAY_MAX ? '#c62828' : '#90a4ae') + ';"></div>';
+    var body = '<div style="position:relative;height:' + gridH + 'px;margin:6px 4px 4px;">' + lines + blocks +
+      (h > PD_DAY_MAX ? '<div style="position:absolute;top:' + (PD_DAY_MAX * scale + 2) + 'px;left:4px;font-size:10.5px;font-weight:900;color:#c62828;background:#fff;border-radius:4px;padding:0 4px;">+' + _pdHrs(h - PD_DAY_MAX) + ' מעבר ל-8</div>' : '') +
+      (!pl ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>';
+    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + body + '</div>';
   }).join('');
   var el = document.createElement('div');
   el.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;padding:' + PAD + 'px;background:#fff;color:#111;direction:rtl;overflow:hidden;font-family:' + FONT + ';';
-  el.innerHTML = '<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:12px;"><div style="font-size:24px;font-weight:900;color:#00838f;">📆 תכנית שבועית · ' + _pdWkLabel(keys) + ' ' + keys[0].split('-')[0] + '</div>' +
-      '<div style="font-size:14px;font-weight:800;color:#546e7a;">' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : '') + (busy ? ' · <span style="color:#e65100;">יום עמוס: ' + _PD_DN[keys.indexOf(busy)] + '</span>' : '') + '</div></div>' +
-    '<div style="display:flex;gap:8px;align-items:stretch;height:' + (H - 2 * PAD - 70) + 'px;">' + cols + '</div>' +
+  el.innerHTML = '<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;"><div style="font-size:24px;font-weight:900;color:#00838f;">📆 תכנית שבועית · ' + _pdWkLabel(keys) + ' ' + keys[0].split('-')[0] + '</div>' +
+      '<div style="font-size:14px;font-weight:800;color:#546e7a;">' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : '') + (busy ? ' · <span style="color:#e65100;">יום עמוס: ' + _PD_DN[keys.indexOf(busy)] + '</span>' : '') + ' · <span style="color:#90a4ae;">כל משבצת = שעה, יום = 8 שעות</span></div></div>' +
+    '<div style="display:flex;gap:8px;align-items:flex-start;">' + cols + '</div>' +
     '<div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;color:#90a4ae;">י.ב.אחזקות · הופק ' + new Date().toLocaleDateString('he-IL') + '</div>';
   host.appendChild(el);
   return { host: host, el: el, W: W, H: H, name: 'תכנית שבועית ' + keys[0].split('-').reverse().join('-') + '.pdf' };
