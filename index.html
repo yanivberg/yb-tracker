@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1094</title>
+<title>י.ב.אחזקות — v1095</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -589,7 +589,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1094
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1095
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -600,6 +600,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1095 · 19/12/2026 · HTML בלבד (v1095 כולל את v1037–v1094)
+• 📆 בתכנית של יום — לשונית רביעית "⏱ שעות": רק העבודות של היום ומספר השעות לכל אחת ביום הזה. − / + שעה, או לחיצה על המספר להקלדה (למשל 2.5). סה״כ היום לא עובר 8. נשמר מיד. עבודה על כמה ימים — משתנה רק היום הזה, ומוצג כמה שעות נשארו לתזמון.
+
 v1094 · 19/12/2026 · HTML בלבד (v1094 כולל את v1037–v1093)
 • 📆 עבודה שמתוכננת בכמה ימים: כשמסירים אותה מיום אחד (ביטול הסימון בתכנון יום, או ✕ על הכרטיס ב-Today's Projects) — נשאלת "רק מהיום הזה / מכל הימים / ביטול". "מכל הימים" מסיר מהיום הזה ומכל ימי התכנון מהיום והלאה (ימים שעברו נשארים) ושומר אותם מיד; את היום שבעריכה בתכנון יום שומרים כרגיל.
 
@@ -2267,7 +2270,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1094</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1095</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -8233,17 +8236,68 @@ function _pdCounts(pl) {
 function _pdRenderPlan() {
   var pl = _pdPlan(); if (!pl) { _pd.screen = 'pick'; _pdRenderPick(); return; }
   document.getElementById('pdHead').innerHTML = _pdHeadHtml(_pdDLabel(pl.day), pl.jobs.length + ' עבודות · ' + pl.jobs.map(function(j) { return _pdE(j.client); }).filter(function(v, i, a) { return a.indexOf(v) === i; }).join(', '), true, true);
-  var c = _pdCounts(pl);
-  document.getElementById('pdTabs').innerHTML = '<div style="display:flex;background:#fff;border-bottom:1px solid #cfd8dc;">' + ['mt', 'steps', 'coord'].map(function(p) {
+  var c = _pdCounts(pl); c.hrs = _pdHrs(Math.min(PD_DAY_MAX, pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0))).replace('ש׳', '') + '/8';   // v1095
+  document.getElementById('pdTabs').innerHTML = '<div style="display:flex;background:#fff;border-bottom:1px solid #cfd8dc;">' + ['mt', 'steps', 'coord', 'hrs'].map(function(p) {
     var on = _pd.tab === p, busy = _pd.busy[pl.day + p];
-    return '<button onclick="_pdTab(\'' + p + '\')" style="flex:1;border:none;background:none;padding:10px 2px 8px;font-family:inherit;cursor:pointer;border-bottom:3px solid ' + (on ? '#00838f' : 'transparent') + ';color:' + (on ? '#00838f' : '#546e7a') + ';font-weight:' + (on ? 900 : 700) + ';font-size:12.5px;">' + _PD_PARTS[p] + '<div style="font-size:10.5px;font-weight:700;opacity:0.8;">' + (busy ? '⏳' : c[p]) + '</div></button>';
+    return '<button onclick="_pdTab(\'' + p + '\')" style="flex:1;border:none;background:none;padding:10px 2px 8px;font-family:inherit;cursor:pointer;border-bottom:3px solid ' + (on ? '#00838f' : 'transparent') + ';color:' + (on ? '#00838f' : '#546e7a') + ';font-weight:' + (on ? 900 : 700) + ';font-size:12.5px;">' + (p === 'hrs' ? '⏱ שעות' : _PD_PARTS[p]) + '<div style="font-size:10.5px;font-weight:700;opacity:0.8;">' + (busy ? '⏳' : c[p]) + '</div></button>';
   }).join('') + '</div>';
   var body = document.getElementById('pdBody'), p = _pd.tab;
+  if (p === 'hrs') { body.innerHTML = _pdHrsHtml(pl); document.getElementById('pdBar').innerHTML = ''; return; }   // v1095
   body.innerHTML = _pdToolbar(pl, p) + (_pd.busy[pl.day + p] ? '<div style="background:#fff;border:1px dashed #00838f;border-radius:10px;padding:12px;font-size:12.5px;color:#00838f;margin-bottom:8px;">⏳ ה-AI בונה את התכנית… (עד דקה)</div>' : '') +
     (pl.note[p] ? '<div style="background:#fff8e1;border:1px solid #ffca28;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#795548;margin-bottom:8px;">' + _pdE(pl.note[p]) + '</div>' : '') +
     (p === 'mt' ? _pdMtHtml(pl) : p === 'steps' ? _pdStepsHtml(pl) : _pdCoordHtml(pl));
   document.getElementById('pdBar').innerHTML = '';
   if (_pd.form) setTimeout(function() { var el = document.getElementById('pdInp'); if (el && document.activeElement !== el && !el.__f) { el.__f = 1; el.focus(); } }, 40);
+}
+// ── v1095: ⏱ שעות tab — only the day's jobs and the hours planned for THIS day; −/+ 1 hour or tap to type. Saved at once.
+// A multi-day job changes only this day (its other days keep their hours; the line shows what is left to schedule). Day total ≤ 8.
+function _pdHrsHtml(pl) {
+  var tot = pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0);
+  var bt = 'width:38px;height:38px;border-radius:50%;border:1.5px solid #00838f;background:#fff;color:#00838f;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;';
+  var rows = pl.jobs.map(function(j, i) {
+    var cc = null; try { cc = clientColor(j.client); } catch (e) {}
+    var h = +j.est || 0, multi = j.spDays && j.spDays.length > 1, left = 0, pos = '';
+    if (multi) { var sum = j.spDays.reduce(function(a, d) { return a + (+(j.spHrs || {})[d] || 0); }, 0); left = Math.round(((+j.spEst || 0) - sum) * 10) / 10; pos = 'יום ' + (j.spDays.indexOf(pl.day) + 1) + '/' + j.spDays.length; }
+    return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + ((cc && cc.solid) || '#00838f') + ';border-radius:12px;padding:10px 12px;margin-bottom:8px;">' +
+      '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:900;color:#fff;background:' + ((cc && cc.grad) || '#00838f') + ';padding:2px 7px;border-radius:6px;">' + _pdE(j.client) + '</span>' +
+        '<span style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + (pos ? ' · 📆 ' + pos : '') + '</span></div>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-top:6px;">' +
+        '<div style="flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">' + _pdE(j.desc || '—') + '</div>' +
+        '<button onclick="_pdHrsStep(' + i + ',-1)" aria-label="פחות שעה" style="' + bt + '">−</button>' +
+        '<button onclick="_pdHrsType(' + i + ')" aria-label="ערוך שעות" style="min-width:56px;height:38px;border:none;background:#e0f7fa;color:#00838f;border-radius:10px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;">' + (h ? _pdHrs(h) : '—') + '</button>' +
+        '<button onclick="_pdHrsStep(' + i + ',1)" aria-label="עוד שעה" style="' + bt + '">+</button></div>' +
+      (multi ? '<div style="font-size:11px;color:' + (left > 0 ? '#e65100' : '#90a4ae') + ';margin-top:5px;">' + (left > 0 ? '⏳ נשארו ' + _pdHrs(left) + ' לתזמון' : 'כל השעות של העבודה מתוזמנות') + ' · ' + j.spDays.map(function(d) { return (d === pl.day ? '<b>' : '') + _pdDLabel(d).replace(/^יום /, '') + ' ' + _pdHrs((j.spHrs || {})[d] || 0) + (d === pl.day ? '</b>' : ''); }).join(' · ') + '</div>' : '') +
+    '</div>';
+  }).join('');
+  return '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="font-size:15px;font-weight:900;">⏱ שעות ' + _pdDLabel(pl.day) + '</div>' +
+      '<div style="font-size:13px;font-weight:900;color:' + (tot > PD_DAY_MAX ? '#c62828' : '#00838f') + ';">' + _pdHrs(Math.min(tot, PD_DAY_MAX)) + ' / 8' + (tot > PD_DAY_MAX ? ' · עוד ' + _pdHrs(tot - PD_DAY_MAX) + ' לא נכנסים' : '') + '</div></div>' +
+    (rows || '<div style="color:#90a4ae;font-size:13px;">אין עבודות ביום הזה.</div>') +
+    '<div style="font-size:11px;color:#90a4ae;margin-top:4px;">נשמר מיד. בעבודה על כמה ימים — משתנה רק היום הזה.</div>';
+}
+function _pdHrsSet(i, v) {
+  var day = _pd.day, pl = _pdPlan(day); if (!pl || !pl.jobs[i]) return;
+  var j = pl.jobs[i], others = pl.jobs.reduce(function(a, x, k) { return k === i ? a : a + (+x.est || 0); }, 0);
+  var room = Math.max(0, PD_DAY_MAX - others), h = Math.round(Math.max(0, +v || 0) * 10) / 10;
+  if (h > room) { showToast(room <= 0 ? 'היום מלא (8 ש׳)' : 'מקסימום ' + _pdHrs(room) + ' — היום עד 8 ש׳'); h = Math.round(room * 10) / 10; }
+  if (h === (+j.est || 0)) { _pdRender(); return; }
+  var id = j.jobId, multi = j.spDays && j.spDays.length > 1, spDays = multi ? j.spDays.slice() : [];
+  _pdMut(day, function(p) { var x = p.jobs[i]; x.est = h; if (multi) { x.spHrs = Object.assign({}, x.spHrs || {}); x.spHrs[day] = h; } });
+  _pdTouch(day, 'jobs');
+  if (multi) spDays.forEach(function(d) {   // the job's other days carry a copy of the per-day hours
+    if (d === day) return;
+    var ok = _pdMut(d, function(p) { p.jobs.forEach(function(x) { if (String(x.jobId) === String(id) && x.spHrs) { x.spHrs = Object.assign({}, x.spHrs); x.spHrs[day] = h; } }); });
+    if (ok) _pdTouch(d, 'jobs');
+  });
+  try { if (_pd.span && _pd.span[id] && _pd.span[id].hrs) _pd.span[id].hrs[day] = h; } catch (e) {}
+  _pdRender();
+}
+function _pdHrsStep(i, d) { var pl = _pdPlan(); if (!pl || !pl.jobs[i]) return; _pdHrsSet(i, Math.max(0, (+pl.jobs[i].est || 0) + d)); }
+function _pdHrsType(i) {
+  var pl = _pdPlan(); if (!pl || !pl.jobs[i]) return;
+  var v = prompt('כמה שעות ב' + _pdDLabel(pl.day) + '? (עד 8 ביום)', String(+pl.jobs[i].est || 0));
+  if (v === null) return; v = parseFloat(String(v).replace(',', '.'));
+  if (!isFinite(v) || v < 0) { showToast('מספר לא תקין'); return; }
+  _pdHrsSet(i, v);
 }
 function _pdTab(p) { if (_stg.drag) _stgDragEnd(true); _pd.tab = p; _pd.form = null; _pd.ord = null; _pdRender(); }
 function _pdBtn(label, fn, strong) { return '<button onclick="' + fn + '" style="border:1.5px solid #00838f;background:' + (strong ? '#00838f' : '#fff') + ';color:' + (strong ? '#fff' : '#00838f') + ';border-radius:14px;padding:6px 12px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">' + label + '</button>'; }
