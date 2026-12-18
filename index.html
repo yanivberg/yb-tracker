@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1085</title>
+<title>י.ב.אחזקות — v1087</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -589,7 +589,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1085
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1087
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -600,6 +600,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1087 · 19/12/2026 · HTML בלבד (v1087 כולל את v1037–v1086)
+• ⏱ אייקון הטיימר בתוך עיגול כהה — כמו ה-+ של Today's Projects.
+
+v1086 · 19/12/2026 · HTML בלבד (v1086 כולל את v1037–v1085)
+• ⏱ אייקון הטיימר במסך הראשי צהוב כמו Today's Projects (נקודה ירוקה מהבהבת כשהטיימר רץ).
+
 v1085 · 19/12/2026 · HTML בלבד — דורש Apps Script v261 (v1085 כולל את v1037–v1084)
 • ⏱ Pre-Project Timer מיידי: "⚡ התחל עכשיו" בראש חלון הטיימר — השעון רץ מיד, בלי לבחור לקוח ופרויקט. במסך הראשי — אייקון ⏱ מימין ל-Today's Projects שפותח את חלון הטיימר (נקודה מהבהבת כשהוא רץ).
 • בזמן שהוא רץ: "🔗 שייך לפרויקט" (חדש / קיים) — הזמן נשמר והשעון ממשיך. טיימר בלי פרטים: הכפתור הוא "⏹ Stop" — עוצר ושואל: ➕ פרויקט חדש · 📋 פרויקט קיים (ממשיך לשמירה כרגיל, כולל מחיר × כמות כשצריך) · 🗑 בטל וסגור (שואל פעם אחת, לא נשמר כלום).
@@ -2239,7 +2245,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1085</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1087</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2249,7 +2255,7 @@ SHEET SYNC
         <span style="font-size:20px;font-weight:900;color:#111;letter-spacing:0.5px;pointer-events:none;flex:1;text-align:left;">Today's Projects</span>
         <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;margin-left:auto;">+</span>
       </button>
-        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 56px;border:2px solid #00695c;background:#fff;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,105,92,0.18);-webkit-tap-highlight-color:transparent;">⏱<span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;"></span></button>
+        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 56px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;">⏱</span><span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
       </div>
     </div>
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -16771,7 +16777,7 @@ function _updatePreTimerUI() {
   var svB = document.getElementById('preTimerSaveBtn');
   if (svB && !svB.disabled) { if (_preTimer.isQuick) svB.textContent = '⏹ Stop'; else if (svB.textContent === '⏹ Stop') svB.textContent = '💾 Save to Sheet'; }
   var qDot = document.getElementById('ptQuickDot'); if (qDot) qDot.style.display = _preTimer.active ? 'block' : 'none';
-  var qIc = document.getElementById('ptQuickIcon'); if (qIc) qIc.style.background = _preTimer.jobId ? '#e0f2f1' : '#fff';
+  var qIc = document.getElementById('ptQuickIcon'); if (qIc) qIc.style.background = '#f0c020';   // v1086: always yellow like Today's Projects (the dot shows a running timer)
   var dot = document.getElementById('preTimerDayDot');
   if (dot) dot.style.display = _preTimer.active ? 'inline-block' : 'none';
   var dayRow = document.getElementById('preTimerDayRow');
