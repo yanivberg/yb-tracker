@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1088</title>
+<title>י.ב.אחזקות — v1092</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -589,7 +589,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1088
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1092
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -600,6 +600,18 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1092 · 19/12/2026 · HTML בלבד (v1092 כולל את v1037–v1091)
+• מסך ראשי: שלושת האייקונים ריבועיים (50×50), והשורה כולה בגובה 50.
+
+v1091 · 19/12/2026 · HTML בלבד (v1091 כולל את v1037–v1090)
+• מסך ראשי: הכפתור הצהוב קוצר ל-"+ Projects" (פותח את המגירה כמו קודם), ולידו אייקון חדש — לוח עם וי — Pick from Open Tasks. השורה: [+ Projects] [📋] [📆] [⏱].
+
+v1090 · 19/12/2026 · HTML בלבד (v1090 כולל את v1037–v1089)
+• 📆 אייקון לוח השנה במסך הראשי פותח ישר את ה-PDF של התכנית השבועית (A4 לרוחב, עמודה לכל יום): 📤 שתף / ⬇ הורד / 👁 פתח, ועוד "שבוע הבא ◂" (או "▸ השבוע") ו-"📅 לתכנון יומי" (תכנון היום של היום).
+
+v1089 · 19/12/2026 · HTML בלבד (v1089 כולל את v1037–v1088)
+• 📆 במסך הראשי, בין Today's Projects לטיימר — אייקון לוח שנה (אותו סגנון): פותח את התכנית השבועית לצפייה בלבד (שבוע קודם / השבוע / הבא, בחירת יום, PDF). למטה כפתור אחד "📅 לתכנון יומי" שפותח את תכנון היום על היום שנבחר.
+
 v1088 · 19/12/2026 · HTML בלבד (v1088 כולל את v1037–v1087)
 • ⏱ כפתור הטיימר במסך הראשי: אייקון שעון שחור מינימלי (קו) במקום האימוג׳י.
 
@@ -2248,17 +2260,19 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1088</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1092</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
       </div>
-      <div style="display:flex;align-items:stretch;gap:8px;margin:0 16px;direction:ltr;">   <!-- v1085: ⏱ instant timer next to Today's Projects -->
-        <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1;min-width:0;margin:0;padding:14px 16px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;direction:ltr;">
-        <span style="font-size:20px;font-weight:900;color:#111;letter-spacing:0.5px;pointer-events:none;flex:1;text-align:left;">Today's Projects</span>
-        <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;margin-left:auto;">+</span>
+      <div style="display:flex;align-items:center;gap:8px;margin:0 16px;direction:ltr;">   <!-- v1085 · v1092: all four 50 tall, icons square 50×50: ⏱ instant timer next to Today's Projects -->
+        <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1;min-width:0;margin:0;padding:0 12px;height:50px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;direction:ltr;" aria-label="Today's Projects">   <!-- v1091: "+ Projects" -->
+        <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;">+</span>
+        <span style="font-size:18px;font-weight:900;color:#111;letter-spacing:0;pointer-events:none;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Projects</span>
       </button>
-        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 56px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
+        <button id="otIcon" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
+        <button id="pdWeekIcon" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
+        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
       </div>
     </div>
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -7664,14 +7678,14 @@ function _pdEnsure() {
   document.body.appendChild(o); return o;
 }
 function openDayPlanner() {
-  var o = _pdEnsure(); o.style.display = 'flex';
+  var o = _pdEnsure(); o.style.display = 'flex'; _pd.watch = false;   // v1089
   var t = new Date(); t.setDate(t.getDate() + 1);
   _pd.screen = 'pick'; _pd.form = null; _pd.ord = null; _pd.tq = '';
   _pdSetDay(_pdDK(t), true);
   _pdLoadTasks(); _pdLoadPast();
 }
 function closeDayPlanner() {
-  if (_stg.drag) _stgDragEnd(true);
+  if (_stg.drag) _stgDragEnd(true); _pd.watch = false;   // v1089
   _pd.form = null; _pd.ord = null;
   var o = document.getElementById('pdOverlay'); if (o) o.style.display = 'none';
 }
@@ -7786,7 +7800,7 @@ function _pdTogglePick(id) {
   if (_pd.sel[id]) { delete _pd.sel[id]; delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = ''; } else { if (Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; } _pd.sel[id] = 1; if (!_pd.span[id]) _pdAutoSpread(id); }   // v1072
   _pdRender();
 }
-function _pdBack() { if (_stg.drag) _stgDragEnd(true); _pd.form = null; _pd.ord = null; _pd.screen = 'pick'; var pl = _pdPlan(); _pd.sel = {}; if (pl) pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; }); _pdSpanFromPlan(pl); _pdRender(); }
+function _pdBack() { _pd.watch = false; if (_stg.drag) _stgDragEnd(true); _pd.form = null; _pd.ord = null; _pd.screen = 'pick'; var pl = _pdPlan(); _pd.sel = {}; if (pl) pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; }); _pdSpanFromPlan(pl); _pdRender(); }
 function _pdOpenPlan() { _pd.screen = 'plan'; _pd.tab = _pd.tab || 'mt'; _pdEnsureStages(); _pdRender(); }
 function _pdOpenDay(k) {
   _pd.day = k; var pl = _pdPlan(k);
@@ -7840,9 +7854,9 @@ function _pdWeekPlan(k) { _pd.screen = 'pick'; _pdSetDay(k); }
 function _pdWeekLoad() {
   var seq = _pd.wkSeq = (_pd.wkSeq || 0) + 1, keys = _pdWkDays(_pd.wk || 0), local = _pdAll();
   var need = keys.filter(function(k) { return !local[k]; });
-  if (!need.length || !SHEETS_URL) { _pd.wkBusy = false; return; }
+  if (!need.length || !SHEETS_URL) { _pd.wkBusy = false; return Promise.resolve(); }   // v1090: returns a promise (the 📅 icon waits for it)
   _pd.wkBusy = true; _pdRender();
-  fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+  return fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
     var have = (j && j.ok && Array.isArray(j.days) ? j.days : []).filter(function(d) { return need.indexOf(d.day) !== -1 && d.jobs > 0; });
     return Promise.all(have.map(function(d) {
       return fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(d.day) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(r) {
@@ -7862,7 +7876,7 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
     _pd.wkSel = days.indexOf(todayK) !== -1 ? todayK : (days.filter(function(k) { return all[k]; })[0] || days[0]);
   }
   var sel = _pd.wkSel, spl = all[sel];
-  document.getElementById('pdHead').innerHTML = _pdHeadHtml('📆 תכנית שבועית', _pdWkLabel(keys) + ' · ' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : ''), true, '_pdWeekPdf()');   // v1071: 📄 PDF of the week
+  document.getElementById('pdHead').innerHTML = _pdHeadHtml('📆 תכנית שבועית', _pdWkLabel(keys) + ' · ' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : ''), !_pd.watch, '_pdWeekPdf()');   // v1089: watch mode (from the main screen) has no back — ✕ closes   // v1071: 📄 PDF of the week
   var nb = 'flex:1;border:1.5px solid #cfd8dc;background:#fff;border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;color:#00838f;';
   document.getElementById('pdTabs').innerHTML = '<div style="display:flex;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #cfd8dc;">' +
     '<button onclick="_pdWeekNav(-1)" style="' + nb + '">▸ שבוע קודם</button>' +
@@ -7894,8 +7908,24 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
         (j.est ? '<span style="flex:none;font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + '</span>' : '') + '</div>';
     }).join('') + '<button onclick="_pdOpenDay(\'' + sel + '\')" style="width:100%;margin-top:4px;padding:12px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">פתח את תכנית היום</button>';
   }
+  if (_pd.watch) {   // v1089: watch only — no per-day buttons; ONE button at the bottom to daily planning (the picked day)
+    html = html.replace(/<button onclick="_pdWeekPlan\([^<]*<\/button>/g, '').replace(/<button onclick="_pdOpenDay\([^<]*<\/button>/g, '');
+    html += '<button onclick="_pdWatchToDay()" style="width:100%;margin-top:14px;padding:14px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;">📅 לתכנון יומי</button>';
+  }
   document.getElementById('pdBody').innerHTML = html;
   document.getElementById('pdBar').innerHTML = '';
+}
+// ── v1089: weekly plan from the main screen (calendar icon) — watch only ──
+function _pdWeekWatch() { _pdWkPdfFor(0); }   // v1090: the 📅 icon opens this week's PDF card directly
+function _pdWkPdfFor(off) {
+  if (_pd.pdfBusy) return;
+  _pd.wk = off; _pd.wkSel = '';
+  showToast('מכין PDF של ' + (off ? 'השבוע הבא' : 'השבוע') + '…', 2500);
+  Promise.resolve(_pdWeekLoad()).catch(function() {}).then(function() { _pdWeekPdf({ wk: off }); });
+}
+function _pdWatchToDay() {
+  var k = _pd.wkSel || _pdDK(new Date()); _pd.watch = false;
+  if (_pdPlan(k)) _pdOpenDay(k); else _pdWeekPlan(k);
 }
 // ── build ──
 function _pdBriefOf(j) {
@@ -8541,7 +8571,7 @@ function _pdWeekPdfPage() {
   host.appendChild(el);
   return { host: host, el: el, W: W, H: H, name: 'תכנית שבועית ' + keys[0].split('-').reverse().join('-') + '.pdf' };
 }
-function _pdWeekPdf() {
+function _pdWeekPdf(extra) {   // v1090: extra = {wk} from the 📅 icon → card with next/this week + daily planning
   if (_pd.pdfBusy) return;
   _pd.pdfBusy = true; showToast('מכין PDF של השבוע…', 2500);
   var done = function(msg) { _pd.pdfBusy = false; if (msg) showToast('⚠️ ' + msg); };
@@ -8552,7 +8582,7 @@ function _pdWeekPdf() {
     }).then(function(cv) {
       var d = cv.toDataURL('image/jpeg', 0.92), x = atob(d.split(',')[1]), u = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) u[i] = x.charCodeAt(i);
       var blob = _pdfFromJpegs([{ w: cv.width, h: cv.height, bytes: u, land: true }]); try { document.body.removeChild(b.host); } catch (e) {}
-      _pd.pdfBusy = false; _pdPdfCard(blob, b.name, 1, 'תכנית שבועית');
+      _pd.pdfBusy = false; _pdPdfCard(blob, b.name, 1, 'תכנית שבועית', extra);
     }).catch(function(e) { try { document.body.removeChild(b.host); } catch (x) {} done((e && e.message) || 'שגיאה ביצירת ה-PDF'); });
   }
   if (typeof html2canvas === 'undefined') {
@@ -8561,7 +8591,7 @@ function _pdWeekPdf() {
   } else go();
 }
 // the file is ready: three buttons, each a real tap (iPhone only allows share / download from a tap)
-function _pdPdfCard(blob, name, nPages, title) {
+function _pdPdfCard(blob, name, nPages, title, extra) {
   var old = document.getElementById('pdPdfCard'); if (old) { try { URL.revokeObjectURL(old.__url); } catch (e) {} old.remove(); }
   var url = URL.createObjectURL(blob), file = null; try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
   var can = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
@@ -8574,10 +8604,16 @@ function _pdPdfCard(blob, name, nPages, title) {
     (can ? '<button id="pdShare" style="' + b + 'border:none;background:#00838f;color:#fff;">📤 שתף / שמור בקבצים</button>' : '') +
     '<a id="pdDl" href="' + url + '" download="' + name + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #00838f;background:#fff;color:#00838f;">⬇️ הורד</a>' +
     '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #cfd8dc;background:#fff;color:#546e7a;">👁️ פתח</a>' +
+    (extra ? '<div style="display:flex;gap:8px;"><button id="pdWkOther" style="' + b + 'flex:1;border:1.5px solid #cfd8dc;background:#fff;color:#00838f;">' + (extra.wk ? '▸ השבוע' : 'שבוע הבא ◂') + '</button>' +
+      '<button id="pdToDay" style="' + b + 'flex:1;border:none;background:#e0f7fa;color:#00838f;">📅 לתכנון יומי</button></div>' : '') +   // v1090
     '<button id="pdPdfClose" style="' + b + 'border:none;background:none;color:#90a4ae;">סגור</button></div>';
   document.body.appendChild(c);
   var close = function() { try { URL.revokeObjectURL(url); } catch (e) {} c.remove(); };
   document.getElementById('pdPdfClose').onclick = close;
+  if (extra) {
+    document.getElementById('pdWkOther').onclick = function() { close(); _pdWkPdfFor(extra.wk ? 0 : 1); };
+    document.getElementById('pdToDay').onclick = function() { close(); openDayPlanner(); _pdSetDay(_pdDK(new Date())); };
+  }
   var sh = document.getElementById('pdShare');
   if (sh) sh.onclick = function() { navigator.share({ files: [file], title: (title || 'תכנון יום') + ' — י.ב.אחזקות' }).catch(function() {}); };
 }
