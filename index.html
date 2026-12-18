@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1084</title>
+<title>י.ב.אחזקות — v1085</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -589,7 +589,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1084
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1085
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -600,6 +600,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1085 · 19/12/2026 · HTML בלבד — דורש Apps Script v261 (v1085 כולל את v1037–v1084)
+• ⏱ Pre-Project Timer מיידי: "⚡ התחל עכשיו" בראש חלון הטיימר — השעון רץ מיד, בלי לבחור לקוח ופרויקט. במסך הראשי — אייקון ⏱ מימין ל-Today's Projects שפותח את חלון הטיימר (נקודה מהבהבת כשהוא רץ).
+• בזמן שהוא רץ: "🔗 שייך לפרויקט" (חדש / קיים) — הזמן נשמר והשעון ממשיך. טיימר בלי פרטים: הכפתור הוא "⏹ Stop" — עוצר ושואל: ➕ פרויקט חדש · 📋 פרויקט קיים (ממשיך לשמירה כרגיל, כולל מחיר × כמות כשצריך) · 🗑 בטל וסגור (שואל פעם אחת, לא נשמר כלום).
+
 v1084 · 19/12/2026 · דורש Apps Script v261 (v1084 כולל את v1037–v1083)
 • 🗑 נספח הוצאות: אחרי שליחת ה-PDF נשאלת "למחוק את N צילומי החשבוניות ששלחת?" — מחק: הצילומים עוברים לפח של Google Drive (30 יום לשחזור) והקישור 🧾 יורד מההוצאות; ההוצאות עצמן (סכום, תיאור, חיוב) נשארות. השאר: לא נוגע בכלום.
 • Apps Script v261: deleteExpenseReceipts — מוחק רק אם השורה עדיין של אותה עבודה ועם אותו צילום; קובץ שמחוץ לתיקייה "YB Tracker — Receipts" לא נמחק (רק הקישור).
@@ -2235,15 +2239,18 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1084</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1085</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
       </div>
-      <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="width:calc(100% - 32px);margin:0 16px;padding:14px 16px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;direction:ltr;">
+      <div style="display:flex;align-items:stretch;gap:8px;margin:0 16px;direction:ltr;">   <!-- v1085: ⏱ instant timer next to Today's Projects -->
+        <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1;min-width:0;margin:0;padding:14px 16px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;direction:ltr;">
         <span style="font-size:20px;font-weight:900;color:#111;letter-spacing:0.5px;pointer-events:none;flex:1;text-align:left;">Today's Projects</span>
         <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;margin-left:auto;">+</span>
       </button>
+        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 56px;border:2px solid #00695c;background:#fff;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,105,92,0.18);-webkit-tap-highlight-color:transparent;">⏱<span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;"></span></button>
+      </div>
     </div>
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="subPayBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -2560,6 +2567,7 @@ SHEET SYNC
       <button onclick="closePreTimerOverlay()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;line-height:1;">✕</button>
     </div>
     <div id="preTimerJobLabel" style="font-size:13px;color:#888;margin-bottom:20px;"></div>
+    <button id="preTimerAttachBtn" onclick="_ptAttach(false)" style="display:none;width:100%;margin:-10px 0 16px;padding:11px;background:#e0f2f1;color:#00695c;border:1.5px dashed #00695c;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">🔗 שייך לפרויקט</button>
     <div style="text-align:center;margin-bottom:24px;">
       <div id="preTimerDisplay" style="font-size:56px;font-weight:900;letter-spacing:-2px;color:#00695c;font-variant-numeric:tabular-nums;">00:00:00</div>
       <div id="preTimerStatus" style="font-size:12px;color:#aaa;margin-top:4px;">paused</div>
@@ -16758,7 +16766,12 @@ function _updatePreTimerUI() {
   var btn = document.getElementById('preTimerToggleBtn');
   if (btn) { btn.textContent = _preTimer.active ? '⏸ Pause' : '▶ Start'; btn.style.background = _preTimer.active ? '#c62828' : '#00695c'; }
   var lbl = document.getElementById('preTimerJobLabel');
-  if (lbl) lbl.textContent = _preTimer.jobId ? _preTimer.jobId + ' — ' + (_preTimer.desc || '') + ' (' + (_preTimer.client || '') + ')' : '';
+  if (lbl) lbl.textContent = _preTimer.isQuick ? '⏱ ללא שם — שייך לפרויקט כדי לשמור' : (_preTimer.jobId ? _preTimer.jobId + ' — ' + (_preTimer.desc || '') + ' (' + (_preTimer.client || '') + ')' : '');
+  var attB = document.getElementById('preTimerAttachBtn'); if (attB) attB.style.display = _preTimer.isQuick ? 'block' : 'none';   // v1085
+  var svB = document.getElementById('preTimerSaveBtn');
+  if (svB && !svB.disabled) { if (_preTimer.isQuick) svB.textContent = '⏹ Stop'; else if (svB.textContent === '⏹ Stop') svB.textContent = '💾 Save to Sheet'; }
+  var qDot = document.getElementById('ptQuickDot'); if (qDot) qDot.style.display = _preTimer.active ? 'block' : 'none';
+  var qIc = document.getElementById('ptQuickIcon'); if (qIc) qIc.style.background = _preTimer.jobId ? '#e0f2f1' : '#fff';
   var dot = document.getElementById('preTimerDayDot');
   if (dot) dot.style.display = _preTimer.active ? 'inline-block' : 'none';
   var dayRow = document.getElementById('preTimerDayRow');
@@ -16773,12 +16786,12 @@ function _updatePreTimerUI() {
     if (ta && document.activeElement !== ta && ta.value !== (_preTimer.notes || '')) ta.value = _preTimer.notes || '';
   });
   var dayName = document.getElementById('preTimerDayName');
-  if (dayName) dayName.textContent = _preTimer.desc ? _preTimer.desc.substring(0, 20) : 'Pre-Project';
+  if (dayName) dayName.textContent = _preTimer.isQuick ? 'ללא שם' : (_preTimer.desc ? _preTimer.desc.substring(0, 20) : 'Pre-Project');
   var drawerItem = document.getElementById('drawerPreTimerItem');
   if (drawerItem) {
     var svgHtml = '<svg width="52" height="52" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="28" stroke="#111" stroke-width="5"/><line x1="40" y1="44" x2="40" y2="24" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="44" x2="54" y2="54" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="34" y1="8" x2="46" y2="8" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="16" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>';
     if (_preTimer.jobId) {
-      drawerItem.innerHTML = svgHtml + '<span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">▶ ' + (_preTimer.desc || 'Timer') + '</span>';
+      drawerItem.innerHTML = svgHtml + '<span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">▶ ' + (_preTimer.isQuick ? 'ללא שם' : (_preTimer.desc || 'Timer')) + '</span>';
       drawerItem.style.background = '#e0f7fa';
       drawerItem.style.borderColor = '#4db6ac';
     } else {
@@ -16799,6 +16812,19 @@ _startPreTimerTick();
 _updatePreTimerUI();
 
 function startPreTimerForJob(jobId, client, desc, isNew) {
+  if (_preTimer.isQuick) {   // v1085: attaching an instant timer — keep its time and running state
+    var mode = _ptAttachMode || 'run';
+    _preTimer.jobId = jobId; _preTimer.client = client; _preTimer.desc = desc; _preTimer.isNew = isNew || false;
+    delete _preTimer.isQuick; _ptAttachMode = null;
+    _savePreTimer();
+    document.getElementById('pendingQuoteOverlay').style.display = 'none';
+    document.getElementById('preTimerPickerOverlay').style.display = 'none';
+    _updatePreTimerUI();
+    document.getElementById('preTimerOverlay').style.display = 'flex';
+    showToast('🔗 הטיימר שויך ל-' + (desc || jobId));
+    if (mode === 'save') setTimeout(function() { savePreTimerToSheet(); }, 0);   // after the caller sets cat / status / tags of a new project
+    return;
+  }
   if (_preTimer.jobId && _preTimer.jobId !== jobId) {
     if (!confirm('A timer is already running for "' + (_preTimer.desc || _preTimer.jobId) + '".\nStop it and start a new one for "' + desc + '"?')) return;
     if (_preTimer.active) { _preTimer.ms += Date.now() - _preTimer.start; _preTimer.active = false; }
@@ -16838,15 +16864,53 @@ function openPreTimerPicker() {
 
 function _renderPreTimerPickerHome() {
   var el = document.getElementById('preTimerPickerContent');
+  var att = !!_preTimer.isQuick;   // v1085: attaching an instant timer (from 🔗 or ⏹ Stop)
   el.innerHTML =
     '<div style="display:flex;flex-direction:column;gap:14px;">' +
+      (att ? '<div style="font-size:15px;font-weight:900;color:#00695c;text-align:center;direction:rtl;">' + (_ptAttachMode === 'save' ? '⏹ הטיימר נעצר · ' : '🔗 שייך לפרויקט · ') + _formatPreTimer(_preTimerMs()) + '</div>'
+           : '<button onclick="_ptQuickStart()" style="padding:22px 20px;background:#00695c;border:none;border-radius:14px;font-size:19px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;box-shadow:0 4px 14px rgba(0,105,92,0.3);">⚡ התחל עכשיו<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:4px;">השעון רץ מיד · את הלקוח והפרויקט בוחרים אחר כך</div></button>') +
       '<button onclick="_renderPreTimerNewProject()" style="padding:20px;background:#f0faf8;border:2px solid #00695c;border-radius:14px;font-size:16px;font-weight:700;color:#00695c;cursor:pointer;font-family:Heebo,sans-serif;text-align:right;">' +
         '➕ New Project<div style="font-size:12px;font-weight:400;color:#777;margin-top:4px;">בחר לקוח + שם פרויקט</div>' +
       '</button>' +
       '<button onclick="_renderPreTimerExisting()" style="padding:20px;background:#f5f5f5;border:2px solid #ddd;border-radius:14px;font-size:16px;font-weight:700;color:#333;cursor:pointer;font-family:Heebo,sans-serif;text-align:right;">' +
         '📋 Existing Project<div style="font-size:12px;font-weight:400;color:#777;margin-top:4px;">ממתין להצעה</div>' +
       '</button>' +
+      (att && _ptAttachMode === 'save' ? '<button onclick="_ptQuickDiscard()" style="padding:14px;background:#fff;border:1.5px solid #e57373;border-radius:14px;font-size:15px;font-weight:800;color:#c62828;cursor:pointer;font-family:Heebo,sans-serif;">🗑 בטל וסגור<div style="font-size:12px;font-weight:400;color:#999;margin-top:3px;">לא נשמר כלום בגיליון</div></button>' : '') +
     '</div>';
+}
+// ── v1085: instant timer — the clock starts now, the client / project are attached later (🔗 while it runs, or at ⏹ Stop) ──
+var _ptAttachMode = null;   // 'run' (from 🔗) | 'save' (from ⏹ Stop)
+function _ptQuickStart() {
+  if (_preTimer.jobId) { openPreTimerOverlay(); return; }
+  _preTimer = { jobId: 'QUICK_' + Date.now(), isQuick: true, client: '', desc: '', ms: 0, start: Date.now(), active: true, notes: '' };
+  _savePreTimer();
+  document.getElementById('preTimerPickerOverlay').style.display = 'none';
+  _updatePreTimerUI();
+  document.getElementById('preTimerOverlay').style.display = 'flex';
+  showToast('⏱ הטיימר רץ');
+}
+function _ptAttach(fromStop) {
+  if (!_preTimer.isQuick) return;
+  _ptAttachMode = fromStop ? 'save' : 'run';
+  closePreTimerOverlay();
+  document.getElementById('preTimerPickerOverlay').style.display = 'flex';
+  _renderPreTimerPickerHome();
+  if (SHEETS_URL) {
+    fetch(SHEETS_URL + '?action=getClients').then(function(r){ return r.json(); }).then(function(c){ _preTimerClients = c || []; }).catch(function(){});
+    fetch(SHEETS_URL + '?action=getPendingQuote').then(function(r){ return r.json(); }).then(function(j){ _preTimerPendingJobs = j || []; }).catch(function(){});
+  }
+}
+function _ptQuickStop() {
+  if (_preTimer.active) { _preTimer.ms += Date.now() - _preTimer.start; _preTimer.start = null; _preTimer.active = false; _savePreTimer(); }
+  _updatePreTimerUI();
+  _ptAttach(true);
+}
+function _ptQuickDiscard() {
+  if (!confirm('למחוק את ' + _formatPreTimer(_preTimerMs()) + ' ולסגור?')) return;
+  _ptAttachMode = null;
+  document.getElementById('preTimerPickerOverlay').style.display = 'none';
+  _ptClearNow(false);
+  showToast('🗑 הטיימר נמחק — לא נשמר כלום');
 }
 
 var _PT_CATS = ['אחר','איטום','אינסטלציה','אספקת חומרים','הובלות','הנדימן','מסגרות','נגרות','עיצוב','פיקוח','פיתוח מוצר','צבע','קבלנות'];
@@ -16986,7 +17050,7 @@ function resetPreTimer() {
 // v1034/v1035: a job in the sheet with status ממתין לביצוע / בתהליך ביצוע / בוצע must have price × quantity before the timer can be cleared
 var _PT_NEED_PRICE = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע'];   // v1035: + בתהליך ביצוע
 function clearPreTimer() {
-  if (!_preTimer.jobId || _preTimer.isNew || !SHEETS_URL || _ptPriceBusy) { if (!_ptPriceBusy) _ptClearNow(true); return; }
+  if (!_preTimer.jobId || _preTimer.isNew || _preTimer.isQuick || !SHEETS_URL || _ptPriceBusy) { if (!_ptPriceBusy) _ptClearNow(true); return; }   // v1085: + instant timer
   _ptPriceBusy = true;
   fetch(SHEETS_URL + '?action=getFullJobInfo&jobId=' + encodeURIComponent(_preTimer.jobId) + '&client=' + encodeURIComponent(_preTimer.client))
     .then(function(r) { return r.json(); })
@@ -17013,6 +17077,7 @@ function _ptClearNow(ask) {
 // v1033: Save to Sheet first asks for price × quantity when the job has none yet (new project: always; existing: checked in the sheet).
 var _ptPriceBusy = false;
 function savePreTimerToSheet() {
+  if (_preTimer.isQuick) { _ptQuickStop(); return; }   // v1085: no details yet → ⏹ Stop asks New / Existing / discard
   if (!_preTimer.jobId || !SHEETS_URL || _ptPriceBusy) return;
   if (_preTimer.isNew) { _ptPriceOpen(); return; }
   var btn = document.getElementById('preTimerSaveBtn');
