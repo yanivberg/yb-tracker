@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1095</title>
+<title>י.ב.אחזקות — v1096</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -453,6 +453,7 @@ input[id^="progSlider-"]::-webkit-slider-runnable-track {
 input[id^="progSlider-"]::-moz-range-track {
   height: 8px; border-radius: 4px; background: transparent;
 }
+html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce where the browser supports it */
 </style>
 
 </head>
@@ -589,7 +590,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1095
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1096
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -600,6 +601,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1096 · 19/12/2026 · HTML בלבד (v1096 כולל את v1037–v1095)
+• ↩️ רענון בטעות לא מחזיר למסך הראשי: החלונות שהיו פתוחים (המגירה, תכנון יום — היום, הלשונית, התצוגה השבועית; ניהול עבודות ועריכת עבודה; Open Tasks; Pending Quote; הטיימר; פרופיל; שליחת הצעה; חלון ההוצאות אחרי חשבונית) נפתחים שוב, עם מה שהוקלד בשדות — אם הרענון היה עד 5 דקות מאז. (חשבונית / הצעת מחיר ותדריך שומרים כמו קודם.)
+• משיכה למטה בראש המסך כבר לא מרעננת את הדף.
+
 v1095 · 19/12/2026 · HTML בלבד (v1095 כולל את v1037–v1094)
 • 📆 בתכנית של יום — לשונית רביעית "⏱ שעות": רק העבודות של היום ומספר השעות לכל אחת ביום הזה. − / + שעה, או לחיצה על המספר להקלדה (למשל 2.5). סה״כ היום לא עובר 8. נשמר מיד. עבודה על כמה ימים — משתנה רק היום הזה, ומוצג כמה שעות נשארו לתזמון.
 
@@ -2270,7 +2275,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1095</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1096</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3949,6 +3954,135 @@ function init() {
     _initCqPersistence();
     _restoreCqSnapshotIfAny();
   }, 450);
+  try { _vsInit(); } catch (e) {}   // v1096: reopen the windows that were open before a reload (5 minutes) + block pull-to-refresh
+}
+
+// ── v1096 STAY WHERE YOU WERE AFTER A RELOAD ────────────────────────────────────────────────────────────
+// Every 1.5 s (and when the page is hidden) the open windows are written to localStorage yb_viewState: which window, the context
+// needed to reopen it, and the values typed in its fields. On the next load (within 5 minutes) the same windows reopen in order and
+// the fields are filled back. Invoice / quote creation and the pre-quotation briefing keep their own older restore (not repeated here).
+var _VS_KEY = 'yb_viewState', _VS_MAX = 5 * 60 * 1000, _vsRestoring = false, _vsLast = '', _vsPend = 0, _vsT0 = 0;
+function _vsShown(id) { var e = document.getElementById(id); if (!e) return false; try { return getComputedStyle(e).display !== 'none'; } catch (x) { return e.style.display !== 'none'; } }
+function _vsFields(root) {
+  var r = typeof root === 'string' ? document.getElementById(root) : root, o = {}; if (!r) return o;
+  Array.prototype.forEach.call(r.querySelectorAll('input[id], textarea[id], select[id]'), function(el) {
+    var t = (el.type || '').toLowerCase(); if (t === 'file' || t === 'password' || t === 'hidden') return;
+    o[el.id] = (t === 'checkbox' || t === 'radio') ? !!el.checked : el.value;
+  });
+  return o;
+}
+function _vsApply(f, tries) {   // fill fields back as they appear (some windows build their form after a fetch)
+  tries = tries || 0; var left = 0; if (!tries) _vsPend++;
+  Object.keys(f || {}).forEach(function(id) {
+    var el = document.getElementById(id); if (!el) { left++; return; }
+    if (el.__vsDone) return;
+    if (el.tagName === 'SELECT' && f[id] !== '' && !Array.prototype.some.call(el.options, function(o) { return o.value === f[id]; })) { left++; return; }
+    var t = (el.type || '').toLowerCase();
+    if (t === 'checkbox' || t === 'radio') el.checked = !!f[id]; else el.value = f[id];
+    el.__vsDone = 1;
+  });
+  if (left && tries < 40) { setTimeout(function() { _vsApply(f, tries + 1); }, 300); return; }
+  _vsPend = Math.max(0, _vsPend - 1); _vsDoneCheck();
+}
+function _vsDoneCheck() { if (_vsRestoring && !_vsPend && Date.now() - _vsT0 > 2000) _vsRestoring = false; }   // saving resumes once everything is back
+function _vsCapture() {
+  var v = [];
+  try {
+    if (_vsShown('setupDrawer')) v.push({ k: 'drawer' });
+    if (_vsShown('pdOverlay') && typeof _pd !== 'undefined') v.push({ k: 'pd', st: { screen: _pd.screen, day: _pd.day, tab: _pd.tab, wk: _pd.wk || 0, wkSel: _pd.wkSel || '', sel: _pd.sel, span: _pd.span, tq: _pd.tq || '' }, f: _vsFields('pdOverlay') });
+    if (_vsShown('manageJobsOverlay')) v.push({ k: 'mj', st: { client: (document.getElementById('mjClient') || {}).value || '' }, f: _vsFields('manageJobsOverlay') });
+    if (_vsShown('mjEditOverlay') && _mjJobs[_mjIdx]) v.push({ k: 'mjEdit', st: { client: _mjClient, jobId: String(_mjJobs[_mjIdx].id), dc: !!_dcEditCard }, f: _vsFields('mjForm') });
+    if (_vsShown('jobPickerOverlay')) v.push({ k: 'openTasks' });
+    if (_vsShown('pendingQuoteOverlay')) v.push({ k: 'pendingQuote' });
+    if (_vsShown('preTimerPickerOverlay')) v.push({ k: 'ptPicker', st: { newForm: !!document.getElementById('ptNewClient'), attach: _ptAttachMode || '' }, f: _vsFields('preTimerPickerOverlay') });
+    if (_vsShown('preTimerOverlay')) v.push({ k: 'ptTimer' });
+    if (_vsShown('profileOverlay')) v.push({ k: 'profile', st: { section: _profSection }, f: _vsFields('profileOverlay') });
+    if (_vsShown('invoiceExpOverlay')) v.push({ k: 'invExp', st: { client: window._lastInvoiceClient || '', jobs: window._lastInvoiceJobs || [], nums: window._lastInvoiceNums || [] } });
+    if (_vsShown('quoteMailOverlay') && _quoteMailCtx) v.push({ k: 'qMail', st: { ctx: _quoteMailCtx, sd: _qmSubjDirty, bd: _qmBodyDirty }, f: _vsFields('quoteMailOverlay') });
+    if (_vsShown('quoteSendOverlay') && _qsCtx) v.push({ k: 'qSend', st: { ctx: _qsCtx }, f: _vsFields('quoteSendOverlay') });
+  } catch (e) {}
+  var cards = {}; try { cards = Object.assign(_vsFields('setupList'), _vsFields('projectBtns')); Object.keys(cards).forEach(function(k) { if (cards[k] === '' || cards[k] === false) delete cards[k]; }); } catch (e2) {}
+  return { v: v, cards: cards };
+}
+function _vsSave() {
+  if (_vsRestoring) return;
+  var s = _vsCapture(), j = JSON.stringify(s);
+  if (j === _vsLast) { try { var o = JSON.parse(localStorage.getItem(_VS_KEY) || 'null'); if (o) { o.ts = Date.now(); localStorage.setItem(_VS_KEY, JSON.stringify(o)); } } catch (e) {} return; }
+  _vsLast = j; s.ts = Date.now();
+  try { localStorage.setItem(_VS_KEY, JSON.stringify(s)); } catch (e) {}
+}
+function _vsRestore() {
+  var s = null; try { s = JSON.parse(localStorage.getItem(_VS_KEY) || 'null'); } catch (e) {}
+  if (!s || !s.ts || Date.now() - s.ts > _VS_MAX) return;
+  var v = s.v || [], has = function(k) { return v.filter(function(x) { return x.k === k; })[0]; };
+  if (!v.length && !Object.keys(s.cards || {}).length) return;
+  _vsRestoring = true; _vsT0 = Date.now(); setTimeout(_vsDoneCheck, 2100); setTimeout(function() { _vsRestoring = false; }, 13000);   // saving waits until the restored windows have their fields back (max 13 s)
+  try {
+    if (s.cards && Object.keys(s.cards).length) setTimeout(function() { _vsApply(s.cards); }, 300);
+    if (has('drawer')) openSetupDrawer();
+    var pd = has('pd');
+    if (pd) {
+      openDayPlanner(); var st = pd.st || {};
+      if (st.day) _pd.day = st.day;
+      _pd.sel = st.sel || {}; _pd.span = st.span || {}; _pd.wk = st.wk || 0; _pd.wkSel = st.wkSel || ''; _pd.tq = st.tq || '';
+      _pd.tab = st.tab || 'mt'; _pd.screen = (st.screen === 'plan' && !_pdPlan(_pd.day)) ? 'pick' : (st.screen || 'pick');
+      _pdRender(); if (_pd.screen === 'week') { try { _pdWeekLoad(); } catch (e) {} }
+      _vsApply(pd.f);
+    }
+    var mj = has('mj'), me = has('mjEdit');
+    if (me && me.st && me.st.dc) {   // the edit was opened from a day card
+      var ci = -1; projects.forEach(function(p, i) { if (ci < 0 && String(p.jobId) === me.st.jobId) ci = i; });
+      if (ci >= 0) { _dcOpenJob(ci); _vsApply(me.f); }
+    } else if (mj || me) {
+      var client = (mj && mj.st.client) || (me && me.st.client) || '';
+      openManageJobs();
+      if (client) _waitForEl('mjClient', function(sel) {
+        var n = 0, go = function() {
+          if (!Array.prototype.some.call(sel.options, function(o) { return o.value === client; })) { if (n++ < 40) setTimeout(go, 300); return; }
+          sel.value = client;
+          mjRenderList(function() {
+            if (!me) { if (mj) _vsApply(mj.f); return; }
+            var idx = -1; _mjJobs.forEach(function(j, i) { if (idx < 0 && String(j.id) === me.st.jobId) idx = i; });
+            if (idx < 0) return;
+            new Promise(function(res) { try { tagsLoad(res); } catch (e) { res(); } }).then(function() { mjOpenEdit(idx); _vsApply(me.f); });
+          });
+        };
+        go();
+      });
+    }
+    if (has('openTasks')) fetchOpenJobs();
+    if (has('pendingQuote')) fetchPendingQuote();
+    var pp = has('ptPicker');
+    if (pp) {
+      if (_preTimer.isQuick && pp.st.attach) _ptAttach(pp.st.attach === 'save');
+      else if (!_preTimer.jobId) { openPreTimerPicker(); if (pp.st.newForm) _renderPreTimerNewProject(); }
+      _vsApply(pp.f);
+    }
+    if (has('ptTimer') && _preTimer.jobId) openPreTimerOverlay();
+    var pr = has('profile'); if (pr) { openProfile(pr.st.section); _vsApply(pr.f); }
+    var ie = has('invExp'); if (ie && ie.st.client) { window._lastInvoiceClient = ie.st.client; window._lastInvoiceJobs = ie.st.jobs || []; window._lastInvoiceNums = ie.st.nums || []; _showInvoiceExpenseStep(); }
+    var qm = has('qMail'); if (qm && qm.st.ctx) { var c = qm.st.ctx; _composeAndEmailQuote(c.docId, c.docNum, c.client, ''); _qmSubjDirty = !!qm.st.sd; _qmBodyDirty = !!qm.st.bd; _vsApply(qm.f); }
+    var qs = has('qSend'); if (qs && qs.st.ctx) { _qsOpen(qs.st.ctx); _vsApply(qs.f); }
+    if (v.length) showToast('↩️ חזרת למקום שהיית בו');
+  } catch (e) { _vsRestoring = false; }
+}
+function _vsInit() {
+  setTimeout(_vsRestore, 700);
+  setInterval(_vsSave, 1500);
+  document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'hidden') _vsSave(); });
+  window.addEventListener('pagehide', _vsSave);
+  // stop the "pull down to reload" gesture: a downward drag at the very top of the page (or of a window that is already at its top) is blocked
+  var y0 = 0, x0 = 0;
+  document.addEventListener('touchstart', function(e) { var t = e.touches && e.touches[0]; y0 = t ? t.clientY : 0; x0 = t ? t.clientX : 0; }, { passive: true });
+  document.addEventListener('touchmove', function(e) {
+    if (!e.touches || e.touches.length !== 1 || !e.cancelable) return;
+    var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0; if (dy <= 0 || Math.abs(dx) > dy) return;   // only a mostly-downward drag (side swipes of chip rows keep working)
+    for (var el = e.target; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      var cs = null; try { cs = getComputedStyle(el); } catch (x) {}
+      if (cs && /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) { if (el.scrollTop > 0) return; break; }
+    }
+    if ((window.scrollY || document.documentElement.scrollTop || 0) <= 0) e.preventDefault();
+  }, { passive: false });
 }
 
 function checkURLProjectStart() { var params = new URLSearchParams(window.location.search); var startName = params.get('start'); if (!startName) return; window.history.replaceState({}, '', window.location.pathname); if (!dayStartTime) { showToast('Start work day first'); return; } var spoken = startName.toLowerCase().trim(); var matchedIdx = -1; var bestScore = -1; projects.forEach(function(p, i) { var pname = p.name.toLowerCase(); var score = 0; if (pname === spoken) score = 3; else if (pname.indexOf(spoken) !== -1 || spoken.indexOf(pname) !== -1) score = 2; else { var words = spoken.split(/\s+/); words.forEach(function(w) { if (w.length > 1 && pname.indexOf(w) !== -1) score += 1; }); } if (score > bestScore) { bestScore = score; matchedIdx = i; } }); if (bestScore > 0 && matchedIdx >= 0) { var proj = projects[matchedIdx]; if (proj.done) { showToast('Project "' + proj.name + '" is marked done'); return; } if (proj.active) { toggleProject(matchedIdx); showToast('⏸ ' + proj.name + ' — stopped'); } else { projects.forEach(function(p, i) { if (p.active) toggleProject(i); }); toggleProject(matchedIdx); showToast('▶ ' + proj.name + ' — started'); } } else { showToast('Project not found: ' + startName); } }
