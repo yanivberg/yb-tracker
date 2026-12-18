@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1092</title>
+<title>י.ב.אחזקות — v1094</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -589,7 +589,7 @@ input[id^="progSlider-"]::-moz-range-track {
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1092
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1094
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -600,6 +600,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1094 · 19/12/2026 · HTML בלבד (v1094 כולל את v1037–v1093)
+• 📆 עבודה שמתוכננת בכמה ימים: כשמסירים אותה מיום אחד (ביטול הסימון בתכנון יום, או ✕ על הכרטיס ב-Today's Projects) — נשאלת "רק מהיום הזה / מכל הימים / ביטול". "מכל הימים" מסיר מהיום הזה ומכל ימי התכנון מהיום והלאה (ימים שעברו נשארים) ושומר אותם מיד; את היום שבעריכה בתכנון יום שומרים כרגיל.
+
+v1093 · 19/12/2026 · HTML בלבד (v1093 כולל את v1037–v1092)
+• 📆 תכנית שבועית (במסך וב-PDF) לא מציגה יותר מ-8 ש׳ ביום — גם בתכניות ישנות שנשמרו לפני כלל ה-8 (למשל 13–16/12). עבודה ארוכה מוצגת בשעות שנכנסות ("8ש׳ מתוך 32"), עבודות שלא נכנסות מסומנות "לא נכנס ב-8 ש׳" (ב-PDF: "+N לא נכנסו"). הנתונים השמורים לא משתנים.
+• תכנון יום: שורת הסה״כ לא עוברת 8 — "8ש׳ / 8 · עוד Xש׳ לא נכנסים" (השמירה עדיין חסומה עד שמורידים או מפזרים).
+
 v1092 · 19/12/2026 · HTML בלבד (v1092 כולל את v1037–v1091)
 • מסך ראשי: שלושת האייקונים ריבועיים (50×50), והשורה כולה בגובה 50.
 
@@ -2260,7 +2267,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1092</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1094</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7345,6 +7352,22 @@ function _pdWorkDays(fromK, n) {
   return out;
 }
 var PD_DAY_MAX = 8;   // v1072: a work day is 8 hours
+// v1093: what a day SHOWS never goes over 8 hours (old plans saved before the 8-hour rule could hold more). Jobs fill the day in order;
+// a job that does not fit is cut to the hours left (_full keeps its real hours), and jobs with no room left are marked _out.
+// A job with no estimate takes ½ hour of room when there is room (shown as "ללא הערכה"). The saved data is never changed.
+function _pdCapPlan(pl) {
+  if (!pl || !pl.jobs) return pl;
+  var used = 0, out = Object.assign({}, pl);
+  out.jobs = pl.jobs.map(function(j) {
+    var e = +j.est || 0, need = e || 0.5, left = Math.max(0, PD_DAY_MAX - used), c = Object.assign({}, j);
+    if (left <= 0.001) { c._out = true; c._full = e; c.est = 0; return c; }
+    if (e) { var sh = Math.min(e, left); c.est = Math.round(sh * 100) / 100; if (sh < e) c._full = e; used += sh; }
+    else { if (left < 0.5) { c._out = true; c._full = 0; return c; } used += 0.5; }
+    return c;
+  });
+  return out;
+}
+function _pdCapAll(all) { var o = {}; Object.keys(all || {}).forEach(function(k) { o[k] = _pdCapPlan(all[k]); }); return o; }
 function _pdSplit(est, days, capOf) {   // even split; with capOf(day) each day is capped and what does not fit goes to the days with room
   var n = days.length, h = {}, acc = 0, share = n ? Math.round((+est || 0) / n * 2) / 2 : 0;
   days.forEach(function(k, i) { var v = i < n - 1 ? share : Math.round(((+est || 0) - acc) * 10) / 10; if (v < 0) v = 0; h[k] = v; acc += v; });
@@ -7395,9 +7418,12 @@ function _pdTaskEst(id) {
   return j ? (+j.spEst || +j.est || 0) : 0;
 }
 function _pdSpanToggle(id) { _pd.spOpen = _pd.spOpen === id ? '' : id; _pdRender(); }
+function _pdDayTotText(t) {   // v1093: the day total never shows more than 8 — what is over is said in words
+  return 'סה״כ ' + _pdDLabel(_pd.day) + ': ' + _pdHrs(Math.min(t, PD_DAY_MAX)) + ' / 8' + (t > PD_DAY_MAX + 0.01 ? ' · עוד ' + _pdHrs(Math.round((t - PD_DAY_MAX) * 10) / 10) + ' לא נכנסים' : '');
+}
 function _pdDayTotalPaint() {   // after typing hours: refresh the day total line and the button without re-rendering (keeps the keyboard)
   var t = _pdDayTotal(), el = document.getElementById('pdDayTot'); if (!el) return;
-  el.textContent = 'סה״כ ' + _pdDLabel(_pd.day) + ': ' + _pdHrs(t) + ' / 8'; el.style.color = t > PD_DAY_MAX ? '#c62828' : '#546e7a';
+  el.textContent = _pdDayTotText(t); el.style.color = t > PD_DAY_MAX ? '#c62828' : '#546e7a';
   var b = el.nextElementSibling; if (b && b.tagName === 'BUTTON') { var ok = t <= PD_DAY_MAX; b.disabled = !ok; b.style.background = ok ? '#00838f' : '#b0bec5'; if (!ok) b.textContent = '⛔ היום עובר 8 ש׳ — הורד שעות או פזר עבודה'; else if (/⛔/.test(b.textContent)) _pdRender(); }
 }
 function _pdSpanDay(id, k) {   // v1073: removing a day removes only that day (other days keep their hours); an added day gets the hours still unscheduled
@@ -7789,11 +7815,73 @@ function _pdRenderPick() {
   var dayTot = _pdDayTotal(), over = dayTot > PD_DAY_MAX;   // v1072: the planned day may hold up to 8 hours
   if (over) lab = '⛔ היום עובר 8 ש׳ — הורד שעות או פזר עבודה';
   document.getElementById('pdBar').innerHTML = '<div style="padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(255,255,255,0.95);border-top:1px solid #cfd8dc;">' +
-    (n ? '<div id="pdDayTot" style="font-size:12.5px;font-weight:900;text-align:center;margin-bottom:6px;color:' + (over ? '#c62828' : '#546e7a') + ';">סה״כ ' + _pdDLabel(_pd.day) + ': ' + _pdHrs(dayTot) + ' / 8</div>' : '') +
+    (n ? '<div id="pdDayTot" style="font-size:12.5px;font-weight:900;text-align:center;margin-bottom:6px;color:' + (over ? '#c62828' : '#546e7a') + ';">' + _pdDayTotText(dayTot) + '</div>' : '') +
     '<button onclick="_pdBuildClick()" ' + (n && !over ? '' : 'disabled') + ' style="width:100%;height:48px;border:none;border-radius:24px;background:' + (n && !over ? '#00838f' : '#b0bec5') + ';color:#fff;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;">' + lab + '</button>' +
     (pl && n ? '<button onclick="_pdBuildClick(true)" style="width:100%;margin-top:6px;height:34px;border:none;background:none;color:#00838f;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;">🔄 בנה הכול מחדש (בקשה אחת ל-AI)</button>' : '') + '</div>';
 }
+// ── v1094: a job planned on several days — taking it off one day asks "רק מהיום / מכל הימים / ביטול" ──
+// "מכל הימים" = this day and every plan day from today on (past days stay as a record). The other days are saved at once;
+// the day being edited in Day Planning is saved as usual with its button.
+var _pdAskSkip = false;
+function _pdOtherDays(id, day, useSpan) {
+  var today = _pdDK(new Date()), all = _pdAll(), out = {};
+  Object.keys(all).forEach(function(d) { if (d >= today && d !== day && (all[d].jobs || []).some(function(j) { return String(j.jobId) === String(id); })) out[d] = 1; });
+  var sp = useSpan && _pd.span ? _pd.span[id] : null; if (sp) (sp.days || []).forEach(function(d) { if (d >= today && d !== day) out[d] = 1; });
+  return Object.keys(out).sort();
+}
+function _pdJobName(id) {
+  var t = (_pd.tasks || []).filter(function(x) { return String(x.jobId) === String(id); })[0]; if (t) return t.desc || id;
+  var all = _pdAll(), n = ''; Object.keys(all).some(function(d) { var j = (all[d].jobs || []).filter(function(x) { return String(x.jobId) === String(id); })[0]; if (j) { n = j.desc; return true; } }); return n || id;
+}
+function _pdAskAllDays(id, name, days, onlyFn, allFn) {
+  var ov = document.getElementById('pdAllDaysAsk'); if (ov) ov.remove();
+  ov = document.createElement('div'); ov.id = 'pdAllDaysAsk'; ov.setAttribute('dir', 'rtl');
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20120;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Heebo,sans-serif;';
+  var b = 'width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;margin-top:8px;';
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px;width:100%;max-width:380px;padding:18px;">' +
+    '<div style="font-size:16px;font-weight:900;color:#00838f;">📆 העבודה מתוכננת בעוד ימים</div>' +
+    '<div style="font-size:13.5px;color:#333;line-height:1.6;margin-top:8px;"><b>' + _pdE(String(name || id).slice(0, 60)) + '</b> <span style="color:#90a4ae;">' + _pdE(id) + '</span><br>מתוכננת גם ב-' + days.map(_pdDLabel).join(', ') + '.<br>להסיר רק מהיום הזה או מכל הימים?</div>' +
+    '<button id="pdAskOnly" style="' + b + 'border:1.5px solid #00838f;background:#fff;color:#00838f;margin-top:16px;">רק מהיום הזה</button>' +
+    '<button id="pdAskAll" style="' + b + 'border:none;background:#c62828;color:#fff;">מכל הימים</button>' +
+    '<button id="pdAskNo" style="' + b + 'border:none;background:#f0f0f0;color:#555;">ביטול</button></div>';
+  document.body.appendChild(ov);
+  var close = function() { ov.remove(); };
+  document.getElementById('pdAskOnly').onclick = function() { close(); onlyFn(); };
+  document.getElementById('pdAskAll').onclick = function() { close(); allFn(); };
+  document.getElementById('pdAskNo').onclick = close;
+}
+function _pdRemoveFromDays(id, days, alsoTrim) {   // takes the job off these days and saves them; a day left empty is cleared; spans on the other days are trimmed (alsoTrim: the day being edited)
+  id = String(id);
+  var all = _pdAll(), touched = {}, set = {}; days.forEach(function(d) { set[d] = 1; }); if (alsoTrim) set[alsoTrim] = 1;
+  days.forEach(function(d) { if (all[d] && (all[d].jobs || []).some(function(j) { return String(j.jobId) === id; })) { _pdDropJob(all, d, id); touched[d] = 1; } });
+  Object.keys(all).forEach(function(d) {
+    (all[d].jobs || []).forEach(function(j) {
+      if (String(j.jobId) !== id || !j.spDays) return;
+      var keep = j.spDays.filter(function(x) { return !set[x]; });
+      if (keep.length > 1) { var h = {}; keep.forEach(function(x) { h[x] = (j.spHrs || {})[x] || 0; }); j.spDays = keep; j.spHrs = h; }
+      else { delete j.spDays; delete j.spHrs; }
+      touched[d] = 1;
+    });
+  });
+  if (!Object.keys(touched).length) return;
+  _pdPut(all);
+  Object.keys(touched).forEach(function(d) { var p = _pdPlan(d); if (!p) return; if (!p.jobs.length) _pdClearDay(d); else ['jobs', 'mt', 'coord', 'steps'].forEach(function(x) { _pdTouch(d, x); }); });
+}
 function _pdTogglePick(id) {
+  if (_pd.sel[id] && !_pdAskSkip) {   // v1094
+    var od = _pdOtherDays(id, _pd.day, true);
+    if (od.length) {
+      _pdAskAllDays(id, _pdJobName(id), od,
+        function() { _pdAskSkip = true; try { _pdTogglePick(id); } finally { _pdAskSkip = false; } },
+        function() {
+          var sp0 = _pd.span[id], spDays = sp0 ? (sp0.days || []).slice() : [];
+          delete _pd.sel[id]; delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = '';
+          _pdRemoveFromDays(id, od.concat(spDays.filter(function(d) { return d >= _pdDK(new Date()) && d !== _pd.day && od.indexOf(d) === -1; })), _pd.day);
+          _pdRender(); showToast('📆 הוסרה מ-' + od.length + ' ימים נוספים · שמור את היום הזה כרגיל', 5000);
+        });
+      return;
+    }
+  }
   var spx = _pd.span[id];
   if (_pd.sel[id] && spx && spx.days.some(function(d) { return d !== _pd.day; })) { _pdSpanDay(id, _pd.day); return; }   // v1073: its other days stay as they are
   if (!_pd.sel[id] && spx && spx.off) { _pdSpanDay(id, _pd.day); return; }
@@ -7867,7 +7955,7 @@ function _pdWeekLoad() {
 }
 var _PD_DL = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar) and the picked day's jobs below
-  var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdAll(), todayK = _pdDK(new Date());
+  var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdCapAll(_pdAll()), todayK = _pdDK(new Date());   // v1093: never shows more than 8 a day
   var days = keys.filter(function(k, i) { return i <= 4 || all[k]; });
   var nJobs = 0, nHrs = 0, busy = '', busyH = 7;
   var hrsOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0) : 0; };
@@ -7902,10 +7990,10 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
   } else {
     html += spl.jobs.map(function(j) {
       var cc = clientColor(j.client);
-      return '<div style="display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dfe7e9;border-radius:11px;padding:9px 11px;margin-bottom:7px;">' +
+      return '<div style="display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dfe7e9;border-radius:11px;padding:9px 11px;margin-bottom:7px;' + (j._out ? 'opacity:.55;' : '') + '">' +
         '<span style="flex:none;font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;margin-top:2px;">' + _pdE(j.client) + '</span>' +
         '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + _pdSpanTag(j, sel) + '</div></div>' +
-        (j.est ? '<span style="flex:none;font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + '</span>' : '') + '</div>';
+        (j._out ? '<span style="flex:none;font-size:11px;font-weight:800;color:#c62828;">לא נכנס ב-8 ש׳</span>' : j.est ? '<span style="flex:none;font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + (j._full ? ' <span style="font-weight:700;color:#90a4ae;">מתוך ' + _pdHrs(j._full) + '</span>' : '') + '</span>' : '') + '</div>';   // v1093
     }).join('') + '<button onclick="_pdOpenDay(\'' + sel + '\')" style="width:100%;margin-top:4px;padding:12px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">פתח את תכנית היום</button>';
   }
   if (_pd.watch) {   // v1089: watch only — no per-day buttons; ONE button at the bottom to daily planning (the picked day)
@@ -8522,14 +8610,14 @@ function _pdPdf() {
 }
 // ── v1071: 📄 PDF of the weekly view — one A4 landscape page: a column per day (Sun–Thu, + Fri/Sat when planned) ──
 function _pdWeekPdfPage() {
-  var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdAll(), todayK = _pdDK(new Date());
+  var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdCapAll(_pdAll()), todayK = _pdDK(new Date());   // v1093: capped at 8 a day
   var days = keys.filter(function(k, i) { return i <= 4 || all[k]; });
   var hrsOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0) : 0; };
   var nJobs = 0, nHrs = 0, busy = '', busyH = 7;
   days.forEach(function(k) { var pl = all[k]; if (pl) { nJobs += pl.jobs.length; var h = hrsOf(pl); nHrs += h; if (h > busyH) { busyH = h; busy = k; } } });
   var W = 1123, H = 794, PAD = 34, FONT = "Heebo,Arial,'Segoe UI',sans-serif";
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-14000px;top:0;width:' + W + 'px;'; document.body.appendChild(host);
-  var dispOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + ((+j.est || 0) || 0.5); }, 0) : 0; };   // height in hours (no estimate = ½)
+  var dispOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (j._out ? 0 : ((+j.est || 0) || 0.5)); }, 0) : 0; };   // height in hours (no estimate = ½; v1093: jobs that do not fit take none)
   var maxH = PD_DAY_MAX; days.forEach(function(k) { maxH = Math.max(maxH, dispOf(all[k])); });
   var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14) / Math.ceil(maxH));   // px per hour
   var cols = days.map(function(k) {
@@ -8538,7 +8626,7 @@ function _pdWeekPdfPage() {
       '<div style="font-size:17px;font-weight:900;">' + _PD_DN[di] + ' ' + (+d[2]) + '.' + (+d[1]) + (k === todayK ? ' · היום' : '') + '</div>' +
       '<div style="font-size:12px;opacity:0.9;">' + (pl ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div></div>';
     // v1072: the day as 8 numbered hour slots (no clock times); each job a block as tall as its hours that day (no estimate: a dashed ½-hour block)
-    var jobs = pl ? pl.jobs : [], scale = PXH, top = 0;
+    var jobs = pl ? pl.jobs.filter(function(j) { return !j._out; }) : [], nOut = pl ? pl.jobs.length - jobs.length : 0, scale = PXH, top = 0;   // v1093
     var blocks = jobs.map(function(j) {
       var hh = +j.est || 0, noEst = !hh, ht = (noEst ? 0.5 : hh) * scale;
       var cc = null; try { cc = clientColor(j.client); } catch (e) {}
@@ -8546,7 +8634,7 @@ function _pdWeekPdfPage() {
       var b = '<div style="position:absolute;top:' + (top + 1) + 'px;right:22px;left:3px;height:' + Math.max(12, ht - 3) + 'px;box-sizing:border-box;overflow:hidden;background:' + (noEst ? '#fff' : '#fff') + ';border:1px ' + (noEst ? 'dashed #90a4ae' : 'solid #cfd8dc') + ';border-right:5px solid ' + col + ';border-radius:6px;padding:' + (tiny ? '1px 5px' : '3px 6px') + ';">' +
         '<div style="display:flex;align-items:center;gap:4px;white-space:nowrap;"><span style="font-size:9.5px;font-weight:900;color:#fff;background:' + col + ';border-radius:4px;padding:0 5px;">' + _pdE(j.client) + '</span>' +
           (tiny ? '<span style="font-size:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;">' + _pdE(String(j.desc || '').slice(0, 30)) + '</span>' : '') + '<span style="flex:1;"></span>' +
-          '<span style="font-size:11px;font-weight:900;color:' + (noEst ? '#90a4ae' : '#00838f') + ';">' + (noEst ? 'ללא הערכה' : _pdHrs(hh)) + '</span></div>' +
+          '<span style="font-size:11px;font-weight:900;color:' + (noEst ? '#90a4ae' : '#00838f') + ';">' + (noEst ? 'ללא הערכה' : _pdHrs(hh) + (j._full ? ' / ' + _pdHrs(j._full) : '')) + '</span></div>' +
         (tiny ? '' : '<div style="font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px;' + (small ? 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : '') + '">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div>' +
           (small ? '' : '<div style="font-size:9.5px;color:#78909c;margin-top:1px;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + '</div>')) + '</div>';
       top += ht; return b;
@@ -8558,7 +8646,7 @@ function _pdWeekPdfPage() {
     }
     lines += '<div style="position:absolute;top:' + (PD_DAY_MAX * scale) + 'px;right:0;left:0;border-top:2px solid ' + (h > PD_DAY_MAX ? '#c62828' : '#90a4ae') + ';"></div>';
     var body = '<div style="position:relative;height:' + gridH + 'px;margin:6px 4px 4px;">' + lines + blocks +
-      (h > PD_DAY_MAX ? '<div style="position:absolute;top:' + (PD_DAY_MAX * scale + 2) + 'px;left:4px;font-size:10.5px;font-weight:900;color:#c62828;background:#fff;border-radius:4px;padding:0 4px;">+' + _pdHrs(h - PD_DAY_MAX) + ' מעבר ל-8</div>' : '') +
+      (nOut ? '<div style="position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:800;color:#78909c;background:#fff;border-radius:4px;padding:0 4px;">+' + nOut + ' לא נכנסו ב-8 ש׳</div>' : '') +   // v1093: no red overflow
       (!pl ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>';
     return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + body + '</div>';
   }).join('');
@@ -9568,7 +9656,19 @@ function newDay() {
 
 // ── Setup ─────────────────────────────────────────────
 function addProject() { const inp = document.getElementById('projectInput'); const clientInp = document.getElementById('clientInput'); const name = inp.value.trim(); const client = clientInp ? clientInp.value.trim() : ''; if (!name) return; if (projects.find(p => p.name === name)) { showToast('Project already exists'); return; } projects.push({ name, client, totalMs: 0, active: false, activeStart: null, done: false, notes: [], noteOpen: false, editOpen: false }); saveClient(client); saveState(); inp.value = ''; if (clientInp) clientInp.value = ''; inp.focus(); renderSetup(); }
-function removeProject(i) { projects.splice(i, 1); saveState(); renderSetup(); }
+function removeProject(i) {
+  var p = projects[i];
+  if (p && p.jobId && !_pdAskSkip) {   // v1094: the job is planned on other days too → only today's card, or every day from today on
+    var today = _pdDK(new Date()), od = _pdOtherDays(String(p.jobId), today, false);
+    if (od.length) {
+      _pdAskAllDays(String(p.jobId), p.title || p.name, od,
+        function() { _pdAskSkip = true; try { removeProject(i); } finally { _pdAskSkip = false; } },
+        function() { _pdRemoveFromDays(String(p.jobId), od.concat([today])); _pdAskSkip = true; try { removeProject(i); } finally { _pdAskSkip = false; } showToast('📆 הוסרה מהיום ומ-' + od.length + ' ימים נוספים בתכנון', 5000); });
+      return;
+    }
+  }
+  projects.splice(i, 1); saveState(); renderSetup();
+}
 
 function renderSetup() {
   var d = new Date();
