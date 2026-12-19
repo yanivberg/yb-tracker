@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1104</title>
+<title>י.ב.אחזקות — v1105</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1104
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1105
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1105 · 19/12/2026 · HTML בלבד (v1105 כולל את v1037–v1104)
+• 📄 PDF שבועי: הכותרת היא "י.ב.אחזקות - תכנון שבועי". התאריכים של השבוע עברו לשורה שלידה (לפני מספר העבודות והשעות).
+
 v1104 · 19/12/2026 · HTML בלבד (v1104 כולל את v1037–v1103)
 • 🔄 תכנון יומי זהה בכל המכשירים: קודם מכשיר טען יום מהגיליון רק אם לא היה לו עותק, ולכן יום ששונה באייפון נשאר ישן במק (תכנון יומי, תצוגה שבועית, PDF שבועי, כרטיס ההערות). עכשיו כל יום מושווה לגיליון (זמן עדכון אחרון + מספר שורות) — יום ששונה במכשיר אחר נטען מחדש, יום שנמחק שם נמחק גם כאן. שינויים שעוד לא נשמרו במכשיר הזה לא נדרסים. בפתיחת האפליקציה, בחזרה אליה, בפתיחת תכנון יומי ובתצוגה / PDF שבועי.
 
@@ -2299,7 +2302,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1104</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1105</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9225,8 +9228,8 @@ function _pdWeekPdfPage() {
   }).join('');
   var el = document.createElement('div');
   el.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;padding:' + PAD + 'px;background:#fff;color:#111;direction:rtl;overflow:hidden;font-family:' + FONT + ';';
-  el.innerHTML = '<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;"><div style="font-size:24px;font-weight:900;color:#00838f;">📆 תכנית שבועית · ' + _pdWkLabel(keys) + ' ' + keys[0].split('-')[0] + '</div>' +
-      '<div style="font-size:14px;font-weight:800;color:#546e7a;">' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : '') + (busy ? ' · <span style="color:#e65100;">יום עמוס: ' + _PD_DN[keys.indexOf(busy)] + '</span>' : '') + ' · <span style="color:#90a4ae;">כל משבצת = שעה, יום = 8 שעות</span></div></div>' +
+  el.innerHTML = '<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;"><div style="font-size:24px;font-weight:900;color:#00838f;white-space:nowrap;">י.ב.אחזקות - תכנון שבועי</div>' +   // v1105: the header Yaniv asked for; the dates move to the line beside it
+      '<div style="font-size:14px;font-weight:800;color:#546e7a;"><span style="color:#263238;">' + _pdWkLabel(keys) + ' ' + keys[0].split('-')[0] + '</span> · ' + _pdNJ(nJobs) + (nHrs ? ' · ' + _pdHrs(nHrs) : '') + (busy ? ' · <span style="color:#e65100;">יום עמוס: ' + _PD_DN[keys.indexOf(busy)] + '</span>' : '') + ' · <span style="color:#90a4ae;">כל משבצת = שעה, יום = 8 שעות</span></div></div>' +
     '<div style="display:flex;gap:8px;align-items:flex-start;">' + cols + '</div>' +
     '<div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;color:#90a4ae;">י.ב.אחזקות · הופק ' + new Date().toLocaleDateString('he-IL') + '</div>';
   host.appendChild(el);
