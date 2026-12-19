@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1105</title>
+<title>י.ב.אחזקות — v1106</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -454,6 +454,9 @@ input[id^="progSlider-"]::-moz-range-track {
   height: 8px; border-radius: 4px; background: transparent;
 }
 html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce where the browser supports it */
+/* v1106: WhatsApp-style plain beige behind the main screen and the working page (cards stay solid) */
+#screen-setup, #screen-day { background:#efeae2 !important; }
+body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae2; }
 </style>
 
 </head>
@@ -590,7 +593,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1105
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1106
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +604,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1106 · 19/12/2026 · HTML בלבד (v1106 כולל את v1037–v1105)
+• 🎨 רקע בסגנון וואטסאפ: בז׳ רגוע (#efeae2) במסך הראשי ובמסך העבודה, כולל הפס העליון המוצמד. כרטיסי העבודות אטומים (אותו צבע כמו קודם) כדי שהרקע לא יראה דרכם.
+
 v1105 · 19/12/2026 · HTML בלבד (v1105 כולל את v1037–v1104)
 • 📄 PDF שבועי: הכותרת היא "י.ב.אחזקות - תכנון שבועי". התאריכים של השבוע עברו לשורה שלידה (לפני מספר העבודות והשעות).
 
@@ -2295,14 +2301,14 @@ SHEET SYNC
 
   <!-- SCREEN 1: SETUP -->
   <div class="screen active" id="screen-setup" style="padding:0 16px 0;background:#fff;">
-    <div style="position:sticky;top:0;z-index:50;background:#fff;padding-bottom:10px;border-bottom:1px solid #e0e0e0;margin-bottom:12px;padding-left:8px;padding-right:8px;">
+    <div style="position:sticky;top:0;z-index:50;background:#efeae2;padding-bottom:10px;border-bottom:1px solid #ddd3c4;margin-bottom:12px;padding-left:8px;padding-right:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 2px 8px;">
         <div style="display:flex;align-items:center;gap:8px;">
           <button onclick="document.getElementById('appInfoOverlay').style.display='flex';_asProbe()" style="background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0;line-height:1;">ℹ</button>
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1105</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1106</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2343,7 +2349,7 @@ SHEET SYNC
 
   <!-- SCREEN 2: DAY -->
   <div class="screen" id="screen-day">
-    <div id="dayPin" style="position:sticky;top:0;z-index:40;background:var(--bg);padding:8px 0 2px;">   <!-- v1099: the time bar + buttons stay pinned while the projects scroll -->
+    <div id="dayPin" style="position:sticky;top:0;z-index:40;background:#efeae2;padding:8px 0 2px;">   <!-- v1099: the time bar + buttons stay pinned while the projects scroll -->
     <div id="dayTopBar" style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #111;border-radius:12px;padding:9px 14px;margin-bottom:0;direction:rtl;">   <!-- v1098: Total Day Time + Now on one slim line -->
       <span style="font-size:10px;letter-spacing:1.5px;color:#888;flex-shrink:0;">NOW</span>
       <span class="status-value" id="statusValue" style="flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="status-dot"></span>Setup</span>
@@ -3367,6 +3373,10 @@ var CLIENT_COLORS = [
 ];
 var _clientColorMap = {};
 var _clientColorIdx = 0;
+function _ccOnWhite(rgba, a) {   // v1106: the old see-through tint, made solid (as it looked on white)
+  var m = String(rgba).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return rgba;
+  return 'rgb(' + [1, 2, 3].map(function(i) { return Math.round(+m[i] * a + 255 * (1 - a)); }).join(',') + ')';
+}
 function clientColor(clientName) { if (!_clientColorMap[clientName]) { _clientColorMap[clientName] = CLIENT_COLORS[_clientColorIdx % CLIENT_COLORS.length]; _clientColorIdx++; } return _clientColorMap[clientName]; }
 function clientGroupHeader(clientName, darkText) { var c = clientColor(clientName); var textColor = darkText ? '#111' : '#fff'; var borderStyle = darkText ? 'border-bottom:2px solid #111;' : ''; return '<div style="padding:7px 16px 6px;background:' + c.grad + ';' + borderStyle + '"><span style="font-size:10px;font-weight:900;color:' + textColor + ';letter-spacing:0.05em;">' + clientName + '</span></div>'; }
 function clientRowStyle(clientName) { return clientRowStyleLight(clientName); }
@@ -6934,7 +6944,7 @@ function renderProjectBtns() {
     var tillNowMs = todayMs + (p.prevMs || 0);
     var cc = clientColor(p.client || p.name || '');
     var headerBg = p.active ? cc.grad : 'linear-gradient(90deg,#555,#777)';
-    var bodyBg = p.active ? cc.rgba.replace(/[\d.]+\)$/, '0.55)') : cc.rgba.replace(/[\d.]+\)$/, '0.55)');
+    var bodyBg = _ccOnWhite(cc.rgba, 0.55);   // v1106: solid
     var cardOpacity = p.done ? '0.5' : (p.active ? '1' : '0.45');
     var displayName = p.title || p.name;
     var po = p.jobPO || '';
@@ -10292,7 +10302,7 @@ function renderSetup() {
         <span style="font-size:16px;font-weight:900;color:#fff;">${p.client || '—'}</span>
         <button onclick="removeProject(${i})" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px;font-weight:700;">✕</button>
       </div>
-      <div style="background:${cc.rgba.replace(/[\d.]+\)$/, '0.55)')};padding:12px 16px;">
+      <div style="background:${_ccOnWhite(cc.rgba, 0.55)};padding:12px 16px;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
           <div style="font-size:18px;font-weight:900;color:#000;flex:1;">${p.title || p.name}${actualFmt ? `<span style="font-size:13px;font-weight:700;color:rgba(0,0,0,0.5);margin-right:6px;"> · ${actualFmt}</span>` : ''}</div>
           <button onclick="event.stopPropagation();openProjectAI(${i})" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:4px 10px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">💫 AI</button>
