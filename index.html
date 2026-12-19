@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1099</title>
+<title>י.ב.אחזקות — v1100</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1099
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1100
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1100 · 19/12/2026 · HTML בלבד (v1100 כולל את v1037–v1099)
+• 🌧 תכנון יום: התראת גשם — יום שבו באחת השעות בין 08:00 ל-18:00 יש 70%+ סיכוי לגשם (תחזית Open-Meteo, עד 16 יום קדימה). מופיע בכפתורי הימים, באזור בחירת היום, בראש תכנית היום, בתצוגה השבועית וב-PDF השבועי. הישוב: הדר עם, ניתן לשינוי ב-⚙.
+
 v1099 · 19/12/2026 · HTML בלבד (v1099 כולל את v1037–v1098)
 • 📌 מסך העבודה: שורת השעון/NOW ושורת הכפתורים נשארות מוצמדות למעלה בזמן גלילה (הבאנרים והפרויקטים נגללים).
 
@@ -2284,7 +2287,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1099</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1100</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7863,7 +7866,7 @@ function openDayPlanner() {
   var t = new Date(); t.setDate(t.getDate() + 1);
   _pd.screen = 'pick'; _pd.form = null; _pd.ord = null; _pd.tq = '';
   _pdSetDay(_pdDK(t), true);
-  _pdLoadTasks(); _pdLoadPast();
+  _pdLoadTasks(); _pdLoadPast(); _rnRefresh();   // v1100
 }
 function closeDayPlanner() {
   if (_stg.drag) _stgDragEnd(true); _pd.watch = false;   // v1089
@@ -7904,13 +7907,83 @@ function _pdHeadHtml(title, sub, back, pdf) {
     (pdf ? '<button onclick="' + (typeof pdf === 'string' ? pdf : '_pdPdf()') + '" aria-label="הורד PDF" style="background:#fff;border:none;color:#00838f;border-radius:10px;height:36px;padding:0 11px;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;">📄 PDF</button>' : '') +
     '<button onclick="closeDayPlanner()" aria-label="סגור" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;">✕</button></div>';
 }
+// ── v1100: RAIN ALERT IN DAY PLANNING ──────────────────────────────────────────────────────────
+// Open-Meteo hourly forecast (free, no key) for ONE fixed area — default הדר עם, changeable with ⚙ (yb_rainLoc).
+// A day is rainy when some hour between 08:00 and 18:00 has a ≥70% chance of rain. Up to 16 days ahead, every day.
+// Open-Meteo's hourly value belongs to the hour BEFORE its timestamp, so 08:00–18:00 = the stamps 09:00…18:00.
+// Cached in yb_rain for 3 hours; a forecast older than a day is not shown. Shown in: the day chips, the pick screen,
+// the day plan (banner on every tab), the weekly view (tiles + the picked day) and the weekly PDF.
+var RN_MIN = 70, RN_DEF = { name: 'הדר עם', lat: 32.351, lon: 34.902 };
+var _rn = { p: null };
+function _rnLoc() { try { var l = JSON.parse(localStorage.getItem('yb_rainLoc') || 'null'); if (l && isFinite(+l.lat) && isFinite(+l.lon) && l.name) return l; } catch (e) {} return RN_DEF; }
+function _rnData() {
+  var d = null; try { d = JSON.parse(localStorage.getItem('yb_rain') || 'null'); } catch (e) {}
+  var loc = _rnLoc(); if (!d || !d.days || d.lat !== loc.lat || d.lon !== loc.lon) return null;
+  return d;
+}
+function _rnParse(j) {   // Open-Meteo answer → { 'YYYY-MM-DD': { max, mm, hrs:[start hours ≥70%] } }
+  var h = j && j.hourly; if (!h || !h.time || !h.precipitation_probability) return null;
+  var days = {};
+  h.time.forEach(function(t, i) {
+    var k = String(t).slice(0, 10), hr = +String(t).slice(11, 13), p = h.precipitation_probability[i];
+    if (hr < 9 || hr > 18 || p == null) return;
+    var o = days[k] || (days[k] = { max: 0, mm: 0, hrs: [] });
+    o.max = Math.max(o.max, +p || 0); o.mm += +(h.precipitation || [])[i] || 0;
+    if (+p >= RN_MIN) o.hrs.push(hr - 1);
+  });
+  Object.keys(days).forEach(function(k) { days[k].mm = Math.round(days[k].mm * 10) / 10; });
+  return days;
+}
+function _rnLoad(force) {   // → Promise<data|null>; never rejects
+  var loc = _rnLoc(), d = _rnData();
+  if (!force && d && Date.now() - d.ts < 3 * 3600e3) return Promise.resolve(d);
+  if (_rn.p) return _rn.p;
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon + '&hourly=precipitation_probability,precipitation&timezone=Asia%2FJerusalem&forecast_days=16';
+  _rn.p = fetch(url).then(function(r) { return r.json(); }).then(function(j) {
+    var days = _rnParse(j); if (!days) return d;
+    var out = { ts: Date.now(), lat: loc.lat, lon: loc.lon, name: loc.name, days: days };
+    try { localStorage.setItem('yb_rain', JSON.stringify(out)); } catch (e) {}
+    return out;
+  }).catch(function() { return d; }).then(function(x) { _rn.p = null; return x; });
+  return _rn.p;
+}
+function _rnDay(k) {   // the day's rain info, or null when not rainy / no fresh forecast
+  var d = _rnData(); if (!d || Date.now() - d.ts > 24 * 3600e3) return null;
+  var o = d.days[k]; return o && o.hrs && o.hrs.length ? o : null;
+}
+function _rnRange(o) { function z(n) { return (n < 10 ? '0' : '') + n + ':00'; } var a = Math.min.apply(null, o.hrs), b = Math.max.apply(null, o.hrs) + 1; return 'בין ' + z(a) + ' ל-' + z(b); }   // words, so it reads right in Hebrew
+function _rnShort(o) { var a = Math.min.apply(null, o.hrs), b = Math.max.apply(null, o.hrs) + 1; return '<span dir="ltr" style="unicode-bidi:isolate;">' + a + '–' + b + '</span>'; }
+function _rnBanner(k) {
+  var o = _rnDay(k); if (!o) return '';
+  return '<div style="display:flex;align-items:center;gap:9px;background:#e3f2fd;border:1.5px solid #1e88e5;border-radius:11px;padding:8px 11px;margin-bottom:9px;">' +
+    '<span style="font-size:22px;line-height:1;">🌧</span><div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:900;color:#0d47a1;">צפוי גשם ' + _rnRange(o) + ' · עד ' + o.max + '%</div>' +
+    '<div style="font-size:10.5px;color:#1565c0;">' + _pdE(_rnLoc().name) + (o.mm ? ' · כ-' + o.mm + ' מ״מ בין 8:00 ל-18:00' : '') + ' · כדאי לבדוק עבודות בחוץ</div></div></div>';
+}
+function _rnSetLoc() {
+  var cur = _rnLoc(), name = prompt('תחזית גשם — איזה ישוב? (כרגע: ' + cur.name + ')', cur.name);
+  if (name == null) return; name = String(name).trim(); if (!name || name === cur.name) return;
+  showToast('מחפש את ' + name + '…', 2000);
+  fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=he&countryCode=IL&name=' + encodeURIComponent(name)).then(function(r) { return r.json(); }).then(function(j) {
+    var g = j && j.results && j.results[0]; if (!g) { showToast('⚠️ לא נמצא ישוב בשם "' + name + '"'); return; }
+    var loc = { name: g.name || name, lat: Math.round(g.latitude * 1000) / 1000, lon: Math.round(g.longitude * 1000) / 1000 };
+    try { localStorage.setItem('yb_rainLoc', JSON.stringify(loc)); } catch (e) {}
+    showToast('🌧 תחזית הגשם לפי ' + loc.name);
+    _rnLoad(true).then(function() { _pdRender(); });
+  }).catch(function() { showToast('⚠️ אין חיבור — נסה שוב'); });
+}
+function _rnLine() {   // pick screen: which area the alert uses + ⚙ to change it
+  var d = _rnData(), loc = _rnLoc();
+  return '<div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#78909c;margin:-2px 2px 8px;"><span>🌧 התראת גשם (08–18, ' + RN_MIN + '%+) לפי ' + _pdE(loc.name) + (d ? '' : ' · ⏳') + '</span>' +
+    '<button onclick="_rnSetLoc()" aria-label="שנה ישוב לתחזית" style="border:1px solid #cfd8dc;background:#fff;border-radius:8px;padding:1px 7px;font-size:12px;cursor:pointer;">⚙</button></div>';
+}
+function _rnRefresh() { _rnLoad().then(function(d) { if (d) _pdRender(); }); }
 function _pdChips() {
   var out = [], now = new Date(), order = [1, 0, 2, 3, 4, 5, 6];
   order.forEach(function(n) {
     var d = new Date(now); d.setDate(now.getDate() + n); var k = _pdDK(d), on = k === _pd.day;
     var lab = n === 1 ? 'מחר' : n === 0 ? 'היום' : _PD_DN[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1);
     var has = !!_pdPlan(k);
-    out.push('<button onclick="_pdSetDay(\'' + k + '\')" style="flex:none;border-radius:16px;padding:6px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;border:1.5px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#00838f') + ';">' + lab + (has ? ' •' : '') + '</button>');
+    out.push('<button onclick="_pdSetDay(\'' + k + '\')" style="flex:none;border-radius:16px;padding:6px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;border:1.5px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#00838f') + ';">' + lab + (has ? ' •' : '') + (_rnDay(k) ? ' 🌧' : '') + '</button>');   // v1100
   });
   return '<div style="display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;">' + out.join('') + '</div>';
 }
@@ -7952,7 +8025,7 @@ function _pdRenderPick() {
     (function() { var on = _pdAutoOn(); return '<div onclick="_pdAutoToggle()" role="switch" aria-checked="' + on + '" style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe7e9;border-radius:12px;padding:9px 11px;margin-bottom:10px;cursor:pointer;">' +
       '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;">לפתוח את תכנית היום במסך היום</div><div style="font-size:11px;color:#78909c;">העבודות של היום נכנסות אוטומטית ל-Today\'s Projects (רק עבודות שלא הסתיימו)</div></div>' +
       '<span style="flex:none;width:46px;height:26px;border-radius:13px;background:' + (on ? '#00838f' : '#cfd8dc') + ';position:relative;"><span style="position:absolute;top:3px;' + (on ? 'left:3px;' : 'right:3px;') + 'width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span></span></div>'; })() +
-    '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() +
+    '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() + _rnLine() + _rnBanner(_pd.day) +   // v1100
     (pl ? '<div style="background:#e0f7fa;border:1px solid #00838f66;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;display:flex;align-items:center;gap:8px;"><span style="flex:1;">כבר יש תכנית ל' + _pdDLabel(_pd.day) + ' (' + pl.jobs.length + ' עבודות).</span><button onclick="_pdOpenPlan()" style="background:#00838f;color:#fff;border:none;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;cursor:pointer;">פתח</button></div>' : '') +
     '<div style="font-size:11px;font-weight:900;color:#546e7a;margin:4px 0 4px;">אילו עבודות? (עד 8)</div>' +
     '<input id="pdSearch" type="text" value="' + _stgAttr(_pd.tq) + '" placeholder="חיפוש לפי תיאור, לקוח או מספר" oninput="_pd.tq=this.value;document.getElementById(\'pdTasks\').innerHTML=_pdTaskListHtml();" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd8dc;border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;margin-bottom:8px;background:#fff;">' +
@@ -8089,7 +8162,7 @@ function _pdWkLabel(keys) {
 }
 function _pdNJ(n) { return n === 1 ? 'עבודה אחת' : n + ' עבודות'; }
 function _pdHrs(n) { n = Math.round((+n || 0) * 10) / 10; return (n % 1 ? n.toFixed(1) : String(n)) + 'ש׳'; }
-function _pdWeekOpen() { _pd.screen = 'week'; _pd.wk = 0; _pd.wkSel = ''; _pdRender(); _pdWeekLoad(); }
+function _pdWeekOpen() { _pd.screen = 'week'; _pd.wk = 0; _pd.wkSel = ''; _pdRender(); _pdWeekLoad(); _rnRefresh(); }
 function _pdWeekNav(n) { _pd.wk = n === 0 ? 0 : (_pd.wk || 0) + n; _pd.wkSel = ''; _pdRender(); _pdWeekLoad(); }
 function _pdWkPick(k) { _pd.wkSel = k; _pdRender(); }
 function _pdWeekPlan(k) { _pd.screen = 'pick'; _pdSetDay(k); }
@@ -8128,7 +8201,8 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
   var html = _pd.wkBusy ? '<div style="font-size:11.5px;color:#00838f;margin-bottom:6px;">⏳ טוען ימים מהשרת…</div>' : '';
   html += '<div style="display:flex;gap:6px;margin-bottom:6px;">' + days.map(function(k) {
     var pl = all[k], h = hrsOf(pl), isT = k === todayK, isS = k === sel, past = k < todayK, di = keys.indexOf(k);
-    return '<div onclick="_pdWkPick(\'' + k + '\')" style="flex:1;min-width:0;text-align:center;cursor:pointer;background:' + (isS ? '#e0f7fa' : '#fff') + ';border:1.5px solid ' + (isS ? '#00838f' : '#dfe7e9') + ';border-radius:12px;padding:7px 1px 7px;' + (past && !isS && !isT ? 'opacity:0.75;' : '') + '">' +
+    return '<div onclick="_pdWkPick(\'' + k + '\')" style="position:relative;flex:1;min-width:0;text-align:center;cursor:pointer;background:' + (isS ? '#e0f7fa' : '#fff') + ';border:1.5px solid ' + (isS ? '#00838f' : '#dfe7e9') + ';border-radius:12px;padding:7px 1px 7px;' + (past && !isS && !isT ? 'opacity:0.75;' : '') + '">' +
+      (_rnDay(k) ? '<span aria-label="צפוי גשם" style="position:absolute;top:2px;left:3px;font-size:12px;line-height:1;">🌧</span>' : '') +   // v1100
       '<div style="font-size:10.5px;font-weight:800;color:#78909c;">' + _PD_DL[di] + '</div>' +
       '<div style="font-size:17px;font-weight:900;line-height:1.2;color:' + (isT ? '#00838f' : '#263238') + ';">' + (+k.split('-')[2]) + '</div>' +
       '<div style="font-size:11px;font-weight:800;color:#546e7a;">' + (pl ? pl.jobs.length : '—') + '</div>' +
@@ -8139,6 +8213,7 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
   html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:15px;font-weight:900;">' + _pdDLabel(sel) + '</span>' +
     (sel === todayK ? '<span style="font-size:10px;font-weight:900;background:#00838f;color:#fff;border-radius:6px;padding:1px 6px;">היום</span>' : '') +
     '<span style="flex:1;"></span>' + (spl ? '<span style="font-size:12px;font-weight:800;color:#546e7a;">' + _pdNJ(spl.jobs.length) + (sh ? ' · ' + _pdHrs(sh) : '') + '</span>' : '') + '</div>';
+  html += _rnBanner(sel);   // v1100
   if (!spl) {
     html += '<div style="background:#fafafa;border:1.5px dashed #cfd8dc;border-radius:12px;padding:16px 12px;text-align:center;"><div style="font-size:13px;color:#90a4ae;margin-bottom:10px;">לא תוכנן</div>' +
       '<button onclick="_pdWeekPlan(\'' + sel + '\')" style="border:none;background:#00838f;color:#fff;border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:900;font-family:inherit;cursor:pointer;">＋ תכנן יום</button></div>';
@@ -8164,7 +8239,7 @@ function _pdWkPdfFor(off) {
   if (_pd.pdfBusy) return;
   _pd.wk = off; _pd.wkSel = '';
   showToast('מכין PDF של ' + (off ? 'השבוע הבא' : 'השבוע') + '…', 2500);
-  Promise.resolve(_pdWeekLoad()).catch(function() {}).then(function() { _pdWeekPdf({ wk: off }); });
+  Promise.all([_pdWeekLoad(), _rnLoad()]).catch(function() {}).then(function() { _pdWeekPdf({ wk: off }); });   // v1100: + rain forecast
 }
 function _pdWatchToDay() {
   var k = _pd.wkSel || _pdDK(new Date()); _pd.watch = false;
@@ -8394,8 +8469,8 @@ function _pdRenderPlan() {
     return '<button onclick="_pdTab(\'' + p + '\')" style="flex:1;border:none;background:none;padding:10px 2px 8px;font-family:inherit;cursor:pointer;border-bottom:3px solid ' + (on ? '#00838f' : 'transparent') + ';color:' + (on ? '#00838f' : '#546e7a') + ';font-weight:' + (on ? 900 : 700) + ';font-size:12.5px;">' + (p === 'hrs' ? '⏱ שעות' : _PD_PARTS[p]) + '<div style="font-size:10.5px;font-weight:700;opacity:0.8;">' + (busy ? '⏳' : c[p]) + '</div></button>';
   }).join('') + '</div>';
   var body = document.getElementById('pdBody'), p = _pd.tab;
-  if (p === 'hrs') { body.innerHTML = _pdHrsHtml(pl); document.getElementById('pdBar').innerHTML = ''; return; }   // v1095
-  body.innerHTML = _pdToolbar(pl, p) + (_pd.busy[pl.day + p] ? '<div style="background:#fff;border:1px dashed #00838f;border-radius:10px;padding:12px;font-size:12.5px;color:#00838f;margin-bottom:8px;">⏳ ה-AI בונה את התכנית… (עד דקה)</div>' : '') +
+  if (p === 'hrs') { body.innerHTML = _rnBanner(pl.day) + _pdHrsHtml(pl); document.getElementById('pdBar').innerHTML = ''; return; }   // v1095 · v1100: rain banner on every tab
+  body.innerHTML = _rnBanner(pl.day) + _pdToolbar(pl, p) + (_pd.busy[pl.day + p] ? '<div style="background:#fff;border:1px dashed #00838f;border-radius:10px;padding:12px;font-size:12.5px;color:#00838f;margin-bottom:8px;">⏳ ה-AI בונה את התכנית… (עד דקה)</div>' : '') +
     (pl.note[p] ? '<div style="background:#fff8e1;border:1px solid #ffca28;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#795548;margin-bottom:8px;">' + _pdE(pl.note[p]) + '</div>' : '') +
     (p === 'mt' ? _pdMtHtml(pl) : p === 'steps' ? _pdStepsHtml(pl) : _pdCoordHtml(pl));
   document.getElementById('pdBar').innerHTML = '';
@@ -8825,12 +8900,14 @@ function _pdWeekPdfPage() {
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-14000px;top:0;width:' + W + 'px;'; document.body.appendChild(host);
   var dispOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (j._out ? 0 : ((+j.est || 0) || 0.5)); }, 0) : 0; };   // height in hours (no estimate = ½; v1093: jobs that do not fit take none)
   var maxH = PD_DAY_MAX; days.forEach(function(k) { maxH = Math.max(maxH, dispOf(all[k])); });
-  var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14) / Math.ceil(maxH));   // px per hour
+  var anyRn = days.some(function(k) { return !!_rnDay(k); });   // v1100: a rain line in the headers → same height on every day
+  var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14 - (anyRn ? 26 : 0)) / Math.ceil(maxH));   // px per hour
   var cols = days.map(function(k) {
-    var pl = all[k], h = hrsOf(pl), di = keys.indexOf(k), d = k.split('-');
+    var pl = all[k], h = hrsOf(pl), di = keys.indexOf(k), d = k.split('-'), rn = _rnDay(k);   // v1100
     var head = '<div style="background:' + (h > PD_DAY_MAX ? '#c62828' : '#00838f') + ';color:#fff;border-radius:10px 10px 0 0;padding:8px 10px;">' +
       '<div style="font-size:17px;font-weight:900;">' + _PD_DN[di] + ' ' + (+d[2]) + '.' + (+d[1]) + (k === todayK ? ' · היום' : '') + '</div>' +
-      '<div style="font-size:12px;opacity:0.9;">' + (pl ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div></div>';
+      '<div style="font-size:12px;opacity:0.9;">' + (pl ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div>' +
+      (rn ? '<div style="display:inline-block;vertical-align:top;margin-top:4px;height:20px;line-height:20px;overflow:hidden;font-size:12.5px;font-weight:900;background:#e3f2fd;color:#0d47a1;border-radius:6px;padding:0 7px;">🌧 גשם ' + _rnShort(rn) + ' · ' + rn.max + '%</div>' : anyRn ? '<div style="margin-top:4px;height:20px;"></div>' : '') + '</div>';   // v1100
     // v1072: the day as 8 numbered hour slots (no clock times); each job a block as tall as its hours that day (no estimate: a dashed ½-hour block)
     var jobs = pl ? pl.jobs.filter(function(j) { return !j._out; }) : [], nOut = pl ? pl.jobs.length - jobs.length : 0, scale = PXH, top = 0;   // v1093
     var blocks = jobs.map(function(j) {
