@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1100</title>
+<title>י.ב.אחזקות — v1101</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1100
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1101
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1101 · 19/12/2026 · HTML בלבד (v1101 כולל את v1037–v1100)
+• 📅 יומן במסך הראשי: במקום שלושה כפתורים — כפתור ＋ אחד ליד כל הערה, שפותח שורה של 📋 העתק · 💰 הצעה · 📅 ליום. "📅 ליום" פותח לוח חודש קטן (כל חודש), ובחירת יום מוסיפה את ההערה ל"📝 הערות ליום" בתכנון היומי (יום בלי תכנית מקבל תכנית עם ההערה). ההערה נשארת ביומן ומקבלת תגית 📅. ההערות מופיעות בראש תכנית היום (✓ / 🗑), בבחירת היום, בתצוגה השבועית וב-PDF השבועי. נשמרות בגיליון עם שורות התיאום — בלי שינוי ב-Apps Script.
+
 v1100 · 19/12/2026 · HTML בלבד (v1100 כולל את v1037–v1099)
 • 🌧 תכנון יום: התראת גשם — יום שבו באחת השעות בין 08:00 ל-18:00 יש 70%+ סיכוי לגשם (תחזית Open-Meteo, עד 16 יום קדימה). מופיע בכפתורי הימים, באזור בחירת היום, בראש תכנית היום, בתצוגה השבועית וב-PDF השבועי. הישוב: הדר עם, ניתן לשינוי ב-⚙.
 
@@ -2287,7 +2290,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1100</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1101</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7687,7 +7690,12 @@ function _pdDropJob(all, d, id) {
   });
 }
 function _pdClearDay(d) {   // a day left with no jobs: empty its rows on the server and forget it here
-  var all = _pdAll(); delete all[d]; _pdPut(all);
+  var all = _pdAll(), keep = all[d];
+  if (keep && (keep.notes || []).length) {   // v1101: a day with notes stays — only its jobs, equipment and coordination go
+    keep.jobs = []; keep.info = {}; keep.mt = { tools: [], materials: [] }; keep.coord = {}; keep.stepsSug = {}; keep.upd = Date.now(); _pdPut(all);
+    ['jobs', 'mt', 'coord', 'steps'].forEach(function(x) { _pdTouch(d, x); }); return;
+  }
+  delete all[d]; _pdPut(all);
   if (!SHEETS_URL) return;
   ['jobs', 'mt', 'coord', 'steps'].forEach(function(part) {
     fetch(SHEETS_URL + '?action=saveDayPlan', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ day: d, part: part, items: [] }) }).catch(function() {});
@@ -7977,6 +7985,136 @@ function _rnLine() {   // pick screen: which area the alert uses + ⚙ to change
     '<button onclick="_rnSetLoc()" aria-label="שנה ישוב לתחזית" style="border:1px solid #cfd8dc;background:#fff;border-radius:8px;padding:1px 7px;font-size:12px;cursor:pointer;">⚙</button></div>';
 }
 function _rnRefresh() { _rnLoad().then(function(d) { if (d) _pdRender(); }); }
+// ── v1101: JOURNAL NOTE → A DAY IN DAY PLANNING ─────────────────────────────────────────────────
+// Main screen 📓 יומן: each note has "📅 ליום" next to 📋 העתק / 💰 הצעה. It opens a small month calendar under the note
+// (‹ › any month, today ringed, • = a plan exists, 🌧 = rain alert). Tapping a day adds the note to that day's plan as a
+// "📝 הערות ליום" item (pl.notes); a day with no plan gets one holding just the note. The note stays in the journal and
+// gets a small "📅 21.12" tag (yb_ynSent, this phone).
+// Notes are saved with the day's 'coord' rows (kind 'note', jobId '') so no Apps Script change is needed. The server keeps
+// 160 characters per row, so a long note is cut into 150-character pieces (q = id:piece:journalRow), each wrapped in ¦…¦
+// so the server's trim / leading-symbol rule cannot eat characters; new lines travel as ¶.
+var _yn = { open: -1, y: 0, m: 0 };
+var _YN_MO = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+function _pdNoteRows(pl) {   // pl.notes → coord rows for the server
+  var out = [];
+  (pl.notes || []).forEach(function(n) {
+    var s = String(n.t || '').replace(/\r/g, '').replace(/\n/g, '¶'), parts = [];
+    for (var i = 0; i < s.length; i += 150) parts.push(s.slice(i, i + 150));
+    if (!parts.length) return;
+    parts.forEach(function(c, i) { out.push({ jobId: '', client: '', kind: 'note', t: '¦' + c + '¦', q: String(n.id).slice(0, 20) + ':' + i + ':' + (n.row || 0), done: !!n.done, src: 'yoman' }); });
+  });
+  return out;
+}
+function _pdNotesFromRows(rows) {   // coord rows (kind 'note') → [{id, t, done, row}]
+  var by = {}, order = [];
+  (rows || []).forEach(function(r) {
+    if (r.kind !== 'note') return;
+    var q = String(r.q || '').split(':'), id = q[0] || ('n' + order.length), i = +q[1] || 0;
+    if (!by[id]) { by[id] = { id: id, parts: [], done: !!r.done, row: +q[2] || 0, src: r.src || 'yoman' }; order.push(id); }
+    by[id].parts[i] = String(r.t || '').replace(/^¦/, '').replace(/¦$/, '');
+    if (r.done) by[id].done = true;
+  });
+  return order.map(function(id) { var o = by[id]; return { id: id, t: o.parts.join('').replace(/¶/g, '\n'), done: o.done, src: o.src, row: o.row }; }).filter(function(n) { return n.t.trim(); });
+}
+function _pdHasNoteRows(rows) { return !!(rows && rows.coord && rows.coord.some(function(r) { return r.kind === 'note'; })); }
+function _pdNotesBox(pl, edit) {   // the day's notes — edit: ✓ and 🗑 (Day Planning); without: read only (weekly view)
+  var ns = (pl && pl.notes) || []; if (!ns.length) return '';
+  return '<div style="background:#fffde7;border:1.5px solid #fbc02d;border-radius:11px;padding:8px 10px;margin-bottom:9px;">' +
+    '<div style="font-size:12px;font-weight:900;color:#795548;margin-bottom:3px;">📝 הערות ליום · ' + ns.length + '</div>' +
+    ns.map(function(n) {
+      var id = _stgAttr(n.id).replace(/'/g, '');
+      return '<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px dashed #f0d77a;">' +
+        (edit ? '<button onclick="_pdNoteTick(\'' + id + '\')" aria-label="סמן" style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #f9a825;background:' + (n.done ? '#f9a825' : '#fff') + ';color:#fff;font-weight:900;cursor:pointer;padding:0;line-height:20px;">' + (n.done ? '✓' : '') + '</button>' : '<span style="flex:none;font-size:13px;line-height:20px;">' + (n.done ? '✅' : '•') + '</span>') +
+        '<div style="flex:1;min-width:0;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;' + (n.done ? 'text-decoration:line-through;color:#9e9e9e;' : 'color:#3e2723;') + '">' + _pdE(n.t) + '</div>' +
+        (edit ? '<button onclick="_pdNoteDel(\'' + id + '\')" aria-label="מחק הערה" style="flex:none;border:none;background:none;font-size:15px;cursor:pointer;padding:2px 4px;opacity:0.7;">🗑</button>' : '') + '</div>';
+    }).join('') + '</div>';
+}
+function _pdNoteTick(id) {
+  var d = _pd.day; _pdMut(d, function(p) { (p.notes || []).forEach(function(n) { if (n.id === id) n.done = !n.done; }); });
+  _pdTouch(d, 'coord'); _pdRender();
+}
+function _pdNoteDel(id) {
+  var d = _pd.day, pl = _pdPlan(d); if (!pl) return;
+  var n = (pl.notes || []).filter(function(x) { return x.id === id; })[0]; if (!n) return;
+  if (!confirm('למחוק את ההערה מהיום הזה?\n(ביומן היא נשארת)')) return;
+  _pdMut(d, function(p) { p.notes = (p.notes || []).filter(function(x) { return x.id !== id; }); });
+  pl = _pdPlan(d);
+  if (pl && !pl.jobs.length && !(pl.notes || []).length) { _pdClearDay(d); _pd.screen = 'pick'; showToast('ההערה נמחקה — היום ריק'); _pdRender(); return; }
+  _pdTouch(d, 'coord'); showToast('ההערה נמחקה מהיום'); _pdRender();
+}
+// ── the journal side ──
+function _ynSent() { try { return JSON.parse(localStorage.getItem('yb_ynSent') || '{}') || {}; } catch (e) { return {}; } }
+function _ynTag(n) {
+  var s = _ynSent()[n.row || ('t' + _efLoose(n.note || '').slice(0, 40))]; if (!s || !s.length) return '';
+  return '<span style="color:#6a1b9a;margin-right:6px;">📅 ' + s.map(function(k) { var p = k.split('-'); return (+p[2]) + '.' + (+p[1]); }).join(', ') + '</span>';
+}
+function _ynMenuClose() {
+  var a = document.getElementById('ynActs'); if (a) a.remove();
+  var c = document.getElementById('ynCal'); if (c) c.remove(); _yn.open = -1;
+  document.querySelectorAll('#latestNotesList .yplus').forEach(function(b) { b.style.transform = ''; b.style.background = '#f5f7f9'; });
+}
+function _ynMenu(idx, el) {   // v1101: the note's + → a row of 📋 העתק · 💰 הצעה · 📅 ליום under it (tap + again to close)
+  var cur = document.getElementById('ynActs'), was = cur && +cur.getAttribute('data-idx') === idx;
+  _ynMenuClose(); if (was) return;
+  var entry = el && el.closest ? el.closest('.yentry') : null; if (!entry) return;
+  _yn.entry = entry; el.style.transform = 'rotate(45deg)'; el.style.background = '#e0e0e0';
+  var b = 'flex:1;border-radius:9px;padding:8px 4px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;';
+  var row = document.createElement('div'); row.id = 'ynActs'; row.setAttribute('data-idx', idx);
+  row.style.cssText = 'display:flex;gap:7px;padding:2px 2px 10px 2px;border-bottom:1px solid #eef2f6;';
+  row.innerHTML = '<button class="ycopy" onclick="_copyNote(' + idx + ');_ynMenuClose()" style="' + b + 'background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;">📋 העתק</button>' +
+    '<button class="yquote" onclick="_ynMenuClose();_quoteFromNote(' + idx + ')" style="' + b + 'background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;">💰 הצעה</button>' +
+    '<button class="yday" onclick="_ynToggle(' + idx + ',this)" style="' + b + 'background:#f3e5f5;border:1px solid #ce93d8;color:#6a1b9a;">📅 ליום</button>';
+  entry.insertAdjacentElement('afterend', row);
+}
+function _ynToggle(idx, el) {
+  var old = document.getElementById('ynCal'); if (old) old.remove();
+  if (_yn.open === idx) { _yn.open = -1; return; }
+  var t = new Date(); _yn.open = idx; _yn.y = t.getFullYear(); _yn.m = t.getMonth();
+  var acts = document.getElementById('ynActs'), entry = el && el.closest ? el.closest('.yentry') : null;
+  if (!entry && acts && +acts.getAttribute('data-idx') === idx) entry = _yn.entry;
+  if (!entry) return; _yn.entry = entry;
+  var box = document.createElement('div'); box.id = 'ynCal'; box.style.cssText = 'padding:4px 2px 10px;border-bottom:1px solid #eef2f6;';
+  var anchor = acts && +acts.getAttribute('data-idx') === idx ? acts : entry;
+  anchor.insertAdjacentElement('afterend', box); _ynCalPaint();
+}
+function _ynNav(d) { _yn.m += d; if (_yn.m < 0) { _yn.m = 11; _yn.y--; } if (_yn.m > 11) { _yn.m = 0; _yn.y++; } _ynCalPaint(); }
+function _ynCalPaint() {
+  var box = document.getElementById('ynCal'); if (!box) return;
+  var y = _yn.y, m = _yn.m, first = new Date(y, m, 1), nDays = new Date(y, m + 1, 0).getDate(), lead = first.getDay(), todayK = _pdDK(new Date()), all = _pdAll();
+  var nb = 'border:1px solid #ce93d8;background:#fff;color:#6a1b9a;border-radius:8px;width:34px;height:30px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;';
+  var cells = '';
+  for (var i = 0; i < lead; i++) cells += '<span></span>';
+  for (var d = 1; d <= nDays; d++) {
+    var k = _pdDK(new Date(y, m, d)), isT = k === todayK, has = !!all[k], rn = false; try { rn = !!_rnDay(k); } catch (e) {}
+    var wk = new Date(y, m, d).getDay() === 6;
+    cells += '<button onclick="_ynAdd(' + _yn.open + ',\'' + k + '\')" style="position:relative;height:36px;border-radius:9px;border:' + (isT ? '2px solid #6a1b9a' : '1px solid #eee') + ';background:' + (has ? '#f3e5f5' : '#fff') + ';color:' + (k < todayK ? '#b0bec5' : wk ? '#c62828' : '#263238') + ';font-size:13.5px;font-weight:' + (isT ? 900 : 700) + ';cursor:pointer;font-family:inherit;padding:0;">' + d +
+      (has ? '<span style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#6a1b9a;"></span>' : '') +
+      (rn ? '<span style="position:absolute;top:0;left:1px;font-size:9px;line-height:1;">🌧</span>' : '') + '</button>';
+  }
+  box.innerHTML = '<div style="background:#faf5fc;border:1.5px solid #ce93d8;border-radius:12px;padding:8px;">' +
+    '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><button onclick="_ynNav(-1)" aria-label="חודש קודם" style="' + nb + '">›</button>' +
+    '<span style="flex:1;text-align:center;font-size:14px;font-weight:900;color:#4a148c;">' + _YN_MO[m] + ' ' + y + '</span>' +
+    '<button onclick="_ynNav(1)" aria-label="חודש הבא" style="' + nb + '">‹</button>' +
+    '<button onclick="_ynToggle(' + _yn.open + ')" aria-label="סגור" style="' + nb + 'font-size:13px;">✕</button></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10.5px;font-weight:800;color:#8e24aa;margin-bottom:3px;">' + ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'].map(function(x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">' + cells + '</div>' +
+    '<div style="font-size:10.5px;color:#8e24aa;margin-top:6px;text-align:center;">בחר יום — ההערה תיכנס ל"הערות ליום" בתכנון היומי</div></div>';
+}
+function _ynAdd(idx, k) {
+  var n = (_yomanItems || [])[idx]; if (!n) { showToast('הערה לא נמצאה'); return; }
+  var text = String(n.note || '').trim(); if (!text) { showToast('ההערה ריקה'); return; }
+  var all = _pdAll(), pl = all[k], fresh = !pl;
+  if (!pl) pl = all[k] = _pdNew(k);
+  if (!pl.notes) pl.notes = [];
+  if (pl.notes.some(function(x) { return (n.row && x.row === n.row) || x.t === text; })) { showToast('ההערה כבר נמצאת ב' + _pdDLabel(k)); return; }
+  pl.notes.push({ id: 'n' + Date.now().toString(36), t: text, done: false, src: 'yoman', row: n.row || 0 });
+  pl.upd = Date.now(); _pdPut(all); _pdTouch(k, 'coord');
+  var s = _ynSent(), key = n.row || ('t' + _efLoose(text).slice(0, 40)); s[key] = (s[key] || []).filter(function(x) { return x !== k; }).concat([k]).sort();
+  try { localStorage.setItem('yb_ynSent', JSON.stringify(s)); } catch (e) {}
+  var entry = _yn.entry; _ynMenuClose();
+  var tag = entry && entry.querySelector('.yntag'); if (tag) tag.innerHTML = _ynTag(n);
+  showToast('📅 נוסף ל' + _pdDLabel(k) + (fresh ? ' (תכנית חדשה)' : ''));
+}
 function _pdChips() {
   var out = [], now = new Date(), order = [1, 0, 2, 3, 4, 5, 6];
   order.forEach(function(n) {
@@ -8026,7 +8164,8 @@ function _pdRenderPick() {
       '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;">לפתוח את תכנית היום במסך היום</div><div style="font-size:11px;color:#78909c;">העבודות של היום נכנסות אוטומטית ל-Today\'s Projects (רק עבודות שלא הסתיימו)</div></div>' +
       '<span style="flex:none;width:46px;height:26px;border-radius:13px;background:' + (on ? '#00838f' : '#cfd8dc') + ';position:relative;"><span style="position:absolute;top:3px;' + (on ? 'left:3px;' : 'right:3px;') + 'width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span></span></div>'; })() +
     '<div style="font-size:11px;font-weight:900;color:#546e7a;margin-bottom:3px;">איזה יום?</div>' + _pdChips() + _rnLine() + _rnBanner(_pd.day) +   // v1100
-    (pl ? '<div style="background:#e0f7fa;border:1px solid #00838f66;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;display:flex;align-items:center;gap:8px;"><span style="flex:1;">כבר יש תכנית ל' + _pdDLabel(_pd.day) + ' (' + pl.jobs.length + ' עבודות).</span><button onclick="_pdOpenPlan()" style="background:#00838f;color:#fff;border:none;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;cursor:pointer;">פתח</button></div>' : '') +
+    (pl ? '<div style="background:#e0f7fa;border:1px solid #00838f66;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;display:flex;align-items:center;gap:8px;"><span style="flex:1;">' + (pl.jobs.length ? 'כבר יש תכנית ל' + _pdDLabel(_pd.day) + ' (' + pl.jobs.length + ' עבודות).' : 'ל' + _pdDLabel(_pd.day) + ' יש רק הערות — בחר עבודות למטה.') + '</span><button onclick="_pdOpenPlan()" style="background:#00838f;color:#fff;border:none;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;cursor:pointer;">פתח</button></div>' : '') +
+    _pdNotesBox(pl, true) +   // v1101
     '<div style="font-size:11px;font-weight:900;color:#546e7a;margin:4px 0 4px;">אילו עבודות? (עד 8)</div>' +
     '<input id="pdSearch" type="text" value="' + _stgAttr(_pd.tq) + '" placeholder="חיפוש לפי תיאור, לקוח או מספר" oninput="_pd.tq=this.value;document.getElementById(\'pdTasks\').innerHTML=_pdTaskListHtml();" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd8dc;border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;margin-bottom:8px;background:#fff;">' +
     '<div id="pdTasks">' + _pdTaskListHtml() + '</div>' +
@@ -8124,7 +8263,7 @@ function _pdOpenDay(k) {
   if (!SHEETS_URL) { showToast('אין חיבור לשרת'); return; }
   showToast('טוען תכנית…');
   fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(k) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
-    if (!j || !j.ok || !j.rows || !j.rows.jobs || !j.rows.jobs.length) { showToast('התכנית לא נמצאה'); return; }
+    if (!j || !j.ok || !j.rows || !j.rows.jobs || !(j.rows.jobs.length || _pdHasNoteRows(j.rows))) { showToast('התכנית לא נמצאה'); return; }   // v1101: a day of notes only
     var all = _pdAll(); all[k] = _pdFromRows(k, j.rows); _pdPut(all);
     _pd.day = k; _pd.sel = {}; all[k].jobs.forEach(function(x) { _pd.sel[x.jobId] = 1; }); _pdOpenPlan();
   }).catch(function() { showToast('אין חיבור'); });
@@ -8147,7 +8286,8 @@ function _pdFromRows(day, rows) {
     if (!ids.length) it.done = !!r.done;
   });
   ['tools', 'materials'].forEach(function(f) { pl.mt[f].forEach(function(it) { if (it.jobs.length) it.done = it.jobs.every(function(i) { return it.dn[i]; }); }); });
-  (rows.coord || []).forEach(function(r) { (pl.coord[r.jobId] || (pl.coord[r.jobId] = [])).push({ id: _stgId(), k: r.kind || 'client', t: r.t, done: !!r.done, src: r.src || 'manual' }); });
+  pl.notes = _pdNotesFromRows(rows.coord);   // v1101
+  (rows.coord || []).forEach(function(r) { if (r.kind === 'note') return; (pl.coord[r.jobId] || (pl.coord[r.jobId] = [])).push({ id: _stgId(), k: r.kind || 'client', t: r.t, done: !!r.done, src: r.src || 'manual' }); });
   return pl;
 }
 // ── v1053: weekly view — the week as blocks, derived from the saved day plans (nothing is asked of the AI) ──
@@ -8173,10 +8313,10 @@ function _pdWeekLoad() {
   if (!need.length || !SHEETS_URL) { _pd.wkBusy = false; return Promise.resolve(); }   // v1090: returns a promise (the 📅 icon waits for it)
   _pd.wkBusy = true; _pdRender();
   return fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
-    var have = (j && j.ok && Array.isArray(j.days) ? j.days : []).filter(function(d) { return need.indexOf(d.day) !== -1 && d.jobs > 0; });
+    var have = (j && j.ok && Array.isArray(j.days) ? j.days : []).filter(function(d) { return need.indexOf(d.day) !== -1 && (d.jobs > 0 || d.coord > 0); });   // v1101: + days of notes only
     return Promise.all(have.map(function(d) {
       return fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(d.day) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(r) {
-        if (r && r.ok && r.rows && r.rows.jobs && r.rows.jobs.length) { var all = _pdAll(); if (!all[d.day]) { all[d.day] = _pdFromRows(d.day, r.rows); _pdPut(all); } }
+        if (r && r.ok && r.rows && r.rows.jobs && (r.rows.jobs.length || _pdHasNoteRows(r.rows))) { var all = _pdAll(); if (!all[d.day]) { all[d.day] = _pdFromRows(d.day, r.rows); _pdPut(all); } }
       }).catch(function() {});
     }));
   }).catch(function() {}).then(function() { if (seq === _pd.wkSeq) { _pd.wkBusy = false; if (_pd.screen === 'week') _pdRender(); } });
@@ -8203,6 +8343,7 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
     var pl = all[k], h = hrsOf(pl), isT = k === todayK, isS = k === sel, past = k < todayK, di = keys.indexOf(k);
     return '<div onclick="_pdWkPick(\'' + k + '\')" style="position:relative;flex:1;min-width:0;text-align:center;cursor:pointer;background:' + (isS ? '#e0f7fa' : '#fff') + ';border:1.5px solid ' + (isS ? '#00838f' : '#dfe7e9') + ';border-radius:12px;padding:7px 1px 7px;' + (past && !isS && !isT ? 'opacity:0.75;' : '') + '">' +
       (_rnDay(k) ? '<span aria-label="צפוי גשם" style="position:absolute;top:2px;left:3px;font-size:12px;line-height:1;">🌧</span>' : '') +   // v1100
+      (pl && (pl.notes || []).length ? '<span aria-label="יש הערות" style="position:absolute;top:2px;right:3px;font-size:11px;line-height:1;">📝</span>' : '') +   // v1101
       '<div style="font-size:10.5px;font-weight:800;color:#78909c;">' + _PD_DL[di] + '</div>' +
       '<div style="font-size:17px;font-weight:900;line-height:1.2;color:' + (isT ? '#00838f' : '#263238') + ';">' + (+k.split('-')[2]) + '</div>' +
       '<div style="font-size:11px;font-weight:800;color:#546e7a;">' + (pl ? pl.jobs.length : '—') + '</div>' +
@@ -8214,6 +8355,7 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
     (sel === todayK ? '<span style="font-size:10px;font-weight:900;background:#00838f;color:#fff;border-radius:6px;padding:1px 6px;">היום</span>' : '') +
     '<span style="flex:1;"></span>' + (spl ? '<span style="font-size:12px;font-weight:800;color:#546e7a;">' + _pdNJ(spl.jobs.length) + (sh ? ' · ' + _pdHrs(sh) : '') + '</span>' : '') + '</div>';
   html += _rnBanner(sel);   // v1100
+  html += _pdNotesBox(spl, false);   // v1101
   if (!spl) {
     html += '<div style="background:#fafafa;border:1.5px dashed #cfd8dc;border-radius:12px;padding:16px 12px;text-align:center;"><div style="font-size:13px;color:#90a4ae;margin-bottom:10px;">לא תוכנן</div>' +
       '<button onclick="_pdWeekPlan(\'' + sel + '\')" style="border:none;background:#00838f;color:#fff;border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:900;font-family:inherit;cursor:pointer;">＋ תכנן יום</button></div>';
@@ -8426,6 +8568,7 @@ function _pdItems(pl, part) {
   if (part === 'jobs') pl.jobs.forEach(function(j) { var i = pl.info[j.jobId] || {}; out.push({ jobId: j.jobId, client: j.client, kind: 'job', t: j.desc, q: JSON.stringify({ cat: j.cat, est: j.est, st: j.status, cn: i.cn || '', ph: i.ph || '', sub: i.sub || '', po: i.po || '', spd: j.spDays || undefined, sph: j.spHrs || undefined, spe: j.spEst || undefined }), done: false, src: 'ai' }); });
   if (part === 'mt') _pdMtEntries(pl).forEach(function(e) { out.push({ jobId: e.jobId, client: (pl.jobs.filter(function(j) { return j.jobId === e.jobId; })[0] || {}).client || '', kind: e.kind, t: e.it.n, q: e.kind === 'material' ? (e.it.q || '') : '', done: e.done, src: e.it.src }); });   // v1047: one row per item per job
   if (part === 'coord') pl.jobs.forEach(function(j) { (pl.coord[j.jobId] || []).forEach(function(c) { out.push({ jobId: j.jobId, client: j.client, kind: c.k, t: c.t, q: '', done: !!c.done, src: c.src }); }); });
+  if (part === 'coord') out = out.concat(_pdNoteRows(pl));   // v1101: the day's notes travel with the coord rows
   if (part === 'steps') pl.jobs.forEach(function(j) { var e = null; try { e = _stgEntry(_pdPP(j)); } catch (x) {} if (e) e.stages.forEach(function(s) { out.push({ jobId: j.jobId, client: j.client, kind: 'step', t: s.t, q: '', done: !!s.done, src: s.src || 'manual' }); }); });
   return out;
 }
@@ -8469,8 +8612,9 @@ function _pdRenderPlan() {
     return '<button onclick="_pdTab(\'' + p + '\')" style="flex:1;border:none;background:none;padding:10px 2px 8px;font-family:inherit;cursor:pointer;border-bottom:3px solid ' + (on ? '#00838f' : 'transparent') + ';color:' + (on ? '#00838f' : '#546e7a') + ';font-weight:' + (on ? 900 : 700) + ';font-size:12.5px;">' + (p === 'hrs' ? '⏱ שעות' : _PD_PARTS[p]) + '<div style="font-size:10.5px;font-weight:700;opacity:0.8;">' + (busy ? '⏳' : c[p]) + '</div></button>';
   }).join('') + '</div>';
   var body = document.getElementById('pdBody'), p = _pd.tab;
-  if (p === 'hrs') { body.innerHTML = _rnBanner(pl.day) + _pdHrsHtml(pl); document.getElementById('pdBar').innerHTML = ''; return; }   // v1095 · v1100: rain banner on every tab
-  body.innerHTML = _rnBanner(pl.day) + _pdToolbar(pl, p) + (_pd.busy[pl.day + p] ? '<div style="background:#fff;border:1px dashed #00838f;border-radius:10px;padding:12px;font-size:12.5px;color:#00838f;margin-bottom:8px;">⏳ ה-AI בונה את התכנית… (עד דקה)</div>' : '') +
+  if (p === 'hrs') { body.innerHTML = _rnBanner(pl.day) + _pdNotesBox(pl, true) + _pdHrsHtml(pl); document.getElementById('pdBar').innerHTML = ''; return; }   // v1095 · v1100: rain banner on every tab
+  body.innerHTML = _rnBanner(pl.day) + _pdNotesBox(pl, true) + _pdToolbar(pl, p) +   // v1101: 📝 notes of the day on every tab
+    (_pd.busy[pl.day + p] ? '<div style="background:#fff;border:1px dashed #00838f;border-radius:10px;padding:12px;font-size:12.5px;color:#00838f;margin-bottom:8px;">⏳ ה-AI בונה את התכנית… (עד דקה)</div>' : '') +
     (pl.note[p] ? '<div style="background:#fff8e1;border:1px solid #ffca28;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#795548;margin-bottom:8px;">' + _pdE(pl.note[p]) + '</div>' : '') +
     (p === 'mt' ? _pdMtHtml(pl) : p === 'steps' ? _pdStepsHtml(pl) : _pdCoordHtml(pl));
   document.getElementById('pdBar').innerHTML = '';
@@ -8901,12 +9045,13 @@ function _pdWeekPdfPage() {
   var dispOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (j._out ? 0 : ((+j.est || 0) || 0.5)); }, 0) : 0; };   // height in hours (no estimate = ½; v1093: jobs that do not fit take none)
   var maxH = PD_DAY_MAX; days.forEach(function(k) { maxH = Math.max(maxH, dispOf(all[k])); });
   var anyRn = days.some(function(k) { return !!_rnDay(k); });   // v1100: a rain line in the headers → same height on every day
-  var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14 - (anyRn ? 26 : 0)) / Math.ceil(maxH));   // px per hour
+  var anyNt = days.some(function(k) { return all[k] && (all[k].notes || []).length; });   // v1101: room for the 📝 notes strip
+  var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14 - (anyRn ? 26 : 0) - (anyNt ? 50 : 0)) / Math.ceil(maxH));   // px per hour
   var cols = days.map(function(k) {
     var pl = all[k], h = hrsOf(pl), di = keys.indexOf(k), d = k.split('-'), rn = _rnDay(k);   // v1100
     var head = '<div style="background:' + (h > PD_DAY_MAX ? '#c62828' : '#00838f') + ';color:#fff;border-radius:10px 10px 0 0;padding:8px 10px;">' +
       '<div style="font-size:17px;font-weight:900;">' + _PD_DN[di] + ' ' + (+d[2]) + '.' + (+d[1]) + (k === todayK ? ' · היום' : '') + '</div>' +
-      '<div style="font-size:12px;opacity:0.9;">' + (pl ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div>' +
+      '<div style="font-size:12px;opacity:0.9;">' + (pl && pl.jobs.length ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div>' +
       (rn ? '<div style="display:inline-block;vertical-align:top;margin-top:4px;height:20px;line-height:20px;overflow:hidden;font-size:12.5px;font-weight:900;background:#e3f2fd;color:#0d47a1;border-radius:6px;padding:0 7px;">🌧 גשם ' + _rnShort(rn) + ' · ' + rn.max + '%</div>' : anyRn ? '<div style="margin-top:4px;height:20px;"></div>' : '') + '</div>';   // v1100
     // v1072: the day as 8 numbered hour slots (no clock times); each job a block as tall as its hours that day (no estimate: a dashed ½-hour block)
     var jobs = pl ? pl.jobs.filter(function(j) { return !j._out; }) : [], nOut = pl ? pl.jobs.length - jobs.length : 0, scale = PXH, top = 0;   // v1093
@@ -8930,7 +9075,8 @@ function _pdWeekPdfPage() {
     lines += '<div style="position:absolute;top:' + (PD_DAY_MAX * scale) + 'px;right:0;left:0;border-top:2px solid ' + (h > PD_DAY_MAX ? '#c62828' : '#90a4ae') + ';"></div>';
     var body = '<div style="position:relative;height:' + gridH + 'px;margin:6px 4px 4px;">' + lines + blocks +
       (nOut ? '<div style="position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:800;color:#78909c;background:#fff;border-radius:4px;padding:0 4px;">+' + nOut + ' לא נכנסו ב-8 ש׳</div>' : '') +   // v1093: no red overflow
-      (!pl ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>';
+      (!(pl && pl.jobs.length) ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>' +
+      (pl && (pl.notes || []).length ? '<div style="margin:0 4px 5px;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;font-size:10.5px;line-height:1.3;color:#3e2723;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').slice(0, 90)); }).join(' · ') + '</div>' : '');   // v1101
     return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + body + '</div>';
   }).join('');
   var el = document.createElement('div');
@@ -12956,12 +13102,11 @@ function _renderYomanEntry(n, idx) {
   var clampToggle = "var b=this.querySelector('.ybody'); b.style.webkitLineClamp=(b.style.webkitLineClamp==='unset'?'3':'unset');";
   return '<div class="yentry" style="display:flex;gap:11px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid #eef2f6;overflow:hidden;max-height:500px;transition:opacity .35s ease,max-height .35s ease,padding .35s ease;">' +
     '<div class="ycb" onclick="markYomanDone(this,' + (n.row||0) + ')" style="width:22px;height:22px;border:2px solid #bbb;border-radius:6px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;-webkit-tap-highlight-color:transparent;"></div>' +
-    '<div class="ytext" onclick="' + clampToggle + '" style="flex:1;cursor:pointer;">' +
-      '<div style="font-size:10.5px;font-weight:700;margin-bottom:3px;"><span style="color:#0d47a1;">' + _escNote(n.date||'') + '</span><span style="color:#e65100;margin-right:6px;">' + _escNote(n.time||'') + '</span></div>' +
+    '<div class="ytext" onclick="' + clampToggle + '" style="flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere;">' +   // v1101: a long unbroken word wraps instead of running out
+      '<div style="font-size:10.5px;font-weight:700;margin-bottom:3px;"><span style="color:#0d47a1;">' + _escNote(n.date||'') + '</span><span style="color:#e65100;margin-right:6px;">' + _escNote(n.time||'') + '</span><span class="yntag">' + _ynTag(n) + '</span></div>' +   // v1101
       '<div class="ybody" style="font-size:13px;color:#222;line-height:1.5;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">' + _escNote(n.note||'') + '</div>' +
     '</div>' +
-    '<div class="ycopy" onclick="event.stopPropagation();_copyNote(' + idx + ')" title="העתק את ההערה המלאה" style="flex-shrink:0;align-self:center;background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">📋 העתק</div>' +
-    '<div class="yquote" onclick="event.stopPropagation();_quoteFromNote(' + idx + ')" title="הצעת מחיר מההערה" style="flex-shrink:0;align-self:center;background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">💰 הצעה</div>' +
+    '<button class="yplus" onclick="event.stopPropagation();_ynMenu(' + idx + ',this)" aria-label="פעולות להערה" title="העתק · הצעה · ליום" style="flex-shrink:0;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #b0bec5;background:#f5f7f9;color:#37474f;font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s;">+</button>' +   // v1101: one + opens 📋 העתק · 💰 הצעה · 📅 ליום
   '</div>';
 }
 // v925: accordion — reveal / hide journal entries 6–10
@@ -12992,6 +13137,7 @@ function loadLatestNotes(silent) {
         _applyNotesCollapse(); return;
       }
       _yomanItems = items;   // v933: so 💰 הצעה can resolve a note by index
+      _yn.open = -1;   // v1101: a fresh list closes the day calendar
       var html = items.slice(0, 5).map(function(n, i){ return _renderYomanEntry(n, i); }).join('');
       var extra = items.slice(5, 10);
       if (extra.length) {
