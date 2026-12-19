@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1103</title>
+<title>י.ב.אחזקות — v1104</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1103
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1104
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1104 · 19/12/2026 · HTML בלבד (v1104 כולל את v1037–v1103)
+• 🔄 תכנון יומי זהה בכל המכשירים: קודם מכשיר טען יום מהגיליון רק אם לא היה לו עותק, ולכן יום ששונה באייפון נשאר ישן במק (תכנון יומי, תצוגה שבועית, PDF שבועי, כרטיס ההערות). עכשיו כל יום מושווה לגיליון (זמן עדכון אחרון + מספר שורות) — יום ששונה במכשיר אחר נטען מחדש, יום שנמחק שם נמחק גם כאן. שינויים שעוד לא נשמרו במכשיר הזה לא נדרסים. בפתיחת האפליקציה, בחזרה אליה, בפתיחת תכנון יומי ובתצוגה / PDF שבועי.
+
 v1103 · 19/12/2026 · HTML בלבד (v1103 כולל את v1037–v1102)
 • 📝 מסך ראשי: ביום שהערה מתוכננת אליו (הערות ליום בתכנון היומי) מופיע כרטיס צהוב "הערות להיום" למעלה. ✓ מסמן בוצע (גם בתכנית היום) ו-📅 העבר פותח לוח חודש להעברה ליום אחר. הערה שלא סומנה עד סוף היום נשארת באדום ("מ-17.12") עד שמסמנים או מעבירים.
 
@@ -2296,7 +2299,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1103</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1104</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3960,6 +3963,7 @@ function init() {
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
   setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
   document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible' && !dayStartTime) { try { _pdAutoLoad(false); } catch(e){} } });
+  document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') { setTimeout(function() { try { _pdSync(); } catch(e){} }, 2500); } });   // v1104: back to the app → plans changed on another device (at most once a minute)
   try { _poAlertInit(); } catch(e){}   // v1055: watch for PO mails from the first screen on (was: only after Start Work Session)
 
   // Restore Caspit drawer only if user is on setup screen (not day/accumulation)
@@ -7783,7 +7787,9 @@ function _pdAutoLoad(force, openList) {
   }).catch(function() {});
 }
 function _pdStartup() {   // app open / back to the app: one sheet read serves both
-  _pdFetchOpen().then(function(open) { try { _pdSweepFinished(open); } catch (e) {} try { _pdAutoLoad(false, open); } catch (e) {} });
+  _pdFetchOpen().then(function(open) { try { _pdSweepFinished(open); } catch (e) {}
+    _pdSync({ force: true }).then(function() { try { _pdAutoLoad(false, open); } catch (e) {} });   // v1104: plans changed on another device first
+  });
 }
 
 function _pdMoveJobData(all, fromD, toD, id) {   // v1073: the job's first day was removed → its tools, materials, coordination and contact info go to its new first day
@@ -7904,11 +7910,8 @@ function _pdLoadTasks() {
     if (_pd.screen === 'pick') _pdRender();
   }).catch(function() { _pd.tasksErr = 'אין חיבור — לא ניתן לטעון עבודות'; if (_pd.screen === 'pick') _pdRender(); });
 }
-function _pdLoadPast() {
-  if (!SHEETS_URL) return;
-  fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
-    if (j && j.ok && Array.isArray(j.days)) { _pd.past = j.days; if (_pd.screen === 'pick') _pdRender(); }
-  }).catch(function() {});
+function _pdLoadPast() {   // v1104: the same sheet list also brings this device's plans up to date
+  _pdSync({ force: true }).then(function() { if (_pd.screen === 'pick') _pdRender(); });
 }
 // ── render ──
 function _pdRender() {
@@ -8193,6 +8196,75 @@ function _dnMove(to) {
 }
 function _ynPick(k) { if (_yn.mv) _dnMove(k); else _ynAdd(_yn.open, k); }
 function _ynCalX() { if (_yn.mv) { _yn.mv = null; var c = document.getElementById('ynCal'); if (c) c.remove(); return; } _ynToggle(_yn.open); }
+// ── v1104: DAY PLANS STAY THE SAME ON EVERY DEVICE ───────────────────────────────────────────────
+// Before: a device fetched a day from the sheet only when it had NO copy of it, so a day changed on the iPhone stayed old on
+// the Mac (Day Planning, weekly view, weekly PDF, notes card). Now the sheet's day list (getDayPlans&list=1: per day the last
+// "Updated" time + row counts) is compared with what this device last loaded (pl.srvSig). A day that changed elsewhere is
+// re-loaded; a day removed elsewhere is removed here. A day with changes on THIS device not yet saved (pl.dirty) is never
+// touched — those go up first. Requests go one after another (Apps Script answers one at a time per user).
+// Runs: app start (before today's plan → Today's Projects), back to the app, opening Day Planning, the weekly view / its
+// week buttons and the 📅 weekly-PDF icon. No Apps Script change.
+var _pdSyncP = null, _pdSyncAt = 0;
+function _pdHasDirty(pl) { return !!(pl && pl.dirty && Object.keys(pl.dirty).length); }
+function _pdSigOf(d) { return [d.upd || '', d.jobs || 0, d.mt || 0, d.coord || 0].join('|'); }
+function _pdBusyDay(k) {   // the day being edited right now in Day Planning (an open add/edit box) is left alone
+  var o = document.getElementById('pdOverlay');
+  return !!(o && o.style.display !== 'none' && _pd.day === k && _pd.screen === 'plan' && (_pd.form || _pd.ord));
+}
+function _pdSync(opts) {   // opts: {keys:[days] — only these days, no throttle; force — no throttle} → Promise<number changed>
+  opts = opts || {};
+  if (!SHEETS_URL) return Promise.resolve(0);
+  if (!opts.keys && !opts.force && Date.now() - _pdSyncAt < 60000) return Promise.resolve(0);
+  if (_pdSyncP) return _pdSyncP.then(function() { return opts.keys ? _pdSync(opts) : 0; });
+  var curSel = _pd.day && Object.keys(_pd.sel || {}).sort().join('|');
+  var oldOfDay = _pd.day ? _pdPlan(_pd.day) : null, selWasPlan = oldOfDay ? oldOfDay.jobs.map(function(j) { return j.jobId; }).sort().join('|') === curSel : !curSel;
+  _pdSyncP = fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+    if (!j || !j.ok || !Array.isArray(j.days)) return 0;
+    if (!opts.keys) _pdSyncAt = Date.now();
+    _pd.past = j.days;
+    var srv = {}; j.days.forEach(function(d) { if ((d.jobs || 0) + (d.mt || 0) + (d.coord || 0) > 0) srv[d.day] = d; });   // a day with no rows left = removed
+    var minDay = j.days.length >= 14 ? j.days.reduce(function(a, d) { return d.day < a ? d.day : a; }, '9999') : '0000';   // the list holds the 14 latest days
+    var local = _pdAll(), cand = opts.keys || Object.keys(srv).concat(Object.keys(local)), seen = {}, want = [], drop = [];
+    cand.forEach(function(k) {
+      if (seen[k]) return; seen[k] = 1;
+      var pl = local[k], d = srv[k];
+      if (_pdHasDirty(pl) || _pdBusyDay(k)) return;
+      if (d) { if (!pl || pl.srvSig !== _pdSigOf(d)) want.push(k); }
+      else if (pl && k >= minDay && j.days.length) drop.push(k);   // an empty list never wipes this device's plans
+    });
+    var got = {};
+    var chain = want.reduce(function(p, k) {
+      return p.then(function() {
+        return fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(k) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(r) {
+          if (r && r.ok && r.rows) got[k] = r.rows;
+        }).catch(function() {});
+      });
+    }, Promise.resolve());
+    return chain.then(function() {
+      var all = _pdAll(), n = 0;
+      Object.keys(got).forEach(function(k) {
+        var old = all[k]; if (_pdHasDirty(old) || _pdBusyDay(k)) return;
+        var rows = got[k], hasAny = (rows.jobs || []).length || _pdHasNoteRows(rows);
+        if (!hasAny) { if (old) { delete all[k]; n++; } return; }
+        var pl = _pdFromRows(k, rows);
+        if (old) { pl.note = old.note || {}; pl.stepsSug = old.stepsSug || {}; pl.built = old.built || pl.built; }   // AI notes / suggestions stay on this device
+        pl.srvSig = _pdSigOf(srv[k]); pl.upd = Date.now(); all[k] = pl; n++;
+      });
+      drop.forEach(function(k) { if (all[k] && !_pdHasDirty(all[k]) && !_pdBusyDay(k)) { delete all[k]; n++; } });
+      if (n) _pdPut(all);
+      return n;
+    });
+  }).catch(function() { return 0; }).then(function(n) {
+    _pdSyncP = null;
+    if (n) {
+      if (_pd.day && selWasPlan && _pd.screen === 'pick') { var np = _pdPlan(_pd.day); _pd.sel = {}; if (np) np.jobs.forEach(function(x) { _pd.sel[x.jobId] = 1; }); _pdSpanFromPlan(np); }
+      try { _pdRender(); } catch (e) {}
+      try { _dnRender(); } catch (e) {}
+    }
+    return n;
+  });
+  return _pdSyncP;
+}
 function _pdChips() {
   var out = [], now = new Date(), order = [1, 0, 2, 3, 4, 5, 6];
   order.forEach(function(n) {
@@ -8385,19 +8457,11 @@ function _pdWeekNav(n) { _pd.wk = n === 0 ? 0 : (_pd.wk || 0) + n; _pd.wkSel = '
 function _pdWkPick(k) { _pd.wkSel = k; _pdRender(); }
 function _pdWeekPlan(k) { _pd.screen = 'pick'; _pdSetDay(k); }
 // days of this week that exist only on the server (planned on another device / cleared phone): fetched once and stored like "past plans"
-function _pdWeekLoad() {
-  var seq = _pd.wkSeq = (_pd.wkSeq || 0) + 1, keys = _pdWkDays(_pd.wk || 0), local = _pdAll();
-  var need = keys.filter(function(k) { return !local[k]; });
-  if (!need.length || !SHEETS_URL) { _pd.wkBusy = false; return Promise.resolve(); }   // v1090: returns a promise (the 📅 icon waits for it)
+function _pdWeekLoad() {   // v1104: the week's days are compared with the sheet (changed elsewhere → re-loaded), not only the missing ones
+  var seq = _pd.wkSeq = (_pd.wkSeq || 0) + 1, keys = _pdWkDays(_pd.wk || 0);
+  if (!SHEETS_URL) { _pd.wkBusy = false; return Promise.resolve(); }   // v1090: returns a promise (the 📅 icon waits for it)
   _pd.wkBusy = true; _pdRender();
-  return fetch(SHEETS_URL + '?action=getDayPlans&list=1&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
-    var have = (j && j.ok && Array.isArray(j.days) ? j.days : []).filter(function(d) { return need.indexOf(d.day) !== -1 && (d.jobs > 0 || d.coord > 0); });   // v1101: + days of notes only
-    return Promise.all(have.map(function(d) {
-      return fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(d.day) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(r) {
-        if (r && r.ok && r.rows && r.rows.jobs && (r.rows.jobs.length || _pdHasNoteRows(r.rows))) { var all = _pdAll(); if (!all[d.day]) { all[d.day] = _pdFromRows(d.day, r.rows); _pdPut(all); } }
-      }).catch(function() {});
-    }));
-  }).catch(function() {}).then(function() { if (seq === _pd.wkSeq) { _pd.wkBusy = false; if (_pd.screen === 'week') _pdRender(); } });
+  return _pdSync({ keys: keys }).then(function() { if (seq === _pd.wkSeq) { _pd.wkBusy = false; if (_pd.screen === 'week') _pdRender(); } });
 }
 var _PD_DL = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar) and the picked day's jobs below
