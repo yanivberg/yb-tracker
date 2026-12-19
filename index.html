@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1101</title>
+<title>י.ב.אחזקות — v1102</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1101
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1102
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1102 · 19/12/2026 · HTML בלבד (v1102 כולל את v1037–v1101)
+• 📝 PDF שבועי: הערות היום מופיעות בראש כל יום (מתחת לכותרת היום, לפני השעות). ימים בלי הערות מקבלים רווח באותו גובה כדי שהשעות יישארו מיושרות.
+
 v1101 · 19/12/2026 · HTML בלבד (v1101 כולל את v1037–v1100)
 • 📅 יומן במסך הראשי: במקום שלושה כפתורים — כפתור ＋ אחד ליד כל הערה, שפותח שורה של 📋 העתק · 💰 הצעה · 📅 ליום. "📅 ליום" פותח לוח חודש קטן (כל חודש), ובחירת יום מוסיפה את ההערה ל"📝 הערות ליום" בתכנון היומי (יום בלי תכנית מקבל תכנית עם ההערה). ההערה נשארת ביומן ומקבלת תגית 📅. ההערות מופיעות בראש תכנית היום (✓ / 🗑), בבחירת היום, בתצוגה השבועית וב-PDF השבועי. נשמרות בגיליון עם שורות התיאום — בלי שינוי ב-Apps Script.
 
@@ -2290,7 +2293,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1101</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1102</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9075,9 +9078,11 @@ function _pdWeekPdfPage() {
     lines += '<div style="position:absolute;top:' + (PD_DAY_MAX * scale) + 'px;right:0;left:0;border-top:2px solid ' + (h > PD_DAY_MAX ? '#c62828' : '#90a4ae') + ';"></div>';
     var body = '<div style="position:relative;height:' + gridH + 'px;margin:6px 4px 4px;">' + lines + blocks +
       (nOut ? '<div style="position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:800;color:#78909c;background:#fff;border-radius:4px;padding:0 4px;">+' + nOut + ' לא נכנסו ב-8 ש׳</div>' : '') +   // v1093: no red overflow
-      (!(pl && pl.jobs.length) ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>' +
-      (pl && (pl.notes || []).length ? '<div style="margin:0 4px 5px;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;font-size:10.5px;line-height:1.3;color:#3e2723;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').slice(0, 90)); }).join(' · ') + '</div>' : '');   // v1101
-    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + body + '</div>';
+      (!(pl && pl.jobs.length) ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>';
+    // v1102: the day's notes sit at the TOP of the day (under its header); days without notes get an empty strip of the same height so the hour grids stay aligned
+    var notes = pl && (pl.notes || []).length ? '<div style="margin:6px 4px 0;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;font-size:10.5px;line-height:1.3;color:#3e2723;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').slice(0, 90)); }).join(' · ') + '</div>'
+      : anyNt ? '<div style="margin:6px 4px 0;height:42px;"></div>' : '';
+    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + notes + body + '</div>';
   }).join('');
   var el = document.createElement('div');
   el.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;padding:' + PAD + 'px;background:#fff;color:#111;direction:rtl;overflow:hidden;font-family:' + FONT + ';';
