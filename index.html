@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1102</title>
+<title>י.ב.אחזקות — v1103</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1102
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1103
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1103 · 19/12/2026 · HTML בלבד (v1103 כולל את v1037–v1102)
+• 📝 מסך ראשי: ביום שהערה מתוכננת אליו (הערות ליום בתכנון היומי) מופיע כרטיס צהוב "הערות להיום" למעלה. ✓ מסמן בוצע (גם בתכנית היום) ו-📅 העבר פותח לוח חודש להעברה ליום אחר. הערה שלא סומנה עד סוף היום נשארת באדום ("מ-17.12") עד שמסמנים או מעבירים.
+
 v1102 · 19/12/2026 · HTML בלבד (v1102 כולל את v1037–v1101)
 • 📝 PDF שבועי: הערות היום מופיעות בראש כל יום (מתחת לכותרת היום, לפני השעות). ימים בלי הערות מקבלים רווח באותו גובה כדי שהשעות יישארו מיושרות.
 
@@ -2293,7 +2296,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1102</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1103</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2308,6 +2311,7 @@ SHEET SYNC
         <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
       </div>
     </div>
+    <div id="dayNoteBannerSetup" style="display:none;margin:0 8px 12px;"></div>   <!-- v1103: 📝 notes planned for today (+ overdue) -->
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="subPayBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="allocPendBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -3952,6 +3956,7 @@ function init() {
   try { _spInit(); } catch(e){}   // v1056: suby-payment watch from the first screen on (was: only after Start Work Session)
   try { _alInit(); } catch(e){}   // v1066: invoices over ₪5,000 still without מספר הקצאה
   try { _qsRender(); } catch(e){}   // v1075: quotes waiting to be sent to the client
+  try { _dnRender(); setInterval(function() { if (document.visibilityState === 'visible') _dnRender(); }, 60000); document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') _dnRender(); }); } catch(e){}   // v1103: 📝 today's notes card (new day at midnight, back to the app)
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
   setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
   document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible' && !dayStartTime) { try { _pdAutoLoad(false); } catch(e){} } });
@@ -7843,6 +7848,7 @@ function _pdAll() { var o = {}; try { o = JSON.parse(localStorage.getItem('yb_da
 function _pdPut(all) {
   var ks = Object.keys(all).sort(); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(function(k) { delete all[k]; });
   try { localStorage.setItem('yb_dayPlans', JSON.stringify(all)); } catch (e) {}
+  try { _dnRender(); } catch (e) {}   // v1103: the main page's 📝 notes card follows every plan change
 }
 function _pdPlan(day) { return _pdAll()[day || _pd.day] || null; }
 function _pdMut(day, fn) { var all = _pdAll(), pl = all[day]; if (!pl) return null; fn(pl); pl.upd = Date.now(); _pdPut(all); return pl; }
@@ -8052,6 +8058,7 @@ function _ynTag(n) {
   return '<span style="color:#6a1b9a;margin-right:6px;">📅 ' + s.map(function(k) { var p = k.split('-'); return (+p[2]) + '.' + (+p[1]); }).join(', ') + '</span>';
 }
 function _ynMenuClose() {
+  _yn.mv = null;   // v1103
   var a = document.getElementById('ynActs'); if (a) a.remove();
   var c = document.getElementById('ynCal'); if (c) c.remove(); _yn.open = -1;
   document.querySelectorAll('#latestNotesList .yplus').forEach(function(b) { b.style.transform = ''; b.style.background = '#f5f7f9'; });
@@ -8070,7 +8077,7 @@ function _ynMenu(idx, el) {   // v1101: the note's + → a row of 📋 העתק 
   entry.insertAdjacentElement('afterend', row);
 }
 function _ynToggle(idx, el) {
-  var old = document.getElementById('ynCal'); if (old) old.remove();
+  var old = document.getElementById('ynCal'); if (old) old.remove(); _yn.mv = null;   // v1103
   if (_yn.open === idx) { _yn.open = -1; return; }
   var t = new Date(); _yn.open = idx; _yn.y = t.getFullYear(); _yn.m = t.getMonth();
   var acts = document.getElementById('ynActs'), entry = el && el.closest ? el.closest('.yentry') : null;
@@ -8090,7 +8097,7 @@ function _ynCalPaint() {
   for (var d = 1; d <= nDays; d++) {
     var k = _pdDK(new Date(y, m, d)), isT = k === todayK, has = !!all[k], rn = false; try { rn = !!_rnDay(k); } catch (e) {}
     var wk = new Date(y, m, d).getDay() === 6;
-    cells += '<button onclick="_ynAdd(' + _yn.open + ',\'' + k + '\')" style="position:relative;height:36px;border-radius:9px;border:' + (isT ? '2px solid #6a1b9a' : '1px solid #eee') + ';background:' + (has ? '#f3e5f5' : '#fff') + ';color:' + (k < todayK ? '#b0bec5' : wk ? '#c62828' : '#263238') + ';font-size:13.5px;font-weight:' + (isT ? 900 : 700) + ';cursor:pointer;font-family:inherit;padding:0;">' + d +
+    cells += '<button onclick="_ynPick(\'' + k + '\')" style="position:relative;height:36px;border-radius:9px;border:' + (isT ? '2px solid #6a1b9a' : '1px solid #eee') + ';background:' + (has ? '#f3e5f5' : '#fff') + ';color:' + (k < todayK ? '#b0bec5' : wk ? '#c62828' : '#263238') + ';font-size:13.5px;font-weight:' + (isT ? 900 : 700) + ';cursor:pointer;font-family:inherit;padding:0;">' + d +
       (has ? '<span style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#6a1b9a;"></span>' : '') +
       (rn ? '<span style="position:absolute;top:0;left:1px;font-size:9px;line-height:1;">🌧</span>' : '') + '</button>';
   }
@@ -8098,10 +8105,10 @@ function _ynCalPaint() {
     '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><button onclick="_ynNav(-1)" aria-label="חודש קודם" style="' + nb + '">›</button>' +
     '<span style="flex:1;text-align:center;font-size:14px;font-weight:900;color:#4a148c;">' + _YN_MO[m] + ' ' + y + '</span>' +
     '<button onclick="_ynNav(1)" aria-label="חודש הבא" style="' + nb + '">‹</button>' +
-    '<button onclick="_ynToggle(' + _yn.open + ')" aria-label="סגור" style="' + nb + 'font-size:13px;">✕</button></div>' +
+    '<button onclick="_ynCalX()" aria-label="סגור" style="' + nb + 'font-size:13px;">✕</button></div>' +
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10.5px;font-weight:800;color:#8e24aa;margin-bottom:3px;">' + ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'].map(function(x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">' + cells + '</div>' +
-    '<div style="font-size:10.5px;color:#8e24aa;margin-top:6px;text-align:center;">בחר יום — ההערה תיכנס ל"הערות ליום" בתכנון היומי</div></div>';
+    '<div style="font-size:10.5px;color:#8e24aa;margin-top:6px;text-align:center;">' + (_yn.mv ? 'בחר יום חדש להערה' : 'בחר יום — ההערה תיכנס ל"הערות ליום" בתכנון היומי') + '</div></div>';
 }
 function _ynAdd(idx, k) {
   var n = (_yomanItems || [])[idx]; if (!n) { showToast('הערה לא נמצאה'); return; }
@@ -8118,6 +8125,74 @@ function _ynAdd(idx, k) {
   var tag = entry && entry.querySelector('.yntag'); if (tag) tag.innerHTML = _ynTag(n);
   showToast('📅 נוסף ל' + _pdDLabel(k) + (fresh ? ' (תכנית חדשה)' : ''));
 }
+// ── v1103: DAY NOTES ON THE MAIN PAGE ─────────────────────────────────────────────────────────────
+// On the day a note is planned for (📝 הערות ליום in Day Planning), a yellow card at the top of the main page lists it.
+// ✓ marks it done (also in the day plan) and it leaves the card; 📅 opens the small month calendar to move it to another day.
+// A note not done by the end of its day stays on the card in red ("מ-17.12") until it is ticked or moved.
+// Reads the plans on this phone (yb_dayPlans); refreshed on every plan change, when the app comes back, and each minute.
+var _dnExpanded = false;
+function _dnList() {   // → [{k, n}] undone notes of today and earlier days (oldest first, today last)
+  var all = _pdAll(), today = _pdDK(new Date()), out = [];
+  Object.keys(all).sort().forEach(function(k) {
+    if (k > today) return;
+    ((all[k] && all[k].notes) || []).forEach(function(n) { if (n && !n.done && String(n.t || '').trim()) out.push({ k: k, n: n }); });
+  });
+  return out;
+}
+function _dnDM(k) { var p = String(k).split('-'); return (+p[2]) + '.' + (+p[1]); }
+function _dnRender() {
+  var el = document.getElementById('dayNoteBannerSetup'); if (!el) return;
+  var cal = document.getElementById('ynCal'); if (cal && _yn.mv && el.contains(cal)) return;   // moving a note: keep the calendar open
+  var l = _dnList(), today = _pdDK(new Date());
+  if (!l.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  var nOld = l.filter(function(x) { return x.k < today; }).length, MAX = 4;
+  var shown = _dnExpanded ? l : l.slice(0, MAX);
+  var html = '<div style="background:#fffde7;border:1.5px solid #fbc02d;border-radius:12px;padding:9px 11px 4px;direction:rtl;font-family:Heebo,sans-serif;">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;"><span style="font-size:14px;font-weight:900;color:#5d4037;flex:1;min-width:0;">📝 הערות להיום (' + l.length + ')' +
+      (nOld ? ' <span style="color:#c62828;font-size:12px;">· ' + nOld + ' באיחור</span>' : '') + '</span></div>' +
+    shown.map(function(x) {
+      var old = x.k < today, id = _stgAttr(x.n.id), k = x.k;
+      return '<div class="dnrow" data-k="' + k + '" data-id="' + id + '" style="display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid #fff3c4;">' +
+        '<button onclick="_dnTick(\'' + k + '\',\'' + id + '\')" aria-label="סמן כבוצע" title="בוצע" style="flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #f9a825;background:#fff;color:#2e7d32;font-size:15px;font-weight:900;cursor:pointer;padding:0;">✓</button>' +
+        '<div style="flex:1;min-width:0;overflow-wrap:anywhere;">' +
+          (old ? '<span style="display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:#c62828;border-radius:5px;padding:0 6px;margin-left:5px;">מ-' + _dnDM(k) + '</span>' : '') +
+          '<span style="font-size:13px;color:#3e2723;line-height:1.45;white-space:pre-wrap;">' + _pdE(x.n.t) + '</span></div>' +
+        '<button onclick="_dnMoveOpen(\'' + k + '\',\'' + id + '\',this)" aria-label="העבר ליום אחר" title="העבר ליום אחר" style="flex:none;border:1px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;">📅 העבר</button></div>';
+    }).join('') +
+    (l.length > MAX ? '<button onclick="_dnExpanded=!_dnExpanded;_dnRender()" style="width:100%;border:none;background:none;color:#8d6e63;font-size:12px;font-weight:800;padding:6px 0 4px;cursor:pointer;font-family:Heebo,sans-serif;">' + (_dnExpanded ? '▲ הצג פחות' : '▼ עוד ' + (l.length - MAX)) + '</button>' : '<div style="height:3px;"></div>') +
+    '</div>';
+  el.innerHTML = html; el.style.display = 'block';
+}
+function _dnTick(k, id) {
+  var pl = _pdMut(k, function(p) { (p.notes || []).forEach(function(n) { if (n.id === id) n.done = true; }); });
+  if (!pl) return; _pdTouch(k, 'coord');
+  showToast('✓ ההערה סומנה כבוצעה'); _dnRender();
+}
+function _dnMoveOpen(k, id, el) {
+  var old = document.getElementById('ynCal'); if (old) old.remove();
+  if (_yn.mv && _yn.mv.k === k && _yn.mv.id === id) { _yn.mv = null; return; }
+  var row = el && el.closest ? el.closest('.dnrow') : null; if (!row) return;
+  var t = new Date(); _yn.mv = { k: k, id: id }; _yn.open = -1; _yn.y = t.getFullYear(); _yn.m = t.getMonth();
+  var box = document.createElement('div'); box.id = 'ynCal'; box.style.cssText = 'padding:2px 0 8px;';
+  row.insertAdjacentElement('afterend', box); _ynCalPaint();
+}
+function _dnMove(to) {
+  var mv = _yn.mv; _yn.mv = null; var c = document.getElementById('ynCal'); if (c) c.remove();
+  if (!mv) return; if (to === mv.k) { _dnRender(); return; }
+  var all = _pdAll(), from = all[mv.k], n = from && (from.notes || []).filter(function(x) { return x.id === mv.id; })[0];
+  if (!n) { showToast('ההערה לא נמצאה'); _dnRender(); return; }
+  from.notes = from.notes.filter(function(x) { return x.id !== mv.id; }); from.upd = Date.now();
+  var dest = all[to], fresh = !dest; if (!dest) dest = all[to] = _pdNew(to); if (!dest.notes) dest.notes = [];
+  if (!dest.notes.some(function(x) { return x.t === n.t; })) dest.notes.push({ id: n.id, t: n.t, done: false, src: n.src || 'yoman', row: n.row || 0 });
+  dest.upd = Date.now(); _pdPut(all); _pdTouch(to, 'coord');
+  if (!from.jobs.length && !from.notes.length) _pdClearDay(mv.k); else _pdTouch(mv.k, 'coord');
+  var s = _ynSent(), key = n.row || ('t' + _efLoose(n.t).slice(0, 40));   // the journal's 📅 tag follows the note
+  if (s[key]) { s[key] = s[key].filter(function(x) { return x !== mv.k; }).concat(s[key].indexOf(to) === -1 ? [to] : []).sort(); try { localStorage.setItem('yb_ynSent', JSON.stringify(s)); } catch (e) {} }
+  showToast('📅 ההערה הועברה ל' + _pdDLabel(to) + (fresh ? ' (תכנית חדשה)' : ''));
+  _dnRender();
+}
+function _ynPick(k) { if (_yn.mv) _dnMove(k); else _ynAdd(_yn.open, k); }
+function _ynCalX() { if (_yn.mv) { _yn.mv = null; var c = document.getElementById('ynCal'); if (c) c.remove(); return; } _ynToggle(_yn.open); }
 function _pdChips() {
   var out = [], now = new Date(), order = [1, 0, 2, 3, 4, 5, 6];
   order.forEach(function(n) {
