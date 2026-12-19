@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1096</title>
+<title>י.ב.אחזקות — v1097</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +590,7 @@ html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce whe
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1096
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1097
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -601,6 +601,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1097 · 19/12/2026 · HTML בלבד (v1097 כולל את v1037–v1096)
+• 🔘 מסך העבודה: אותה שורת כפתורים כמו במסך הראשי ( + Projects · 📋 משימות פתוחות · 📆 שבוע · ⏱ טיימר ) — למעלה, מתחת לשורת Now. כפתור 'Open Toolbox' הוסר (+ Projects פותח את אותה מגירה).
+
 v1096 · 19/12/2026 · HTML בלבד (v1096 כולל את v1037–v1095)
 • ↩️ רענון בטעות לא מחזיר למסך הראשי: החלונות שהיו פתוחים (המגירה, תכנון יום — היום, הלשונית, התצוגה השבועית; ניהול עבודות ועריכת עבודה; Open Tasks; Pending Quote; הטיימר; פרופיל; שליחת הצעה; חלון ההוצאות אחרי חשבונית) נפתחים שוב, עם מה שהוקלד בשדות — אם הרענון היה עד 5 דקות מאז. (חשבונית / הצעת מחיר ותדריך שומרים כמו קודם.)
 • משיכה למטה בראש המסך כבר לא מרעננת את הדף.
@@ -2275,7 +2278,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1096</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1097</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2323,6 +2326,15 @@ SHEET SYNC
       <span class="status-label">Now:</span>
       <span class="status-value" id="statusValue"><span class="status-dot"></span>Setup</span>
     </div>
+  <div id="dayBtnRow" style="display:flex;align-items:center;gap:8px;margin:10px 0 12px;direction:ltr;">   <!-- v1097: the same 4-button panel as the main page (+ Projects · Open Tasks · week · ⏱) -->   <!-- v1085 · v1092: all four 50 tall, icons square 50×50: ⏱ instant timer next to Today's Projects -->
+      <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1;min-width:0;margin:0;padding:0 12px;height:50px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;direction:ltr;" aria-label="Today's Projects">   <!-- v1091: "+ Projects" -->
+      <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;">+</span>
+      <span style="font-size:18px;font-weight:900;color:#111;letter-spacing:0;pointer-events:none;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Projects</span>
+    </button>
+      <button id="otIconDay" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
+      <button id="pdWeekIconDay" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
+      <button id="ptQuickIconDay" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDotDay" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
+    </div>
     <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="subPayBanner" style="display:none;margin:8px 12px 12px;"></div>
     <div id="allocPendBanner" style="display:none;margin:8px 12px 12px;"></div>
@@ -2346,7 +2358,7 @@ SHEET SYNC
       <span style="font-size:32px;font-weight:900;color:#111;letter-spacing:1px;" id="arrangementTime">00:00:00</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:8px;padding-top:4px;">
-      <div style="display:flex;gap:8px;">
+      <div style="display:none;gap:8px;">   <!-- v1097: Open Toolbox removed — '+ Projects' at the top opens the same drawer -->
         <button onclick="openSetupDrawer()" style="flex:1;padding:16px 14px;background:#f0c020;border:none;border-radius:12px;font-family:Heebo,sans-serif;font-size:16px;font-weight:900;color:#111;letter-spacing:0.5px;cursor:pointer;box-shadow:0 4px 12px rgba(240,192,32,0.4);">Open Toolbox</button>
         <button id="aiWizardBtn" onclick="openAISessionTips()" style="display:none !important;background:#0d47a1;border:none;border-radius:12px;padding:12px 13px;font-size:11px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(13,71,161,0.4);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
           <span style="font-size:18px;">💫</span><span>AI<br>WIZARD</span>
@@ -17103,8 +17115,8 @@ function _updatePreTimerUI() {
   var attB = document.getElementById('preTimerAttachBtn'); if (attB) attB.style.display = _preTimer.isQuick ? 'block' : 'none';   // v1085
   var svB = document.getElementById('preTimerSaveBtn');
   if (svB && !svB.disabled) { if (_preTimer.isQuick) svB.textContent = '⏹ Stop'; else if (svB.textContent === '⏹ Stop') svB.textContent = '💾 Save to Sheet'; }
-  var qDot = document.getElementById('ptQuickDot'); if (qDot) qDot.style.display = _preTimer.active ? 'block' : 'none';
-  var qIc = document.getElementById('ptQuickIcon'); if (qIc) qIc.style.background = '#f0c020';   // v1086: always yellow like Today's Projects (the dot shows a running timer)
+  ['ptQuickDot','ptQuickDotDay'].forEach(function (id) { var qDot = document.getElementById(id); if (qDot) qDot.style.display = _preTimer.active ? 'block' : 'none'; });   // v1097: the working page has the same ⏱ icon
+  ['ptQuickIcon','ptQuickIconDay'].forEach(function (id) { var qIc = document.getElementById(id); if (qIc) qIc.style.background = '#f0c020'; });   // v1086: always yellow like Today's Projects (the dot shows a running timer)
   var dot = document.getElementById('preTimerDayDot');
   if (dot) dot.style.display = _preTimer.active ? 'inline-block' : 'none';
   var dayRow = document.getElementById('preTimerDayRow');
