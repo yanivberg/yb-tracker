@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1109</title>
+<title>י.ב.אחזקות — v1110</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1109
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1110
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1110 · 20/12/2026 · דורש Apps Script v263 (v1110 כולל את v1037–v1109)
+• 🔄 יום העבודה זהה באייפון ובמק: הפרויקטים של היום, הטיימרים, יום העבודה (התחלה / סיום), זמן ההתארגנות וטיימר טרום-פרויקט נשמרים בשרת ומתעדכנים בשני הכיוונים — שינוי נשלח תוך כשתי שניות, והמכשיר השני מתעדכן כשפותחים / חוזרים לאפליקציה ובכל 25 שניות. אם שני המכשירים שונו — השינוי החדש יותר מנצח. כרטיסים פתוחים / ממוזערים נשארים לפי המכשיר. לא מתעדכן באמצע הקלדה — מיד אחריה.
+
 v1109 · 20/12/2026 · דורש Apps Script v262 (v1109 כולל את v1037–v1108)
 • 👷 עבודת פיקוח על קבלן: אני מפקח והלקוח משלם לקבלן ישירות; אני מקבל עמלה (10% כברירת מחדל, אפשר לשנות לכל עבודה) מסכום ההצעה של הקבלן שאושרה. בלוק סגול בעריכת עבודה ובעבודה חדשה: שם העסק, איש קשר, טלפון, מה הקבלן מבצע, סכום ההצעה, אחוז, "העמלה שלי" + כפתור "= מחיר העבודה" (מחיר העבודה בא קודם כל מה-PO; בלי PO — ידני), וצירוף ההצעה שאושרה (כמה קבצים) לאותה תיקייה ב-Drive של הסקיצות.
 • ייבוא PO מהמייל: שורה שכתוב בה "עמלת התנהלות מול קבלן" (או דומה) מסומנת אוטומטית 👷; אפשר לסמן / לבטל ידנית. אחרי היצירה — חלון "מלא את פרטי הקבלן" ובאנר סגול במסך הראשי עד שהפרטים מלאים.
@@ -2321,7 +2324,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1109</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1110</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3988,6 +3991,7 @@ function init() {
   try { _alInit(); } catch(e){}   // v1066: invoices over ₪5,000 still without מספר הקצאה
   try { _qsRender(); } catch(e){}   // v1075: quotes waiting to be sent to the client
   try { _ynIconInit(); } catch(e){}
+  try { _ldInit(); } catch(e){}   // v1110: the work day follows you between the iPhone and the Mac
   try { _supBannerRender(); setTimeout(function() { try { _supRefresh(); } catch (e2) {} }, 15000); } catch(e){}   // v1109 👷   // v1107: 📓 יומן card shown only after ✏️ (kept open for the day)
   try { _dnRender(); setInterval(function() { if (document.visibilityState === 'visible') _dnRender(); }, 60000); document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') _dnRender(); }); } catch(e){}   // v1103: 📝 today's notes card (new day at midnight, back to the app)
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
@@ -5711,6 +5715,172 @@ function _sdRender() {
     '</div>';
   }).join('');
 }
+// ── v1110: THE WORK DAY IS THE SAME ON EVERY DEVICE (two-way) ────────────────────────────────────────────────────────────
+// Before: today's projects, the running timers, the work session, setup time and the pre-project timer lived only on the device
+// where they were started, so the iPhone and the Mac showed two different days. Now one copy lives on the server (Apps Script v263
+// getLiveDay / setLiveDay, with a revision number). Every change here is sent ~1.5 s later; the server copy is read when the app
+// opens, when it comes back to the screen and every 25 s while it is open. When both devices changed, the NEWER change wins.
+// A remote day is applied only when you are not typing / tapping (then right after). Timers are clock times, so a running job keeps
+// running on the other device. Not on a duplicate tab. Apps Script answers one request at a time → the poll waits while the app
+// is talking to the server.
+var _ld = { rev: 0, sig: '', curSig: '', dev: '', pushT: null, pushing: false, pending: null, inflight: 0, lastNet: 0, userTs: 0, on: false, retried: false };
+(function() {
+  try { _ld.rev = +localStorage.getItem('yb_ldRev') || 0; _ld.sig = localStorage.getItem('yb_ldSig') || ''; } catch (e) {}
+  try { _ld.dev = localStorage.getItem('yb_devId') || ''; if (!_ld.dev) { _ld.dev = (/iPhone|iPad|Android/i.test(navigator.userAgent) ? 'phone-' : 'desk-') + Math.random().toString(36).slice(2, 8); localStorage.setItem('yb_devId', _ld.dev); } } catch (e) {}
+  try {   // count the app's own requests to Apps Script, so the poll never runs next to one
+    var f0 = window.fetch;
+    if (f0 && !f0.__ld) {
+      var f1 = function(u) {
+        var mine = false; try { mine = typeof SHEETS_URL === 'string' && SHEETS_URL && String((u && u.url) || u || '').indexOf(SHEETS_URL) === 0; } catch (e) {}
+        var pr = f0.apply(this, arguments);
+        if (mine) { _ld.inflight++; var done = function() { _ld.inflight = Math.max(0, _ld.inflight - 1); _ld.lastNet = Date.now(); }; pr.then(done, done); }
+        return pr;
+      };
+      f1.__ld = true; window.fetch = f1;
+    }
+  } catch (e) {}
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function(ev) { try { document.addEventListener(ev, function() { _ld.userTs = Date.now(); }, true); } catch (e) {} });
+})();
+var _LD_UI = ['noteOpen', '_surveyOpen', '_notesOpen', '_minimized', '_expOpen', '_closing', '_pendingNote', '_endFormDone'];   // per-device view state, not synced
+function _ldClean(p) { var o = {}; Object.keys(p || {}).forEach(function(k) { if (_LD_UI.indexOf(k) === -1) o[k] = p[k]; }); return o; }
+function _ldIdOf(p) { return String((p && p.jobId) || '') + '|' + String((p && (p.name || p.title)) || ''); }
+function _ldSnap() {
+  var et = 0; try { et = +localStorage.getItem('yb_dayEndTime') || 0; } catch (e) {}
+  return { v: 1, projects: (projects || []).map(_ldClean), dayStart: dayStartTime || null, arr: arrangementMs || 0, arrStart: arrangementStart || null, ended: !!dayEnded, endTime: et || null, pre: _preTimer || null };
+}
+function _ldSigOf(s) { try { return JSON.stringify(s); } catch (e) { return ''; } }
+function _ldCoreOf(s) {   // what YOU did (start / stop / add / remove / end …) — loaded extras (notes, PO, price…) do not make a change "newer"
+  try { return JSON.stringify([s.dayStart, s.arr, s.arrStart, s.ended, s.endTime, s.pre && [s.pre.active, s.pre.start, s.pre.ms, s.pre.jobId],
+    (s.projects || []).map(function(p) { return [_ldIdOf(p), p.active, p.activeStart, p.totalMs, p.done, p.prevMs, (p.sessions || []).length, p.title, p.client]; })]); } catch (e) { return ''; }
+}
+function _ldHas(s) { return !!(s && ((s.projects && s.projects.length) || s.dayStart || (s.pre && (s.pre.active || s.pre.ms)))); }
+function _ldUnion(base, other) {   // first sync only: jobs that are only on the other device (not done) are added, so nothing planned is lost
+  var have = {}, out = (base || []).slice(), added = 0;
+  out.forEach(function(p) { if (p.jobId) have['j' + p.jobId] = 1; have['n' + (p.name || p.title || '')] = 1; });
+  (other || []).forEach(function(p) {
+    if (!p || p.done || (p.jobId ? have['j' + p.jobId] : have['n' + (p.name || p.title || '')])) return;
+    var c = _ldClean(p); c.active = false; c.activeStart = null; out.push(c); added++;
+    if (p.jobId) have['j' + p.jobId] = 1; have['n' + (p.name || p.title || '')] = 1;
+  });
+  return { list: out, added: added };
+}
+function _ldEstTs(s) {   // when this day last changed, guessed from its clock times (first contact only)
+  var t = 0, m = function(v) { v = +v || 0; if (v > t && v < Date.now() + 60000) t = v; };
+  if (!s) return 0;
+  m(s.dayStart); m(s.arrStart); m(s.endTime); if (s.pre) m(s.pre.start);
+  (s.projects || []).forEach(function(p) { m(p.activeStart); (p.sessions || []).forEach(function(x) { m(x.start); m(x.end); }); });
+  return t;
+}
+function _ldChangedTs() { var v = 0; try { v = +localStorage.getItem('yb_ldChanged') || 0; } catch (e) {} return v || _ldEstTs(_ldSnap()); }
+function _ldStore() { try { localStorage.setItem('yb_ldRev', String(_ld.rev)); localStorage.setItem('yb_ldSig', _ld.sig); } catch (e) {} }
+function _ldBusy() {
+  var a = document.activeElement, tag = a && a.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (a && a.isContentEditable)) return true;
+  return Date.now() - _ld.userTs < 3500;
+}
+function _ldWatch() {   // a local change → send it
+  if (!_ld.on || window.__ybIsDuplicate) return;
+  var sig = _ldSigOf(_ldSnap());
+  if (sig === _ld.curSig) return;
+  _ld.curSig = sig;
+  if (sig === _ld.sig) return;
+  var core = _ldCoreOf(_ldSnap());
+  if (core !== _ld.core) { _ld.core = core; try { localStorage.setItem('yb_ldChanged', String(Date.now())); } catch (e) {} }
+  clearTimeout(_ld.pushT); _ld.pushT = setTimeout(function() { _ldPush(false); }, 1500);
+}
+function _ldPush(force, baseRev) {
+  if (!SHEETS_URL || window.__ybIsDuplicate) return Promise.resolve();
+  if (_ld.pushing || _ld.inflight > 0 || Date.now() - _ld.lastNet < 800) { clearTimeout(_ld.pushT); _ld.pushT = setTimeout(function() { _ldPush(force, baseRev); }, 1200); return Promise.resolve(); }   // one request at a time
+  var snap = _ldSnap(), sig = _ldSigOf(snap), ts = _ldChangedTs();
+  if (!force && sig === _ld.sig) return Promise.resolve();
+  _ld.pushing = true;
+  return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'setLiveDay', baseRev: baseRev != null ? baseRev : _ld.rev, dev: _ld.dev, ts: ts, st: snap }) })
+    .then(function(r) { return r.json(); }).then(function(j) {
+      _ld.pushing = false;
+      if (j && j.ok) { _ld.rev = j.rev; _ld.sig = sig; _ld.retried = false; _ldStore(); return; }
+      if (j && j.conflict) {   // the other device changed the day too → the newer change wins
+        if ((+j.ts || 0) > ts || !_ldHas(snap) && _ldHas(j.st)) _ldApply(j);
+        else if (!_ld.retried) { _ld.retried = true; return _ldPush(true, j.rev); }
+      }
+    }).catch(function() { _ld.pushing = false; clearTimeout(_ld.pushT); _ld.pushT = setTimeout(function() { _ldPush(force, baseRev); }, 5000); });   // try again
+}
+function _ldPull(now, tries) {
+  if (!SHEETS_URL || window.__ybIsDuplicate || _ld.pushing) return Promise.resolve();
+  if (document.visibilityState === 'hidden') return Promise.resolve();
+  var waitNet = now ? (_ld.inflight > 1 && (tries || 0) < 6) : (_ld.inflight > 0 || Date.now() - _ld.lastNet < 1500);   // the 25 s poll never runs next to another request; on open / return it waits a little at most
+  if (waitNet) { if (now) setTimeout(function() { _ldPull(true, (tries || 0) + 1); }, 1200); return Promise.resolve(); }
+  return fetch(SHEETS_URL + '?action=getLiveDay&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
+    if (!j || !j.ok) return;
+    _ld.on = true;
+    var snap = _ldSnap(), sig = _ldSigOf(snap), dirty = sig !== _ld.sig;
+    if (!j.rev) { if (_ldHas(snap)) return _ldPush(true, 0); return; }   // nothing on the server yet
+    if (j.rev === _ld.rev && !dirty) return;
+    if (j.rev === _ld.rev && dirty) return _ldPush(false);
+    var first = !_ld.rev && !_ld.sig;   // this device never synced
+    if (first) {
+      var rHas = _ldHas(j.st), lHas = _ldHas(snap), rDay = !!(j.st && j.st.dayStart && !j.st.ended), lDay = !!(snap.dayStart && !snap.ended);
+      var takeRemote = !lHas || (rDay && !lDay) ? true : (!rHas || (lDay && !rDay)) ? false : (+j.ts || 0) >= _ldEstTs(snap);
+      if (takeRemote) {
+        var u1 = _ldUnion(j.st.projects, snap.projects); j.st.projects = u1.list;
+        _ld.busyOk = true; _ldApply(j); _ld.busyOk = false;
+        if (u1.added) { _ld.sig = ''; return _ldPush(true, j.rev); }   // the jobs only this device had go up too
+        return;
+      }
+      var u2 = _ldUnion(projects, j.st && j.st.projects);
+      if (u2.added) { projects = u2.list; try { saveState(); var sc = (document.querySelector('.screen.active') || {}).id; if (sc === 'screen-day') renderProjectBtns(); else if (sc === 'screen-setup') renderSetup(); } catch (e) {} }
+      return _ldPush(true, j.rev);
+    }
+    if (!dirty || (+j.ts || 0) >= _ldChangedTs()) return _ldApply(j);
+    return _ldPush(true, j.rev);
+  }).catch(function() {});
+}
+function _ldApply(j) {   // the other device's day → here
+  if (!j || !j.st) return;
+  if (_ldBusy() && !_ld.busyOk) { _ld.pending = j; return; }
+  _ld.pending = null;
+  var st = j.st, wasScreen = (document.querySelector('.screen.active') || {}).id || '';
+  try {
+    var ui = {}; (projects || []).forEach(function(p) { var u = {}; _LD_UI.forEach(function(k) { if (p[k] !== undefined) u[k] = p[k]; }); ui[_ldIdOf(p)] = u; });
+    projects = (Array.isArray(st.projects) ? st.projects : []).map(function(p) { var u = ui[_ldIdOf(p)]; return u ? Object.assign({}, p, u) : p; });   // this device keeps its open / minimized cards
+    dayStartTime = st.dayStart ? +st.dayStart : null;
+    arrangementMs = +st.arr || 0;
+    arrangementStart = st.arrStart ? +st.arrStart : null;
+    dayEnded = !!st.ended;
+    if (st.pre && typeof st.pre === 'object') { _preTimer = st.pre; try { _savePreTimer(); } catch (e) {} }
+    localStorage.setItem('yb_projects', JSON.stringify(projects));
+    if (dayStartTime) localStorage.setItem('yb_dayStart', String(dayStartTime)); else localStorage.removeItem('yb_dayStart');
+    localStorage.setItem('yb_arrangement', String(arrangementMs));
+    if (arrangementStart) localStorage.setItem('yb_arrangementStart', String(arrangementStart)); else localStorage.removeItem('yb_arrangementStart');
+    localStorage.setItem('yb_dayEnded', dayEnded ? 'true' : 'false');
+    if (st.endTime) localStorage.setItem('yb_dayEndTime', String(st.endTime)); else localStorage.removeItem('yb_dayEndTime');
+  } catch (e) {}
+  _ld.rev = +j.rev || _ld.rev; _ld.sig = _ldSigOf(_ldSnap()); _ld.curSig = _ld.sig; _ld.core = _ldCoreOf(_ldSnap()); _ldStore();
+  try { localStorage.setItem('yb_ldChanged', String(+j.ts || Date.now())); } catch (e) {}
+  try {
+    if (dayEnded) { if (wasScreen !== 'screen-summary') { showScreen('summary'); } renderSummary(); }
+    else if (dayStartTime) { if (wasScreen !== 'screen-day') showScreen('day'); startMainLoop(); renderProjectBtns();
+      var sv = document.getElementById('statusValue'), act = projects.filter(function(p) { return p.active && !p.done; }).map(function(p) { return p.name; });
+      if (sv) sv.innerHTML = '<span class="status-dot"></span>' + (act.length ? act.join(', ') : 'Setup'); }   // the "Now" bar
+    else { if (mainInterval) { clearInterval(mainInterval); mainInterval = null; } if (wasScreen !== 'screen-setup') showScreen('setup'); renderSetup(); }
+  } catch (e) {}
+  try { _updatePreTimerUI(); } catch (e) {}
+  try { _nowSync(true); } catch (e) {}
+  showToast('🔄 עודכן מהמכשיר השני', 2500);
+}
+function _ldInit() {
+  if (window.__ybIsDuplicate || _ldInit.done) return; _ldInit.done = true;
+  _ld.curSig = _ldSigOf(_ldSnap()); _ld.core = _ldCoreOf(_ldSnap());
+  setTimeout(function() { _ldPull(true); }, 2200);
+  setInterval(function() {
+    _ldWatch();
+    if (_ld.pending && !_ldBusy()) _ldApply(_ld.pending);
+  }, 1500);
+  setInterval(function() { _ldPull(false); }, 25000);
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') setTimeout(function() { _ldPull(true); }, 600);
+    else if (_ld.on && _ldSigOf(_ldSnap()) !== _ld.sig) { clearTimeout(_ld.pushT); _ldPush(false); }
+  });
+}
 function _ajSubBoxHtml() {
   var inp = 'width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;';
   return '<div id="ajSubBox" style="border:1.5px solid #ffb74d;background:#fff8ee;border-radius:12px;padding:11px;margin:4px 0 16px;">' +
@@ -6801,7 +6971,7 @@ function appendLocationToSheet(project, loc) { if (!loc || !SHEETS_URL || !proje
 function addLocationNote(project, loc) { if (!loc || !SHEETS_URL || !project.jobId) return; var d = new Date(); var h = String(d.getHours()).padStart(2,'0'); var m = String(d.getMinutes()).padStart(2,'0'); var day = d.getDate() + '.' + (d.getMonth()+1); var noteNum = (project.notes ? project.notes.length : 0) + 1; var noteText = noteNum + '. (' + day + ' - ' + h + ':' + m + ') 📍 ' + loc; if (!project.notes) project.notes = []; project.notes.push(noteText); saveState(); fetch(SHEETS_URL + '?action=addNote&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&note=' + encodeURIComponent(noteText)).catch(function() {}); }
 function saveLocationToSheet(project) { if (!currentLocation || !SHEETS_URL || !project.jobId) return; appendLocationToSheet(project, currentLocation); }
 
-function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.setItem('yb_projects', JSON.stringify(projects)); } catch(e) {} try { _nowSync(); } catch(e) {} }
+function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.setItem('yb_projects', JSON.stringify(projects)); } catch(e) {} try { _nowSync(); } catch(e) {} try { if (typeof _ld !== 'undefined' && _ld.on) _ldWatch(); } catch(e) {} }   // v1110: note the change time at once
 // ── v1062: tell the server which job is running now (for the Home Screen widget). Sent only when it changes. ──
 var _nowSig = null, _nowTimer = null;
 function _nowKey(p, i) { return String(p.jobId || ('n' + (p.sessionNum || (i + 1)))); }   // v1063: a card's key for the widget
@@ -14138,7 +14308,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 262;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 263;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
