@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1110</title>
+<title>י.ב.אחזקות — v1111</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1110
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1111
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1111 · 20/12/2026 · Apps Script v263 (v1111 כולל את v1037–v1110)
+• 🔄 סנכרון יום העבודה — תיקונים: (1) יום עבודה פעיל בשרת לא מוחלף לעולם על ידי מכשיר שפשוט אין בו יום פעיל (רק מכשיר שסיים את היום); (2) המכשיר שזוכה בסנכרון הראשון שולח את היום כשינוי חדש; (3) שדה עם פוקוס / בקשה שנתקעה כבר לא עוצרים את העדכון (עד 30 שנ׳ המתנה); (4) עדכון גם כשחוזרים לחלון במק (focus); (5) ב-ℹ שורת מצב: "🔄 סנכרון פעיל · עודכן לפני X" + כפתור "סנכרן עכשיו".
+
 v1110 · 20/12/2026 · דורש Apps Script v263 (v1110 כולל את v1037–v1109)
 • 🔄 יום העבודה זהה באייפון ובמק: הפרויקטים של היום, הטיימרים, יום העבודה (התחלה / סיום), זמן ההתארגנות וטיימר טרום-פרויקט נשמרים בשרת ומתעדכנים בשני הכיוונים — שינוי נשלח תוך כשתי שניות, והמכשיר השני מתעדכן כשפותחים / חוזרים לאפליקציה ובכל 25 שניות. אם שני המכשירים שונו — השינוי החדש יותר מנצח. כרטיסים פתוחים / ממוזערים נשארים לפי המכשיר. לא מתעדכן באמצע הקלדה — מיד אחריה.
 
@@ -2308,6 +2311,7 @@ SHEET SYNC
 </div>
       <div style="padding:14px 16px;border-top:1px solid #eee;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
         <div id="asStatus" style="font-size:12px;line-height:1.5;text-align:center;color:#78909c;"></div>
+        <div id="ldStatus" style="font-size:12px;line-height:1.5;text-align:center;color:#78909c;"></div>   <!-- v1111 -->
         <button onclick="copyAppInfo()" id="copyInfoBtn" style="width:100%;padding:13px;background:#f0c020;color:#111;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📋 Copy Summary to Clipboard</button>
         <button onclick="copyAppScript()" id="copyScriptBtn" style="width:100%;padding:13px;background:transparent;color:#111;border:1.5px solid #111;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📄 Copy Apps Script notes — v245 · 01/12/2026</button>
         <button onclick="copyCaspitInfo()" id="copyCaspitBtn" style="width:100%;padding:13px;margin-top:8px;background:transparent;color:#0d47a1;border:1.5px solid #0d47a1;border-radius:12px;font-size:15px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">💼 Copy Caspit API Info</button>
@@ -2320,11 +2324,11 @@ SHEET SYNC
     <div style="position:sticky;top:0;z-index:50;background:#efeae2;padding-bottom:10px;border-bottom:1px solid #ddd3c4;margin-bottom:12px;padding-left:8px;padding-right:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 2px 8px;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <button onclick="document.getElementById('appInfoOverlay').style.display='flex';_asProbe()" style="background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0;line-height:1;">ℹ</button>
+          <button onclick="document.getElementById('appInfoOverlay').style.display='flex';_asProbe();try{_ldStatusPaint();}catch(e){}" style="background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0;line-height:1;">ℹ</button>
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1110</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1111</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5723,7 +5727,8 @@ function _sdRender() {
 // A remote day is applied only when you are not typing / tapping (then right after). Timers are clock times, so a running job keeps
 // running on the other device. Not on a duplicate tab. Apps Script answers one request at a time → the poll waits while the app
 // is talking to the server.
-var _ld = { rev: 0, sig: '', curSig: '', dev: '', pushT: null, pushing: false, pending: null, inflight: 0, lastNet: 0, userTs: 0, on: false, retried: false };
+var _ld = { rev: 0, sig: '', curSig: '', dev: '', pushT: null, pushing: false, pending: null, pendSince: 0, inflight: 0, lastNet: 0, userTs: 0, typeTs: 0, on: false, retried: false, reqs: {}, reqN: 0, lastOk: 0, lastErr: '', lastApply: 0 };
+function _ldNet() { var n = 0, now = Date.now(); Object.keys(_ld.reqs).forEach(function(k) { if (now - _ld.reqs[k] < 20000) n++; else delete _ld.reqs[k]; }); return n; }   // v1111: a request older than 20 s no longer counts
 (function() {
   try { _ld.rev = +localStorage.getItem('yb_ldRev') || 0; _ld.sig = localStorage.getItem('yb_ldSig') || ''; } catch (e) {}
   try { _ld.dev = localStorage.getItem('yb_devId') || ''; if (!_ld.dev) { _ld.dev = (/iPhone|iPad|Android/i.test(navigator.userAgent) ? 'phone-' : 'desk-') + Math.random().toString(36).slice(2, 8); localStorage.setItem('yb_devId', _ld.dev); } } catch (e) {}
@@ -5733,13 +5738,14 @@ var _ld = { rev: 0, sig: '', curSig: '', dev: '', pushT: null, pushing: false, p
       var f1 = function(u) {
         var mine = false; try { mine = typeof SHEETS_URL === 'string' && SHEETS_URL && String((u && u.url) || u || '').indexOf(SHEETS_URL) === 0; } catch (e) {}
         var pr = f0.apply(this, arguments);
-        if (mine) { _ld.inflight++; var done = function() { _ld.inflight = Math.max(0, _ld.inflight - 1); _ld.lastNet = Date.now(); }; pr.then(done, done); }
+        if (mine) { var id = ++_ld.reqN; _ld.reqs[id] = Date.now(); _ld.inflight = _ldNet(); var done = function() { delete _ld.reqs[id]; _ld.inflight = _ldNet(); _ld.lastNet = Date.now(); }; pr.then(done, done); }   // v1111: per request
         return pr;
       };
       f1.__ld = true; window.fetch = f1;
     }
   } catch (e) {}
   ['pointerdown', 'keydown', 'touchstart'].forEach(function(ev) { try { document.addEventListener(ev, function() { _ld.userTs = Date.now(); }, true); } catch (e) {} });
+  ['keydown', 'input'].forEach(function(ev) { try { document.addEventListener(ev, function() { _ld.typeTs = Date.now(); }, true); } catch (e) {} });
 })();
 var _LD_UI = ['noteOpen', '_surveyOpen', '_notesOpen', '_minimized', '_expOpen', '_closing', '_pendingNote', '_endFormDone'];   // per-device view state, not synced
 function _ldClean(p) { var o = {}; Object.keys(p || {}).forEach(function(k) { if (_LD_UI.indexOf(k) === -1) o[k] = p[k]; }); return o; }
@@ -5773,10 +5779,11 @@ function _ldEstTs(s) {   // when this day last changed, guessed from its clock t
 }
 function _ldChangedTs() { var v = 0; try { v = +localStorage.getItem('yb_ldChanged') || 0; } catch (e) {} return v || _ldEstTs(_ldSnap()); }
 function _ldStore() { try { localStorage.setItem('yb_ldRev', String(_ld.rev)); localStorage.setItem('yb_ldSig', _ld.sig); } catch (e) {} }
-function _ldBusy() {
+function _ldBusy() {   // v1111: a field that keeps the focus (or a hidden one) no longer blocks the update forever
+  if (_ld.pending && _ld.pendSince && Date.now() - _ld.pendSince > 30000) return false;
   var a = document.activeElement, tag = a && a.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (a && a.isContentEditable)) return true;
-  return Date.now() - _ld.userTs < 3500;
+  var typing = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (a && a.isContentEditable)) && a.getClientRects && a.getClientRects().length > 0 && Date.now() - _ld.typeTs < 20000;
+  return typing || Date.now() - _ld.userTs < 3500;
 }
 function _ldWatch() {   // a local change → send it
   if (!_ld.on || window.__ybIsDuplicate) return;
@@ -5790,16 +5797,17 @@ function _ldWatch() {   // a local change → send it
 }
 function _ldPush(force, baseRev) {
   if (!SHEETS_URL || window.__ybIsDuplicate) return Promise.resolve();
-  if (_ld.pushing || _ld.inflight > 0 || Date.now() - _ld.lastNet < 800) { clearTimeout(_ld.pushT); _ld.pushT = setTimeout(function() { _ldPush(force, baseRev); }, 1200); return Promise.resolve(); }   // one request at a time
+  if (_ld.pushing || _ldNet() > 0 || Date.now() - _ld.lastNet < 800) { clearTimeout(_ld.pushT); _ld.pushT = setTimeout(function() { _ldPush(force, baseRev); }, 1200); return Promise.resolve(); }   // one request at a time
   var snap = _ldSnap(), sig = _ldSigOf(snap), ts = _ldChangedTs();
   if (!force && sig === _ld.sig) return Promise.resolve();
   _ld.pushing = true;
   return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'setLiveDay', baseRev: baseRev != null ? baseRev : _ld.rev, dev: _ld.dev, ts: ts, st: snap }) })
     .then(function(r) { return r.json(); }).then(function(j) {
       _ld.pushing = false;
-      if (j && j.ok) { _ld.rev = j.rev; _ld.sig = sig; _ld.retried = false; _ldStore(); return; }
+      if (j && j.ok) { _ld.rev = j.rev; _ld.sig = sig; _ld.retried = false; _ld.lastOk = Date.now(); _ld.lastErr = ''; _ldStore(); return; }
       if (j && j.conflict) {   // the other device changed the day too → the newer change wins
-        if ((+j.ts || 0) > ts || !_ldHas(snap) && _ldHas(j.st)) _ldApply(j);
+        var cRun = !!(j.st && j.st.dayStart && !j.st.ended), cLoc = !!(snap.dayStart && !snap.ended);
+        if ((+j.ts || 0) > ts || !_ldHas(snap) && _ldHas(j.st) || (cRun && !cLoc && !snap.ended)) _ldApply(j);   // v1111: a running day is not replaced by "no session"
         else if (!_ld.retried) { _ld.retried = true; return _ldPush(true, j.rev); }
       }
     }).catch(function() { _ld.pushing = false; clearTimeout(_ld.pushT); _ld.pushT = setTimeout(function() { _ldPush(force, baseRev); }, 5000); });   // try again
@@ -5807,11 +5815,11 @@ function _ldPush(force, baseRev) {
 function _ldPull(now, tries) {
   if (!SHEETS_URL || window.__ybIsDuplicate || _ld.pushing) return Promise.resolve();
   if (document.visibilityState === 'hidden') return Promise.resolve();
-  var waitNet = now ? (_ld.inflight > 1 && (tries || 0) < 6) : (_ld.inflight > 0 || Date.now() - _ld.lastNet < 1500);   // the 25 s poll never runs next to another request; on open / return it waits a little at most
+  var nNet = _ldNet(), waitNet = now ? (nNet > 1 && (tries || 0) < 6) : (nNet > 0 || Date.now() - _ld.lastNet < 1500);   // the 25 s poll never runs next to another request; on open / return it waits a little at most
   if (waitNet) { if (now) setTimeout(function() { _ldPull(true, (tries || 0) + 1); }, 1200); return Promise.resolve(); }
   return fetch(SHEETS_URL + '?action=getLiveDay&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
-    if (!j || !j.ok) return;
-    _ld.on = true;
+    if (!j || !j.ok) { _ld.lastErr = (j && j.error) || 'Apps Script v263 נדרש'; return; }
+    _ld.on = true; _ld.lastOk = Date.now(); _ld.lastErr = '';
     var snap = _ldSnap(), sig = _ldSigOf(snap), dirty = sig !== _ld.sig;
     if (!j.rev) { if (_ldHas(snap)) return _ldPush(true, 0); return; }   // nothing on the server yet
     if (j.rev === _ld.rev && !dirty) return;
@@ -5823,21 +5831,23 @@ function _ldPull(now, tries) {
       if (takeRemote) {
         var u1 = _ldUnion(j.st.projects, snap.projects); j.st.projects = u1.list;
         _ld.busyOk = true; _ldApply(j); _ld.busyOk = false;
-        if (u1.added) { _ld.sig = ''; return _ldPush(true, j.rev); }   // the jobs only this device had go up too
+        if (u1.added) { _ld.sig = ''; try { localStorage.setItem('yb_ldChanged', String(Date.now())); } catch (e) {} return _ldPush(true, j.rev); }   // the jobs only this device had go up too
         return;
       }
+      try { localStorage.setItem('yb_ldChanged', String(Date.now())); } catch (e) {}   // v1111
       var u2 = _ldUnion(projects, j.st && j.st.projects);
       if (u2.added) { projects = u2.list; try { saveState(); var sc = (document.querySelector('.screen.active') || {}).id; if (sc === 'screen-day') renderProjectBtns(); else if (sc === 'screen-setup') renderSetup(); } catch (e) {} }
       return _ldPush(true, j.rev);
     }
-    if (!dirty || (+j.ts || 0) >= _ldChangedTs()) return _ldApply(j);
+    var rRun = !!(j.st && j.st.dayStart && !j.st.ended), lRun = !!(snap.dayStart && !snap.ended);
+    if (!dirty || (+j.ts || 0) >= _ldChangedTs() || (rRun && !lRun && !snap.ended)) return _ldApply(j);   // v1111
     return _ldPush(true, j.rev);
-  }).catch(function() {});
+  }).catch(function(e) { _ld.lastErr = (e && e.message) || 'אין חיבור'; });
 }
 function _ldApply(j) {   // the other device's day → here
   if (!j || !j.st) return;
-  if (_ldBusy() && !_ld.busyOk) { _ld.pending = j; return; }
-  _ld.pending = null;
+  if (_ldBusy() && !_ld.busyOk) { if (!_ld.pending) _ld.pendSince = Date.now(); _ld.pending = j; return; }
+  _ld.pending = null; _ld.pendSince = 0; _ld.lastApply = Date.now();
   var st = j.st, wasScreen = (document.querySelector('.screen.active') || {}).id || '';
   try {
     var ui = {}; (projects || []).forEach(function(p) { var u = {}; _LD_UI.forEach(function(k) { if (p[k] !== undefined) u[k] = p[k]; }); ui[_ldIdOf(p)] = u; });
@@ -5867,15 +5877,26 @@ function _ldApply(j) {   // the other device's day → here
   try { _nowSync(true); } catch (e) {}
   showToast('🔄 עודכן מהמכשיר השני', 2500);
 }
+function _ldStatusPaint() {   // v1111: ℹ panel — is the day shared?
+  var el = document.getElementById('ldStatus'); if (!el) return;
+  var ago = function(t) { var s = Math.round((Date.now() - t) / 1000); return s < 60 ? 'לפני ' + s + ' שנ׳' : 'לפני ' + Math.round(s / 60) + ' דק׳'; };
+  var ok = _ld.on && _ld.lastOk && Date.now() - _ld.lastOk < 120000;
+  el.style.color = ok ? '#2e7d32' : '#c62828';
+  el.innerHTML = (window.__ybIsDuplicate ? '⚠️ סנכרון כבוי בלשונית כפולה' : ok ? '🔄 סנכרון בין המכשירים פעיל · עודכן ' + ago(_ld.lastOk) + (_ld.pending ? ' · ממתין לסיום הקלדה' : '') : '⚠️ סנכרון לא פעיל' + (_ld.lastErr ? ' — ' + _geEsc(_ld.lastErr) : '')) +
+    ' <button onclick="_ld.userTs=0;_ld.typeTs=0;_ldPull(true).then(function(){setTimeout(_ldStatusPaint,800);})" style="margin-right:6px;border:1px solid #cfd8dc;background:#fff;border-radius:8px;padding:2px 9px;font-size:12px;font-family:Heebo,sans-serif;cursor:pointer;">סנכרן עכשיו</button>';
+}
 function _ldInit() {
-  if (window.__ybIsDuplicate || _ldInit.done) return; _ldInit.done = true;
+  if (_ldInit.done) return; _ldInit.done = true;
+  if (window.__ybIsDuplicate) return;
   _ld.curSig = _ldSigOf(_ldSnap()); _ld.core = _ldCoreOf(_ldSnap());
   setTimeout(function() { _ldPull(true); }, 2200);
   setInterval(function() {
     _ldWatch();
     if (_ld.pending && !_ldBusy()) _ldApply(_ld.pending);
+    var ov = document.getElementById('appInfoOverlay'); if (ov && ov.style.display === 'flex') _ldStatusPaint();
   }, 1500);
   setInterval(function() { _ldPull(false); }, 25000);
+  window.addEventListener('focus', function() { if (Date.now() - (_ld.focusT || 0) > 4000) { _ld.focusT = Date.now(); setTimeout(function() { _ldPull(true); }, 400); } });   // v1111
   document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible') setTimeout(function() { _ldPull(true); }, 600);
     else if (_ld.on && _ldSigOf(_ldSnap()) !== _ld.sig) { clearTimeout(_ld.pushT); _ldPush(false); }
