@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1108</title>
+<title>י.ב.אחזקות — v1109</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -575,6 +575,8 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Accounts</div><div style="font-size:11px;color:#888;margin-top:1px;">Goal per hour · hours · workers</div></div></div>
       <div onclick="openProfile('data');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗂</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Data</div><div style="font-size:11px;color:#888;margin-top:1px;">Invoices · sketches · Google Sheet</div></div></div>
+      <div onclick="openSubDir();" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1109 -->
+        <span style="font-size:24px;flex-shrink:0;">👷</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Subcontractors</div><div style="font-size:11px;color:#888;margin-top:1px;">קבלנים · איש קשר · עבודות · הצעות</div></div></div>
       </div>
       <div onclick="hardReset();" style="background:var(--color-background-secondary,#f8f9fa);border:0.5px solid #e0e0e0;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗑</span><span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#ccc;">Reset All</span></div>
@@ -593,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1108
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1109
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -604,6 +606,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1109 · 20/12/2026 · דורש Apps Script v262 (v1109 כולל את v1037–v1108)
+• 👷 עבודת פיקוח על קבלן: אני מפקח והלקוח משלם לקבלן ישירות; אני מקבל עמלה (10% כברירת מחדל, אפשר לשנות לכל עבודה) מסכום ההצעה של הקבלן שאושרה. בלוק סגול בעריכת עבודה ובעבודה חדשה: שם העסק, איש קשר, טלפון, מה הקבלן מבצע, סכום ההצעה, אחוז, "העמלה שלי" + כפתור "= מחיר העבודה" (מחיר העבודה בא קודם כל מה-PO; בלי PO — ידני), וצירוף ההצעה שאושרה (כמה קבצים) לאותה תיקייה ב-Drive של הסקיצות.
+• ייבוא PO מהמייל: שורה שכתוב בה "עמלת התנהלות מול קבלן" (או דומה) מסומנת אוטומטית 👷; אפשר לסמן / לבטל ידנית. אחרי היצירה — חלון "מלא את פרטי הקבלן" ובאנר סגול במסך הראשי עד שהפרטים מלאים.
+• הפרטים מופיעים בניהול עבודות (תגית + שורה), בכרטיס במסך העבודה (טלפון, ההצעה), בתכנון היומי (תיאום), בתצוגה השבועית וב-PDF השבועי. בחשבונית מוצע הטקסט "עמלת התנהלות מול קבלן — <קבלן> — <עבודה>". מגירה › Profile › 👷 Subcontractors — רשימת כל הקבלנים.
+
 v1108 · 20/12/2026 · HTML בלבד (v1108 כולל את v1037–v1107)
 • 🧩 כותרת כרטיס העבודה (מסך העבודה + המסך הראשי): הכל בשורה אחת בלי חפיפה — מספר ההזמנה (PO) ושם העבודה (בכרטיס ממוזער) מתקצרים עם … והכפתורים ▲ 📐 ⚙ ℹ והשעון תמיד גלויים.
 
@@ -2314,7 +2321,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1108</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1109</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2329,7 +2336,8 @@ SHEET SYNC
         <button id="ynIcon" onclick="_ynIconToggle()" aria-label="יומן הערות" title="יומן הערות" aria-pressed="false" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>   <!-- v1107: ✏️ opens / hides the 📓 יומן list -->
       </div>
     </div>
-    <div id="dayNoteBannerSetup" style="display:none;margin:0 8px 12px;"></div>   <!-- v1103: 📝 notes planned for today (+ overdue) -->
+    <div id="dayNoteBannerSetup" style="display:none;margin:0 8px 12px;"></div>
+    <div id="supMissBannerSetup" style="display:none;margin:0 8px 12px;"></div>   <!-- v1109: 👷 supervision jobs without the sub's details -->   <!-- v1103: 📝 notes planned for today (+ overdue) -->
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="subPayBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="allocPendBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -3109,6 +3117,7 @@ SHEET SYNC
       <div id="ajTagsBox"></div>
     </div>
     <div id="ajSubWrap"></div>
+    <div id="ajSupWrap"></div>   <!-- v1109 👷 -->
     <div id="addJobStatusMsg" style="display:none;font-size:12px;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-family:Heebo,sans-serif;direction:rtl;"></div>
     <button id="addJobSubmitBtn" onclick="submitAddJob()" style="width:100%;padding:14px;background:#f0c020;color:#111;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">✓ הוסף לגיליון וליום</button>
   </div>
@@ -3978,7 +3987,8 @@ function init() {
   try { _spInit(); } catch(e){}   // v1056: suby-payment watch from the first screen on (was: only after Start Work Session)
   try { _alInit(); } catch(e){}   // v1066: invoices over ₪5,000 still without מספר הקצאה
   try { _qsRender(); } catch(e){}   // v1075: quotes waiting to be sent to the client
-  try { _ynIconInit(); } catch(e){}   // v1107: 📓 יומן card shown only after ✏️ (kept open for the day)
+  try { _ynIconInit(); } catch(e){}
+  try { _supBannerRender(); setTimeout(function() { try { _supRefresh(); } catch (e2) {} }, 15000); } catch(e){}   // v1109 👷   // v1107: 📓 יומן card shown only after ✏️ (kept open for the day)
   try { _dnRender(); setInterval(function() { if (document.visibilityState === 'visible') _dnRender(); }, 60000); document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') _dnRender(); }); } catch(e){}   // v1103: 📝 today's notes card (new day at midnight, back to the app)
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
   setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
@@ -4941,6 +4951,7 @@ var _MJ_INVS = ['','להוציא חש','הופקה'];
 var _mjAllClients = [];
 function openManageJobs() {
   document.getElementById('manageJobsOverlay').style.display = 'flex';
+  try { _supRefresh(); } catch (_eSr) {}   // v1109
   tagsLoad();
   var sel = document.getElementById('mjClient');
   if (sel.options.length <= 1 && SHEETS_URL) {
@@ -5070,7 +5081,7 @@ function mjApplyFilter() {
       _check +
       '<div style="flex:1;min-width:0;"><div style="font-size:10px;font-weight:700;color:#90a4ae;">' + j.id + '</div>' +
       '<div style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (j.desc || '—') + '</div>' +
-      '<div style="font-size:11px;color:#78909c;margin-top:2px;">' + (j.category || '—') + ' · ₪' + (j.price || 0) + ' × ' + (j.qty || 0) + (j.dateStart ? (' · ' + j.dateStart) : '') + (j.invoice ? (' · ' + j.invoice) : '') + _mjSubBadge(j) + '</div></div>' +
+      '<div style="font-size:11px;color:#78909c;margin-top:2px;">' + (j.category || '—') + ' · ₪' + (j.price || 0) + ' × ' + (j.qty || 0) + (j.dateStart ? (' · ' + j.dateStart) : '') + (j.invoice ? (' · ' + j.invoice) : '') + _mjSubBadge(j) + _supBadge(j.client || _mjClient, j.id) + '</div>' + _supListLine(j.client || _mjClient, j.id) + '</div>' +   // v1109 👷
       _mjBadge(j.status) + (_selMode ? '' : '<span style="color:#cfd8dc;font-size:18px;flex-shrink:0;">‹</span>') + '</div>';
   });
   document.getElementById('mjCount').textContent = shown + ' מתוך ' + base;
@@ -5108,6 +5119,7 @@ function mjOpenEdit(i) {
     _mjRow(_mjInput('הכנסה מתוכננת','mj_income', j.income, 'number'), _mjInput('עלויות','mj_costs', j.costs, 'number')) +
     _mjRow(_mjRO('רווח גולמי', '₪'+gross), _mjRO('רווח לשעה', pph ? ('₪'+pph) : '—')) +
     _mjSubBoxHtml() +
+    _supBoxHtml('mj') +   // v1109 👷
     _mjGrp('שעות ותאריכים') +
     _mjRow(_mjInput('הערכת שעות','mj_hours', j.hours, 'number'), _mjInput('שעות בפועל','mj_hoursActual', j.hoursActual, 'number')) +
     _mjRow(_mjInput('תאריך התחלה','mj_dateStart', j.dateStart, 'text'), _mjInput('תאריך סיום','mj_dateEnd', j.dateEnd, 'text')) +
@@ -5120,6 +5132,7 @@ function mjOpenEdit(i) {
   try { var _mjF0 = document.getElementById('mjForm'); if (_mjF0) { var _xpD = document.createElement('div'); _xpD.id = 'mjXpBox'; _mjF0.appendChild(_xpD); _xpMount(String(j.id || '').trim(), String(j.client || _mjClient || '').trim()); } } catch (_eXp) {}   // v1080: expenses
   try { var _mjF = document.getElementById('mjForm'); if (_mjF) { var _skD = document.createElement('div'); _skD.id = 'mjSkBox'; _mjF.appendChild(_skD); _skMount('mjSkBox', String(j.id || '').trim(), String(j.client || _mjClient || '').trim()); } } catch (_eSk) {}   // v1078: sketches
   try { _mjSubInit(j); } catch (_eSubI) {}   // v1017: subcontractor block
+  try { _mjSupInit(j); } catch (_eSupI) {}   // v1109: 👷 supervision block
   // v1013: status → בוצע also sets "יצאה חשבונית" = להוציא חש (only when empty); undoing the status clears it only if WE set it.
   _mjAutoInv = false; _mjReopenSaved = null;
   var _stSel = document.getElementById('mj_status'), _invSel = document.getElementById('mj_invoice');
@@ -5375,6 +5388,329 @@ function _tagsSaveFor(job){
 }
 // ── v1052: subcontractor block in New Job (same look as Edit job; ids aj*, own state). Saved by setJobSub right after the job exists; always starts unpaid. ──
 var _ajSub = { on: false };
+// ── v1109: SUPERVISION JOBS 👷 ─────────────────────────────────────────────────────────────────────────────
+// Yaniv gives the work to a subcontractor, supervises it and gets a commission (10% by default, per job) of the sub's approved
+// quotation. The client pays the sub directly → no cost, not in Suby Payments. Price of the job = the PO (his commission); with no
+// PO he sets it by hand ("= מחיר העבודה" puts the commission in). Data: sheet "Supervision" (Apps Script v262) — business name,
+// contact, phone, what the sub does, approved total, %, commission. The approved quotation files are sketches of kind 'subq' in
+// the job's Drive folder. A PO whose line says "עמלת התנהלות מול קבלן" (or a close variant) is ticked 👷 in the PO import; after
+// such a job is created a pop-up asks for the sub's details and a purple banner on the main screen stays until they are filled.
+var _SUP_RX = /עמלת\s*(?:ה?התנהלות|ניהול|פיקוח|תיאום)|התנהלות\s*מול\s*(?:ה?קבלן)|פיקוח\s*(?:על|מול)?\s*(?:ה?קבלן)|ניהול\s*(?:ה?קבלן)/;
+function _supDetect(t) { return _SUP_RX.test(String(t || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '')); }
+function _supKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
+function _supIdx() { try { return JSON.parse(localStorage.getItem('yb_supIdx') || '{}') || {}; } catch (e) { return {}; } }
+function _supPut(m) { try { localStorage.setItem('yb_supIdx', JSON.stringify(m)); } catch (e) {} }
+function _supOf(client, jobId) { return _supIdx()[_supKey(client, jobId)] || null; }
+function _supSetLocal(row) { if (!row || !row.jobId) return; var m = _supIdx(); m[_supKey(row.client, row.jobId)] = row; _supPut(m); _supAfterChange(); }
+function _supDelLocal(client, jobId) { var m = _supIdx(); delete m[_supKey(client, jobId)]; _supPut(m); _supAfterChange(); }
+function _supMissing(r) { return !!r && (!String(r.name || '').trim() || !(+r.total > 0) || !(+r.files > 0)); }
+function _supMoney(n) { return '₪' + Math.round(+n || 0).toLocaleString('he-IL'); }
+function _supAfterChange() {
+  try { _supBannerRender(); } catch (e) {}
+  try { var d = document.getElementById('screen-day'); if (d && d.classList.contains('active') && typeof renderProjectBtns === 'function') renderProjectBtns(); } catch (e) {}
+}
+function _supRefresh() {   // the whole list (a few rows) — after start and whenever Manage Jobs / the directory opens
+  if (!SHEETS_URL) return Promise.resolve();
+  return fetch(SHEETS_URL + '?action=listSup&_t=' + Date.now()).then(_skJson).then(function(j) {
+    if (!j || !j.ok || !Array.isArray(j.rows)) return;
+    var m = {}; j.rows.forEach(function(r) { m[_supKey(r.client, r.jobId)] = r; });
+    var before = JSON.stringify(_supIdx()); _supPut(m);
+    if (before !== JSON.stringify(m)) _supAfterChange(); else _supBannerRender();
+  }).catch(function() {});
+}
+function _supSave(client, jobId, fields) {   // → Promise<row|null>; POST, only the fields given change
+  var body = { action: 'setJobSup', client: client, jobId: jobId }; Object.keys(fields || {}).forEach(function(k) { body[k] = fields[k]; });
+  return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }).then(_skJson).then(function(j) {
+    if (!j || !j.ok) throw new Error((j && j.error) || 'לא נשמר — Apps Script v262 נדרש');
+    if (j.sup) _supSetLocal(j.sup); else if (fields && String(fields.on) === '0') _supDelLocal(client, jobId);
+    return j.sup || null;
+  });
+}
+// ── tags / lines on the other screens ──
+function _supBadge(client, jobId) { return _supOf(client, jobId) ? ' <span style="background:#ede7f6;color:#4527a0;border-radius:7px;padding:0 6px;font-size:10px;font-weight:800;">👷 פיקוח</span>' : ''; }
+function _supListLine(client, jobId) {
+  var r = _supOf(client, jobId); if (!r) return '';
+  var miss = _supMissing(r);
+  return '<div style="font-size:11.5px;color:#4527a0;font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👷 ' +
+    (r.name ? _geEsc(r.name) : '<span style="color:#c62828;">חסר שם קבלן</span>') +
+    (r.total ? ' · הצעה ' + _supMoney(r.total) + ' · ' + (+r.pct || 10) + '% = ' + _supMoney(r.comm) : '') +
+    (r.files ? ' · 📎' + (r.files > 1 ? r.files : '') : '') + (miss ? ' <span style="color:#c62828;">· חסרים פרטים</span>' : '') + '</div>';
+}
+function _supDcBox(p) {   // day card (working page): the sub's details inside the open card
+  if (!p || !p.jobId) return '';
+  var cl = p.jobClient || p.client, r = _supOf(cl, p.jobId); if (!r) return '';
+  var tel = String(r.phone || '').replace(/[^\d+]/g, '');
+  return '<div style="background:#fff;border:1.5px solid #b39ddb;border-radius:11px;padding:8px 11px;margin:2px 0 10px;direction:rtl;font-family:Heebo,sans-serif;">' +
+    '<div style="font-size:13px;font-weight:900;color:#311b92;">👷 ' + (r.name ? _geEsc(r.name) : '<span style="color:#c62828;">חסרים פרטי קבלן</span>') + '</div>' +
+    (r.desc ? '<div style="font-size:12px;color:#455a64;margin-top:1px;">' + _geEsc(r.desc) + '</div>' : '') +
+    '<div style="font-size:12px;color:#4527a0;font-weight:700;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;">' +
+      (r.total ? '<span>הצעה ' + _supMoney(r.total) + ' · ' + (+r.pct || 10) + '% = ' + _supMoney(r.comm) + '</span>' : '') +
+      (r.contact || tel ? '<span>' + _geEsc(r.contact || '') + (tel ? ' <a href="tel:' + tel + '" onclick="event.stopPropagation()" style="color:#1565c0;text-decoration:none;font-weight:800;">📞 ' + _geEsc(r.phone) + '</a>' : '') + '</span>' : '') +
+      (r.files ? '<button onclick="event.stopPropagation();_supFilesOpen(\'' + _stgAttr(cl).replace(/'/g, '') + '\',\'' + _stgAttr(p.jobId).replace(/'/g, '') + '\')" style="border:none;background:#ede7f6;color:#4527a0;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">📄 ההצעה שאושרה' + (r.files > 1 ? ' (' + r.files + ')' : '') + '</button>' : '') +
+      (_supMissing(r) ? '<button onclick="event.stopPropagation();_supOpenJob(\'' + _stgAttr(cl).replace(/'/g, '') + '\',\'' + _stgAttr(p.jobId).replace(/'/g, '') + '\')" style="border:none;background:#5e35b1;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">מלא פרטים</button>' : '') +
+    '</div></div>';
+}
+function _supTagText(client, jobId) { var r = _supOf(client, jobId); return r ? '👷 ' + (r.name || 'פיקוח') : ''; }
+function _supCoordFact(j) {
+  var r = _supOf(j.client, j.jobId); if (!r) return '';
+  var tel = String(r.phone || '').replace(/[^\d+]/g, '');
+  return '<span>👷 ' + _pdE(r.name || 'קבלן') + (r.contact ? ' · ' + _pdE(r.contact) : '') + (tel ? ' <a href="tel:' + tel + '" style="color:#5e35b1;font-weight:800;text-decoration:none;">📞 ' + _pdE(r.phone) + '</a>' : '') + '</span>';
+}
+function _supInvText(job) {   // invoice line for a supervision job
+  var r = job && _supOf(job.client || job.jobClient, job.id || job.jobId); if (!r) return '';
+  return 'עמלת התנהלות מול קבלן' + (r.name ? ' — ' + r.name : '') + (r.desc ? ' — ' + r.desc : (job.desc ? ' — ' + job.desc : ''));
+}
+// ── the approved-quotation files: same viewer/upload as sketches, kind 'subq' ──
+function _supFilesOpen(client, jobId) {   // a sheet with the files (view / add)
+  var ov = document.getElementById('supFilesOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'supFilesOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20070;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.onclick = function(e) { if (e.target === ov) ov.style.display = 'none'; };
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:480px;max-height:80vh;overflow-y:auto;padding:14px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;">' +
+    '<div style="display:flex;align-items:center;margin-bottom:4px;"><div style="flex:1;font-size:15px;font-weight:900;color:#4527a0;">👷 ' + _geEsc(jobId) + ' · ההצעה שאושרה</div>' +
+    '<button onclick="document.getElementById(\'supFilesOverlay\').style.display=\'none\'" aria-label="סגור" style="border:none;background:#f0f0f0;border-radius:10px;width:34px;height:34px;font-size:15px;cursor:pointer;">✕</button></div>' +
+    '<div id="supFilesBox"></div></div>';
+  ov.style.display = 'flex';
+  _skMount('supFilesBox', jobId, client, 'subq');
+}
+// ── Edit Job block ──
+var _mjSup = { on: false, has: false, loaded: false, row: null };
+function _supBoxHtml(px) {   // px = 'mj' (Edit Job) | 'aj' (New Job)
+  var inp = 'width:100%;padding:10px;border:1px solid #d1c4e9;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;';
+  var lbl = function(t) { return '<div style="font-size:12px;color:#5e35b1;margin-bottom:5px;font-weight:700;">' + t + '</div>'; };
+  return '<div id="' + px + 'SupBox" style="border:1.5px solid #9575cd;background:#f6f2fc;border-radius:12px;padding:11px;margin:4px 0 13px;">' +
+    '<div onclick="_supToggle(\'' + px + '\')" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;">' +
+      '<span style="font-size:13px;font-weight:900;color:#4527a0;">👷 עבודת פיקוח על קבלן <span style="font-size:11px;font-weight:500;color:#888;">(עמלה · הלקוח משלם לקבלן)</span></span>' +
+      '<span id="' + px + 'SupSw" style="width:40px;height:23px;border-radius:12px;background:#ccc;position:relative;display:inline-block;flex-shrink:0;transition:background .15s;"><span id="' + px + 'SupKnob" style="position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:all .15s;"></span></span>' +
+    '</div>' +
+    '<div id="' + px + 'SupBody" style="display:none;margin-top:10px;direction:rtl;">' +
+      '<div style="margin-bottom:8px;">' + lbl('קבלן (שם העסק)') + '<input id="' + px + '_supName" list="' + px + 'SupList" autocomplete="off" style="' + inp + '"><datalist id="' + px + 'SupList"></datalist></div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:8px;"><div style="flex:1;min-width:0;">' + lbl('איש קשר') + '<input id="' + px + '_supContact" style="' + inp + '"></div>' +
+        '<div style="flex:1;min-width:0;">' + lbl('טלפון') + '<input id="' + px + '_supPhone" type="tel" inputmode="tel" style="' + inp + 'direction:ltr;text-align:right;"></div></div>' +
+      '<div style="margin-bottom:8px;">' + lbl('מה הקבלן מבצע') + '<input id="' + px + '_supDesc" style="' + inp + '"></div>' +
+      '<div style="display:flex;gap:8px;"><div style="flex:1;min-width:0;">' + lbl('הצעת הקבלן שאושרה (לפני מע״מ)') + '<input id="' + px + '_supTotal" type="number" inputmode="decimal" oninput="_supCalc(\'' + px + '\')" style="' + inp + '"></div>' +
+        '<div style="flex:0 0 84px;">' + lbl('עמלה %') + '<input id="' + px + '_supPct" type="number" inputmode="decimal" value="10" oninput="_supCalc(\'' + px + '\')" style="' + inp + '"></div></div>' +
+      '<div id="' + px + 'SupRes" style="background:#fff;border:1.5px solid #b39ddb;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;font-weight:800;color:#311b92;"></div>' +
+      (px === 'mj' ? '<div id="mjSupFiles"></div>' : '<div style="font-size:11.5px;color:#7e57c2;margin-top:8px;">📎 את ההצעה שאושרה מצרפים אחרי השמירה (נפתח מיד).</div>') +
+    '</div></div>';
+}
+function _supEl(px, f) { return document.getElementById(px + '_sup' + f); }
+function _supVals(px) { var g = function(f) { var e = _supEl(px, f); return e ? e.value : ''; }; return { name: g('Name').trim(), contact: g('Contact').trim(), phone: g('Phone').trim(), desc: g('Desc').trim(), total: g('Total'), pct: g('Pct') }; }
+function _supState(px) { return px === 'mj' ? _mjSup : _ajSup2; }
+function _supRender(px) {
+  var st = _supState(px), sw = document.getElementById(px + 'SupSw'), kn = document.getElementById(px + 'SupKnob'), body = document.getElementById(px + 'SupBody');
+  if (!sw) return;
+  sw.style.background = st.on ? '#5e35b1' : '#ccc'; kn.style.left = st.on ? '' : '3px'; kn.style.right = st.on ? '3px' : '';
+  body.style.display = st.on ? 'block' : 'none';
+  _supCalc(px);
+}
+function _supToggle(px) {
+  var st = _supState(px);
+  if (px === 'mj' && !st.loaded) { showToast('⏳ טוען…'); return; }
+  st.on = !st.on; _supRender(px);
+  if (st.on) {   // a supervision job has no 🤝 subcontractor cost
+    if (px === 'mj' && _mjSub.on) { _mjSub.on = false; _mjSubRender(); showToast('🤝 קבלן משנה כובה — בעבודת פיקוח הלקוח משלם לקבלן ישירות'); }
+    if (px === 'aj' && _ajSub.on) { _ajSub.on = false; _ajSubRender(); }
+    if (px === 'mj') { var fb = document.getElementById('mjSupFiles'); if (fb && !fb.getAttribute('data-sk')) { var j = _mjJobs[_mjIdx]; if (j) _skMount('mjSupFiles', String(j.id || '').trim(), String(j.client || _mjClient || '').trim(), 'subq'); } }
+    var n = _supEl(px, 'Name'); if (n && !n.value) setTimeout(function() { try { n.focus(); } catch (e) {} }, 60);
+  }
+}
+function _supPriceIds(px) { return px === 'mj' ? { price: 'mj_price', qty: 'mj_qty', income: 'mj_income', po: 'mj_po' } : { price: 'addJobPrice', qty: 'addJobQty', income: '', po: 'addJobPO' }; }
+function _supCalc(px) {
+  var el = document.getElementById(px + 'SupRes'); if (!el) return;
+  var v = _supVals(px), tot = parseFloat(v.total) || 0, pct = v.pct === '' ? 10 : (parseFloat(v.pct) || 0), comm = Math.round(tot * pct) / 100;
+  var ids = _supPriceIds(px), gv = function(id) { var e = id && document.getElementById(id); return e ? e.value : ''; };
+  var price = parseFloat(gv(ids.price)) || 0, qty = parseFloat(gv(ids.qty)) || 1, mine = price * qty, po = String(gv(ids.po) || '').trim();
+  if (!tot) { el.innerHTML = '<span style="color:#7e57c2;font-weight:600;">הזן את סכום ההצעה שאושרה — העמלה תחושב לבד</span>'; return; }
+  var diff = mine > 0 && Math.abs(mine - comm) >= 1;
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><span>העמלה שלי: ' + _supMoney(comm) + ' <span style="font-weight:500;color:#7e57c2;">(' + pct + '% מ-' + _supMoney(tot) + ')</span></span>' +
+    '<button onclick="_supApply(\'' + px + '\')" style="margin-right:auto;border:none;background:#5e35b1;color:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;white-space:nowrap;">= מחיר העבודה</button></div>' +
+    (diff ? '<div style="font-size:11.5px;color:#c62828;font-weight:700;margin-top:4px;">⚠️ מחיר העבודה ' + _supMoney(mine) + (po ? ' (מה-PO)' : '') + ' שונה מהעמלה</div>' : mine > 0 ? '<div style="font-size:11.5px;color:#2e7d32;font-weight:700;margin-top:4px;">✓ מחיר העבודה = העמלה' + (po ? ' (PO)' : '') + '</div>' : '<div style="font-size:11.5px;color:#7e57c2;font-weight:600;margin-top:4px;">' + (po ? 'מחיר העבודה בא מה-PO' : 'אין PO — לחץ "= מחיר העבודה" כדי לשים את העמלה כמחיר') + '</div>');
+}
+function _supApply(px) {
+  var v = _supVals(px), tot = parseFloat(v.total) || 0, pct = v.pct === '' ? 10 : (parseFloat(v.pct) || 0), comm = Math.round(tot * pct) / 100;
+  if (!comm) { showToast('הזן את סכום ההצעה'); return; }
+  var ids = _supPriceIds(px), set = function(id, val) { var e = id && document.getElementById(id); if (e) { e.value = val; try { e.dispatchEvent(new Event('input', { bubbles: true })); } catch (x) {} } };
+  set(ids.price, comm); set(ids.qty, 1); if (ids.income) set(ids.income, comm);
+  if (px === 'aj') { try { if (typeof _addJobCalcMode !== 'undefined' && _addJobCalcMode !== 'qty' && typeof setAddJobCalcMode === 'function') setAddJobCalcMode('qty'); } catch (e) {} try { calcAddJobIncome(); } catch (e) {} try { updateAddJobBtn(); } catch (e) {} }
+  else { try { _mjSubCalc(); } catch (e) {} }
+  _supCalc(px); showToast('✓ מחיר העבודה = ' + _supMoney(comm));
+}
+function _supAutoPrice(px) {   // no PO and no price yet → the commission becomes the price
+  var st = _supState(px); if (!st || !st.on) return;
+  var ids = _supPriceIds(px), gv = function(id) { var e = id && document.getElementById(id); return e ? e.value : ''; };
+  if (String(gv(ids.po) || '').trim() || (parseFloat(gv(ids.price)) || 0) > 0) return;
+  var v = _supVals(px); if ((parseFloat(v.total) || 0) > 0) _supApply(px);
+}
+function _supNames(px) {   // the business names used before (supervision + 🤝)
+  var dl = document.getElementById(px + 'SupList'); if (!dl) return;
+  var seen = {}, out = [];
+  Object.keys(_supIdx()).forEach(function(k) { var n = String(_supIdx()[k].name || '').trim(); if (n && !seen[n]) { seen[n] = 1; out.push(n); } });
+  dl.innerHTML = out.map(function(n) { return '<option value="' + _mjEsc(n) + '">'; }).join('');
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=listSubNames&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(names) {
+    var d2 = document.getElementById(px + 'SupList'); if (!d2) return;
+    (names || []).forEach(function(n) { n = String(n || '').trim(); if (n && !seen[n]) { seen[n] = 1; out.push(n); } });
+    d2.innerHTML = out.map(function(n) { return '<option value="' + _mjEsc(n) + '">'; }).join('');
+  }).catch(function() {});
+}
+function _supFill(px, r) {
+  var set = function(f, v) { var e = _supEl(px, f); if (e) e.value = v == null ? '' : v; };
+  set('Name', r.name); set('Contact', r.contact); set('Phone', r.phone); set('Desc', r.desc); set('Total', r.total || ''); set('Pct', r.pct == null || r.pct === '' ? 10 : r.pct);
+}
+function _mjSupInit(j) {
+  _mjSup = { on: false, has: false, loaded: false, row: null };
+  _supRender('mj'); _supNames('mj');
+  var cl = String(j.client || _mjClient || '').trim(), jid = String(j.id || '').trim();
+  var local = _supOf(cl, jid);
+  if (local) { _mjSup.on = true; _mjSup.has = true; _mjSup.row = local; _supFill('mj', local); _mjSup.loaded = true; _supRender('mj'); _skMount('mjSupFiles', jid, cl, 'subq'); }
+  if (!SHEETS_URL) { _mjSup.loaded = true; return; }
+  fetch(SHEETS_URL + '?action=getJobSup&jobId=' + encodeURIComponent(jid) + '&client=' + encodeURIComponent(cl) + '&_t=' + Date.now()).then(_skJson).then(function(d) {
+    if (_mjJobs[_mjIdx] !== j || !document.getElementById('mj_supName')) return;
+    if (d && d.ok && d.has && d.sup) {
+      var typed = _mjSup.loaded && _mjSup.has ? _supVals('mj') : null;
+      _mjSup.has = true; _mjSup.row = d.sup; _supSetLocal(d.sup);
+      if (!typed || JSON.stringify(typed) === JSON.stringify(_supVals('mj'))) _supFill('mj', d.sup);
+      if (!_mjSup.on) { _mjSup.on = true; _skMount('mjSupFiles', jid, cl, 'subq'); }
+    } else if (d && d.ok && !d.has && local) { _supDelLocal(cl, jid); _mjSup.has = false; _mjSup.on = false; }
+    _mjSup.loaded = true; _supRender('mj');
+  }).catch(function() { _mjSup.loaded = true; _supRender('mj'); });
+}
+function _mjSupPayload() {   // null = nothing to send
+  if (!_mjSup.loaded) return null;
+  if (_mjSup.on) { var v = _supVals('mj'); v.on = '1'; return v; }
+  return _mjSup.has ? { on: '0' } : null;
+}
+// ── New Job block ──
+var _ajSup2 = { on: false };
+function _ajSupInit() {
+  _ajSup2 = { on: false };
+  var w = document.getElementById('ajSupWrap'); if (!w) return;
+  w.innerHTML = _supBoxHtml('aj'); _supRender('aj'); _supNames('aj');
+}
+function _ajSupAfter(result, client, prev) {   // after addJob: save the sub's details and ask for the quotation file
+  if (!_ajSup2.on) return prev;
+  var id = String(result || '').trim(), okId = id && !/\s/.test(id) && !/error|not found|שגיאה|</i.test(id) && id.length <= 40;
+  if (!okId) { setTimeout(function() { showToast('⚠️ פרטי הקבלן לא נשמרו — השרת לא החזיר מספר עבודה'); }, 400); return prev; }
+  var v = _supVals('aj'); v.on = '1';
+  return Promise.resolve(prev).then(function() { return _supSave(client, id, v); })
+    .then(function() { setTimeout(function() { _supAsk([{ client: client, jobId: id }], true); }, 700); })
+    .catch(function(e) { showToast('⚠️ פרטי הקבלן לא נשמרו: ' + e.message); });
+}
+// ── the pop-up and the banner ──
+function _supAsk(list, fromNew) {
+  if (!list || !list.length) return;
+  var ov = document.getElementById('supAskOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'supAskOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20060;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Heebo,sans-serif;';
+  var ids = list.map(function(x) { return x.jobId; }).join(' · ');
+  var f = list[0], a = _stgAttr(f.client).replace(/'/g, ''), b = _stgAttr(f.jobId).replace(/'/g, '');
+  ov.innerHTML = '<div style="background:#fff;border-radius:16px;width:100%;max-width:380px;overflow:hidden;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.25);">' +
+    '<div style="background:#5e35b1;color:#fff;padding:13px 16px;font-size:15px;font-weight:900;">👷 ' + _geEsc(ids) + (list.length > 1 ? ' — עבודות פיקוח' : ' היא עבודת פיקוח') + '</div>' +
+    '<div style="padding:13px 16px;font-size:14px;line-height:1.55;color:#333;">' + (fromNew ? 'צרף עכשיו את הצעת הקבלן שאושרה (תמונה / PDF).' : 'מלא את פרטי הקבלן: שם העסק, איש קשר וטלפון, מה הוא מבצע, סכום ההצעה שאושרה — וצרף את ההצעה.') + '</div>' +
+    '<div style="display:flex;gap:8px;padding:0 16px 16px;">' +
+      '<button onclick="document.getElementById(\'supAskOverlay\').style.display=\'none\';_supOpenJob(\'' + a + '\',\'' + b + '\')" style="flex:1;padding:12px;border:none;border-radius:11px;background:#5e35b1;color:#fff;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + (fromNew ? 'צרף עכשיו' : 'מלא עכשיו') + '</button>' +
+      '<button onclick="document.getElementById(\'supAskOverlay\').style.display=\'none\';_supBannerRender()" style="flex:1;padding:12px;border:none;border-radius:11px;background:#eceff1;color:#455a64;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך</button>' +
+    '</div></div>';
+  ov.style.display = 'flex';
+}
+function _supBannerRender() {
+  var el = document.getElementById('supMissBannerSetup'); if (!el) return;
+  var m = _supIdx(), miss = Object.keys(m).map(function(k) { return m[k]; }).filter(_supMissing);
+  if (!miss.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  var f = miss[0], a = _stgAttr(f.client).replace(/'/g, ''), b = _stgAttr(f.jobId).replace(/'/g, '');
+  var what = function(r) { var w = []; if (!String(r.name || '').trim()) w.push('שם'); if (!(+r.total > 0)) w.push('סכום'); if (!(+r.files > 0)) w.push('הצעה'); return w.join(' · '); };
+  el.innerHTML = '<div onclick="_supOpenJob(\'' + a + '\',\'' + b + '\')" role="button" style="display:flex;align-items:center;gap:8px;background:#f6f2fc;border:1.5px solid #5e35b1;border-radius:10px;padding:8px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#4527a0;">' +
+    '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👷 חסרים פרטי קבלן ב-' + _geEsc(f.jobId) + ' <span style="font-weight:600;color:#7e57c2;">(' + what(f) + ')</span>' + (miss.length > 1 ? ' <span style="direction:ltr;unicode-bidi:isolate;">+' + (miss.length - 1) + '</span>' : '') + '</span>' +
+    '<span style="text-decoration:underline;white-space:nowrap;">מלא</span></div>';
+  el.style.display = 'block';
+}
+function _supOpenJob(client, jobId) {   // Manage Jobs → that job's edit form → the 👷 block
+  try { openManageJobs(); } catch (e) { return; }
+  var sel = document.getElementById('mjClient'); if (!sel) return;
+  if (![].some.call(sel.options, function(o) { return o.value === client; })) { var o = document.createElement('option'); o.value = client; o.textContent = client; sel.appendChild(o); }
+  sel.value = client;
+  mjRenderList(function() {
+    var i = -1; for (var n = 0; n < _mjJobs.length; n++) if (String(_mjJobs[n].id).trim() === String(jobId).trim()) { i = n; break; }
+    if (i === -1) { showToast('העבודה ' + jobId + ' לא נמצאה ב-' + client); return; }
+    mjOpenEdit(i);
+    setTimeout(function() { var bx = document.getElementById('mjSupBox'); if (bx && bx.scrollIntoView) bx.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 450);
+  });
+}
+// ── PO import ──
+var _poSup = {};
+function _poSupHtml(idx, po) {
+  if (_poSup[idx] === undefined) _poSup[idx] = _supDetect(po.desc);
+  var on = !!_poSup[idx];
+  return '<label style="display:flex;align-items:center;gap:7px;margin:-2px 0 8px;font-size:12.5px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;color:' + (on ? '#4527a0' : '#90a4ae') + ';">' +
+    '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="_poSup[' + idx + ']=this.checked;this.parentNode.style.color=this.checked?\'#4527a0\':\'#90a4ae\'"> 👷 עבודת פיקוח (עמלה על קבלן)' +
+    (on && _supDetect(po.desc) ? ' <span style="font-size:10.5px;background:#5e35b1;color:#fff;border-radius:6px;padding:1px 6px;">זוהה</span>' : '') + '</label>';
+}
+function _poSupAfter(list) {   // [{client, jobId}] created / attached with 👷 → flag rows, then the pop-up
+  if (!list.length) return;
+  list.reduce(function(p, x) { return p.then(function() { return _supSave(x.client, x.jobId, { on: '1' }).catch(function() {}); }); }, Promise.resolve())
+    .then(function() { setTimeout(function() { _supAsk(list, false); }, 400); });
+}
+// ── 👷 Subcontractors directory (drawer › Profile) ──
+var _sdData = null, _sdQ = '', _sdOpen = {};
+function openSubDir() {
+  try { closeSetupDrawer(); } catch (e) {}
+  var ov = document.getElementById('subDirOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'subDirOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:#f5f5f5;z-index:10020;display:flex;flex-direction:column;font-family:Heebo,sans-serif;direction:rtl;';
+  ov.innerHTML = '<div style="background:#4527a0;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px;display:flex;align-items:center;gap:10px;">' +
+      '<div style="flex:1;min-width:0;"><div style="font-size:18px;font-weight:900;">👷 קבלנים</div><div style="font-size:11.5px;opacity:.85;">כל הקבלנים שעבדת איתם — פיקוח ו-🤝 קבלני משנה</div></div>' +
+      '<button onclick="document.getElementById(\'subDirOverlay\').style.display=\'none\'" aria-label="סגור" style="background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:10px;width:38px;height:38px;font-size:16px;cursor:pointer;">✕</button></div>' +
+    '<div style="padding:10px 12px 4px;"><input id="sdSearch" placeholder="חיפוש לפי שם, עבודה או לקוח" value="' + _stgAttr(_sdQ) + '" oninput="_sdQ=this.value;_sdRender()" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #d1c4e9;border-radius:11px;font-size:14.5px;font-family:Heebo,sans-serif;background:#fff;"></div>' +
+    '<div id="sdBody" style="flex:1;overflow-y:auto;padding:6px 12px max(env(safe-area-inset-bottom,16px),16px);"></div>';
+  ov.style.display = 'flex';
+  _sdRender();
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL + '?action=listSubDirectory&_t=' + Date.now()).then(_skJson).then(function(j) {
+    if (!j || !j.ok) throw new Error((j && j.error) || 'Apps Script v262 נדרש');
+    _sdData = j; var m = {}; (j.sup || []).forEach(function(r) { m[_supKey(r.client, r.jobId)] = r; }); _supPut(m); _supBannerRender();
+    _sdRender();
+  }).catch(function(e) { var b = document.getElementById('sdBody'); if (b && !_sdData) b.innerHTML = '<div style="padding:20px;color:#c62828;font-size:13px;">⚠️ ' + _geEsc(e.message) + '</div>'; });
+}
+function _sdNorm(n) { return String(n || '').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+function _sdRender() {
+  var b = document.getElementById('sdBody'); if (!b) return;
+  if (!_sdData) { b.innerHTML = '<div style="padding:20px;color:#90a4ae;font-size:13px;">⏳ טוען…</div>'; return; }
+  var g = {}, order = [];
+  var add = function(name) { var k = _sdNorm(name); if (!g[k]) { g[k] = { name: name, contact: '', phone: '', sup: [], subs: [] }; order.push(k); } return g[k]; };
+  (_sdData.sup || []).forEach(function(r) { if (!String(r.name || '').trim()) return; var x = add(r.name); x.sup.push(r); if (r.contact && !x.contact) x.contact = r.contact; if (r.phone && !x.phone) x.phone = r.phone; });
+  (_sdData.subs || []).forEach(function(r) { add(r.name).subs.push(r); });
+  var q = _efLoose(_sdQ || '');
+  var keys = order.filter(function(k) {
+    if (!q) return true; var x = g[k];
+    return _efLoose(x.name + ' ' + x.contact + ' ' + x.sup.map(function(r) { return r.jobId + ' ' + r.client + ' ' + r.desc; }).join(' ') + ' ' + x.subs.map(function(r) { return r.jobId + ' ' + r.client; }).join(' ')).indexOf(q) !== -1;
+  }).sort(function(a, c) { return g[a].name.localeCompare(g[c].name, 'he'); });
+  if (!keys.length) { b.innerHTML = '<div style="padding:20px;color:#90a4ae;font-size:13px;">' + (q ? 'לא נמצא.' : 'עוד אין קבלנים. הם נוספים מעבודת פיקוח 👷 או מ-🤝 קבלן משנה בעריכת עבודה.') + '</div>'; return; }
+  b.innerHTML = keys.map(function(k) {
+    var x = g[k], open = !!_sdOpen[k], tel = String(x.phone || '').replace(/[^\d+]/g, ''), n = x.sup.length + x.subs.length;
+    var comm = x.sup.reduce(function(a, r) { return a + (+r.comm || 0); }, 0);
+    return '<div style="background:#fff;border:1px solid #e3e0ef;border-radius:13px;margin-bottom:9px;overflow:hidden;">' +
+      '<div onclick="_sdOpen[\'' + k.replace(/'/g, '') + '\']=!_sdOpen[\'' + k.replace(/'/g, '') + '\'];_sdRender()" style="padding:11px 13px;display:flex;align-items:center;gap:10px;cursor:pointer;">' +
+        '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#311b92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _geEsc(x.name) + '</div>' +
+          '<div style="font-size:12px;color:#607d8b;margin-top:1px;">' + (x.contact ? _geEsc(x.contact) + ' · ' : '') + (n === 1 ? 'עבודה אחת' : n + ' עבודות') + (x.sup.length ? ' · 👷 ' + x.sup.length : '') + (x.subs.length ? ' · 🤝 ' + x.subs.length : '') + (comm ? ' · עמלות ' + _supMoney(comm) : '') + '</div></div>' +
+        (tel ? '<a href="tel:' + tel + '" onclick="event.stopPropagation()" aria-label="התקשר" style="flex:none;background:#ede7f6;color:#4527a0;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:800;text-decoration:none;">📞 ' + _geEsc(x.phone) + '</a>' : '') +
+        '<span style="color:#9575cd;font-size:13px;">' + (open ? '▲' : '▼') + '</span></div>' +
+      (open ? '<div style="border-top:1px solid #eee;padding:6px 13px 10px;">' +
+        x.sup.map(function(r) {
+          var a = _stgAttr(r.client).replace(/'/g, ''), c = _stgAttr(r.jobId).replace(/'/g, '');
+          return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f3f1f8;">' +
+            '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;">👷 ' + _geEsc(r.jobId) + ' · ' + _geEsc(r.client) + '</div>' +
+              '<div style="font-size:12px;color:#455a64;">' + _geEsc(r.desc || '—') + '</div>' +
+              '<div style="font-size:11.5px;color:#4527a0;font-weight:700;">' + (r.total ? 'הצעה ' + _supMoney(r.total) + ' · ' + (+r.pct || 10) + '% = ' + _supMoney(r.comm) : 'בלי סכום') + (r.files ? ' · 📎 ' + r.files : '') + '</div></div>' +
+            (r.files ? '<button onclick="_supFilesOpen(\'' + a + '\',\'' + c + '\')" style="flex:none;border:none;background:#ede7f6;color:#4527a0;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">📄</button>' : '') +
+            '<button onclick="document.getElementById(\'subDirOverlay\').style.display=\'none\';_supOpenJob(\'' + a + '\',\'' + c + '\')" style="flex:none;border:1px solid #b39ddb;background:#fff;color:#4527a0;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">עבודה ›</button></div>';
+        }).join('') +
+        x.subs.map(function(r) {
+          return '<div style="padding:7px 0;border-bottom:1px solid #f3f1f8;font-size:12.5px;"><b>🤝 ' + _geEsc(r.jobId) + ' · ' + _geEsc(r.client) + '</b> <span style="color:#e65100;font-weight:700;">' + (r.cost ? 'עלות ' + _supMoney(r.cost) : '') + (r.paid ? ' · שולם' : r.cost ? ' · לא שולם' : '') + '</span></div>';
+        }).join('') + '</div>' : '') +
+    '</div>';
+  }).join('');
+}
 function _ajSubBoxHtml() {
   var inp = 'width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;';
   return '<div id="ajSubBox" style="border:1.5px solid #ffb74d;background:#fff8ee;border-radius:12px;padding:11px;margin:4px 0 16px;">' +
@@ -5399,7 +5735,7 @@ function _ajSubRender() {
   body.style.display = _ajSub.on ? 'block' : 'none';
   _ajSubCalc();
 }
-function _ajSubToggle() { _ajSub.on = !_ajSub.on; _ajSubRender(); if (_ajSub.on) { var n = document.getElementById('aj_subName'); if (n) setTimeout(function() { n.focus(); }, 50); } }
+function _ajSubToggle() { _ajSub.on = !_ajSub.on; _ajSubRender(); if (_ajSub.on && _ajSup2.on) { _ajSup2.on = false; _supRender('aj'); } /* v1109 */ if (_ajSub.on) { var n = document.getElementById('aj_subName'); if (n) setTimeout(function() { n.focus(); }, 50); } }
 function _ajSubCalc() {
   var el = document.getElementById('ajSubSum'); if (!el || !_ajSub.on) return;
   var v = function(id) { var e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; };
@@ -5456,6 +5792,7 @@ function _mjSubRender() {
 function _mjSubToggle() {
   if (!_mjSub.loaded) { showToast('⏳ טוען נתוני קבלן…'); return; }
   _mjSub.on = !_mjSub.on; _mjSubRender();
+  if (_mjSub.on && _mjSup.on) { _mjSup.on = false; _supRender('mj'); showToast('👷 עבודת פיקוח כובתה — זו עבודה עם קבלן משנה שאני משלם לו'); }   // v1109
 }
 function _mjSubPaidInfo() {   // v1051: read-only line (the tick moved to Suby Payments)
   var el = document.getElementById('mjSubPaidInfo'); if (!el) return;
@@ -5536,6 +5873,7 @@ function _mjBriefSubFor(j) {
 function mjSave() {
   var j = _mjJobs[_mjIdx]; if (!j) return;
   _tagsSaveFor(j);   // v965: persist tags alongside the field save
+  try { _supAutoPrice('mj'); } catch (_eSa) {}   // v1109: no PO and no price → the commission is the price
   var g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
   var params = {
     desc: g('mj_desc'), category: g('mj_category'), status: g('mj_status'),
@@ -5547,10 +5885,13 @@ function mjSave() {
   var qs = '?action=updateJobFull&rv=1&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient);   // v1037: rv=1
   for (var k in params) qs += '&' + k + '=' + encodeURIComponent(params[k]);
   var _subQs = null; try { _subQs = _mjSubParams(); } catch (_eSubP) {}   // v1017
+  var _supP = null; try { _supP = _mjSupPayload(); } catch (_eSupP) {}   // v1109 👷
+  var _mjOk = false;
   var _dc = _dcEditCard;   // v1061: opened from a day card → update that card after a good save, no list reload
   mjCloseEdit();
   fetch(SHEETS_URL + qs).then(function(r){ return r.text(); }).then(function(raw){
     var pr = _ybParseRv(raw), res = pr.ok ? 'OK' : raw;   // v1037
+    _mjOk = res === 'OK';
     if (res === 'OK' && _dc) { try { _dcApplyToCard(_dc, params); } catch (_eDc) {} }
     if (pr.ok && pr.reopen) _ybReopenShow(j.id, pr.reopen); else showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
     // v1017: the subcontractor is saved AFTER the job (the server handles one request at a time; its cost sync reads the new status)
@@ -5559,6 +5900,11 @@ function mjSave() {
         .then(function(r){ return r.text(); })
         .then(function(sr){ showToast(sr === 'OK' ? '💾 ' + j.id + ' — נשמר · 🤝' : '⚠️ הקבלן לא נשמר: ' + sr); });
     }
+  }).then(function(){   // v1109: 👷 after the job (and its 🤝), one request at a time
+    if (!_mjOk || !_supP) return;
+    return _supSave(String(j.client || _mjClient).trim(), String(j.id).trim(), _supP)
+      .then(function(){ showToast('💾 ' + j.id + ' — נשמר · 👷'); })
+      .catch(function(e){ showToast('⚠️ פרטי הפיקוח לא נשמרו: ' + e.message); });
   }).then(function(){ if (!_dc) mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
 }
 var _mjAutoInv = false;
@@ -6072,6 +6418,7 @@ function openAddJobModal() {
   document.getElementById('addJobStatusMsg').style.display = 'none';
   ajTagsReset();   // v1009
   try { _ajSubInit(); } catch (_eAjSI) {}   // v1052
+  try { _ajSupInit(); } catch (_eAjSu) {}   // v1109 👷
   if (sel.options.length > 1) sel.value = '';
   updateAddJobBtn();
   document.getElementById('addJobOverlay').style.display = 'flex';
@@ -6191,7 +6538,7 @@ function _checkPikuachCategory() {
 
 function updateAddJobBtn() { try { _ajSubCalc(); } catch (_eAjSC) {} var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var allFilled = category && price && qty && hours && po; var anyFilled = category || price || qty || hours || po; var btn = document.getElementById('addJobSubmitBtn'); var msg = document.getElementById('addJobStatusMsg'); var hint = document.getElementById('addJobStatusHint'); var sel = document.getElementById('addJobStatus'); var restrictedStatuses = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע']; for (var i = 0; i < sel.options.length; i++) { var opt = sel.options[i]; if (restrictedStatuses.indexOf(opt.value) !== -1) { opt.disabled = !allFilled; } } if (!allFilled && restrictedStatuses.indexOf(sel.value) !== -1) { sel.value = 'ממתין להצעה'; } if (hint) hint.style.display = allFilled ? 'none' : 'block'; if (allFilled) { btn.textContent = '✓ Add to Sheet & Day'; btn.style.background = '#111'; btn.style.color = '#fff'; /* v1036: was black text on black */ msg.style.display = 'none'; } else if (anyFilled) { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#fff8e1'; msg.style.border = '1px solid #f0c040'; msg.style.color = '#7a5c00'; msg.textContent = '⚠️ Some fields missing — project will be saved to sheet but not added to day. Fill all fields to add to day.'; } else { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#f5f5f5'; msg.style.border = '1px solid #ddd'; msg.style.color = '#888'; msg.textContent = 'Fill category, price, quantity, estimated hours and PO number to add the project to day.'; } }
 
-function submitAddJob() { var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('🤝 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
+function submitAddJob() { try { _supAutoPrice('aj'); } catch (_eSa) {} var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('🤝 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } try { _ajP = _ajSupAfter(result, client, _ajP); } catch (_eSuA) {} /* v1109 👷 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
 
 function setInvoiceStatusOnDone(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('להוציא חש')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('✓ יצאה חשבונית → להוציא חש'); else showToast('Invoice status: ' + res); }).catch(function() { showToast('⚠️ Invoice status update failed'); }); }
 // v1037: un-ending a project on the day screen puts the sheet status back to בתהליך ביצוע; AS v244 then clears the end date,
@@ -7095,6 +7442,7 @@ function renderProjectBtns() {
       (p._expensesOn === 'client' ? '<div style="margin-bottom:6px;"><span style="font-size:10px;font-weight:700;background:#ffebee;color:#c62828;padding:3px 8px;border-radius:6px;border:1px solid #ef9a9a;">💰 הוצאות → לקוח</span></div>' : (p._expensesOn === 'me' ? '<div style="margin-bottom:6px;"><span style="font-size:10px;font-weight:700;background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:6px;border:1px solid #a5d6a7;">💸 הוצאות → עלי</span></div>' : '')) +
         (!p.done ? '<button onclick="event.stopPropagation();openProjectAI('+i+')" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:5px 11px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">💫 AI</button>' : '') +
       '</div>' +
+      _supDcBox(p) +   // v1109 👷
       '<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">' +
         '<div style="font-size:36px;font-weight:700;letter-spacing:2px;color:#000;" id="ptime-'+i+'">' + formatMs(todayMs) + '</div>' +
         _tePencilHtml(i, p) +
@@ -8526,7 +8874,7 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
       var cc = clientColor(j.client);
       return '<div style="display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dfe7e9;border-radius:11px;padding:9px 11px;margin-bottom:7px;' + (j._out ? 'opacity:.55;' : '') + '">' +
         '<span style="flex:none;font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;margin-top:2px;">' + _pdE(j.client) + '</span>' +
-        '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + _pdSpanTag(j, sel) + '</div></div>' +
+        '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + _pdSpanTag(j, sel) + (_supTagText(j.client, j.jobId) ? ' · <span style="color:#5e35b1;font-weight:800;">' + _pdE(_supTagText(j.client, j.jobId)) + '</span>' : '') + '</div></div>' +
         (j._out ? '<span style="flex:none;font-size:11px;font-weight:800;color:#c62828;">לא נכנס ב-8 ש׳</span>' : j.est ? '<span style="flex:none;font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + (j._full ? ' <span style="font-weight:700;color:#90a4ae;">מתוך ' + _pdHrs(j._full) + '</span>' : '') + '</span>' : '') + '</div>';   // v1093
     }).join('') + '<button onclick="_pdOpenDay(\'' + sel + '\')" style="width:100%;margin-top:4px;padding:12px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">פתח את תכנית היום</button>';
   }
@@ -9038,7 +9386,7 @@ function _pdCoordHtml(pl) {
     var accent = (cc && cc.solid) || '#00838f';
     var phone = String(inf.ph || '').replace(/[^\d+]/g, '');
     var facts = (inf.cn || inf.ph ? '<span>👤 ' + _pdE(inf.cn || '') + (phone ? ' <a href="tel:' + phone + '" style="color:#00838f;font-weight:800;text-decoration:none;">📞 ' + _pdE(inf.ph) + '</a>' : '') + '</span>' : '') +
-      (inf.sub ? '<span>🤝 ' + _pdE(inf.sub) + '</span>' : '') + (inf.po ? '<span>📄 ' + _pdE(inf.po) + '</span>' : '');
+      (inf.sub ? '<span>🤝 ' + _pdE(inf.sub) + '</span>' : '') + _supCoordFact(j) + (inf.po ? '<span>📄 ' + _pdE(inf.po) + '</span>' : '');
     return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + accent + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
       '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div>' + _pdContNote(j, pl.day, 'coord') +
       (facts ? '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:5px 0 2px;">' + facts + '</div>' : '') +
@@ -9226,7 +9574,7 @@ function _pdWeekPdfPage() {
           (tiny ? '<span style="font-size:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;">' + _pdE(String(j.desc || '').slice(0, 30)) + '</span>' : '') + '<span style="flex:1;"></span>' +
           '<span style="font-size:11px;font-weight:900;color:' + (noEst ? '#90a4ae' : '#00838f') + ';">' + (noEst ? 'ללא הערכה' : _pdHrs(hh) + (j._full ? ' / ' + _pdHrs(j._full) : '')) + '</span></div>' +
         (tiny ? '' : '<div style="font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px;' + (small ? 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : '') + '">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div>' +
-          (small ? '' : '<div style="font-size:9.5px;color:#78909c;margin-top:1px;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + '</div>')) + '</div>';
+          (small ? '' : '<div style="font-size:9.5px;color:#78909c;margin-top:1px;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + (_supTagText(j.client, j.jobId) ? ' · <span style="color:#5e35b1;font-weight:800;">' + _pdE(_supTagText(j.client, j.jobId)) + '</span>' : '') + '</div>')) + '</div>';
       top += ht; return b;
     }).join('');
     var gridH = Math.ceil(maxH) * scale, lines = '';
@@ -11216,7 +11564,7 @@ function runPOImportScan() {
   overlay.style.display = 'flex';
   document.getElementById('poAttachConfirmBtn').style.display = 'none';
   list.innerHTML = '<div style="padding:32px;text-align:center;color:#888;font-family:Heebo,sans-serif;"><div style="font-size:28px;margin-bottom:12px;">⏳</div><div style="font-size:15px;font-weight:600;">Scanning Gmail for PO emails…</div><div style="font-size:12px;margin-top:6px;color:#aaa;">This may take 10–30 seconds</div></div>';
-  _poAttachData = []; _poAttachThreadIds = []; _poAttachSelections = {}; _poAttachPendingJobs = [];
+  _poAttachData = []; _poAttachThreadIds = []; _poAttachSelections = {}; _poAttachPendingJobs = []; _poSup = {};   // v1109
 
   Promise.all([
     fetch(SHEETS_URL + '?action=scanPOEmails&_t=' + Date.now()).then(function(r) {
@@ -11282,6 +11630,7 @@ function renderPOAttachList() {
         '</div>' +
         '<div style="font-size:13px;font-weight:700;color:#111;margin-bottom:2px;">' + (po.qty||1) + ' × ₪' + po.price + ' = ₪' + (po.total || ((po.qty||1)*po.price)) + '</div>' +
         '<div style="font-size:12px;color:#666;margin-bottom:10px;">' + (po.desc || '—') + '</div>' +
+        _poSupHtml(idx, po) +   // v1109 👷
         '<div style="display:flex;gap:20px;margin-bottom:10px;">' +
           '<label style="display:flex;align-items:center;gap:6px;font-size:14px;font-family:Heebo,sans-serif;cursor:pointer;">' +
             '<input type="radio" name="pochoice-' + idx + '" value="new" onchange="setPOChoice(' + idx + ',\'new\')" ' + (isNew ? 'checked' : '') + '> New Row' +
@@ -11349,7 +11698,7 @@ function confirmPOAttach() {
     return;
   }
   btn.textContent = '⏳ Saving…'; btn.disabled = true;
-  var skipped = 0;
+  var skipped = 0, supNew = [];   // v1109 👷
 
   // Run sequentially to avoid concurrent sheet write race conditions
   var items = _poAttachData.map(function(po, idx) { return { po: po, idx: idx }; });
@@ -11364,6 +11713,7 @@ function confirmPOAttach() {
       showToast('✓ ' + done + ' item' + (done !== 1 ? 's' : '') + ' processed' + (skipped ? ' · ' + skipped + ' skipped' : ''));
       try { _poAlertHide(); } catch(e) {}   // v1014: the server clears the alert when threads are labelled
       btn.textContent = '✓ Confirm'; btn.disabled = false;
+      try { _poSupAfter(supNew); } catch (e3) {}   // v1109: 👷 flag rows + "fill the sub's details" pop-up
       return;
     }
     var po  = items[i].po;
@@ -11392,6 +11742,7 @@ function confirmPOAttach() {
         done++;
         // Set status to ממתין לביצוע for both new and existing
         var jid = (sel === 'new') ? jobId : sel;
+        if (_poSup[idx] && jid && jid.trim() && jid.indexOf('Error') === -1 && !/\s/.test(jid.trim()) && jid.trim().length <= 40) supNew.push({ client: po.client, jobId: jid.trim() });   // v1109
         if (jid && jid.trim() && jid.indexOf('Error') === -1) {
           fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jid.trim()) +
             '&client=' + encodeURIComponent(po.client) +
@@ -12237,7 +12588,7 @@ function _cjEditOpen(idx) {
   var inp = 'width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #d1c4e9;border-radius:9px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;';
   pan.innerHTML = '<div style="padding:10px 12px 12px;background:#f7f3fc;border-bottom:1px solid #e0d7f0;direction:rtl;font-family:Heebo,sans-serif;">' +
     '<div style="font-size:11.5px;font-weight:800;color:#5e35b1;margin-bottom:4px;">תיאור בחשבונית</div>' +
-    '<textarea id="cedDesc' + idx + '" rows="2" style="' + inp + 'resize:vertical;">' + escA(job.desc || '') + '</textarea>' +
+    '<textarea id="cedDesc' + idx + '" rows="2" style="' + inp + 'resize:vertical;">' + escA(job._ed ? (job.desc || '') : (_supInvText(job) || job.desc || '')) + '</textarea>' +   // v1109
     '<div style="font-size:11.5px;font-weight:800;color:#5e35b1;margin:8px 0 4px;">סה״כ לפני מע״מ (₪)' + (origInc > 0 ? ' · מקור: ' + _cjMoney(origInc) : '') + '</div>' +
     '<input id="cedTot' + idx + '" type="number" inputmode="decimal" min="0" step="any" value="' + (curInc > 0 ? (Math.round(curInc * 100) / 100) : '') + '" oninput="_cjEditInfo(' + idx + ')" style="' + inp + 'direction:ltr;text-align:right;">' +
     '<div id="cedInfo' + idx + '" style="font-size:12px;font-weight:800;min-height:16px;margin-top:5px;"></div>' +
@@ -12429,7 +12780,7 @@ function createCaspitInvoice() {
         var unitPrice = parseFloat(job.income) || parseFloat(job.gp) || parseFloat(job.price) || 1;
         if (!unitPrice || isNaN(unitPrice) || unitPrice <= 0) unitPrice = 1;
         var qty = parseFloat(job.qty) || 1;
-        var lineDesc = (job.id || '') + ' | ' + (job.po || '') + ' | ' + (job.dateEnd || '') + ' | ' + (job.desc || '—');
+        var lineDesc = (job.id || '') + ' | ' + (job.po || '') + ' | ' + (job.dateEnd || '') + ' | ' + (job._ed ? (job.desc || '—') : (_supInvText(job) || job.desc || '—'));   // v1109: 👷 supervision text unless edited
         return { ProductName: lineDesc, Details: ' ', Qty: qty, UnitPrice: unitPrice, ChargeVAT: true };  // v919: line Details ' ' bypasses Caspit auto-fill
       })
     };
@@ -13787,7 +14138,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 261;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 262;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -13806,7 +14157,8 @@ function _skWhy(e) {   // → Promise<string>: the error + the live Apps Script 
   }).catch(function() { return msg; });
 }
 function _skIdx() { try { return JSON.parse(localStorage.getItem('yb_skIdx') || '{}') || {}; } catch (e) { return {}; } }
-function _skIdxSet(k, n) { var m = _skIdx(); if (n > 0) m[k] = n; else delete m[k]; try { localStorage.setItem('yb_skIdx', JSON.stringify(m)); } catch (e) {} }
+function _skIdxSet(k, n) { if (String(k).indexOf('#') !== -1) { try { var _sq = String(k).split('#')[1].split('|'), _sr = _supOf(_sq[0], _sq[1]); if (_sr && _sr.files !== n) { _sr.files = n; _supSetLocal(_sr); } } catch (e) {} return; }   // v1109: kind lists (👷 'subq#client|job') count on the supervision row
+  var m = _skIdx(); if (n > 0) m[k] = n; else delete m[k]; try { localStorage.setItem('yb_skIdx', JSON.stringify(m)); } catch (e) {} }
 function _skIdxRefresh() {   // once, a while after start (Apps Script handles one request at a time)
   if (!SHEETS_URL) return;
   fetch(SHEETS_URL + '?action=sketchIndex&_t=' + Date.now()).then(_skJson).then(function(j) {
@@ -13825,31 +14177,34 @@ function _skThumbHtml(x, onclick, size) {
     '<div style="font-size:10.5px;color:#455a64;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:' + size + 'px;">' + _geEsc(x.label || (x.mime === 'application/pdf' ? 'PDF' : 'סקיצה')) + '</div></button>';
 }
 // ── the box (Edit Job form and the day card sheet) ──
-function _skMount(boxId, jobId, client) {
+function _skMount(boxId, jobId, client, kind) {   // v1109: kind 'subq' = the approved quotation of a 👷 supervision job
   var el = document.getElementById(boxId); if (!el) return;
-  el.setAttribute('data-sk', _skKey(client, jobId));
+  kind = kind === 'subq' ? 'subq' : '';
+  var k = (kind ? kind + '#' : '') + _skKey(client, jobId);
+  el.setAttribute('data-sk', k); el.setAttribute('data-kind', kind);
   el.setAttribute('data-job', jobId); el.setAttribute('data-client', client);
   _skRender(boxId);
   if (!SHEETS_URL || !jobId) return;
-  fetch(SHEETS_URL + '?action=listSketches&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&_t=' + Date.now())
+  fetch(SHEETS_URL + '?action=listSketches&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + (kind ? '&kind=' + kind : '') + '&_t=' + Date.now())
     .then(_skJson).then(function(j) {
-      if (!j || !j.ok) throw new Error((j && j.error) || 'Apps Script v258 נדרש');
-      var k = _skKey(client, jobId); _skLists[k] = j.sketches || []; _skIdxSet(k, _skLists[k].length); _skRender(boxId);
-    }).catch(function(e) { var k = _skKey(client, jobId); if (!_skLists[k]) { _skLists[k] = null; var m = document.getElementById(boxId + '_msg'); if (m) m.textContent = '⚠️ ' + e.message; } });
+      if (!j || !j.ok) throw new Error((j && j.error) || 'Apps Script v' + (kind ? 262 : 258) + ' נדרש');
+      var l = j.sketches || []; if (kind) l = l.filter(function(x) { return x.kind === kind; });   // an older Apps Script ignores kind → no quotes shown rather than the sketches
+      _skLists[k] = l; _skIdxSet(k, l.length); _skRender(boxId);
+    }).catch(function(e) { if (!_skLists[k]) { _skLists[k] = null; var m = document.getElementById(boxId + '_msg'); if (m) m.textContent = '⚠️ ' + e.message; } });
 }
 function _skRender(boxId) {
   var el = document.getElementById(boxId); if (!el) return;
-  var k = el.getAttribute('data-sk'), l = _skLists[k];
-  var head = '<div style="display:flex;align-items:center;gap:6px;margin:4px 0 8px;"><div style="font-size:13px;font-weight:900;color:#0d47a1;">📐 סקיצות' + (l && l.length ? ' (' + l.length + ')' : '') + '</div></div>';
+  var k = el.getAttribute('data-sk'), l = _skLists[k], q = el.getAttribute('data-kind') === 'subq';   // v1109
+  var head = '<div style="display:flex;align-items:center;gap:6px;margin:4px 0 8px;"><div style="font-size:13px;font-weight:900;color:' + (q ? '#4527a0' : '#0d47a1') + ';">' + (q ? '📎 הצעת הקבלן שאושרה' : '📐 סקיצות') + (l && l.length ? ' (' + l.length + ')' : '') + '</div></div>';
   var body = l === undefined ? '<div id="' + boxId + '_msg" style="font-size:12px;color:#90a4ae;">⏳ טוען…</div>'
     : l === null ? '<div id="' + boxId + '_msg" style="font-size:12px;color:#c62828;">⚠️ לא נטען</div>'
     : l.length ? '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;">' + l.map(function(x, i) { return _skThumbHtml(x, "_skOpen('" + boxId + "'," + i + ")"); }).join('') + '</div>'
-    : '<div style="font-size:12px;color:#90a4ae;">אין סקיצות לעבודה הזאת.</div>';
+    : '<div style="font-size:12px;color:#90a4ae;">' + (q ? 'עוד לא צורפה הצעה.' : 'אין סקיצות לעבודה הזאת.') + '</div>';
   var btn = 'flex:1;padding:10px 8px;border-radius:10px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;';
-  el.innerHTML = '<div style="background:#f5f9fc;border:1px solid #dbe7ef;border-radius:12px;padding:10px 12px;margin-top:10px;direction:rtl;font-family:Heebo,sans-serif;">' + head + body +
+  el.innerHTML = '<div style="background:' + (q ? '#fff' : '#f5f9fc') + ';border:1px solid ' + (q ? '#d1c4e9' : '#dbe7ef') + ';border-radius:12px;padding:10px 12px;margin-top:10px;direction:rtl;font-family:Heebo,sans-serif;">' + head + body +
     '<div style="display:flex;gap:8px;margin-top:10px;">' +
-      '<button onclick="_skPaste(\'' + boxId + '\')" style="' + btn + 'background:#0d47a1;color:#fff;border:none;">📋 הדבק סקיצה</button>' +
-      '<button onclick="document.getElementById(\'' + boxId + '_file\').click()" style="' + btn + 'background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;">➕ מתמונות / קבצים</button>' +
+      '<button onclick="_skPaste(\'' + boxId + '\')" style="' + btn + 'background:' + (q ? '#5e35b1' : '#0d47a1') + ';color:#fff;border:none;">' + (q ? '📋 הדבק' : '📋 הדבק סקיצה') + '</button>' +
+      '<button onclick="document.getElementById(\'' + boxId + '_file\').click()" style="' + btn + 'background:#fff;color:' + (q ? '#5e35b1' : '#0d47a1') + ';border:1.5px solid ' + (q ? '#5e35b1' : '#0d47a1') + ';">➕ מתמונות / קבצים</button>' +
     '</div>' +
     '<input id="' + boxId + '_file" type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="_skPicked(\'' + boxId + '\',this)">' +
     '<div id="' + boxId + '_paste" style="display:none;margin-top:8px;"></div>' +
@@ -13904,7 +14259,7 @@ function _skPrepare(boxId, file, after) {
   var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
   if (!isPdf && !/^image\//.test(file.type || '')) { showToast('⚠️ רק תמונה או PDF'); if (after) after(); return; }
   if (isPdf && file.size > 10 * 1024 * 1024) { showToast('⚠️ ה-PDF גדול מ-10MB'); if (after) after(); return; }
-  var job = { boxId: boxId, jobId: el.getAttribute('data-job'), client: el.getAttribute('data-client'), after: after, pdf: isPdf };
+  var job = { boxId: boxId, jobId: el.getAttribute('data-job'), client: el.getAttribute('data-client'), after: after, pdf: isPdf, kind: el.getAttribute('data-kind') || '' };   // v1109: kind
   var go = isPdf ? Promise.all([Promise.resolve(file), Promise.resolve('')])
     : Promise.all([_skShrink(file, 1600, 0.82), _skShrink(file, 240, 0.6).then(_skB64)]);
   go.then(function(r) { job.blob = r[0]; job.thumb = r[1]; _skLabelBox(job); })
@@ -13918,10 +14273,10 @@ function _skLabelBox(job) {
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20080;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
   var prev = job.pdf ? '<div style="font-size:46px;text-align:center;padding:16px 0;">📄</div>' : '<img src="' + job.thumb + '" alt="" style="display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:10px;">';
   ov.innerHTML = '<div style="background:#fff;border-radius:18px;width:100%;max-width:400px;direction:rtl;overflow:hidden;">' +
-    '<div style="background:#0d47a1;color:#fff;padding:13px 18px;font-size:15px;font-weight:900;">📐 סקיצה ל-' + _geEsc(job.jobId) + '</div>' +
+    '<div style="background:' + (job.kind ? '#5e35b1' : '#0d47a1') + ';color:#fff;padding:13px 18px;font-size:15px;font-weight:900;">' + (job.kind ? '📎 הצעת קבלן ל-' : '📐 סקיצה ל-') + _geEsc(job.jobId) + '</div>' +
     '<div style="padding:14px 18px;">' + prev +
       '<div style="font-size:12px;font-weight:700;color:#555;margin:12px 0 4px;">שם <span style="font-weight:400;color:#aaa;">(רשות — למשל "תכנית גג")</span></div>' +
-      '<input id="skLabel" maxlength="80" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;">' +
+      '<input id="skLabel" maxlength="80" value="' + (job.kind ? 'הצעה שאושרה' : '') + '" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;">' +
       '<div id="skErr" style="display:none;margin-top:10px;background:#ffebee;color:#c62828;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;word-break:break-word;"></div>' +   // v1079
       '<div style="display:flex;gap:8px;margin-top:14px;">' +
         '<button id="skSaveBtn" onclick="_skUpload()" style="flex:1;padding:12px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💾 שמור ב-Drive</button>' +
@@ -13941,13 +14296,14 @@ function _skUpload() {
   _skBusy = true;
   _skB64(job.blob).then(function(d) {
     return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'addSketch', jobId: job.jobId, client: job.client, label: label,
-      mime: job.pdf ? 'application/pdf' : 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: job.thumb || '' }) });
+      mime: job.pdf ? 'application/pdf' : 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: job.thumb || '', kind: job.kind || '' }) });
   }).then(_skJson).then(function(j) {
     _skBusy = false;
-    if (!j || !j.ok) throw new Error((j && j.error) || 'לא נשמר — Apps Script v258 נדרש');
-    var k = _skKey(job.client, job.jobId); _skLists[k] = (_skLists[k] || []).concat([j.sketch]); _skIdxSet(k, _skLists[k].length);
+    if (!j || !j.ok) throw new Error((j && j.error) || 'לא נשמר — Apps Script v' + (job.kind ? 262 : 258) + ' נדרש');
+    if (job.kind && j.sketch.kind !== job.kind) throw new Error('נשמר כסקיצה רגילה — Apps Script v262 נדרש');
+    var k = (job.kind ? job.kind + '#' : '') + _skKey(job.client, job.jobId); _skLists[k] = (_skLists[k] || []).concat([j.sketch]); _skIdxSet(k, _skLists[k].length);
     _skBlobs[j.sketch.id] = job.blob;
-    _skRenderAll(k); showToast('✓ הסקיצה נשמרה');
+    _skRenderAll(k); showToast(job.kind ? '✓ ההצעה נשמרה ב-Drive' : '✓ הסקיצה נשמרה');
     _skLabelClose();
   }).catch(function(e) { _skBusy = false; if (b) { b.disabled = false; b.textContent = '💾 שמור ב-Drive'; }
     _skWhy(e).then(function(m) { showToast('⚠️ הסקיצה לא נשמרה: ' + m); var er = document.getElementById('skErr'); if (er) { er.textContent = '⚠️ ' + m; er.style.display = 'block'; } }); });
