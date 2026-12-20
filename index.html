@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1115</title>
+<title>י.ב.אחזקות — v1116</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1115
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1116
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1116 · 20/12/2026 · דורש Apps Script v265 (v1116 כולל את v1037–v1115)
+• 📱 ווידג׳ט: טיימר טרום-פרויקט — ⏱ בווידג׳ט מתחיל את הטיימר המיידי (⚡ ללא שם) בזמן הלחיצה, ⏹ עוצר (הזמן נשמר בטיימר באפליקציה — שמירה/שיוך/מחיקה באפליקציה), ▶ ממשיך. עובד גם בלי יום עבודה, ולא נוגע בעבודה שרצה. האפליקציה מעדכנת את הווידג׳ט בכל שינוי בטיימר.
+
 v1115 · 20/12/2026 · דורש Apps Script v264 (v1115 כולל את v1037–v1114)
 • 📄 PDF תכנון שבועי: ימים שעברו — במקום טשטוש, אפור (בלי צבעים) ומעט בהיר יותר; הטקסט חד. כותרת התאריך באפור.
 
@@ -2340,7 +2343,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1115</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1116</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7008,7 +7011,15 @@ function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.se
 // ── v1062: tell the server which job is running now (for the Home Screen widget). Sent only when it changes. ──
 var _nowSig = null, _nowTimer = null;
 function _nowKey(p, i) { return String(p.jobId || ('n' + (p.sessionNum || (i + 1)))); }   // v1063: a card's key for the widget
-function _nowState() {
+function _nowPre() {   // v1116: the pre-project timer for the widget (null when there is none)
+  try {
+    if (!_preTimer || !_preTimer.jobId) return null;
+    var lbl = _preTimer.isQuick ? '' : [String(_preTimer.client || ''), String(_preTimer.desc || '')].filter(Boolean).join(' · ').slice(0, 80);
+    return { on: !!(_preTimer.active && _preTimer.start), since: _preTimer.active ? (+_preTimer.start || 0) : 0, ms: Math.max(0, +_preTimer.ms || 0), label: lbl };
+  } catch (e) { return null; }
+}
+function _nowState() { var st = _nowState0(), pr = _nowPre(); if (pr) st.pre = pr; return st; }
+function _nowState0() {
   if (dayEnded || !dayStartTime) return { s: 'none', jobs: [] };
   var jobs = projects.map(function(x, i) { return { k: _nowKey(x, i), jobId: String(x.jobId || ''), client: String(x.client || x.jobClient || ''), title: String(x.title || x.name || '').slice(0, 120), done: !!x.done, run: !!(x.active && !x.done) }; });
   var p = projects.filter(function(x) { return x && x.active && !x.done; })[0];
@@ -7024,6 +7035,7 @@ function _nowSync(force) {
     clearTimeout(_nowTimer);
     _nowTimer = setTimeout(function() {
       var b = { action: 'saveNowState', s: st.s, jobs: st.jobs };   // v1063: POST (the day's list is too long for a link)
+      if (st.pre) b.pre = st.pre;   // v1116
       if (st.s === 'running') { b.jobId = st.jobId; b.client = st.client; b.title = st.title.slice(0, 200); b.since = st.since; }
       fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(b) }).catch(function() { _nowSig = null; });   // a failed send is retried at the next change
     }, 800);
@@ -7039,6 +7051,8 @@ function _nowCmdPoll() {
     var upto = 0, done = [], live = !!dayStartTime && !dayEnded;
     cmds.forEach(function(c) {
       upto = Math.max(upto, +c.id || 0);
+      if ((c.cmd === 'prestart' || c.cmd === 'prestop') && +c.at > 0 && Date.now() - c.at <= 12 * 3600000) { var pm = _nowPreCmd(c.cmd, Math.min(+c.at, Date.now())); if (pm) done.push(pm); return; }   // v1116: no work day needed
+      if (c.cmd === 'prestart' || c.cmd === 'prestop') return;
       if (!live || !(+c.at > 0) || Date.now() - c.at > 12 * 3600000) return;   // no work session, or too old: drop it
       var at = Math.min(+c.at, Date.now());
       if (c.cmd === 'pause') {
@@ -7057,6 +7071,22 @@ function _nowCmdPoll() {
       if (done.length) { try { _nowSync(true); } catch (e) {} showToast('📱 מהווידג׳ט: ' + done.join(' · '), 4500); }
     });
   }).catch(function() { _nowCmdBusy = false; });
+}
+// v1116: the widget's ⏱ — start (or go on with) / stop the pre-project timer at the tap time. A new one is the instant untitled timer (⚡):
+// attach it to a project in the app later. Stopping only freezes the clock; save / attach / discard stay in the app.
+function _nowPreCmd(cmd, at) {
+  var hm = new Date(at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+  if (cmd === 'prestart') {
+    if (!_preTimer.jobId) _preTimer = { jobId: 'QUICK_' + at, isQuick: true, client: '', desc: '', ms: 0, start: at, active: true, notes: '' };
+    else if (!_preTimer.active) { _preTimer.start = at; _preTimer.active = true; }
+    else return '';
+  } else {
+    if (!_preTimer.jobId || !_preTimer.active) return '';
+    _preTimer.ms = (+_preTimer.ms || 0) + Math.max(0, at - (+_preTimer.start || at)); _preTimer.start = null; _preTimer.active = false;
+  }
+  _savePreTimer();
+  try { _updatePreTimerUI(); } catch (e) {}
+  return (cmd === 'prestart' ? '⏱ טיימר טרום-פרויקט ▶ ' : '⏱ טיימר טרום-פרויקט ⏹ ') + hm;
 }
 function _nowCmdInit() {
   if (_nowCmdTimer) return;
@@ -14539,7 +14569,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 264;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 265;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -18251,7 +18281,7 @@ var _preTimer = (function() {
   try { return JSON.parse(localStorage.getItem('yb_preTimer') || 'null'); } catch(e) { return null; }
 })() || { jobId: null, client: null, desc: null, ms: 0, start: null, active: false };
 
-function _savePreTimer() { try { localStorage.setItem('yb_preTimer', JSON.stringify(_preTimer)); } catch(e) {} }
+function _savePreTimer() { try { localStorage.setItem('yb_preTimer', JSON.stringify(_preTimer)); } catch(e) {} try { _nowSync(); } catch (e2) {} }   // v1116: the widget sees the pre-project timer
 
 function _preTimerMs() {
   var t = _preTimer.ms;
