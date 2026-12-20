@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1111</title>
+<title>י.ב.אחזקות — v1115</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1111
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1115
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,18 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1115 · 20/12/2026 · דורש Apps Script v264 (v1115 כולל את v1037–v1114)
+• 📄 PDF תכנון שבועי: ימים שעברו — במקום טשטוש, אפור (בלי צבעים) ומעט בהיר יותר; הטקסט חד. כותרת התאריך באפור.
+
+v1114 · 20/12/2026 · דורש Apps Script v264 (v1114 כולל את v1037–v1113)
+• 📄 PDF תכנון שבועי: ימים שכבר עברו (לפני היום) מטושטשים קלות ודהויים — הכותרת עם התאריך נשארת חדה (באפור). היום והימים הבאים רגילים. מסך התכנון באפליקציה לא השתנה.
+
+v1113 · 20/12/2026 · דורש Apps Script v264 (v1113 כולל את v1037–v1112)
+• ✏️ עריכה / מחיקה של הוצאה: לחיצה על שורת הוצאה (בכרטיס היום ובניהול עבודות) פותחת חלון — קטגוריה, סכום, תיאור, והחשבונית: פתיחה, 📷 החלפה (צילום / מהתמונות), 🗑 הסרה. "🗑 מחק הוצאה" (לחיצה שנייה מאשרת). ה-✕ בשורה הוסר. חשבונית שהוחלפה/הוסרה — וגם החשבונית של הוצאה שנמחקה — עוברת לפח של Drive (רק קבצים מ-"YB Tracker — Receipts"). חשבונית חדשה → מוצע לשלוח ב-WhatsApp. AS v264 גם מתקן: מחיקת הוצאה בעבודה "🏢 על הלקוח" כבר לא כותבת את ההוצאות לעלויות.
+
+v1112 · 20/12/2026 · Apps Script v263 (v1112 כולל את v1037–v1111)
+• 💬 חשבונית הוצאה → WhatsApp: מיד אחרי שמירת הוצאה עם צילום חשבונית חדש (כרטיס היום, ניהול עבודות, או 📷 שצורף אחר כך לשורה) נפתח חלון "💬 שלח ל-<שם> ב-WhatsApp" · "לא עכשיו". הכפתור פותח את חלון השיתוף עם התמונה, והטקסט = שם הלקוח (גם מועתק ללוח). נמען קבוע אחד — השם נשמר במכשיר (נשאל בפעם הראשונה, ✎ שנה). בוואטסאפ בוחרים את האיש פעם אחת; הוא נשאר ראשון ב"אחרונים".
+
 v1111 · 20/12/2026 · Apps Script v263 (v1111 כולל את v1037–v1110)
 • 🔄 סנכרון יום העבודה — תיקונים: (1) יום עבודה פעיל בשרת לא מוחלף לעולם על ידי מכשיר שפשוט אין בו יום פעיל (רק מכשיר שסיים את היום); (2) המכשיר שזוכה בסנכרון הראשון שולח את היום כשינוי חדש; (3) שדה עם פוקוס / בקשה שנתקעה כבר לא עוצרים את העדכון (עד 30 שנ׳ המתנה); (4) עדכון גם כשחוזרים לחלון במק (focus); (5) ב-ℹ שורת מצב: "🔄 סנכרון פעיל · עודכן לפני X" + כפתור "סנכרן עכשיו".
 
@@ -2328,7 +2340,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1111</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1115</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9750,7 +9762,8 @@ function _pdWeekPdfPage() {
   var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14 - (anyRn ? 26 : 0) - (anyNt ? 50 : 0)) / Math.ceil(maxH));   // px per hour
   var cols = days.map(function(k) {
     var pl = all[k], h = hrsOf(pl), di = keys.indexOf(k), d = k.split('-'), rn = _rnDay(k);   // v1100
-    var head = '<div style="background:' + (h > PD_DAY_MAX ? '#c62828' : '#00838f') + ';color:#fff;border-radius:10px 10px 0 0;padding:8px 10px;">' +
+    var past = k < todayK;   // v1114/v1115: a day before today → grey header, its content greyscale + lighter on the canvas (_pdBlurPast)
+    var head = '<div style="background:' + (past ? '#90a4ae' : h > PD_DAY_MAX ? '#c62828' : '#00838f') + ';color:#fff;border-radius:10px 10px 0 0;padding:8px 10px;">' +
       '<div style="font-size:17px;font-weight:900;">' + _PD_DN[di] + ' ' + (+d[2]) + '.' + (+d[1]) + (k === todayK ? ' · היום' : '') + '</div>' +
       '<div style="font-size:12px;opacity:0.9;">' + (pl && pl.jobs.length ? _pdNJ(pl.jobs.length) + ' · ' + _pdHrs(h) + ' / 8' : 'לא תוכנן') + '</div>' +
       (rn ? '<div style="display:inline-block;vertical-align:top;margin-top:4px;height:20px;line-height:20px;overflow:hidden;font-size:12.5px;font-weight:900;background:#e3f2fd;color:#0d47a1;border-radius:6px;padding:0 7px;">🌧 גשם ' + _rnShort(rn) + ' · ' + rn.max + '%</div>' : anyRn ? '<div style="margin-top:4px;height:20px;"></div>' : '') + '</div>';   // v1100
@@ -9780,7 +9793,7 @@ function _pdWeekPdfPage() {
     // v1102: the day's notes sit at the TOP of the day (under its header); days without notes get an empty strip of the same height so the hour grids stay aligned
     var notes = pl && (pl.notes || []).length ? '<div style="margin:6px 4px 0;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;font-size:10.5px;line-height:1.3;color:#3e2723;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').slice(0, 90)); }).join(' · ') + '</div>'
       : anyNt ? '<div style="margin:6px 4px 0;height:42px;"></div>' : '';
-    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + notes + body + '</div>';
+    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + (past ? '<div data-pdpast="1" style="display:flex;flex-direction:column;flex:1;">' + notes + body + '</div>' : notes + body) + '</div>';
   }).join('');
   var el = document.createElement('div');
   el.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;padding:' + PAD + 'px;background:#fff;color:#111;direction:rtl;overflow:hidden;font-family:' + FONT + ';';
@@ -9789,7 +9802,21 @@ function _pdWeekPdfPage() {
     '<div style="display:flex;gap:8px;align-items:flex-start;">' + cols + '</div>' +
     '<div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;color:#90a4ae;">י.ב.אחזקות · הופק ' + new Date().toLocaleDateString('he-IL') + '</div>';
   host.appendChild(el);
-  return { host: host, el: el, W: W, H: H, name: 'תכנית שבועית ' + keys[0].split('-').reverse().join('-') + '.pdf' };
+  var er = el.getBoundingClientRect(), past = Array.prototype.map.call(el.querySelectorAll('[data-pdpast]'), function(n) { var r = n.getBoundingClientRect(); return { x: r.left - er.left, y: r.top - er.top, w: r.width, h: r.height }; });   // v1114
+  return { host: host, el: el, W: W, H: H, past: past, name: 'תכנית שבועית ' + keys[0].split('-').reverse().join('-') + '.pdf' };
+}
+// v1114 → v1115: past days in the weekly PDF — GREYSCALE + a little lighter (no blur). html2canvas can't draw CSS filters, so the
+// canvas pixels of each past day (under its grey date header) are turned grey after rendering.
+function _pdBlurPast(cv, rects, sc) {
+  if (!rects || !rects.length) return;
+  var ctx = cv.getContext('2d'), veil = 0.35;
+  rects.forEach(function(r) {
+    var x = Math.max(0, Math.round((r.x + 1) * sc)), y = Math.max(0, Math.round(r.y * sc)), w = Math.min(cv.width - x, Math.round((r.w - 2) * sc)), h = Math.min(cv.height - y, Math.round((r.h - 2) * sc));
+    if (w < 4 || h < 4) return;
+    var im = ctx.getImageData(x, y, w, h), d = im.data;   // device pixels — not affected by html2canvas' scale(2)
+    for (var i = 0; i < d.length; i += 4) { var g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; g = g + (255 - g) * veil; d[i] = d[i + 1] = d[i + 2] = g; }
+    ctx.putImageData(im, x, y);
+  });
 }
 function _pdWeekPdf(extra) {   // v1090: extra = {wk} from the 📅 icon → card with next/this week + daily planning
   if (_pd.pdfBusy) return;
@@ -9800,6 +9827,7 @@ function _pdWeekPdf(extra) {   // v1090: extra = {wk} from the 📅 icon → car
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function() {
       return html2canvas(b.el, { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false, width: b.W, height: b.H });
     }).then(function(cv) {
+      try { _pdBlurPast(cv, b.past, cv.width / b.W); } catch (eB) {}   // v1114
       var d = cv.toDataURL('image/jpeg', 0.92), x = atob(d.split(',')[1]), u = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) u[i] = x.charCodeAt(i);
       var blob = _pdfFromJpegs([{ w: cv.width, h: cv.height, bytes: u, land: true }]); try { document.body.removeChild(b.host); } catch (e) {}
       _pd.pdfBusy = false; _pdPdfCard(blob, b.name, 1, 'תכנית שבועית', extra);
@@ -10066,14 +10094,14 @@ function _renderExpenses(i, exps) {
     var mark = inv ? '<span title="יצאה חשבונית" style="color:#2e7d32;flex-shrink:0;font-weight:700;">✓</span>' : '';
     var linkBtn = ex.link ? '<a href="'+ex.link+'" target="_blank" onclick="event.stopPropagation()" style="flex-shrink:0;font-size:13px;text-decoration:none;" title="פתח מייל">📧</a>' : '';
     var receiptBtn = _xrRowBtn('dc' + i, ex, onClient);   // v1080: 🧾 opens in the app (+WhatsApp) · red 📷 adds the invoice
-    return '<div style="display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:0.5px solid rgba(0,0,0,0.1);font-size:11px;' + (inv ? 'opacity:0.5;' : '') + '">' +
+    return '<div onclick="event.stopPropagation();_xeOpen(\'dc' + i + '\',' + ex.row + ')" role="button" title="ערוך / מחק" style="display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:0.5px solid rgba(0,0,0,0.1);font-size:11px;cursor:pointer;' + (inv ? 'opacity:0.5;' : '') + '">' +   /* v1113: tap = edit */
       '<span style="flex-shrink:0;">' + catIcon + '</span>' +
       mark +
       '<span style="flex:1;direction:rtl;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">' + (ex.desc||'') + '</span>' +
       linkBtn +
       receiptBtn +
       '<span style="font-weight:700;color:#c62828;flex-shrink:0;">₪' + (ex.amount||0).toLocaleString() + '</span>' +
-      '<button onclick="event.stopPropagation();deleteExpense('+i+','+ex.row+')" style="background:none;border:none;color:#888;font-size:11px;cursor:pointer;padding:0 2px;">✕</button>' +
+      '<span aria-hidden="true" style="color:#9e9e9e;font-size:11px;flex-shrink:0;padding:0 2px;">✎</span>' +   /* v1113 */
     '</div>';
   }).join('');
 
@@ -10090,7 +10118,7 @@ function _renderExpenses(i, exps) {
     '</div>';
 }
 
-function _addExpenseCore(i, rcptUrl) {   // v1080: was addExpense; addExpense now uploads a waiting invoice photo first
+function _addExpenseCore(i, rcptUrl, onOk) {   // v1080: was addExpense; addExpense now uploads a waiting invoice photo first · v1112: onOk after a good save
   var p   = projects[i]; if (!p) return;
   // Duplicate IDs exist across 3 render paths — pick the first with a value in amount
   function _getVal(prefix) {
@@ -10124,6 +10152,7 @@ function _addExpenseCore(i, rcptUrl) {   // v1080: was addExpense; addExpense no
       delete _xrPend['dc' + i]; _xrRenderBars('dc' + i);   // v1080
       _loadExpenses(i);
       showToast('✓ הוצאה נוספה');
+      if (typeof onOk === 'function') { try { onOk(); } catch (eOk) {} }   /* v1112 */
     } else showToast('⚠️ '+(d.error||'שגיאה'));
   }).catch(function(){showToast('⚠️ שגיאת חיבור');});
 }
@@ -10222,7 +10251,7 @@ function _xrRowUpload(key, row, pd) {
   var ctx = _xrCtx(key); if (!ctx) return;
   showToast('⏳ שומר את החשבונית…');
   _xrUploadP(ctx, pd, row).then(function() {
-    showToast('✓ החשבונית צורפה');
+    showToast('✓ החשבונית צורפה'); _xrWaAsk(ctx, pd, row);   // v1112
     if (key === 'mj') _xpLoad(); else { var i = parseInt(String(key).slice(2), 10), p = projects[i]; if (p) { _expCache[p.jobId] = null; _loadExpenses(i); } }
   }).catch(function(e) { (typeof _skWhy === 'function' ? _skWhy(e) : Promise.resolve(e.message)).then(function(m) { showToast('⚠️ ' + m); }); });
 }
@@ -10287,6 +10316,185 @@ function _xrWa() {
   if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: text }).catch(function() {});
   else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {} }
 }
+// ── v1112: right after saving an expense with a new invoice photo → "💬 שלח ל-<person> ב-WhatsApp" ──
+// One fixed person (name kept on this device, yb_xrWaName, ✎ to change). The share sheet carries the photo; the text is the client's name.
+// (A web page can't open a specific WhatsApp chat with a file — in WhatsApp pick the person once; it stays at the top of "recent".)
+var _xrWaCur = null;
+function _xrWaName() { try { return (localStorage.getItem('yb_xrWaName') || '').trim(); } catch (e) { return ''; } }
+function _xrClientName(client) { var tpl = (typeof _quoteMailTemplateFor === 'function') ? _quoteMailTemplateFor(client) : null; return String((tpl && tpl.name) || client || '').trim(); }
+function _xrWaAsk(ctx, pd, row) {
+  if (!ctx || !pd || !pd.blob) return;
+  _xrWaCur = { ctx: ctx, blob: pd.blob, row: row || '' };
+  var ov = document.getElementById('xrWaOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'xrWaOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:20096;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.onclick = function(e) { if (e.target === ov) _xrWaClose(); };
+  var isPdf = /pdf/.test(pd.blob.type || pd.mime || ''), cn = _xrClientName(ctx.client);
+  var thumb = isPdf || !pd.thumb ? '<div style="width:64px;height:64px;border-radius:10px;background:#eceff1;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">' + (isPdf ? '📄' : '🧾') + '</div>'
+    : '<img src="' + pd.thumb + '" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid #e0e0e0;">';
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:440px;padding:16px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;">' +
+    '<div style="display:flex;gap:12px;align-items:center;">' + thumb +
+      '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#1b5e20;">✓ ההוצאה נשמרה עם החשבונית</div>' +
+      '<div style="font-size:12.5px;color:#607d8b;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">טקסט: <b style="color:#37474f;">' + _geEsc(cn || '—') + '</b></div></div></div>' +
+    '<div id="xrWaWho" style="margin-top:12px;"></div>' +
+    '<button id="xrWaGo" onclick="_xrWaSend()" style="width:100%;margin-top:10px;padding:14px;background:#25d366;color:#fff;border:none;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;"></button>' +
+    '<button onclick="_xrWaClose()" style="width:100%;margin-top:8px;padding:12px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">לא עכשיו</button></div>';
+  _xrWaWho(!_xrWaName());
+  ov.style.display = 'flex';
+  try { clearTimeout(toastTimer); var t = document.getElementById('toast'); if (t) t.style.display = 'none'; } catch (eT) {}   /* the sheet already says "saved" — the toast would cover the button */
+}
+function _xrWaWho(edit) {
+  var w = document.getElementById('xrWaWho'), go = document.getElementById('xrWaGo'); if (!w || !go) return;
+  var nm = _xrWaName();
+  if (edit) {
+    w.innerHTML = '<div style="font-size:12.5px;font-weight:800;color:#455a64;margin-bottom:5px;">למי שולחים את החשבוניות? (נשמר במכשיר)</div>' +
+      '<input id="xrWaNameIn" type="text" value="' + _geEsc(nm) + '" placeholder="שם, למשל: רואה החשבון" oninput="_xrWaLbl()" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b0bec5;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;direction:rtl;">';
+  } else {
+    w.innerHTML = '<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#455a64;"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">נמען קבוע: <b>' + _geEsc(nm) + '</b></span>' +
+      '<button onclick="_xrWaWho(true)" aria-label="שנה נמען" style="background:#eceff1;border:none;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:800;color:#455a64;cursor:pointer;font-family:Heebo,sans-serif;">✎ שנה</button></div>';
+  }
+  _xrWaLbl();
+}
+function _xrWaLbl() {
+  var go = document.getElementById('xrWaGo'); if (!go) return;
+  var inp = document.getElementById('xrWaNameIn'), nm = inp ? inp.value.trim() : _xrWaName();
+  go.textContent = nm ? '💬 שלח ל' + (/^[\u0590-\u05FF]/.test(nm) ? '' : '-') + nm + ' ב-WhatsApp' : '💬 שלח ב-WhatsApp';
+}
+function _xrWaClose() { _xrWaCur = null; var ov = document.getElementById('xrWaOverlay'); if (ov) ov.style.display = 'none'; }
+function _xrWaSend() {
+  var c = _xrWaCur; if (!c) return;
+  var inp = document.getElementById('xrWaNameIn');
+  if (inp && inp.value.trim()) { try { localStorage.setItem('yb_xrWaName', inp.value.trim()); } catch (e) {} }
+  var b = c.blob, text = _xrClientName(c.ctx.client) || String(c.ctx.jobId || '');
+  var name = 'YB-Invoice-' + String(c.ctx.jobId || '').replace(/[^A-Za-z0-9]+/g, '-') + (c.row ? '-' + c.row : '') + (/pdf/.test(b.type) ? '.pdf' : '.jpg');
+  var f = null; try { f = new File([b], name, { type: b.type || 'image/jpeg' }); } catch (e1) {}
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function() {}); } catch (e0) {}
+  _xrWaClose();
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: text }).catch(function() {});
+  else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {} }
+}
+// ── v1113: EDIT / DELETE AN EXPENSE — tap the row (day card + Manage Jobs) · Apps Script v264 editExpense / deleteExpense ──
+// Category, description, amount and the invoice photo (view / replace / remove). A replaced or removed photo — and the photo of a
+// deleted expense — goes to the Drive trash (only files in "YB Tracker — Receipts"). A new photo is uploaded on 💾 and then offered
+// to WhatsApp like a new expense (v1112).
+var _xe = null;
+function _xeOpen(key, row) {
+  var ex = _xrExp[row], ctx = _xrCtx(key); if (!ex || !ctx) return;
+  _xe = { key: key, row: row, ex: ex, ctx: ctx, onClient: _xrOnOf(key) === 'client', photo: 'keep', pd: null, del: false, busy: false, blobUrl: '' };
+  var ov = document.getElementById('xeOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'xeOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:20094;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.onclick = function(e) { if (e.target === ov) _xeClose(); };
+  var inp = 'padding:11px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;';
+  var cats = ['חומרים', 'כוח אדם']; if (ex.category && cats.indexOf(ex.category) < 0) cats.push(ex.category);
+  var d = String(ex.date || '').slice(0, 10).split('-'), dTxt = d.length === 3 ? (+d[2]) + '.' + (+d[1]) + '.' + d[0].slice(2) : '';
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;padding:16px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;box-sizing:border-box;">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><div style="flex:1;min-width:0;"><div style="font-size:16px;font-weight:900;color:#bf360c;">✏️ עריכת הוצאה</div>' +
+      '<div style="font-size:12px;color:#78909c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _geEsc([ex.jobId || ctx.jobId, _xrClientName(ctx.client), dTxt].filter(Boolean).join(' · ')) + '</div></div>' +
+      '<button onclick="_xeClose()" aria-label="סגור" style="background:#eceff1;border:none;border-radius:10px;padding:7px 11px;font-size:14px;font-weight:800;color:#546e7a;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;gap:8px;"><select id="xeCat" style="' + inp + 'flex:1;">' + cats.map(function(c) { return '<option value="' + _geEsc(c) + '"' + (c === ex.category ? ' selected' : '') + '>' + (c === 'חומרים' ? '🔩 ' : c === 'כוח אדם' ? '👷 ' : '') + _geEsc(c) + '</option>'; }).join('') + '</select>' +
+      '<input id="xeAmt" type="number" inputmode="decimal" value="' + (Number(ex.amount) || '') + '" placeholder="₪" aria-label="סכום" style="' + inp + 'width:110px;direction:ltr;text-align:center;font-weight:800;"></div>' +
+    '<input id="xeDesc" value="' + _geEsc(ex.desc || '') + '" placeholder="תיאור / ספק…" aria-label="תיאור" style="' + inp + 'width:100%;margin-top:8px;direction:rtl;">' +
+    '<div id="xePhoto" style="margin-top:12px;"></div>' +
+    '<button id="xeSave" onclick="_xeSave()" style="width:100%;margin-top:14px;padding:14px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💾 שמור שינויים</button>' +
+    '<div style="display:flex;gap:8px;margin-top:8px;"><button id="xeDel" onclick="_xeDel()" style="flex:1;padding:12px;border-radius:12px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;"></button>' +
+      '<button onclick="_xeClose()" style="flex:1;padding:12px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">ביטול</button></div></div>';
+  ov.style.display = 'flex';
+  _xePhoto(); _xeDelBtn();
+  if (ex.receipt) _xrFetch(ex).then(function(b) { if (!_xe || _xe.ex !== ex) return; _xe.blobUrl = /pdf/.test(b.type) ? 'pdf' : URL.createObjectURL(b); _xePhoto(); })
+    .catch(function() { if (_xe && _xe.ex === ex) { _xe.blobUrl = 'err'; _xePhoto(); } });
+}
+function _xePhoto() {
+  var el = document.getElementById('xePhoto'), x = _xe; if (!el || !x) return;
+  var has = !!x.ex.receipt;
+  if (!has && !x.onClient && x.photo !== 'new') { el.innerHTML = ''; return; }
+  var bs = 'padding:9px 10px;border-radius:10px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;white-space:nowrap;';
+  var pick = '<button onclick="_xePick(\'cam\')" style="' + bs + 'background:#0d47a1;color:#fff;border:none;">📷 צלם</button>' +
+             '<button onclick="_xePick(\'lib\')" style="' + bs + 'background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;">🖼 מהתמונות</button>';
+  var box = function(inner, onclick) { return '<div' + (onclick ? ' onclick="' + onclick + '" role="button" title="פתח"' : '') + ' style="width:72px;height:72px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#eceff1;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center;font-size:26px;' + (onclick ? 'cursor:pointer;' : '') + '">' + inner + '</div>'; };
+  var thumb, line, btns;
+  if (x.photo === 'new') {
+    thumb = box(x.pd.thumb ? '<img src="' + x.pd.thumb + '" alt="" style="width:100%;height:100%;object-fit:cover;">' : '📄');
+    line = '<b style="color:#1b5e20;">📷 חשבונית חדשה</b> — תישמר ב-💾' + (has ? ' (הישנה תעבור לפח)' : '');
+    btns = pick + '<button onclick="_xeUndo()" style="' + bs + 'background:#eceff1;color:#455a64;border:none;">↩ בטל</button>';
+  } else if (x.photo === 'remove') {
+    thumb = box('🗑');
+    line = '<b style="color:#c62828;">החשבונית תוסר</b> — הקובץ יעבור לפח של Drive ב-💾';
+    btns = '<button onclick="_xeUndo()" style="' + bs + 'background:#eceff1;color:#455a64;border:none;">↩ בטל</button>';
+  } else if (has) {
+    thumb = box(x.blobUrl === 'pdf' ? '📄' : x.blobUrl === 'err' ? '⚠️' : x.blobUrl ? '<img src="' + x.blobUrl + '" alt="חשבונית" style="width:100%;height:100%;object-fit:cover;">' : '<span style="font-size:13px;color:#90a4ae;">⏳</span>', '_xrOpen(' + x.row + ')');
+    line = '<b style="color:#37474f;">🧾 חשבונית</b> · הקש על התמונה לפתיחה';
+    btns = pick + '<button onclick="_xeRemove()" style="' + bs + 'background:#ffebee;color:#c62828;border:1px solid #ef9a9a;">🗑 הסר</button>';
+  } else {
+    thumb = box('🧾');
+    line = '<b style="color:#37474f;">אין חשבונית</b> · צרף:';
+    btns = pick;
+  }
+  el.innerHTML = '<div style="display:flex;gap:10px;align-items:center;background:#f7f9fa;border:1px solid #eceff1;border-radius:12px;padding:10px;">' + thumb +
+    '<div style="flex:1;min-width:0;"><div style="font-size:12.5px;color:#546e7a;line-height:1.4;">' + line + '</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">' + btns + '</div></div></div>';
+}
+function _xeDelBtn() {
+  var b = document.getElementById('xeDel'), x = _xe; if (!b || !x) return;
+  b.textContent = x.del ? '⚠️ לחץ שוב למחיקה' : '🗑 מחק הוצאה';
+  b.style.background = x.del ? '#c62828' : '#fff'; b.style.color = x.del ? '#fff' : '#c62828'; b.style.border = '1.5px solid #c62828';
+}
+function _xeClose() { _xe = null; var ov = document.getElementById('xeOverlay'); if (ov) ov.style.display = 'none'; }
+function _xeUndo() { if (!_xe) return; _xe.photo = 'keep'; _xe.pd = null; _xePhoto(); }
+function _xeRemove() { if (!_xe) return; _xe.photo = 'remove'; _xe.pd = null; _xePhoto(); }
+function _xePick(mode) {
+  var inp = document.createElement('input'); inp.type = 'file';
+  inp.accept = mode === 'cam' ? 'image/*' : 'image/*,application/pdf';
+  if (mode === 'cam') inp.setAttribute('capture', 'environment');
+  inp.style.display = 'none';
+  inp.onchange = function() { var f = inp.files && inp.files[0]; inp.remove(); if (f) _xeGot(f); };
+  document.body.appendChild(inp); inp.click();
+}
+function _xeGot(file) {
+  var x = _xe; if (!x) return;
+  var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+  if (!isPdf && !/^image\//.test(file.type || '')) { showToast('⚠️ רק תמונה או PDF'); return; }
+  if (isPdf && file.size > 10 * 1024 * 1024) { showToast('⚠️ ה-PDF גדול מ-10MB'); return; }
+  var go = isPdf ? Promise.resolve([file, '']) : Promise.all([_skShrink(file, 1600, 0.82), _skShrink(file, 160, 0.6).then(_skB64)]);
+  go.then(function(r) { if (_xe !== x) return; x.pd = { blob: r[0], thumb: r[1], mime: isPdf ? 'application/pdf' : 'image/jpeg' }; x.photo = 'new'; _xePhoto(); })
+    .catch(function() { showToast('⚠️ התמונה לא נקראה'); });
+}
+function _xeRefresh(key, jobId) {
+  try { if (_expCache) _expCache[jobId] = null; } catch (e) {}
+  if (key === 'mj') { if (_xpMj) _xpLoad(); return; }
+  var i = parseInt(String(key).slice(2), 10); if (projects[i]) _loadExpenses(i);
+  if (_xpMj && String(_xpMj.jobId) === String(jobId)) _xpLoad();
+}
+function _xeErr(e) { (typeof _skWhy === 'function' ? _skWhy(e) : Promise.resolve(e.message)).then(function(m) { showToast('⚠️ ' + m); }); }
+function _xeSave() {
+  var x = _xe; if (!x || x.busy) return;
+  var amt = parseFloat((document.getElementById('xeAmt') || {}).value || 0);
+  if (!(amt > 0)) { showToast('הכנס סכום'); return; }
+  var cat = (document.getElementById('xeCat') || {}).value || x.ex.category || 'חומרים', desc = ((document.getElementById('xeDesc') || {}).value || '').trim();
+  var jobId = x.ex.jobId || x.ctx.jobId, btn = document.getElementById('xeSave');
+  x.busy = true; if (btn) { btn.disabled = true; btn.textContent = '⏳ שומר…'; }
+  var up = x.photo === 'new' ? _xrUploadP(x.ctx, x.pd) : Promise.resolve('');
+  up.then(function(url) {
+    var b = { action: 'editExpense', row: x.row, jobId: jobId, category: cat, desc: desc, amount: amt, expensesOn: x.onClient ? 'client' : 'me' };
+    if (x.photo === 'new') { b.setReceipt = 1; b.receipt = url; }
+    if (x.photo === 'remove') { b.setReceipt = 1; b.receipt = ''; }
+    return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(_xrJson);
+  }).then(function(j) {
+    if (!j || !j.ok) throw new Error((j && j.error) || 'לא נשמר');
+    var pd = x.photo === 'new' ? x.pd : null;
+    _xeClose(); showToast('✓ ההוצאה עודכנה'); _xeRefresh(x.key, jobId);
+    if (pd) _xrWaAsk(x.ctx, pd, x.row);
+  }).catch(function(e) { x.busy = false; var b2 = document.getElementById('xeSave'); if (b2) { b2.disabled = false; b2.textContent = '💾 שמור שינויים'; } _xeErr(e); });
+}
+function _xeDel() {
+  var x = _xe; if (!x || x.busy) return;
+  if (!x.del) { x.del = true; _xeDelBtn(); return; }
+  var jobId = x.ex.jobId || x.ctx.jobId, b = document.getElementById('xeDel');
+  x.busy = true; if (b) { b.disabled = true; b.textContent = '⏳'; }
+  fetch(SHEETS_URL + '?action=deleteExpense&row=' + x.row + '&jobId=' + encodeURIComponent(jobId) + '&guard=1&expensesOn=' + (x.onClient ? 'client' : 'me')).then(_xrJson).then(function(j) {
+    if (j && j.ok === false) throw new Error(j.error || 'לא נמחק');
+    _xeClose(); showToast('🗑 ההוצאה נמחקה'); _xeRefresh(x.key, jobId);
+  }).catch(function(e) { x.busy = false; x.del = false; if (b) b.disabled = false; _xeDelBtn(); _xeErr(e); });
+}
 // ── day card: add with the waiting photo ──
 function addExpense(i) {
   var p = projects[i]; if (!p) return;
@@ -10295,7 +10503,8 @@ function addExpense(i) {
   var amtOk = Array.prototype.some.call(document.querySelectorAll('[id="expAmt-' + i + '"]'), function(e) { return parseFloat(e.value); });
   if (!amtOk) { showToast('הכנס סכום'); return; }
   showToast('⏳ שומר את החשבונית…');
-  _xrUploadP({ jobId: p.jobId, client: p.jobClient || p.client || '' }, pd).then(function(url) { _addExpenseCore(i, url); })
+  var ctx = { jobId: p.jobId, client: p.jobClient || p.client || '' };
+  _xrUploadP(ctx, pd).then(function(url) { _addExpenseCore(i, url, function() { _xrWaAsk(ctx, pd); }); })   // v1112: then offer WhatsApp
     .catch(function(e) { (typeof _skWhy === 'function' ? _skWhy(e) : Promise.resolve(e.message)).then(function(m) { showToast('⚠️ החשבונית לא נשמרה: ' + m); }); });
 }
 // ── Manage Jobs: the job's expenses ──
@@ -10327,12 +10536,12 @@ function _xpRender() {
     : !l.length ? '<div style="font-size:12px;color:#90a4ae;padding:4px 0;">אין הוצאות לעבודה הזאת.</div>'
     : l.map(function(ex) {
         var inv = _expIsInvoiced(ex);
-        return '<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #eef2f4;font-size:12.5px;' + (inv ? 'opacity:0.55;' : '') + '">' +
+        return '<div onclick="_xeOpen(\'mj\',' + ex.row + ')" role="button" title="ערוך / מחק" style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #eef2f4;font-size:12.5px;cursor:pointer;' + (inv ? 'opacity:0.55;' : '') + '">' +   /* v1113: tap = edit */
           '<span>' + (ex.category === 'חומרים' ? '🔩' : '👷') + '</span>' + (inv ? '<span title="יצאה חשבונית" style="color:#2e7d32;font-weight:800;">✓</span>' : '') +
           '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _geEsc(ex.desc || '—') + '</span>' +
           _xrRowBtn('mj', ex, onClient) +
           '<span style="font-weight:800;color:#c62828;">₪' + (Number(ex.amount) || 0).toLocaleString('he-IL') + '</span>' +
-          '<button onclick="_xpDel(' + ex.row + ')" aria-label="מחק הוצאה" style="background:' + (mj.del === ex.row ? '#c62828' : 'none') + ';color:' + (mj.del === ex.row ? '#fff' : '#999') + ';border:none;border-radius:6px;font-size:11px;cursor:pointer;padding:2px 5px;font-family:Heebo,sans-serif;">' + (mj.del === ex.row ? 'מחק?' : '✕') + '</button></div>';
+          '<span aria-hidden="true" style="color:#9e9e9e;font-size:12px;padding:2px 4px;">✎</span></div>';   /* v1113: delete is in the edit sheet */
       }).join('');
   var total = (l || []).reduce(function(s, e) { return s + (Number(e.amount) || 0); }, 0);
   var inp = 'padding:9px 10px;border:1.5px solid #ddd;border-radius:9px;font-size:13.5px;font-family:Heebo,sans-serif;box-sizing:border-box;';
@@ -10380,6 +10589,7 @@ function _xpAdd() {
     ['xpDesc', 'xpAmt'].forEach(function(id) { var e = document.getElementById(id); if (e) e.value = ''; });
     try { if (_expCache) _expCache[mj.jobId] = null; } catch (e3) {}
     showToast('✓ הוצאה נוספה'); _xpLoad();
+    if (pd) _xrWaAsk({ jobId: mj.jobId, client: mj.client }, pd);   /* v1112 */
   }).catch(function(e) { (typeof _skWhy === 'function' ? _skWhy(e) : Promise.resolve(e.message)).then(function(m) { showToast('⚠️ ' + m); }); })
     .then(function() { var b2 = document.getElementById('xpAddBtn'); if (b2) { b2.disabled = false; b2.textContent = '+'; } });
 }
@@ -14329,7 +14539,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 263;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 264;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
