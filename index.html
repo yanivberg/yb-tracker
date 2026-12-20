@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1116</title>
+<title>י.ב.אחזקות — v1117</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1116
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1117
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1117 · 20/12/2026 · דורש Apps Script v266 (v1117 כולל את v1037–v1116)
+• 📱 ווידג׳ט (L/XL): "☀️ Start the day" — לפני תחילת יום העבודה הווידג׳ט מציג את העבודות שבמסך הראשי (ואם אין — את תכנון היום), ולחיצה מתחילה את יום העבודה בזמן הלחיצה (בלי להפעיל עבודה). האפליקציה מחילה כשנפתחת.
+
 v1116 · 20/12/2026 · דורש Apps Script v265 (v1116 כולל את v1037–v1115)
 • 📱 ווידג׳ט: טיימר טרום-פרויקט — ⏱ בווידג׳ט מתחיל את הטיימר המיידי (⚡ ללא שם) בזמן הלחיצה, ⏹ עוצר (הזמן נשמר בטיימר באפליקציה — שמירה/שיוך/מחיקה באפליקציה), ▶ ממשיך. עובד גם בלי יום עבודה, ולא נוגע בעבודה שרצה. האפליקציה מעדכנת את הווידג׳ט בכל שינוי בטיימר.
 
@@ -2343,7 +2346,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1116</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1117</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -7018,7 +7021,18 @@ function _nowPre() {   // v1116: the pre-project timer for the widget (null when
     return { on: !!(_preTimer.active && _preTimer.start), since: _preTimer.active ? (+_preTimer.start || 0) : 0, ms: Math.max(0, +_preTimer.ms || 0), label: lbl };
   } catch (e) { return null; }
 }
-function _nowState() { var st = _nowState0(), pr = _nowPre(); if (pr) st.pre = pr; return st; }
+function _nowReady() {   // v1117: no work day yet → the jobs on the main screen, else today's plan (the widget's "Start the day")
+  try {
+    if (dayStartTime || dayEnded) return null;
+    var list = projects.filter(function(p) { return p && !p.done; }).map(function(x, i) { return { k: _nowKey(x, i), jobId: String(x.jobId || ''), client: String(x.client || x.jobClient || ''), title: String(x.title || x.name || '').slice(0, 120) }; });
+    if (list.length) return { from: 'list', jobs: list.slice(0, 12) };
+    var pl = typeof _pdPlan === 'function' ? _pdPlan(_pdDK(new Date())) : null;
+    var pj = pl && pl.jobs ? pl.jobs.filter(function(j) { return j && j.jobId; }) : [];
+    if (pj.length) return { from: 'plan', jobs: pj.slice(0, 12).map(function(j) { return { k: String(j.jobId), jobId: String(j.jobId), client: String(j.client || ''), title: String(j.desc || '').slice(0, 120) }; }) };
+  } catch (e) {}
+  return null;
+}
+function _nowState() { var st = _nowState0(), pr = _nowPre(), rd = _nowReady(); if (pr) st.pre = pr; if (rd) { st.ready = rd.jobs; st.readyFrom = rd.from; } return st; }
 function _nowState0() {
   if (dayEnded || !dayStartTime) return { s: 'none', jobs: [] };
   var jobs = projects.map(function(x, i) { return { k: _nowKey(x, i), jobId: String(x.jobId || ''), client: String(x.client || x.jobClient || ''), title: String(x.title || x.name || '').slice(0, 120), done: !!x.done, run: !!(x.active && !x.done) }; });
@@ -7036,6 +7050,7 @@ function _nowSync(force) {
     _nowTimer = setTimeout(function() {
       var b = { action: 'saveNowState', s: st.s, jobs: st.jobs };   // v1063: POST (the day's list is too long for a link)
       if (st.pre) b.pre = st.pre;   // v1116
+      if (st.ready) { b.ready = st.ready; b.readyFrom = st.readyFrom; }   // v1117
       if (st.s === 'running') { b.jobId = st.jobId; b.client = st.client; b.title = st.title.slice(0, 200); b.since = st.since; }
       fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(b) }).catch(function() { _nowSig = null; });   // a failed send is retried at the next change
     }, 800);
@@ -7053,6 +7068,7 @@ function _nowCmdPoll() {
       upto = Math.max(upto, +c.id || 0);
       if ((c.cmd === 'prestart' || c.cmd === 'prestop') && +c.at > 0 && Date.now() - c.at <= 12 * 3600000) { var pm = _nowPreCmd(c.cmd, Math.min(+c.at, Date.now())); if (pm) done.push(pm); return; }   // v1116: no work day needed
       if (c.cmd === 'prestart' || c.cmd === 'prestop') return;
+      if (c.cmd === 'startday') { if (+c.at > 0 && Date.now() - c.at <= 12 * 3600000) { var sd = _nowStartDay(Math.min(+c.at, Date.now())); if (sd) done.push(sd); } return; }   // v1117
       if (!live || !(+c.at > 0) || Date.now() - c.at > 12 * 3600000) return;   // no work session, or too old: drop it
       var at = Math.min(+c.at, Date.now());
       if (c.cmd === 'pause') {
@@ -7087,6 +7103,20 @@ function _nowPreCmd(cmd, at) {
   _savePreTimer();
   try { _updatePreTimerUI(); } catch (e) {}
   return (cmd === 'prestart' ? '⏱ טיימר טרום-פרויקט ▶ ' : '⏱ טיימר טרום-פרויקט ⏹ ') + hm;
+}
+// v1117: the widget's "Start the day" — the work day starts at the tap time with the jobs on the main screen (none → today's plan first)
+function _nowStartDay(at) {
+  if (dayStartTime || dayEnded) return '';
+  if (!projects.some(function(p) { return p && !p.done; })) {
+    var pl = typeof _pdPlan === 'function' ? _pdPlan(_pdDK(new Date())) : null;
+    (pl && pl.jobs ? pl.jobs : []).forEach(function(j) {
+      if (!j || !j.jobId || projects.some(function(p) { return p.jobId === j.jobId; })) return;
+      try { _doAddJobAsProject({ id: j.jobId, desc: j.desc, client: j.client, hours: +j.spEst || +j.est || 0, title: String(j.desc || '').substring(0, 30) }); } catch (e) {}
+    });
+  }
+  if (!projects.some(function(p) { return p && !p.done; })) return '';
+  startDay(at);
+  return '☀️ יום העבודה התחיל ' + new Date(at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
 }
 function _nowCmdInit() {
   if (_nowCmdTimer) return;
@@ -11137,11 +11167,12 @@ function renderSetup() {
   projects.forEach(function(p, idx) { if (p._expOpen) _loadExpenses(idx); });
 }
 
-function startDay() {
+function startDay(at) {   // v1117: at = the widget's tap time (else now)
   var activeProjects = projects.filter(function(p) { return !p.done; });
   if (activeProjects.length === 0) return;
-  requestNotificationPermission();
-  dayStartTime = Date.now(); arrangementStart = Date.now(); arrangementMs = 0; _lastSavedCoords = null;
+  var t0 = (typeof at === 'number' && at > 0 && at <= Date.now()) ? at : Date.now();
+  try { requestNotificationPermission(); } catch (eN) {}
+  dayStartTime = t0; arrangementStart = t0; arrangementMs = 0; _lastSavedCoords = null;
   localStorage.setItem('yb_arrangement', '0'); localStorage.removeItem('yb_lastSavedCoords'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
   projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; } });
   saveState();
@@ -14569,7 +14600,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 265;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 266;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
