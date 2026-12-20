@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1107</title>
+<title>י.ב.אחזקות — v1108</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -593,7 +593,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1107
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1108
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -604,6 +604,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1108 · 20/12/2026 · HTML בלבד (v1108 כולל את v1037–v1107)
+• 🧩 כותרת כרטיס העבודה (מסך העבודה + המסך הראשי): הכל בשורה אחת בלי חפיפה — מספר ההזמנה (PO) ושם העבודה (בכרטיס ממוזער) מתקצרים עם … והכפתורים ▲ 📐 ⚙ ℹ והשעון תמיד גלויים.
+
 v1107 · 19/12/2026 · HTML בלבד (v1107 כולל את v1037–v1106)
 • ✏️ מסך ראשי: כפתור עיפרון צהוב מרובע בשורה העליונה (5 כפתורים). לחיצה פותחת / מסתירה את כרטיס 📓 יומן — הכרטיס מוסתר עד שלוחצים, ומה שבחרת נשמר עד סוף היום. בכרטיס: כפתור צהוב "+ הערה חדשה". כפתור הפרויקטים במסך הראשי הוא עכשיו רק ＋ בעיגול כמו שאר הכפתורים.
 
@@ -2311,7 +2314,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1107</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1108</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6980,9 +6983,9 @@ function renderProjectBtns() {
         : '';
       html +=
         '<div style="border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,0.15);filter:grayscale(1);opacity:0.75;">' +
-          '<div style="background:' + headerBg + ';padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">' +
-            '<span style="font-size:13px;font-weight:900;color:#fff;">' + (p.client||'—') + '</span>' +
-            (jobId ? '<span style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;">' + jobId + '</span>' + _dcGearHtml(i, p) + '</span>' : '') +
+          '<div style="background:' + headerBg + ';padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<span style="font-size:13px;font-weight:900;color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (p.client||'—') + '</span>' +   // v1108
+            (jobId ? '<span style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;">' + jobId + '</span>' + _dcGearHtml(i, p) + '</span>' : '') +
           '</div>' +
           '<div style="background:' + bodyBg + ';padding:8px 12px;">' +
             '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
@@ -7136,14 +7139,14 @@ function renderProjectBtns() {
 
     html += '<div style="' + cardStyle + '">' +
       '<div style="background:' + headerBg + ';padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">' +
-        '<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">' +
-          '<span style="font-size:18px;font-weight:900;color:#fff;letter-spacing:0.03em;white-space:nowrap;">' + (p.active ? '● ' : '') + (p.client || '—') + '</span>' +
-            (jobId ? '<span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;flex-shrink:0;">' + jobId + '</span>' : '') +
-          (po ? '<span style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.2);border-radius:6px;padding:2px 8px;white-space:nowrap;">' + po + '</span>' : '') +
-          (isMin ? '<span style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:4px;">' + displayName + '</span>' : '') +
-          (isMin ? '<span style="font-size:13px;font-weight:900;color:#fff;background:rgba(0,0,0,0.25);border-radius:6px;padding:2px 8px;white-space:nowrap;" id="ptime-'+i+'">' + formatMs(todayMs) + '</span>' : '') +
+        '<div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0;overflow:hidden;">' +   // v1108: one line — PO and the job name shrink with …, the icons on the left are never covered
+          '<span style="font-size:17px;font-weight:900;color:#fff;letter-spacing:0.03em;white-space:nowrap;flex:0 0 auto;max-width:55%;overflow:hidden;text-overflow:ellipsis;">' + (p.active ? '● ' : '') + (p.client || '—') + '</span>' +   // client always whole
+            (jobId && !isMin ? '<span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;flex:0 0 auto;white-space:nowrap;">' + jobId + '</span>' : '') +
+          (po && !isMin ? '<span class="dcpo" dir="ltr" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.2);border-radius:6px;padding:2px 8px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;">' + po + '</span>' : '') +   // the PO keeps its start and ends with …
+          (isMin ? '<span class="dcname" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;min-width:0;">' + displayName + '</span>' : '') +   // minimized: client · name… · timer (job no. and PO are on the open card)
+          (isMin ? '<span style="font-size:13px;font-weight:900;color:#fff;background:rgba(0,0,0,0.25);border-radius:6px;padding:2px 8px;white-space:nowrap;flex-shrink:0;" id="ptime-'+i+'">' + formatMs(todayMs) + '</span>' : '') +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+        '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;margin-right:8px;">' +
           (p.active && !p.done ? '<button onclick="event.stopPropagation();toggleMinimizeCard('+i+')" style="background:rgba(255,255,255,0.25);border:none;color:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;">' + (isMin ? '▼' : '▲') + '</button>' : '') +
           _dcGearHtml(i, p) +
           '<button onclick="showProjectInfo('+i+')" style="background:rgba(255,255,255,0.3);border:none;color:#fff;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">ℹ</button>' +
@@ -10303,8 +10306,8 @@ function renderSetup() {
 
     return `<div style="border-radius:16px;overflow:hidden;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,0.1);">
       <div style="background:${cc.grad};padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:16px;font-weight:900;color:#fff;">${p.client || '—'}</span>
-        <button onclick="removeProject(${i})" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px;font-weight:700;">✕</button>
+        <span style="font-size:16px;font-weight:900;color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.client || '—'}</span>
+        <button onclick="removeProject(${i})" style="flex-shrink:0;margin-right:8px;background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px;font-weight:700;">✕</button>
       </div>
       <div style="background:${_ccOnWhite(cc.rgba, 0.55)};padding:12px 16px;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
