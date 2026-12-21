@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1117</title>
+<title>י.ב.אחזקות — v1118</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1117
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1118
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1118 · 21/12/2026 · דורש Apps Script v266 (v1118 כולל את v1037–v1117)
+• ✏️ גם בדף העבודה: אייקון ההערות נוסף לשורת הכפתורים בפאנל העליון (אחרון, אחרי ⏱), כמו בדף הראשי. לחיצה פותחת את כרטיס 📓 היומן מתחת לפאנל; מצב פתוח/סגור משותף לשני הדפים (להיום).
+
 v1117 · 20/12/2026 · דורש Apps Script v266 (v1117 כולל את v1037–v1116)
 • 📱 ווידג׳ט (L/XL): "☀️ Start the day" — לפני תחילת יום העבודה הווידג׳ט מציג את העבודות שבמסך הראשי (ואם אין — את תכנון היום), ולחיצה מתחילה את יום העבודה בזמן הלחיצה (בלי להפעיל עבודה). האפליקציה מחילה כשנפתחת.
 
@@ -2346,7 +2349,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1117</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1118</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2403,6 +2406,7 @@ SHEET SYNC
       <button id="otIconDay" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
       <button id="pdWeekIconDay" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
       <button id="ptQuickIconDay" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDotDay" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
+      <button id="ynIconDay" onclick="_ynIconToggle()" aria-label="יומן הערות" title="יומן הערות" aria-pressed="false" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>   <!-- v1118: ✏️ on the working page too -->
     </div>
     </div>
     <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
@@ -4211,7 +4215,7 @@ function checkHashProjectStart() {
   } else { localStorage.setItem('yb_pendingToast', 'No such project: ' + startName); setTimeout(function() { window.close(); }, 500); }
 }
 
-function showScreen(name) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('screen-' + name).classList.add('active'); }
+function showScreen(name) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('screen-' + name).classList.add('active'); try { _ynPlace(); } catch (e) {} }   // v1118: the 📓 card follows to the working page
 
 (function checkGetList() { var params = new URLSearchParams(window.location.search); if (params.get('getlist') === '1') { var list = localStorage.getItem('yb_projectsList') || 'No active projects'; document.open(); document.write(list); document.close(); } })();
 
@@ -14142,13 +14146,23 @@ function markYomanDone(cb, row) {
 }
 // ── v1107: ✏️ in the main top row opens / hides the 📓 יומן card. Open → the list is shown expanded. The choice holds for the
 // rest of the day (yb_notesOpenDay = today); the next day it starts hidden again. The icon looks pressed while the card is open.
-function _ynIconPaint(open) {
-  var b = document.getElementById('ynIcon'); if (!b) return;
-  b.style.background = open ? '#d4a20c' : '#f0c020'; b.style.boxShadow = open ? 'inset 0 2px 6px rgba(0,0,0,0.25)' : '0 4px 14px rgba(240,192,32,0.45)';
-  b.setAttribute('aria-pressed', open ? 'true' : 'false');
+function _ynIconPaint(open) {   // v1118: the main page's ✏️ and the working page's
+  ['ynIcon', 'ynIconDay'].forEach(function(id) { var b = document.getElementById(id); if (!b) return;
+    b.style.background = open ? '#d4a20c' : '#f0c020'; b.style.boxShadow = open ? 'inset 0 2px 6px rgba(0,0,0,0.25)' : '0 4px 14px rgba(240,192,32,0.45)';
+    b.setAttribute('aria-pressed', open ? 'true' : 'false'); });
+}
+// v1118: ONE 📓 card — it stands on the main page, and moves under the working page's pinned panel while the working page shows
+var _ynHome = null;
+function _ynPlace() {
+  var c = document.getElementById('latestNotesCard'); if (!c) return;
+  if (!_ynHome) { _ynHome = document.createElement('div'); _ynHome.id = 'latestNotesHome'; _ynHome.style.display = 'none'; c.parentNode.insertBefore(_ynHome, c); }
+  var day = document.getElementById('screen-day'), pin = document.getElementById('dayPin');
+  if (day && day.classList.contains('active') && pin && pin.parentNode) { if (c.previousElementSibling !== pin) pin.parentNode.insertBefore(c, pin.nextSibling); }
+  else if (_ynHome.nextElementSibling !== c) _ynHome.parentNode.insertBefore(c, _ynHome.nextSibling);
 }
 function _ynIconSet(open) {
   var c = document.getElementById('latestNotesCard'); if (!c) return;
+  try { _ynPlace(); } catch (eP) {}
   c.style.display = open ? '' : 'none'; _ynIconPaint(open);
   if (open) { var l = document.getElementById('latestNotesList'), ch = document.getElementById('latestNotesChev'); if (l) l.style.display = ''; if (ch) ch.style.transform = ''; try { localStorage.setItem('ybNotesCollapsed', '0'); } catch (e) {} }
   try { localStorage.setItem('yb_notesOpenDay', open ? _pdDK(new Date()) : ''); } catch (e) {}
