@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1121</title>
+<title>י.ב.אחזקות — v1122</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1121
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1122
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1122 · 21/12/2026 · דורש Apps Script v268 (v1122 כולל את v1037–v1121)
+• 👷 מתג עבודת פיקוח על קבלן (עריכת עבודה + עבודה חדשה): בהדלקה — הקטגוריה הופכת ל"פיקוח" ונבחרות התגיות "עמלת התנהלות" ו"פיקוח" (שאר התגיות נשארות). בכיבוי — הקטגוריה הקודמת חוזרת והתגיות שנוספו יורדות. ולהפך: בחירת הקטגוריה "פיקוח" מדליקה את המתג, ובחירת קטגוריה אחרת מכבה אותו.
+
 v1121 · 21/12/2026 · דורש Apps Script v268 (v1121 כולל את v1037–v1120)
 • 📄 PDF תכנון שבועי = שבועיים, עמוד לכל שבוע: מאייקון 📅 בפאנל העליון — השבוע + השבוע הבא; מהתכנית השבועית בתכנון יומי (מגירה ← AI) — השבוע שעל המסך + השבוע שאחריו. כפתור "שבוע הבא / השבוע" בכרטיס ה-PDF הוסר ("📅 לתכנון יומי" נשאר).
 
@@ -2358,7 +2361,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1121</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1122</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3097,7 +3100,7 @@ SHEET SYNC
     </div>
     <div style="margin-bottom:14px;">
       <div style="font-size:13px;color:#888;margin-bottom:6px;">Category</div>
-      <select id="addJobCategory" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;" onchange="_checkPikuachCategory();updateAddJobBtn()">
+      <select id="addJobCategory" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;" onchange="_supCatChanged('aj');_checkPikuachCategory();updateAddJobBtn()">
         <option value="">Select category...</option>
         <option value="אחר">Other</option>
         <option value="איטום">Sealing</option>
@@ -5172,6 +5175,7 @@ function mjOpenEdit(i) {
   try { var _mjF = document.getElementById('mjForm'); if (_mjF) { var _skD = document.createElement('div'); _skD.id = 'mjSkBox'; _mjF.appendChild(_skD); _skMount('mjSkBox', String(j.id || '').trim(), String(j.client || _mjClient || '').trim()); } } catch (_eSk) {}   // v1078: sketches
   try { _mjSubInit(j); } catch (_eSubI) {}   // v1017: subcontractor block
   try { _mjSupInit(j); } catch (_eSupI) {}   // v1109: 👷 supervision block
+  try { var _mjCat = document.getElementById('mj_category'); if (_mjCat) { _mjCat._supPrev = _mjCat.value; _mjCat.onchange = function() { _supCatChanged('mj'); }; } } catch (_eCat) {}   // v1122
   // v1013: status → בוצע also sets "יצאה חשבונית" = להוציא חש (only when empty); undoing the status clears it only if WE set it.
   _mjAutoInv = false; _mjReopenSaved = null;
   var _stSel = document.getElementById('mj_status'), _invSel = document.getElementById('mj_invoice');
@@ -5543,16 +5547,49 @@ function _supRender(px) {
   body.style.display = st.on ? 'block' : 'none';
   _supCalc(px);
 }
-function _supToggle(px) {
+function _supToggle(px, prevCat) {
   var st = _supState(px);
   if (px === 'mj' && !st.loaded) { showToast('⏳ טוען…'); return; }
   st.on = !st.on; _supRender(px);
+  try { if (st.on) _supAutoOn(px, prevCat); else _supAutoOff(px, false); } catch (_eSa) {}   // v1122: category פיקוח + tags
   if (st.on) {   // a supervision job has no 🤝 subcontractor cost
     if (px === 'mj' && _mjSub.on) { _mjSub.on = false; _mjSubRender(); showToast('🤝 קבלן משנה כובה — בעבודת פיקוח הלקוח משלם לקבלן ישירות'); }
     if (px === 'aj' && _ajSub.on) { _ajSub.on = false; _ajSubRender(); }
     if (px === 'mj') { var fb = document.getElementById('mjSupFiles'); if (fb && !fb.getAttribute('data-sk')) { var j = _mjJobs[_mjIdx]; if (j) _skMount('mjSupFiles', String(j.id || '').trim(), String(j.client || _mjClient || '').trim(), 'subq'); } }
     var n = _supEl(px, 'Name'); if (n && !n.value) setTimeout(function() { try { n.focus(); } catch (e) {} }, 60);
   }
+}
+// v1122: the 👷 switch ↔ category "פיקוח" + tags "עמלת התנהלות" & "פיקוח". On: sets them (remembers what was there);
+// off: puts back the category and removes the tags it added. Picking / leaving the category פיקוח turns the switch on / off.
+var _SUP_CAT = 'פיקוח', _SUP_TAGS = ['עמלת התנהלות', 'פיקוח'];
+function _supCatEl(px) { return document.getElementById(px === 'mj' ? 'mj_category' : 'addJobCategory'); }
+function _supTagList(px) { return px === 'mj' ? _tagSel : _ajTags; }
+function _supTagsPaint(px) {
+  if (px === 'mj') { _SUP_TAGS.forEach(function(t) { if (_tagsAll.indexOf(t) < 0) { _tagsAll.push(t); _tagsAll.sort(); } }); try { _tagsRenderPicker(); } catch (e) {} }
+  else { var b = document.getElementById('ajTagsBox'); if (b && _ajTags.length) b.removeAttribute('data-warn'); try { ajTagsRender(); } catch (e) {} try { updateAddJobBtn(); } catch (e) {} }
+}
+function _supAutoOn(px, prevCat) {
+  var st = _supState(px), c = _supCatEl(px), L = _supTagList(px), a = { cat: null, tags: [] };
+  if (c) { if (c.value !== _SUP_CAT) { a.cat = c.value; c.value = _SUP_CAT; } else if (prevCat != null && prevCat !== _SUP_CAT) a.cat = prevCat; c._supPrev = _SUP_CAT; }
+  _SUP_TAGS.forEach(function(t) { if (L.indexOf(t) < 0) { L.push(t); a.tags.push(t); } });
+  st.auto = a; _supTagsPaint(px);
+}
+function _supAutoOff(px, keepCat) {
+  var st = _supState(px), c = _supCatEl(px), L = _supTagList(px), a = st.auto; st.auto = null;
+  (a ? a.tags : _SUP_TAGS).forEach(function(t) { var i = L.indexOf(t); if (i >= 0) L.splice(i, 1); });   // opened as supervision → both tags go
+  if (!keepCat && c && c.value === _SUP_CAT) {
+    if (a && a.cat != null) c.value = a.cat; else if (px === 'aj') c.value = '';
+    else showToast('👷 כובה — בחר קטגוריה לעבודה');
+    c._supPrev = c.value;
+  }
+  _supTagsPaint(px);
+}
+function _supCatChanged(px) {   // the category select changed by hand
+  var st = _supState(px), c = _supCatEl(px); if (!st || !c) return;
+  var prev = c._supPrev == null ? '' : c._supPrev; c._supPrev = c.value;
+  if (px === 'mj' && !st.loaded) return;
+  if (c.value === _SUP_CAT && !st.on) _supToggle(px, prev);
+  else if (c.value !== _SUP_CAT && st.on) { st.on = false; _supRender(px); _supAutoOff(px, true); }
 }
 function _supPriceIds(px) { return px === 'mj' ? { price: 'mj_price', qty: 'mj_qty', income: 'mj_income', po: 'mj_po' } : { price: 'addJobPrice', qty: 'addJobQty', income: '', po: 'addJobPO' }; }
 function _supCalc(px) {
@@ -5624,6 +5661,7 @@ function _mjSupPayload() {   // null = nothing to send
 var _ajSup2 = { on: false };
 function _ajSupInit() {
   _ajSup2 = { on: false };
+  var _c0 = document.getElementById('addJobCategory'); if (_c0) _c0._supPrev = _c0.value;   // v1122
   var w = document.getElementById('ajSupWrap'); if (!w) return;
   w.innerHTML = _supBoxHtml('aj'); _supRender('aj'); _supNames('aj');
 }
@@ -5957,7 +5995,7 @@ function _ajSubRender() {
   body.style.display = _ajSub.on ? 'block' : 'none';
   _ajSubCalc();
 }
-function _ajSubToggle() { _ajSub.on = !_ajSub.on; _ajSubRender(); if (_ajSub.on && _ajSup2.on) { _ajSup2.on = false; _supRender('aj'); } /* v1109 */ if (_ajSub.on) { var n = document.getElementById('aj_subName'); if (n) setTimeout(function() { n.focus(); }, 50); } }
+function _ajSubToggle() { _ajSub.on = !_ajSub.on; _ajSubRender(); if (_ajSub.on && _ajSup2.on) { _ajSup2.on = false; _supRender('aj'); try { _supAutoOff('aj', false); } catch (_eSo) {} } /* v1109 */ if (_ajSub.on) { var n = document.getElementById('aj_subName'); if (n) setTimeout(function() { n.focus(); }, 50); } }
 function _ajSubCalc() {
   var el = document.getElementById('ajSubSum'); if (!el || !_ajSub.on) return;
   var v = function(id) { var e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; };
@@ -6014,7 +6052,7 @@ function _mjSubRender() {
 function _mjSubToggle() {
   if (!_mjSub.loaded) { showToast('⏳ טוען נתוני קבלן…'); return; }
   _mjSub.on = !_mjSub.on; _mjSubRender();
-  if (_mjSub.on && _mjSup.on) { _mjSup.on = false; _supRender('mj'); showToast('👷 עבודת פיקוח כובתה — זו עבודה עם קבלן משנה שאני משלם לו'); }   // v1109
+  if (_mjSub.on && _mjSup.on) { _mjSup.on = false; _supRender('mj'); try { _supAutoOff('mj', false); } catch (_eSo) {} showToast('👷 עבודת פיקוח כובתה — זו עבודה עם קבלן משנה שאני משלם לו'); }   // v1109 · v1122 undo category + tags
 }
 function _mjSubPaidInfo() {   // v1051: read-only line (the tick moved to Suby Payments)
   var el = document.getElementById('mjSubPaidInfo'); if (!el) return;
