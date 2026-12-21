@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1119</title>
+<title>י.ב.אחזקות — v1121</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1119
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1121
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1121 · 21/12/2026 · דורש Apps Script v268 (v1121 כולל את v1037–v1120)
+• 📄 PDF תכנון שבועי = שבועיים, עמוד לכל שבוע: מאייקון 📅 בפאנל העליון — השבוע + השבוע הבא; מהתכנית השבועית בתכנון יומי (מגירה ← AI) — השבוע שעל המסך + השבוע שאחריו. כפתור "שבוע הבא / השבוע" בכרטיס ה-PDF הוסר ("📅 לתכנון יומי" נשאר).
+
+v1120 · 21/12/2026 · דורש Apps Script v268 (v1120 כולל את v1037–v1119)
+• 💬 WhatsApp לכל הוצאה עם חשבונית: כפתור 💬 ירוק ליד 🧾 בכל שורת הוצאה (כרטיס היום וניהול עבודות) — פותח את חלון "שלח ל-<שם> ב-WhatsApp" עם התמונה / ה-PDF, בכל זמן ולא רק מיד אחרי השמירה (גם לחשבוניות מהתמונות / iCloud / קבצים).
+
 v1119 · 21/12/2026 · דורש Apps Script v267 (v1119 כולל את v1037–v1118)
 • 📱 ווידג׳ט (L/XL): 📝 הערות היום — ההערות של היום + הערות באיחור (כמו כרטיס "הערות להיום") מוצגות בווידג׳ט, עם ✓ לסימון כבוצע (מוחל באפליקציה כשנפתחת).
 
@@ -2352,7 +2358,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1119</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1121</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -9173,11 +9179,10 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
 }
 // ── v1089: weekly plan from the main screen (calendar icon) — watch only ──
 function _pdWeekWatch() { _pdWkPdfFor(0); }   // v1090: the 📅 icon opens this week's PDF card directly
-function _pdWkPdfFor(off) {
+function _pdWkPdfFor(off) {   // v1121: the 📅 icon → this week + next week (2 pages)
   if (_pd.pdfBusy) return;
   _pd.wk = off; _pd.wkSel = '';
-  showToast('מכין PDF של ' + (off ? 'השבוע הבא' : 'השבוע') + '…', 2500);
-  Promise.all([_pdWeekLoad(), _rnLoad()]).catch(function() {}).then(function() { _pdWeekPdf({ wk: off }); });   // v1100: + rain forecast
+  _pdWeekPdf({ toDay: true }, off);
 }
 function _pdWatchToDay() {
   var k = _pd.wkSel || _pdDK(new Date()); _pd.watch = false;
@@ -9830,8 +9835,8 @@ function _pdPdf() {
   } else go();
 }
 // ── v1071: 📄 PDF of the weekly view — one A4 landscape page: a column per day (Sun–Thu, + Fri/Sat when planned) ──
-function _pdWeekPdfPage() {
-  var off = _pd.wk || 0, keys = _pdWkDays(off), all = _pdCapAll(_pdAll()), todayK = _pdDK(new Date());   // v1093: capped at 8 a day
+function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week)
+  var off = typeof offArg === 'number' ? offArg : (_pd.wk || 0), keys = _pdWkDays(off), all = _pdCapAll(_pdAll()), todayK = _pdDK(new Date());   // v1093: capped at 8 a day
   var days = keys.filter(function(k, i) { return i <= 4 || all[k]; });
   var hrsOf = function(pl) { return pl ? pl.jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0) : 0; };
   var nJobs = 0, nHrs = 0, busy = '', busyH = 7;
@@ -9901,20 +9906,33 @@ function _pdBlurPast(cv, rects, sc) {
     ctx.putImageData(im, x, y);
   });
 }
-function _pdWeekPdf(extra) {   // v1090: extra = {wk} from the 📅 icon → card with next/this week + daily planning
+// v1121: the weekly PDF is always TWO weeks, one page each — the start week + the week after it. From the 📅 icon: this week + next week;
+// from Day Planning's weekly view: the week on screen + the one after it. Both weeks are compared with the sheet first.
+function _pdWeekPdf(extra, startOff) {   // extra = {toDay} → the card has "📅 לתכנון יומי"
   if (_pd.pdfBusy) return;
-  _pd.pdfBusy = true; showToast('מכין PDF של השבוע…', 2500);
+  var w0 = typeof startOff === 'number' ? startOff : (_pd.wk || 0), weeks = [w0, w0 + 1];
+  _pd.pdfBusy = true; showToast('מכין PDF של שבועיים…', 2500);
   var done = function(msg) { _pd.pdfBusy = false; if (msg) showToast('⚠️ ' + msg); };
-  function go() {
-    var b = null; try { b = _pdWeekPdfPage(); } catch (e) { done(e.message || 'שגיאה'); return; }
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function() {
+  var keysAll = _pdWkDays(w0).concat(_pdWkDays(w0 + 1));
+  var loaded = (SHEETS_URL ? Promise.all([_pdSync({ keys: keysAll }), _rnLoad()]) : Promise.resolve()).catch(function() {});   // + rain forecast
+  function page(off) {   // → Promise<{w, h, bytes, land}>
+    var b = null; try { b = _pdWeekPdfPage(off); } catch (e) { return Promise.reject(e); }
+    return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function() {
       return html2canvas(b.el, { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false, width: b.W, height: b.H });
     }).then(function(cv) {
-      try { _pdBlurPast(cv, b.past, cv.width / b.W); } catch (eB) {}   // v1114
+      try { _pdBlurPast(cv, b.past, cv.width / b.W); } catch (eB) {}   // v1114 / v1115: past days grey
       var d = cv.toDataURL('image/jpeg', 0.92), x = atob(d.split(',')[1]), u = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) u[i] = x.charCodeAt(i);
-      var blob = _pdfFromJpegs([{ w: cv.width, h: cv.height, bytes: u, land: true }]); try { document.body.removeChild(b.host); } catch (e) {}
-      _pd.pdfBusy = false; _pdPdfCard(blob, b.name, 1, 'תכנית שבועית', extra);
-    }).catch(function(e) { try { document.body.removeChild(b.host); } catch (x) {} done((e && e.message) || 'שגיאה ביצירת ה-PDF'); });
+      try { document.body.removeChild(b.host); } catch (e) {}
+      return { w: cv.width, h: cv.height, bytes: u, land: true };
+    }, function(e) { try { document.body.removeChild(b.host); } catch (x) {} throw e; });
+  }
+  function go() {
+    var pages = [];
+    loaded.then(function() { return page(weeks[0]); }).then(function(p1) { pages.push(p1); return page(weeks[1]); }).then(function(p2) {
+      pages.push(p2);
+      var blob = _pdfFromJpegs(pages), k0 = _pdWkDays(weeks[0])[0].split('-').reverse().join('-'), k1 = _pdWkDays(weeks[1])[0].split('-').reverse().join('-');
+      _pd.pdfBusy = false; _pdPdfCard(blob, 'תכנית שבועית ' + k0 + ' + ' + k1 + '.pdf', 2, 'תכנית שבועית', extra);
+    }).catch(function(e) { done((e && e.message) || 'שגיאה ביצירת ה-PDF'); });
   }
   if (typeof html2canvas === 'undefined') {
     var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
@@ -9935,14 +9953,12 @@ function _pdPdfCard(blob, name, nPages, title, extra) {
     (can ? '<button id="pdShare" style="' + b + 'border:none;background:#00838f;color:#fff;">📤 שתף / שמור בקבצים</button>' : '') +
     '<a id="pdDl" href="' + url + '" download="' + name + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #00838f;background:#fff;color:#00838f;">⬇️ הורד</a>' +
     '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;' + b + 'border:1.5px solid #cfd8dc;background:#fff;color:#546e7a;">👁️ פתח</a>' +
-    (extra ? '<div style="display:flex;gap:8px;"><button id="pdWkOther" style="' + b + 'flex:1;border:1.5px solid #cfd8dc;background:#fff;color:#00838f;">' + (extra.wk ? '▸ השבוע' : 'שבוע הבא ◂') + '</button>' +
-      '<button id="pdToDay" style="' + b + 'flex:1;border:none;background:#e0f7fa;color:#00838f;">📅 לתכנון יומי</button></div>' : '') +   // v1090
+    (extra ? '<button id="pdToDay" style="' + b + 'border:none;background:#e0f7fa;color:#00838f;">📅 לתכנון יומי</button>' : '') +   // v1090 · v1121: no next-week switch (the PDF has both weeks)
     '<button id="pdPdfClose" style="' + b + 'border:none;background:none;color:#90a4ae;">סגור</button></div>';
   document.body.appendChild(c);
   var close = function() { try { URL.revokeObjectURL(url); } catch (e) {} c.remove(); };
   document.getElementById('pdPdfClose').onclick = close;
   if (extra) {
-    document.getElementById('pdWkOther').onclick = function() { close(); _pdWkPdfFor(extra.wk ? 0 : 1); };
     document.getElementById('pdToDay').onclick = function() { close(); openDayPlanner(); _pdSetDay(_pdDK(new Date())); };
   }
   var sh = document.getElementById('pdShare');
@@ -10352,7 +10368,8 @@ function _xrRowAdd(key, row) {   // small chooser: camera / photos for an expens
 }
 function _xrRowBtn(key, ex, onClient) {   // 🧾 (open) or red 📷 (add) for one expense row
   _xrExp[ex.row] = ex;
-  if (ex.receipt) return '<button onclick="event.stopPropagation();_xrOpen(' + ex.row + ')" title="פתח חשבונית" aria-label="פתח חשבונית" style="flex-shrink:0;background:none;border:none;font-size:14px;cursor:pointer;padding:0 2px;">🧾</button>';
+  if (ex.receipt) return '<button onclick="event.stopPropagation();_xrOpen(' + ex.row + ')" title="פתח חשבונית" aria-label="פתח חשבונית" style="flex-shrink:0;background:none;border:none;font-size:14px;cursor:pointer;padding:0 2px;">🧾</button>' +
+    '<button onclick="event.stopPropagation();_xrWaRow(\'' + key + '\',' + ex.row + ')" title="שלח ב-WhatsApp" aria-label="שלח את החשבונית ב-WhatsApp" style="flex-shrink:0;background:#25d366;border:none;color:#fff;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;padding:1px 5px;font-family:Heebo,sans-serif;">💬</button>';   // v1120
   if (!onClient) return '';
   return '<button onclick="event.stopPropagation();_xrRowAdd(\'' + key + '\',' + ex.row + ')" title="צרף חשבונית" aria-label="צרף חשבונית" style="flex-shrink:0;background:#ffebee;border:1px solid #ef9a9a;color:#c62828;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;padding:1px 5px;font-family:Heebo,sans-serif;">📷 חסרה</button>';
 }
@@ -10405,7 +10422,16 @@ function _xrWa() {
 var _xrWaCur = null;
 function _xrWaName() { try { return (localStorage.getItem('yb_xrWaName') || '').trim(); } catch (e) { return ''; } }
 function _xrClientName(client) { var tpl = (typeof _quoteMailTemplateFor === 'function') ? _quoteMailTemplateFor(client) : null; return String((tpl && tpl.name) || client || '').trim(); }
-function _xrWaAsk(ctx, pd, row) {
+// v1120: 💬 on an expense row that has an invoice → the same WhatsApp sheet, any time (the photo is loaded first; the sheet's button is a fresh tap)
+function _xrWaRow(key, row) {
+  var ex = _xrExp[row], ctx = _xrCtx(key); if (!ex || !ex.receipt || !ctx) return;
+  var title = '🧾 ' + [(ex.desc || '').trim(), '₪' + (Number(ex.amount) || 0).toLocaleString('he-IL')].filter(Boolean).join(' · ');
+  var go = function(b) { _xrWaAsk(ctx, { blob: b, thumb: /pdf/.test(b.type) ? '' : URL.createObjectURL(b), mime: b.type }, row, title); };
+  if (_xrBlobs[ex.receipt]) { go(_xrBlobs[ex.receipt]); return; }
+  showToast('⏳ טוען את החשבונית…');
+  _xrFetch(ex).then(go).catch(function(e) { (typeof _skWhy === 'function' ? _skWhy(e) : Promise.resolve(e.message)).then(function(m) { showToast('⚠️ ' + m); }); });
+}
+function _xrWaAsk(ctx, pd, row, title) {   // v1120: title = the sheet's first line (default: saved with the invoice)
   if (!ctx || !pd || !pd.blob) return;
   _xrWaCur = { ctx: ctx, blob: pd.blob, row: row || '' };
   var ov = document.getElementById('xrWaOverlay');
@@ -10417,7 +10443,7 @@ function _xrWaAsk(ctx, pd, row) {
     : '<img src="' + pd.thumb + '" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid #e0e0e0;">';
   ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:440px;padding:16px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;">' +
     '<div style="display:flex;gap:12px;align-items:center;">' + thumb +
-      '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#1b5e20;">✓ ההוצאה נשמרה עם החשבונית</div>' +
+      '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:900;color:#1b5e20;">' + _geEsc(title || '✓ ההוצאה נשמרה עם החשבונית') + '</div>' +
       '<div style="font-size:12.5px;color:#607d8b;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">טקסט: <b style="color:#37474f;">' + _geEsc(cn || '—') + '</b></div></div></div>' +
     '<div id="xrWaWho" style="margin-top:12px;"></div>' +
     '<button id="xrWaGo" onclick="_xrWaSend()" style="width:100%;margin-top:10px;padding:14px;background:#25d366;color:#fff;border:none;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;"></button>' +
