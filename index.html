@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1128</title>
+<title>י.ב.אחזקות — v1129</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1128
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1129
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1129 · 23/12/2026 · דורש Apps Script v273 (v1129 כולל את v1037–v1128)
+• כרטיס ספק ללקוח ב-WhatsApp בהודעה אחת: התמונה של אישור ניהול חשבון, והפרטים ככיתוב שלה. באייפון: כפתור אחד משתף את התמונה ומעתיק את הטקסט, ומדביקים אותו בשורת הכיתוב. במחשב: מעתיקים את התמונה ואז את הטקסט, ומדביקים באותה הודעה.
+
 v1128 · 23/12/2026 · דורש Apps Script v273 (v1128 כולל את v1037–v1127)
 • תיקון: שליחת כרטיס ספק ללקוח ב-WhatsApp. אייפון לא מעביר טקסט ותמונה יחד, אז עכשיו שני שלבים: 1. הפרטים כטקסט (נפתח ב-WhatsApp), 2. תמונת אישור ניהול החשבון. אחרי שניהם הכרטיס מסומן כנשלח. במחשב התמונה מועתקת ומדביקים אותה בצ'אט.
 
@@ -2389,7 +2392,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1128</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1129</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5868,12 +5871,12 @@ function _scCard(client, jobId, kind) {
     '<label for="scText" style="display:block;font-size:12.5px;font-weight:800;color:#455a64;margin-bottom:5px;">ההודעה ללקוח (אפשר לערוך)</label>' +
     '<textarea id="scText" rows="16" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b0bec5;border-radius:10px;font-size:16px;line-height:1.45;font-family:Heebo,sans-serif;direction:rtl;resize:vertical;"></textarea>' +
     '<div id="scPhoto" style="margin-top:10px;font-size:13px;font-weight:700;color:#455a64;"></div>' +
-    (c.photo ? '<div style="font-size:13px;font-weight:700;color:#455a64;margin-top:12px;">WhatsApp מקבל טקסט ותמונה רק בנפרד. שולחים אחד אחרי השני, לאותו צ\'אט:</div>' : '') +
-    '<a id="scSend" target="_blank" rel="noopener" href="#" onclick="return _scSend()"></a>' + (c.photo ? '<button type="button" id="scSendP" onclick="_scSendPhoto()" disabled></button><div id="scHint" role="status"></div>' : '') +   // v1128: two steps
+    (c.photo ? '<div id="scHow"></div><button type="button" id="scSendP" onclick="_scSendBoth()" disabled></button><div id="scHint" role="status"></div>'
+      : '<a id="scSend" target="_blank" rel="noopener" href="#" onclick="return _scSend()"></a>') +   // v1129: the photo with the text as its caption = one message
     '<button type="button" onclick="_scMailToggle()" style="width:100%;margin-top:8px;padding:13px;background:#fff;color:#0d47a1;border:1.5px solid #90caf9;border-radius:12px;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">✉️ שלח ללקוח במייל</button><div id="scMail"></div>' +   // v1127
     ((kind === 'sup' || dir) && !c.sent || (c.photo && _scDesk()) ? '<button onclick="_scMarkSent()" style="width:100%;margin-top:8px;padding:12px;background:#fff;color:#1b5e20;border:1.5px solid #a5d6a7;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✓ סמן כנשלח</button>' : '') +   // v1125
     '<button onclick="_scClose()" style="width:100%;margin-top:8px;padding:12px;background:#f0f0f0;color:#455a64;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך</button>');
-  document.getElementById('scText').value = _scText(c); x.done = _scStep(x.key); _scStepPaint();
+  document.getElementById('scText').value = _scText(c); x.step = 0; _scStepPaint();
   if (c.photo) _scPhoto(x);
 }
 function _scPhoto(x) {   // the photo is loaded before the tap: the iPhone share sheet needs a fresh tap
@@ -5884,48 +5887,62 @@ function _scPhoto(x) {   // the photo is loaded before the tap: the iPhone share
   _scPost('subCardPhoto', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) {
     var s = atob(d.b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
     _scPhotos[x.key] = new Blob([u], { type: d.mime || 'image/jpeg' }); show(_scPhotos[x.key]);
-  }).catch(function(e) { if (_scCur !== x) return; box.innerHTML = '<span style="color:#b71c1c;">⚠️ התמונה לא נטענה: ' + _geEsc(e.message) + '</span> <button onclick="_scPhoto(_scCur)" style="border:1px solid #b0bec5;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-family:Heebo,sans-serif;">נסה שוב</button>'; _scStepPaint(); });
+  }).catch(function(e) { if (_scCur !== x) return; box.innerHTML = '<span style="color:#b71c1c;">⚠️ התמונה לא נטענה: ' + _geEsc(e.message) + '</span> <button onclick="_scPhoto(_scCur)" style="border:1px solid #b0bec5;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-family:Heebo,sans-serif;">נסה שוב</button> <a target="_blank" rel="noopener" href="#" onclick="return _scSend(this)" style="display:inline-block;padding:5px 10px;font-weight:800;color:#1b5e20;">שלח טקסט בלי התמונה</a>'; _scStepPaint(); });
 }
 function _scMarkSent() {   // v1125
   var x = _scCur; if (!x) return; x.fc = _scForClient(); _scClose();
   _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind, forClient: x.fc }).then(function(d) { _scPut(d.card); if (_cd && _cdIs(d.card, _spkNorm(_cd.name))) { _cd.card = d.card; _cdPaint(); } showToast('✓ סומן כנשלח'); _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן: ' + e.message); });
 }
-// v1128: iPhones drop the text or the photo when both are shared together (WebKit bug 251500) → ① the text by a WhatsApp link, ② the photo alone.
-// When both are done the card is marked as sent. A computer has no WhatsApp in its share menu → the photo is copied, to be pasted in the chat.
+// v1129: text + photo as ONE WhatsApp message: the photo is shared alone and the text is copied, to be pasted as its caption. (Sharing both at once
+// is not reliable on iPhone: WebKit bug 251500.) A computer has no WhatsApp in its share menu → the photo and then the text are copied, one after
+// the other, and pasted into the same message.
 function _scDesk() { return !(navigator.maxTouchPoints > 1); }
-function _scStep(key) { try { var m = JSON.parse(localStorage.getItem('yb_scStep') || '{}') || {}; return m.k === key && Date.now() - m.t < 3600000 ? m.d : {}; } catch (e) { return {}; } }   // kept for an hour: coming back from WhatsApp may reload the app
-function _scStepSet(x, n) { x.done[n] = 1; try { localStorage.setItem('yb_scStep', JSON.stringify({ k: x.key, t: Date.now(), d: x.done })); } catch (e) {} _scStepPaint(); }
 function _scStepPaint() {
-  var x = _scCur, a = document.getElementById('scSend'), b = document.getElementById('scSendP'); if (!x || !x.card || !a) return;
-  var d = x.done || {}, st = function(done, off) { return 'display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:8px;padding:14px;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;border:1.5px solid #25d366;' + (done ? 'background:#e8f5e9;color:#1b5e20;' : 'background:#25d366;color:#0b3d1c;') + (off ? 'opacity:.5;' : ''); };
-  a.style.cssText = st(d.t); a.textContent = !b ? '💬 שלח ללקוח ב-WhatsApp' : d.t ? '✓ 1. הטקסט נשלח · שלח שוב' : '💬 1. שלח את הפרטים (טקסט)';
-  if (b) { b.disabled = !x.blob; b.style.cssText = st(d.p, !x.blob); b.textContent = d.p ? '✓ 2. התמונה נשלחה · שלח שוב' : _scDesk() ? '📎 2. העתק את התמונה' : '📎 2. שלח את התמונה'; }
+  var x = _scCur, a = document.getElementById('scSend'), b = document.getElementById('scSendP'), w = document.getElementById('scHow'); if (!x || !x.card) return;
+  var st = function(off) { return 'display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:10px;padding:14px;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;border:none;background:#25d366;color:#0b3d1c;' + (off ? 'opacity:.5;' : ''); };
+  if (a) { a.style.cssText = st(false); a.textContent = '💬 שלח ללקוח ב-WhatsApp'; }
+  if (!b) return;
+  var d = _scDesk(), n = x.step || 0, off = !x.blob || (d && !x.png && !x.pngBad), li = function(i, t) { return '<li style="margin:3px 0;' + (d && n >= i ? 'color:#1b5e20;' : '') + '">' + (d && n >= i ? '✓ ' : '') + t + '</li>'; };
+  b.disabled = off; b.style.cssText = st(off); b.textContent = !d ? '💬 שלח ב-WhatsApp, תמונה + טקסט' : n === 0 ? '📎 1. העתק את התמונה' : n === 1 ? '📝 2. העתק את הטקסט' : '📎 התחל מחדש: העתק את התמונה';
+  w.innerHTML = '<ol style="font-size:13.5px;font-weight:700;color:#37474f;line-height:1.5;margin-top:12px;background:#f1f8f2;border:1px solid #c8e6c9;border-radius:11px;padding:9px 30px 9px 12px;">' + (d ? li(1, 'מעתיקים את התמונה, ומדביקים בצ\'אט ב-WhatsApp (Cmd+V או Ctrl+V)') + li(2, 'חוזרים לכאן, מעתיקים את הטקסט, ומדביקים בשורת הכיתוב שמתחת לתמונה') + li(3, 'שולחים')
+    : li(9, 'לוחצים על הכפתור הירוק, ובוחרים WhatsApp ואת הצ\'אט') + li(9, 'לחיצה ארוכה על שורת הכיתוב ← <b>הדבק</b> (הטקסט כבר מועתק)') + li(9, 'שולחים')) + '</ol>';
 }
-function _scSend() {   // ① the text. Returns true: the link itself opens WhatsApp
-  var x = _scCur, t = document.getElementById('scText'), a = document.getElementById('scSend'); if (!x || !t || !a) return false;
+function _scSay(t) { var h = document.getElementById('scHint'); if (h) { h.style.cssText = 'font-size:13px;font-weight:700;color:#7a5c00;margin-top:7px;'; h.textContent = t; } }
+function _scCopyText(t) {   // → Promise. Called inside the tap
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  var e = document.createElement('textarea'), ok = false; e.value = t; e.readOnly = true; e.style.cssText = 'position:fixed;opacity:0;'; document.body.appendChild(e); e.select(); e.setSelectionRange(0, t.length); try { ok = document.execCommand('copy'); } catch (x) {} e.remove();
+  return ok ? Promise.resolve() : Promise.reject(new Error('copy'));
+}
+function _scSend(el) {   // text only: a card without a photo. Returns true: the link itself opens WhatsApp
+  var x = _scCur, t = document.getElementById('scText'), a = el || document.getElementById('scSend'); if (!x || !t || !a) return false;
   a.href = 'https://wa.me/?text=' + encodeURIComponent(t.value);
-  setTimeout(function() { if (_scCur !== x) return; _scStepSet(x, 't'); if (!x.card.photo || (x.done.p && !_scDesk())) _scAllSent(x); }, 300);
+  if (!el) setTimeout(function() { if (_scCur === x) _scAllSent(x); }, 300);
   return true;
 }
 function _scPng(x) {   // the clipboard takes PNG only; made before the tap
-  createImageBitmap(x.blob).then(function(im) { var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(function(b) { x.png = b; }, 'image/png'); }).catch(function() {});
+  createImageBitmap(x.blob).then(function(im) { var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(function(b) { x.png = b; if (!b) x.pngBad = 1; if (_scCur === x) _scStepPaint(); }, 'image/png'); }).catch(function() { x.pngBad = 1; if (_scCur === x) _scStepPaint(); });
 }
-function _scSendPhoto() {   // ② the photo alone
-  var x = _scCur, h = document.getElementById('scHint'); if (!x || !x.blob) return;
-  var name = 'Bank-Account-' + String(x.jobId).replace(/[^A-Za-z0-9]+/g, '-') + (/png/.test(x.blob.type) ? '.png' : '.jpg'), ok = function() { if (_scCur !== x) return; _scStepSet(x, 'p'); if (x.done.t) _scAllSent(x); };
-  var say = function(t) { if (h && _scCur === x) { h.style.cssText = 'font-size:13px;font-weight:700;color:#7a5c00;margin-top:7px;'; h.textContent = t; } };
-  var save = function() { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); say('התמונה ירדה למחשב. גוררים אותה לצ\'אט ב-WhatsApp.'); _scStepSet(x, 'p'); };
+function _scSendBoth() {
+  var x = _scCur, t = document.getElementById('scText'); if (!x || !x.blob || !t) return;
+  var name = 'Bank-Account-' + String(x.jobId).replace(/[^A-Za-z0-9]+/g, '-') + (/png/.test(x.blob.type) ? '.png' : '.jpg'), text = t.value;
+  var save = function() { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
   if (_scDesk()) {
-    if (x.png && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) navigator.clipboard.write([new ClipboardItem({ 'image/png': x.png })]).then(function() { say('התמונה הועתקה. בצ\'אט ב-WhatsApp מדביקים: Cmd+V או Ctrl+V.'); _scStepSet(x, 'p'); }).catch(save); else save();
+    if (x.step === 1) { _scCopyText(text).then(function() { x.step = 2; _scStepPaint(); _scSay('הטקסט הועתק. מדביקים בשורת הכיתוב ושולחים. אחרי השליחה: "סמן כנשלח".'); }).catch(function() { t.focus(); t.select(); _scSay('הטקסט מסומן למעלה. מעתיקים אותו עם Cmd+C או Ctrl+C.'); x.step = 2; _scStepPaint(); }); return; }
+    var next = function(m) { x.step = 1; _scStepPaint(); _scSay(m); }, down = function() { save(); next('התמונה ירדה למחשב. גוררים אותה לצ\'אט, וחוזרים לכאן להעתיק את הטקסט.'); };
+    if (x.png && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) navigator.clipboard.write([new ClipboardItem({ 'image/png': x.png })]).then(function() { next('התמונה הועתקה. מדביקים בצ\'אט, וחוזרים לכאן להעתיק את הטקסט.'); }).catch(down); else down();
     return;
   }
-  var f = null; try { f = new File([x.blob], name, { type: x.blob.type }); } catch (e) {}
-  if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(ok).catch(function(e) { if (!e || e.name !== 'AbortError') say('⚠️ השיתוף לא נפתח. אפשר לפתוח את התמונה למעלה, לשמור ולשלוח.'); });
-  else save();
+  var f = null, copied = null; try { f = new File([x.blob], name, { type: x.blob.type }); } catch (e) {}
+  _scCopyText(text).then(function() { copied = true; }, function() { copied = false; });   // first: both must start inside the same tap
+  if (!f || !navigator.canShare || !navigator.canShare({ files: [f] })) { save(); _scSay('השיתוף לא נתמך כאן. התמונה נשמרה והטקסט הועתק: מצרפים את התמונה בצ\'אט ומדביקים את הטקסט ככיתוב.'); return; }
+  navigator.share({ files: [f] }).then(function() {
+    if (copied === false) { _scSay('⚠️ התמונה נשלחה, אבל הטקסט לא הועתק. מסמנים אותו למעלה, מעתיקים ומדביקים בצ\'אט.'); return; }
+    _scAllSent(x, '✓ נשלח. אם הטקסט לא הודבק, הוא עדיין מועתק');
+  }).catch(function(e) { if (e && e.name === 'AbortError') _scSay('לא נשלח. אפשר לנסות שוב.'); else _scSay('⚠️ השיתוף לא נפתח. אפשר לשלוח במייל, או לפתוח את התמונה למעלה ולשמור אותה.'); });
 }
-function _scAllSent(x) {
-  var fc = _scForClient(); showToast('✓ נשלח ללקוח');
-  try { localStorage.removeItem('yb_scStep'); } catch (e) {} if (_scCur === x) _scClose();
+function _scAllSent(x, msg) {
+  var fc = _scForClient(); showToast(msg || '✓ נשלח ללקוח');
+  if (_scCur === x) _scClose();
   _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind, forClient: fc }).then(function(d) { _scPut(d.card); if (_cd && _cdIs(d.card, _spkNorm(_cd.name))) { _cd.card = d.card; _cdPaint(); } _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן כנשלח: ' + e.message); });
 }
 // ── v1127: ONE CARD PER SUBCONTRACTOR 📇 (drawer › Subcontractors) — edit, send to the client (WhatsApp / email), send to him to check, link ──
