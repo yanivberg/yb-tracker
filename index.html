@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1122</title>
+<title>י.ב.אחזקות — v1123</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1122
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1123
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1123 · 22/12/2026 · דורש Apps Script v269 + gmail-po-import.gs חדש (v1123 כולל את v1037–v1122)
+• ✨ ייבוא PO מהמייל — התאמה לעבודה קיימת: אם בשורת "פרטים" ב-PO כתוב מספר הצעת מחיר (למשל 01/900261) והוא רשום בעבודה שממתינה להצעה / ניתנה הצעה — העבודה כבר נבחרת, עם תווית ירוקה. בלי מספר הצעה — אותו לקוח + אותו מחיר + תיאור דומה = "התאמה אפשרית — לבדוק" (צהוב). כמה עבודות מתאימות באותה מידה — לא נבחר כלום והן מוצגות. מחיר שונה מהעבודה — אזהרה. שום דבר לא נשמר לפני Confirm.
+
 v1122 · 21/12/2026 · דורש Apps Script v268 (v1122 כולל את v1037–v1121)
 • 👷 מתג עבודת פיקוח על קבלן (עריכת עבודה + עבודה חדשה): בהדלקה — הקטגוריה הופכת ל"פיקוח" ונבחרות התגיות "עמלת התנהלות" ו"פיקוח" (שאר התגיות נשארות). בכיבוי — הקטגוריה הקודמת חוזרת והתגיות שנוספו יורדות. ולהפך: בחירת הקטגוריה "פיקוח" מדליקה את המתג, ובחירת קטגוריה אחרת מכבה אותו.
 
@@ -2361,7 +2364,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1122</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1123</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -12113,7 +12116,7 @@ function runPOImportScan() {
   overlay.style.display = 'flex';
   document.getElementById('poAttachConfirmBtn').style.display = 'none';
   list.innerHTML = '<div style="padding:32px;text-align:center;color:#888;font-family:Heebo,sans-serif;"><div style="font-size:28px;margin-bottom:12px;">⏳</div><div style="font-size:15px;font-weight:600;">Scanning Gmail for PO emails…</div><div style="font-size:12px;margin-top:6px;color:#aaa;">This may take 10–30 seconds</div></div>';
-  _poAttachData = []; _poAttachThreadIds = []; _poAttachSelections = {}; _poAttachPendingJobs = []; _poSup = {};   // v1109
+  _poAttachData = []; _poAttachThreadIds = []; _poAttachSelections = {}; _poAttachPendingJobs = []; _poSup = {}; _poMatch = {};   // v1109 · v1123
 
   Promise.all([
     fetch(SHEETS_URL + '?action=scanPOEmails&_t=' + Date.now()).then(function(r) {
@@ -12132,16 +12135,81 @@ function runPOImportScan() {
     _poNmMerge(scanData.notMine || []);   // v1074
     _poAttachPendingJobs = Array.isArray(pendingJobs) ? pendingJobs : [];
     if (_poAttachData.length === 0) { _poNmRender(); return; }   // v1074: may still list POs that are not addressed to you
-    // Default all to "existing"
-    _poAttachData.forEach(function(po, idx) { _poAttachSelections[idx] = ''; });
+    // Default all to "existing" · v1123: with the matching project already picked
+    try { _poMatchAll(); } catch (_ePm) { _poMatch = {}; }
+    _poAttachData.forEach(function(po, idx) { _poAttachSelections[idx] = _poMatchId(idx); });
     renderPOAttachList();
     document.getElementById('poAttachConfirmBtn').style.display = 'block';
   }).catch(function(err) { list.innerHTML = '<div style="padding:32px;text-align:center;color:#c62828;font-family:Heebo,sans-serif;"><div style="font-size:22px;margin-bottom:8px;">⚠️</div><div style="font-size:13px;font-weight:700;">שגיאת רשת</div><div style="font-size:11px;margin-top:4px;color:#888;">' + (err && err.message ? err.message : 'Network error') + '</div></div>'; });
 }
 
+// v1123: PO → EXISTING PROJECT MATCH. 1) the PO's "פרטים" line names a quote number (01/900261) and a pending job of the same client has
+// it in הצעת מחיר → sure. 2) else same client + same price + similar words → likely ("לבדוק"). A job is given to one PO line only;
+// when two jobs fit equally nothing is picked. _poMatch[idx] = { id, why: 'quote' | 'words', q, diff } or { ids, q } (several, undecided).
+var _poMatch = {};
+var _PO_GENERIC = ['עבודה', 'עבודות', 'עבור', 'לפי', 'פירוט', 'הצעת', 'הצעה', 'מחיר', 'גולמט', 'רולמט', 'מפעל', 'במפעל', 'כולל', 'בקשת', 'לבקשת', 'קומה', 'של', 'על', 'עם', 'את', 'שני', 'חדר', 'בחדר', 'עמלה', 'עמלת', 'התנהלות', 'מול', 'קבלן', 'פיקוח'];
+function _poQKeys(t) {   // '01/900261', '900261' → ['900261'] (the 5–6 digit part)
+  var out = [], re = /(^|\D)(\d{5,6})(?!\d)/g, m; t = String(t || '');
+  while ((m = re.exec(t)) !== null) if (out.indexOf(m[2]) === -1) out.push(m[2]);
+  return out;
+}
+function _poNum(v) { return parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, '')) || 0; }
+function _poWords(t) {
+  var seen = {};
+  return String(t || '').replace(/[\u200e\u200f\u202a-\u202e"'׳״]/g, '').split(/[^\u05d0-\u05eaA-Za-z]+/).filter(function(w) {
+    w = w.toLowerCase(); if (w.length < 3 || _PO_GENERIC.indexOf(w) !== -1 || seen[w]) return false; seen[w] = 1; return true;
+  });
+}
+function _poSameWord(a, b) {   // מדפים ≈ מדפיות, מראות ≈ המראות: the same first 4 letters (3-letter words: almost the same length)
+  function eq(x, y) { var n = Math.min(x.length, y.length); if (n < 3) return false; if (n === 3) return Math.abs(x.length - y.length) <= 1 && x.slice(0, 3) === y.slice(0, 3); return x.slice(0, 4) === y.slice(0, 4); }
+  function cut(x) { return x.length >= 5 && /^[והבלכמש]/.test(x) ? x.slice(1) : x; }
+  a = a.toLowerCase(); b = b.toLowerCase();
+  return eq(a, b) || eq(cut(a), b) || eq(a, cut(b));
+}
+function _poWordScore(po, job) {   // 0…1: how much of the PO's text is found in the job's description
+  var jw = _poWords(job.desc);
+  function sc(t) { var w = _poWords(t); if (!w.length || !jw.length) return 0; var hit = w.filter(function(x) { return jw.some(function(y) { return _poSameWord(x, y); }); }).length; return hit >= Math.min(2, w.length) ? hit / w.length : 0; }
+  return Math.max(sc(po.desc), sc(po.ref));
+}
+function _poSamePrice(po, job) {
+  var p = _poNum(po.price), q = _poNum(po.qty) || 1, jp = _poNum(job.price), jq = _poNum(job.qty) || 1;
+  return p > 0 && jp > 0 && Math.abs(p * q - jp * jq) < 1;
+}
+function _poMatchAll() {
+  _poMatch = {}; var used = {}, pairs = [];
+  _poAttachData.forEach(function(po, idx) {
+    var qk = []; (po.quotes || []).forEach(function(x) { qk = qk.concat(_poQKeys(x)); });
+    _poAttachPendingJobs.forEach(function(job) {
+      if (job.client !== po.client || !job.id) return;
+      var byQ = qk.length && _poQKeys(job.quote).some(function(k) { return qk.indexOf(k) !== -1; }), same = _poSamePrice(po, job), w = _poWordScore(po, job);
+      if (byQ) pairs.push({ idx: idx, job: job, why: 'quote', s: 10 + (same ? 2 : 0) + w, same: same });
+      else if (same && w >= 0.5) pairs.push({ idx: idx, job: job, why: 'words', s: w, same: same });
+    });
+  });
+  pairs.sort(function(a, b) { return b.s - a.s; });
+  pairs.forEach(function(p) {
+    if (_poMatch[p.idx] || used[p.job.id]) return;
+    var tie = pairs.filter(function(o) { return o !== p && o.idx === p.idx && o.why === p.why && !used[o.job.id] && p.s - o.s < 0.15; });
+    if (tie.length) { _poMatch[p.idx] = { ids: [p].concat(tie).map(function(o) { return o.job.id; }), why: p.why, q: p.job.quote }; return; }
+    used[p.job.id] = 1;
+    _poMatch[p.idx] = { id: String(p.job.id), why: p.why, q: p.job.quote, diff: !p.same && _poNum(p.job.price) > 0 ? '₪' + _poNum(p.job.price) + ' × ' + (_poNum(p.job.qty) || 1) : '' };
+  });
+}
+function _poMatchId(idx) { var m = _poMatch[idx]; return m && m.id ? m.id : ''; }
+function _poMatchHtml(idx) {
+  var m = _poMatch[idx], sel = _poAttachSelections[idx]; if (!m) return '';
+  var box = function(bg, bd, fg, t) { return '<div style="background:' + bg + ';border:1px solid ' + bd + ';color:' + fg + ';border-radius:8px;padding:7px 10px;margin-bottom:7px;font-size:12.5px;font-weight:800;line-height:1.5;font-family:Heebo,sans-serif;">' + t + '</div>'; };
+  var q = '<span dir="ltr">' + _geEsc(m.q || '') + '</span>';
+  if (!m.id) return sel ? '' : box('#fff8e1', '#ffe082', '#7a5c00', '✨ כמה עבודות מתאימות' + (m.why === 'quote' ? ' להצעה ' + q : '') + ': ' + m.ids.map(_geEsc).join(', ') + ' — בחר מהרשימה');
+  if (sel !== m.id) return '';
+  if (m.why === 'quote') return box('#e8f5e9', '#a5d6a7', '#1b5e20', '✨ התאמה: ' + _geEsc(m.id) + ' · הצעה ' + q + (m.diff ? '<div style="color:#b26a00;">⚠️ המחיר בעבודה שונה: ' + _geEsc(m.diff) + '</div>' : ''));
+  return box('#fff8e1', '#ffe082', '#7a5c00', '✨ התאמה אפשרית: ' + _geEsc(m.id) + ' · אותו מחיר ותיאור דומה — לבדוק');
+}
+function _poMatchPaint(idx) { var e = document.getElementById('pomatch-' + idx); if (e) e.innerHTML = _poMatchHtml(idx); }
+
 function setBulkPOChoice(val) {
   _poAttachData.forEach(function(po, idx) {
-    _poAttachSelections[idx] = val === 'new' ? 'new' : (val === 'skip' ? 'skip' : '');   // v1048: 'skip' = leave this PO out for good
+    _poAttachSelections[idx] = val === 'new' ? 'new' : (val === 'skip' ? 'skip' : _poMatchId(idx));   // v1048: 'skip' = leave this PO out for good · v1123: match
   });
   renderPOAttachList();
 }
@@ -12193,7 +12261,8 @@ function renderPOAttachList() {
         '</div>' +
         '<div id="poskip-' + idx + '" style="font-size:11.5px;color:#b71c1c;font-weight:700;margin-bottom:6px;' + (isSkip ? '' : 'display:none;') + '">⏭️ לא ייכנס למערכת · המייל יסומן כמטופל ולא יחזור</div>' +
         '<div id="podd-' + idx + '" style="' + ddStyle + '">' +
-          '<select onchange="setPOJob(' + idx + ', this.value)" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;">' +
+          '<div id="pomatch-' + idx + '">' + _poMatchHtml(idx) + '</div>' +   // v1123 ✨
+          '<select id="posel-' + idx + '" onchange="setPOJob(' + idx + ', this.value)" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;">' +
           opts + '</select>' +
         '</div>' +
       '</div>';
@@ -12220,8 +12289,10 @@ function setPOChoice(idx, val) {
     _poAttachSelections[idx] = 'skip';
     if (dd) dd.style.display = 'none';
   } else {
-    _poAttachSelections[idx] = '';
+    _poAttachSelections[idx] = _poMatchId(idx);   // v1123: back to Existing → the match again (the list shows what is really picked)
+    var _ps = document.getElementById('posel-' + idx); if (_ps) _ps.value = _poAttachSelections[idx];
     if (dd) dd.style.display = 'block';
+    _poMatchPaint(idx);
   }
   if (card) { card.style.opacity = val === 'skip' ? '0.5' : ''; card.style.background = val === 'skip' ? '#fafafa' : ''; card.style.boxShadow = ''; }
   if (note) note.style.display = val === 'skip' ? '' : 'none';
@@ -12230,7 +12301,7 @@ function setPOChoice(idx, val) {
 
 function setPOJob(idx, jobId) {
   _poAttachSelections[idx] = jobId || '';
-  _updatePOJobBadge(idx);
+  _updatePOJobBadge(idx); _poMatchPaint(idx);
 }
 
 function confirmPOAttach() {
@@ -14697,7 +14768,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 267;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 269;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
