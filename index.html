@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1132</title>
+<title>י.ב.אחזקות — v1133</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1132
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1133
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1133 · 23/12/2026 · דורש Apps Script v275 (v1133 כולל את v1037–v1132)
+• 📝 הערות זהות באייפון ובמחשב: היומן 📓 והכרטיס "הערות להיום" נקראים מחדש כשפותחים או חוזרים לאפליקציה, וכל 30 שניות כשהיא על המסך.
+• ✓ במקום אחד = ✓ בכולם: יומן, הערות להיום, תכנון יום, ווידג׳ט, וגם העתקים בימים אחרים. ביטול ✓ בתכנון יום מחזיר את ההערה לכולם.
+• סימון בלי רשת נשמר ונשלח כשהחיבור חוזר. מכשיר לא מעודכן כבר לא מחזיר הערה שסומנה.
+
 v1132 · 23/12/2026 · דורש Apps Script v274 (v1132 כולל את v1037–v1131)
 • 🗑️ בכרטיס ספק: "מחק תמונה" ליד אישור ניהול חשבון. המחיקה מתבצעת בשמירה, ועד אז אפשר "בטל".
 • אחרי המחיקה הכרטיס נשאר מלא בלי התמונה, ואין תזכורת עליה. אצל שאר הקבלנים התמונה עדיין נדרשת. "נשלח ללקוח" לא מתאפס ממחיקת תמונה בלבד.
@@ -2405,7 +2410,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1132</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1133</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4078,6 +4083,7 @@ function init() {
   try { _scInit(); } catch(e){}   // v1124 📲
   try { _supBannerRender(); setTimeout(function() { try { _supRefresh(); } catch (e2) {} }, 15000); } catch(e){}   // v1109 👷   // v1107: 📓 יומן card shown only after ✏️ (kept open for the day)
   try { _dnRender(); setInterval(function() { if (document.visibilityState === 'visible') _dnRender(); }, 60000); document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') _dnRender(); }); } catch(e){}   // v1103: 📝 today's notes card (new day at midnight, back to the app)
+  try { _nsInit(); } catch(e){}   // v1133: notes the same on every device
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
   setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
   document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible' && !dayStartTime) { try { _pdAutoLoad(false); } catch(e){} } });
@@ -9334,8 +9340,8 @@ function _pdNotesBox(pl, edit) {   // the day's notes — edit: ✓ and 🗑 (Da
     }).join('') + '</div>';
 }
 function _pdNoteTick(id) {
-  var d = _pd.day; _pdMut(d, function(p) { (p.notes || []).forEach(function(n) { if (n.id === id) n.done = !n.done; }); });
-  _pdTouch(d, 'coord'); _pdRender();
+  var d = _pd.day, pl = _pdPlan(d), n = pl && (pl.notes || []).filter(function(x) { return x.id === id; })[0]; if (!n) return;
+  _nsDone({ day: d, id: id, row: n.row || 0, t: n.t, done: !n.done }); _pdRender();   // v1133
 }
 function _pdNoteDel(id) {
   var d = _pd.day, pl = _pdPlan(d); if (!pl) return;
@@ -9460,8 +9466,8 @@ function _dnRender() {
   el.innerHTML = html; el.style.display = 'block';
 }
 function _dnTick(k, id) {
-  var pl = _pdMut(k, function(p) { (p.notes || []).forEach(function(n) { if (n.id === id) n.done = true; }); });
-  if (!pl) return; _pdTouch(k, 'coord');
+  var pl = _pdPlan(k), n = pl && (pl.notes || []).filter(function(x) { return x.id === id; })[0]; if (!n) return;
+  _nsDone({ day: k, id: id, row: n.row || 0, t: n.t, done: true });   // v1133
   showToast('✓ ההערה סומנה כבוצעה'); _dnRender();
 }
 function _dnMoveOpen(k, id, el) {
@@ -9497,6 +9503,102 @@ function _ynCalX() { if (_yn.mv) { _yn.mv = null; var c = document.getElementByI
 // touched — those go up first. Requests go one after another (Apps Script answers one at a time per user).
 // Runs: app start (before today's plan → Today's Projects), back to the app, opening Day Planning, the weekly view / its
 // week buttons and the 📅 weekly-PDF icon. No Apps Script change.
+// ── v1133: NOTES ARE THE SAME ON EVERY DEVICE 📝 ── (Apps Script v275: getNotes / noteDone)
+// Two lists: the journal 📓 (יומן) and the day notes (yellow card, Day Planning, weekly view, widget). A day note made from the journal knows its
+// journal row, so ✓ in one place = ✓ in all of them. Before: the journal was read only when the page loaded, and a ticked day note travelled with
+// the whole day plan. Now a ✓ is one small request (kept in yb_noteQ until the sheet has it, also offline), and both lists are read again when the
+// app opens or comes back and every 30 s while it is on the screen. The sheet decides what is done.
+var _ns = { ep: 0, busy: false, flush: null, old: false, at: 0, t: null, tried: {} };
+function _nsQ() { var q = []; try { q = JSON.parse(localStorage.getItem('yb_noteQ') || '[]'); } catch (e) {} return Array.isArray(q) ? q : []; }
+function _nsQPut(q) { try { localStorage.setItem('yb_noteQ', JSON.stringify(q.slice(-60))); } catch (e) {} }
+function _nsTxt(t) { return String(t || '').replace(/[^\u05d0-\u05eaA-Za-z0-9]+/g, '').toLowerCase().slice(0, 40); }
+function _nsHit(q, day, n) { return (!!q.id && q.day === day && q.id === n.id) || (!!q.row && q.row === n.row && (!q.t || _nsTxt(q.t) === _nsTxt(n.t))); }
+function _nsApplyQ(all) {   // marks made here that the sheet does not have yet → on the plans of this device
+  var ch = false, Q = _nsQ(); if (!Q.length) return false;
+  Object.keys(all).forEach(function(d) { ((all[d] && all[d].notes) || []).forEach(function(n) { Q.forEach(function(q) { if (_nsHit(q, d, n) && !!n.done !== !!q.done) { n.done = !!q.done; ch = true; } }); }); });
+  return ch;
+}
+function _nsDone(o) {   // {day, id, row, t, done}
+  var Q = _nsQ().filter(function(q) { return !((o.id && q.id === o.id && q.day === o.day) || (o.row && q.row === o.row)); });
+  o.k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); o.n = 0; o.t = String(o.t || '').slice(0, 300); Q.push(o); _nsQPut(Q); _ns.ep++;
+  var all = _pdAll(); if (_nsApplyQ(all)) _pdPut(all);
+  if (o.row && o.id) { var k = (_yomanItems || []).some(function(x) { return x.row === o.row; }); if (k && o.done && !_nsJBusy()) _ynRenderList(_yomanItems); }   // ticked in the yellow card → leaves the open journal too
+  _nsFlush();
+}
+function _nsLegacy(q) {   // Apps Script older than v275: the way it was before
+  _ns.old = true; if (q.id) { if (_pdPlan(q.day)) _pdTouch(q.day, 'coord'); }
+  else if (q.row && q.done) fetch(SHEETS_URL + '?action=setYomanDone&row=' + encodeURIComponent(q.row) + '&_t=' + Date.now()).catch(function() {});
+}
+function _nsFlush() {   // sends the marks one after another; a mark stays in the queue until the sheet has it
+  if (!SHEETS_URL) return Promise.resolve(); if (_ns.flush) return _ns.flush;
+  var tried = {}, step = function() {
+    var q = _nsQ().filter(function(x) { return !tried[x.k]; })[0]; if (!q) return Promise.resolve(); tried[q.k] = 1;
+    return fetch(SHEETS_URL + '?action=noteDone', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ day: q.day || '', id: q.id || '', row: q.row || 0, t: q.t, done: q.done ? 1 : 0 }) }).then(function(r) { return r.text(); }).then(function(tx) {
+      var j = null; try { j = JSON.parse(tx); } catch (e) {}
+      if (!j && /^\s*</.test(tx)) return;   // a Google error page → later
+      var drop = !j || (!j.ok && /unknown/i.test(j.error || '')); if (drop) _nsLegacy(q); else if (j.ok && j.found) { drop = true; _ns.ep++; }
+      var L = _nsQ(), me = L.filter(function(x) { return x.k === q.k; })[0]; if (!me) return;
+      if (!drop && j.ok) { var pl = q.id && _pdPlan(q.day); if (!(pl && pl.dirty && pl.dirty.coord) && (me.n = (me.n || 0) + 1) >= 5) drop = true; }   // the note is not in the sheet: not saved yet, or deleted there
+      _nsQPut(drop ? L.filter(function(x) { return x.k !== q.k; }) : L);
+    }).then(step);
+  };
+  _ns.flush = step().catch(function() {}).then(function() { _ns.flush = null; });
+  return _ns.flush;
+}
+function _nsJBusy() { var l = document.getElementById('latestNotesList'); return !l || _yn.open > -1 || !!l.querySelector('[data-done]') || !!document.getElementById('ynActs'); }
+function _nsPull(now, tries) {   // now = the app opened / came back
+  if (!SHEETS_URL || window.__ybIsDuplicate || (document.visibilityState !== 'visible')) return Promise.resolve();
+  if (now && !tries) _nsPushDirty(true);
+  if (_ns.busy || (typeof _ldNet === 'function' && _ldNet() > 0 && (tries || 0) < 12)) { clearTimeout(_ns.t); if (now || tries) _ns.t = setTimeout(function() { _nsPull(now, (tries || 0) + 1); }, 1000); else _ns.t = setTimeout(function() { _nsPull(false, 1); }, 3000); return Promise.resolve(); }
+  if (_ns.old && !now) return Promise.resolve();
+  _ns.busy = true;
+  return _nsFlush().then(function() {
+    var ep = _ns.ep;
+    return fetch(SHEETS_URL + '?action=getNotes&_t=' + Date.now()).then(function(r) { return r.text(); }).then(function(tx) {
+      var j = null; try { j = JSON.parse(tx); } catch (e) {}
+      if (!j || !j.ok || !Array.isArray(j.d) || !Array.isArray(j.j)) { if (!/^\s*</.test(tx)) { _ns.old = true; if (now && !_nsJBusy()) loadLatestNotes(true); } return; }
+      _ns.old = false; if (_ns.ep !== ep) { clearTimeout(_ns.t); _ns.t = setTimeout(function() { _nsPull(false, 1); }, 2500); return; }   // something changed here meanwhile → ask again
+      _ns.at = Date.now(); _nsApply(j);
+    });
+  }).catch(function() {}).then(function() { _ns.busy = false; });
+}
+function _nsApply(j) {
+  var by = {}, all = _pdAll(), ch = {}, need = []; j.d.forEach(function(r) { (by[r.day] = by[r.day] || []).push(r); });
+  Object.keys(all).forEach(function(d) {
+    var pl = all[d]; if (!pl || d < j.from) return; var srv = _pdNotesFromRows(by[d] || []), was = JSON.stringify(pl.notes || []);
+    if (pl.dirty && pl.dirty.coord) { (pl.notes || []).forEach(function(n) { var s = srv.filter(function(x) { return x.id === n.id; })[0]; if (s) n.done = s.done; }); }   // notes added here are not saved yet: only the marks
+    else pl.notes = srv;
+    if (JSON.stringify((pl.notes || []).map(function(n) { return [n.id, n.t, !!n.done, n.row || 0]; })) !== JSON.stringify((JSON.parse(was)).map(function(n) { return [n.id, n.t, !!n.done, n.row || 0]; }))) ch[d] = 1;
+    if (ch[d] && !pl.notes.length && !(pl.jobs || []).length && !_pdHasDirty(pl)) delete all[d];
+  });
+  Object.keys(by).forEach(function(d) { if (!all[d] && !ch[d] && by[d].some(function(r) { return !r.done; }) && Date.now() - (_ns.tried[d] || 0) > 300000) need.push(d); });
+  _nsApplyQ(all);
+  if (Object.keys(ch).length) {
+    _pdPut(all);
+    var o = document.getElementById('pdOverlay'), ae = document.activeElement;
+    if (o && o.style.display !== 'none' && (_pd.screen === 'week' || ch[_pd.day]) && !_pdBusyDay(_pd.day) && !(ae && o.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { try { _pdRender(); } catch (e) {} }
+  }
+  if (!_nsJBusy() && JSON.stringify(j.j) !== JSON.stringify(_yomanItems)) _ynRenderList(j.j);
+  if (need.length) _nsDays(need);
+}
+function _nsDays(L) {   // days with open notes that this device does not have (also older than the plan list) → the whole day is loaded, never only its notes
+  return L.sort().slice(-8).reduce(function(p, d) {
+    return p.then(function() { _ns.tried[d] = Date.now(); return fetch(SHEETS_URL + '?action=getDayPlans&day=' + encodeURIComponent(d) + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(r) {
+      if (!r || !r.ok || !r.rows || !r.rows.jobs) return; var all = _pdAll(); if (all[d]) return; all[d] = _pdFromRows(d, r.rows); _nsApplyQ(all); _pdPut(all);
+    }).catch(function() {}); });
+  }, Promise.resolve());
+}
+function _nsPushDirty(allParts) {   // changes that did not reach the sheet (no network, app closed too soon) → again, not only at the next full load
+  var a = _pdAll(); Object.keys(a).forEach(function(d) { if (Date.now() - (a[d].upd || 0) < 8000) return; Object.keys(a[d].dirty || {}).forEach(function(p) { if (allParts || p === 'coord') _pdPush(d, p); }); });
+}
+function _nsInit() {
+  if (_nsInit.done) return; _nsInit.done = true;
+  var back = function() { if (Date.now() - (_ns.backT || 0) < 3000) return; _ns.backT = Date.now(); setTimeout(function() { _nsPull(true); }, 700); };
+  setTimeout(function() { _nsPull(true); }, 5000);
+  setInterval(function() { _nsPull(false); }, 30000);
+  document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') back(); });
+  window.addEventListener('focus', back); window.addEventListener('pageshow', function(e) { if (e.persisted) back(); }); window.addEventListener('online', back);
+}
 var _pdSyncP = null, _pdSyncAt = 0;
 function _pdHasDirty(pl) { return !!(pl && pl.dirty && Object.keys(pl.dirty).length); }
 function _pdSigOf(d) { return [d.upd || '', d.jobs || 0, d.mt || 0, d.coord || 0].join('|'); }
@@ -9544,7 +9646,7 @@ function _pdSync(opts) {   // opts: {keys:[days] — only these days, no throttl
         pl.srvSig = _pdSigOf(srv[k]); pl.upd = Date.now(); all[k] = pl; n++;
       });
       drop.forEach(function(k) { if (all[k] && !_pdHasDirty(all[k]) && !_pdBusyDay(k)) { delete all[k]; n++; } });
-      if (n) _pdPut(all);
+      if (n) { _nsApplyQ(all); _pdPut(all); }   // v1133: a mark still on its way stays
       return n;
     });
   }).catch(function() { return 0; }).then(function(n) {
@@ -9993,6 +10095,7 @@ function _pdApply(day, parts, j, note, addOnly) {
 }
 // ── save (per part, debounced) ──
 function _pdTouch(day, part) {
+  _ns.ep++;   // v1133: an answer that is already on its way is older than this change
   var pl = _pdMut(day, function(p) { p.ver[part] = (p.ver[part] || 0) + 1; p.dirty[part] = 1; });
   if (!pl) return;
   clearTimeout(_pd.timers[day + part]); _pd.timers[day + part] = setTimeout(function() { _pdPush(day, part); }, 1200);
@@ -10009,10 +10112,10 @@ function _pdItems(pl, part) {
 function _pdPush(day, part) {
   var pl = _pdPlan(day); if (!pl || !pl.dirty || !pl.dirty[part] || !SHEETS_URL) return;
   var ver = pl.ver[part];
-  fetch(SHEETS_URL + '?action=saveDayPlan', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ day: day, part: part, items: _pdItems(pl, part) }) })
+  fetch(SHEETS_URL + '?action=saveDayPlan', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ day: day, part: part, nv: 1, items: _pdItems(pl, part) }) })
     .then(function(r) { return r.text(); }).then(function(t) {
       var j = null; try { j = JSON.parse(t); } catch (x) {}
-      if (j && j.ok) _pdMut(day, function(p) { if (p.ver[part] === ver) delete p.dirty[part]; });
+      if (j && j.ok) { _ns.ep++; _pdMut(day, function(p) { if (p.ver[part] === ver) delete p.dirty[part]; }); }
     }).catch(function() {});
 }
 setTimeout(function() { try { var a = _pdAll(); Object.keys(a).forEach(function(d) { Object.keys(a[d].dirty || {}).forEach(function(p) { _pdPush(d, p); }); }); } catch (e) {} }, 7000);
@@ -12684,7 +12787,7 @@ function submitDayNote() {
   if (SHEETS_URL) {
     fetch(SHEETS_URL + '?action=addDayNote&note=' + encodeURIComponent(text) + '&date=' + encodeURIComponent(dateStr) + '&time=' + encodeURIComponent(timeStr) + '&loc=' + encodeURIComponent(loc))
       .then(function(r) { return r.text(); })
-      .then(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה ביומן'); })
+      .then(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה ביומן'); setTimeout(function() { _nsPull(true); }, 400); })
       .catch(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ נשמר מקומית'); });
   } else {
     btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה');
@@ -14847,20 +14950,25 @@ function toggleMoreNotes() {
 function loadLatestNotes(silent) {
   var list = document.getElementById('latestNotesList'); if (!list) return;
   if (!silent) list.innerHTML = '<div style="font-size:12px;color:#90a4ae;padding:6px 0;">⏳ טוען…</div>';
-  function _applyNotesCollapse() {
-    if (localStorage.getItem('ybNotesCollapsed') === '1') {
-      list.style.display = 'none';
-      var chev = document.getElementById('latestNotesChev'); if (chev) chev.style.transform = 'rotate(-90deg)';
-    }
-  }
   // v925: fetch up to 10 — show the latest 5, keep 6–10 in a collapsible accordion
   fetch(SHEETS_URL + '?action=getYoman&limit=10&_t=' + Date.now())
     .then(function(r){ return r.json(); })
     .then(function(items){
-      items = Array.isArray(items) ? items : [];
+      _ynRenderList(Array.isArray(items) ? items : []);
+    })
+    .catch(function(e){ if (!silent) list.innerHTML = '<div style="font-size:12px;color:#c62828;padding:6px 0;">⚠️ ' + e.message + '</div>'; });
+}
+function _applyNotesCollapse() {
+  if (localStorage.getItem('ybNotesCollapsed') !== '1') return;
+  var list = document.getElementById('latestNotesList'), chev = document.getElementById('latestNotesChev'); if (list) list.style.display = 'none'; if (chev) chev.style.transform = 'rotate(-90deg)';
+}
+function _ynRenderList(items) {   // v1133: also from the notes sync
+      var list = document.getElementById('latestNotesList'); if (!list) return;
+      var wasMore = document.getElementById('latestNotesMore'); wasMore = !!(wasMore && wasMore.style.display !== 'none');
+      items = items.filter(function(n) { return !_nsQ().some(function(q) { return q.done && q.row && q.row === n.row; }); });   // marked here, still on its way to the sheet
       var cnt = document.getElementById('latestNotesCount'); if (cnt) cnt.textContent = items.length ? (items.length + ' אחרונות') : '';
       if (!items.length) {
-        list.innerHTML = '<div style="font-size:12px;color:#aaa;padding:6px 0;font-style:italic;">אין רשומות ביומן.</div>';
+        _yomanItems = []; list.innerHTML = '<div style="font-size:12px;color:#aaa;padding:6px 0;font-style:italic;">אין רשומות ביומן.</div>';
         _applyNotesCollapse(); return;
       }
       _yomanItems = items;   // v933: so 💰 הצעה can resolve a note by index
@@ -14871,23 +14979,19 @@ function loadLatestNotes(silent) {
         html += '<div id="latestNotesMore" style="display:none;">' + extra.map(function(n, i){ return _renderYomanEntry(n, i + 5); }).join('') + '</div>' +
           '<div id="latestNotesMoreBtn" onclick="toggleMoreNotes()" style="text-align:center;padding:9px 0 2px;font-size:12px;font-weight:800;color:#0d47a1;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;">▼ עוד ' + extra.length + ' הערות</div>';
       }
-      list.innerHTML = html;
+      list.innerHTML = html; if (wasMore && extra.length) toggleMoreNotes();
       _applyNotesCollapse();
-    })
-    .catch(function(e){ if (!silent) list.innerHTML = '<div style="font-size:12px;color:#c62828;padding:6px 0;">⚠️ ' + e.message + '</div>'; });
 }
 function markYomanDone(cb, row) {
   var entry = cb.parentElement; if (!entry || entry.getAttribute('data-done')) return;
   entry.setAttribute('data-done', '1');
   cb.style.background = '#2e7d32'; cb.style.borderColor = '#2e7d32'; cb.textContent = '✓';
   var txt = entry.querySelector('.ytext'); if (txt) { txt.style.textDecoration = 'line-through'; txt.style.color = '#9e9e9e'; }
-  if (row) fetch(SHEETS_URL + '?action=setYomanDone&row=' + encodeURIComponent(row) + '&_t=' + Date.now())
-    .then(function(r){ return r.text(); })
-    .then(function(){ showToast('✓ סומן ביומן'); })
-    .catch(function(e){ showToast('⚠️ ' + e.message); });
+  var _yi = (_yomanItems || []).filter(function(n) { return n.row === row; })[0];
+  if (row) { _nsDone({ row: row, t: _yi ? _yi.note : '', done: true }); showToast('✓ סומן ביומן'); }   // v1133: + its copies in the day notes, on every device
   setTimeout(function(){   // strike ~1s, then collapse + pull next
     entry.style.opacity = '0'; entry.style.maxHeight = '0'; entry.style.paddingTop = '0'; entry.style.paddingBottom = '0'; entry.style.borderBottom = 'none';
-    setTimeout(function(){ loadLatestNotes(true); }, 360);
+    setTimeout(function(){ entry.remove(); if (_nsQ().length) _nsFlush().then(function() { loadLatestNotes(true); }); else loadLatestNotes(true); }, 360);
   }, 1000);
 }
 // ── v1107: ✏️ in the main top row opens / hides the 📓 יומן card. Open → the list is shown expanded. The choice holds for the
@@ -15360,7 +15464,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 274;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 275;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
