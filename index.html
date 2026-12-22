@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1127</title>
+<title>י.ב.אחזקות — v1128</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1127
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1128
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1128 · 23/12/2026 · דורש Apps Script v273 (v1128 כולל את v1037–v1127)
+• תיקון: שליחת כרטיס ספק ללקוח ב-WhatsApp. אייפון לא מעביר טקסט ותמונה יחד, אז עכשיו שני שלבים: 1. הפרטים כטקסט (נפתח ב-WhatsApp), 2. תמונת אישור ניהול החשבון. אחרי שניהם הכרטיס מסומן כנשלח. במחשב התמונה מועתקת ומדביקים אותה בצ'אט.
+
 v1127 · 22/12/2026 · דורש Apps Script v273 (v1127 כולל את v1037–v1126)
 • 📇 כרטיס לכל קבלן: מגירה ← Subcontractors ← כפתור "כרטיס ספק" ליד כל שם. עריכה של הכול (פרטי עסק, איש קשר, בנק, תמונת אישור ניהול חשבון). השמירה מעדכנת את כל העבודות הפתוחות שלו; עבודות שהסתיימו נשארות כמו שהיו.
 • שליחה מהכרטיס: ללקוח ב-WhatsApp או במייל עם התמונה, לקבלן לבדיקה ב-WhatsApp, או קישור למילוי עצמי. אין כרטיס? אפשר למלא לבד או לשלוח קישור. גם מכרטיס של עבודה אפשר עכשיו לשלוח במייל.
@@ -2386,7 +2389,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1127</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1128</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5865,40 +5868,65 @@ function _scCard(client, jobId, kind) {
     '<label for="scText" style="display:block;font-size:12.5px;font-weight:800;color:#455a64;margin-bottom:5px;">ההודעה ללקוח (אפשר לערוך)</label>' +
     '<textarea id="scText" rows="16" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b0bec5;border-radius:10px;font-size:16px;line-height:1.45;font-family:Heebo,sans-serif;direction:rtl;resize:vertical;"></textarea>' +
     '<div id="scPhoto" style="margin-top:10px;font-size:13px;font-weight:700;color:#455a64;"></div>' +
-    '<button id="scSend" onclick="_scSend()" style="width:100%;margin-top:12px;padding:14px;background:#25d366;color:#0b3d1c;border:none;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💬 שלח ללקוח ב-WhatsApp</button>' +
+    (c.photo ? '<div style="font-size:13px;font-weight:700;color:#455a64;margin-top:12px;">WhatsApp מקבל טקסט ותמונה רק בנפרד. שולחים אחד אחרי השני, לאותו צ\'אט:</div>' : '') +
+    '<a id="scSend" target="_blank" rel="noopener" href="#" onclick="return _scSend()"></a>' + (c.photo ? '<button type="button" id="scSendP" onclick="_scSendPhoto()" disabled></button><div id="scHint" role="status"></div>' : '') +   // v1128: two steps
     '<button type="button" onclick="_scMailToggle()" style="width:100%;margin-top:8px;padding:13px;background:#fff;color:#0d47a1;border:1.5px solid #90caf9;border-radius:12px;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">✉️ שלח ללקוח במייל</button><div id="scMail"></div>' +   // v1127
-    (kind === 'sup' && !c.sent ? '<button onclick="_scMarkSent()" style="width:100%;margin-top:8px;padding:12px;background:#fff;color:#1b5e20;border:1.5px solid #a5d6a7;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✓ כבר נשלח / אצל הלקוח כבר יש כרטיס</button>' : '') +   // v1125
+    ((kind === 'sup' || dir) && !c.sent || (c.photo && _scDesk()) ? '<button onclick="_scMarkSent()" style="width:100%;margin-top:8px;padding:12px;background:#fff;color:#1b5e20;border:1.5px solid #a5d6a7;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✓ סמן כנשלח</button>' : '') +   // v1125
     '<button onclick="_scClose()" style="width:100%;margin-top:8px;padding:12px;background:#f0f0f0;color:#455a64;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך</button>');
-  document.getElementById('scText').value = _scText(c);
+  document.getElementById('scText').value = _scText(c); x.done = _scStep(x.key); _scStepPaint();
   if (c.photo) _scPhoto(x);
 }
 function _scPhoto(x) {   // the photo is loaded before the tap: the iPhone share sheet needs a fresh tap
-  var box = document.getElementById('scPhoto'), b = document.getElementById('scSend'); if (!box) return;
-  var show = function(bl) { x.blob = bl; if (_scCur !== x) return; var u = URL.createObjectURL(bl); box.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="אישור ניהול חשבון" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid #cfd8dc;"></a><span>📎 אישור ניהול חשבון מצורף</span></div>'; b.disabled = false; b.style.opacity = ''; };
+  var box = document.getElementById('scPhoto'), b = document.getElementById('scSendP'); if (!box || !b) return;
+  var show = function(bl) { x.blob = bl; if (_scCur !== x) return; var u = URL.createObjectURL(bl); box.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="אישור ניהול חשבון" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid #cfd8dc;"></a><span>📎 אישור ניהול חשבון מצורף</span></div>'; _scStepPaint(); if (_scDesk()) _scPng(x); };
   if (_scPhotos[x.key]) { show(_scPhotos[x.key]); return; }
-  box.textContent = '⏳ טוען את אישור ניהול החשבון…'; b.disabled = true; b.style.opacity = '.5';
+  box.textContent = '⏳ טוען את אישור ניהול החשבון…'; _scStepPaint();
   _scPost('subCardPhoto', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) {
     var s = atob(d.b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
     _scPhotos[x.key] = new Blob([u], { type: d.mime || 'image/jpeg' }); show(_scPhotos[x.key]);
-  }).catch(function(e) { if (_scCur !== x) return; box.innerHTML = '<span style="color:#b71c1c;">⚠️ התמונה לא נטענה: ' + _geEsc(e.message) + '</span> <button onclick="_scPhoto(_scCur)" style="border:1px solid #b0bec5;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-family:Heebo,sans-serif;">נסה שוב</button><div>אפשר לשלוח בלי התמונה.</div>'; b.disabled = false; b.style.opacity = ''; });
+  }).catch(function(e) { if (_scCur !== x) return; box.innerHTML = '<span style="color:#b71c1c;">⚠️ התמונה לא נטענה: ' + _geEsc(e.message) + '</span> <button onclick="_scPhoto(_scCur)" style="border:1px solid #b0bec5;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-family:Heebo,sans-serif;">נסה שוב</button>'; _scStepPaint(); });
 }
 function _scMarkSent() {   // v1125
-  var x = _scCur; if (!x) return; _scClose();
-  _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) { _scPut(d.card); showToast('✓ סומן כנשלח'); _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן: ' + e.message); });
+  var x = _scCur; if (!x) return; x.fc = _scForClient(); _scClose();
+  _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind, forClient: x.fc }).then(function(d) { _scPut(d.card); if (_cd && _cdIs(d.card, _spkNorm(_cd.name))) { _cd.card = d.card; _cdPaint(); } showToast('✓ סומן כנשלח'); _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן: ' + e.message); });
 }
-function _scSend() {
-  var x = _scCur; if (!x) return;
-  var text = document.getElementById('scText').value, f = null;
-  if (x.blob) { try { f = new File([x.blob], 'Bank-Account-' + String(x.jobId).replace(/[^A-Za-z0-9]+/g, '-') + (/png/.test(x.blob.type) ? '.png' : '.jpg'), { type: x.blob.type }); } catch (e) {} }
-  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function() {}); } catch (e0) {}
-  var fc = _scForClient(), sent = function() {
-    _scClose(); showToast('✓ נשלח. הטקסט גם הועתק, למקרה שצריך להדביק');
-    _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind, forClient: fc }).then(function(d) { _scPut(d.card); if (_cd && _cdIs(d.card, _spkNorm(_cd.name))) { _cd.card = d.card; _cdPaint(); } _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן כנשלח: ' + e.message); });
-  };
-  if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text }).then(sent).catch(function() {}); return; }
-  if (f) { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }   // a computer: the photo is downloaded, the text opens in WhatsApp
-  try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {}
-  sent();
+// v1128: iPhones drop the text or the photo when both are shared together (WebKit bug 251500) → ① the text by a WhatsApp link, ② the photo alone.
+// When both are done the card is marked as sent. A computer has no WhatsApp in its share menu → the photo is copied, to be pasted in the chat.
+function _scDesk() { return !(navigator.maxTouchPoints > 1); }
+function _scStep(key) { try { var m = JSON.parse(localStorage.getItem('yb_scStep') || '{}') || {}; return m.k === key && Date.now() - m.t < 3600000 ? m.d : {}; } catch (e) { return {}; } }   // kept for an hour: coming back from WhatsApp may reload the app
+function _scStepSet(x, n) { x.done[n] = 1; try { localStorage.setItem('yb_scStep', JSON.stringify({ k: x.key, t: Date.now(), d: x.done })); } catch (e) {} _scStepPaint(); }
+function _scStepPaint() {
+  var x = _scCur, a = document.getElementById('scSend'), b = document.getElementById('scSendP'); if (!x || !x.card || !a) return;
+  var d = x.done || {}, st = function(done, off) { return 'display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:8px;padding:14px;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;border:1.5px solid #25d366;' + (done ? 'background:#e8f5e9;color:#1b5e20;' : 'background:#25d366;color:#0b3d1c;') + (off ? 'opacity:.5;' : ''); };
+  a.style.cssText = st(d.t); a.textContent = !b ? '💬 שלח ללקוח ב-WhatsApp' : d.t ? '✓ 1. הטקסט נשלח · שלח שוב' : '💬 1. שלח את הפרטים (טקסט)';
+  if (b) { b.disabled = !x.blob; b.style.cssText = st(d.p, !x.blob); b.textContent = d.p ? '✓ 2. התמונה נשלחה · שלח שוב' : _scDesk() ? '📎 2. העתק את התמונה' : '📎 2. שלח את התמונה'; }
+}
+function _scSend() {   // ① the text. Returns true: the link itself opens WhatsApp
+  var x = _scCur, t = document.getElementById('scText'), a = document.getElementById('scSend'); if (!x || !t || !a) return false;
+  a.href = 'https://wa.me/?text=' + encodeURIComponent(t.value);
+  setTimeout(function() { if (_scCur !== x) return; _scStepSet(x, 't'); if (!x.card.photo || (x.done.p && !_scDesk())) _scAllSent(x); }, 300);
+  return true;
+}
+function _scPng(x) {   // the clipboard takes PNG only; made before the tap
+  createImageBitmap(x.blob).then(function(im) { var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(function(b) { x.png = b; }, 'image/png'); }).catch(function() {});
+}
+function _scSendPhoto() {   // ② the photo alone
+  var x = _scCur, h = document.getElementById('scHint'); if (!x || !x.blob) return;
+  var name = 'Bank-Account-' + String(x.jobId).replace(/[^A-Za-z0-9]+/g, '-') + (/png/.test(x.blob.type) ? '.png' : '.jpg'), ok = function() { if (_scCur !== x) return; _scStepSet(x, 'p'); if (x.done.t) _scAllSent(x); };
+  var say = function(t) { if (h && _scCur === x) { h.style.cssText = 'font-size:13px;font-weight:700;color:#7a5c00;margin-top:7px;'; h.textContent = t; } };
+  var save = function() { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); say('התמונה ירדה למחשב. גוררים אותה לצ\'אט ב-WhatsApp.'); _scStepSet(x, 'p'); };
+  if (_scDesk()) {
+    if (x.png && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) navigator.clipboard.write([new ClipboardItem({ 'image/png': x.png })]).then(function() { say('התמונה הועתקה. בצ\'אט ב-WhatsApp מדביקים: Cmd+V או Ctrl+V.'); _scStepSet(x, 'p'); }).catch(save); else save();
+    return;
+  }
+  var f = null; try { f = new File([x.blob], name, { type: x.blob.type }); } catch (e) {}
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(ok).catch(function(e) { if (!e || e.name !== 'AbortError') say('⚠️ השיתוף לא נפתח. אפשר לפתוח את התמונה למעלה, לשמור ולשלוח.'); });
+  else save();
+}
+function _scAllSent(x) {
+  var fc = _scForClient(); showToast('✓ נשלח ללקוח');
+  try { localStorage.removeItem('yb_scStep'); } catch (e) {} if (_scCur === x) _scClose();
+  _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind, forClient: fc }).then(function(d) { _scPut(d.card); if (_cd && _cdIs(d.card, _spkNorm(_cd.name))) { _cd.card = d.card; _cdPaint(); } _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן כנשלח: ' + e.message); });
 }
 // ── v1127: ONE CARD PER SUBCONTRACTOR 📇 (drawer › Subcontractors) — edit, send to the client (WhatsApp / email), send to him to check, link ──
 // The card is a 'dir' row on the server (Apps Script v273). Until there is one, the newest card he filled in for a job is shown. 💾 updates all his
