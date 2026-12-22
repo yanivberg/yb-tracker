@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>פרטי ספק — י.ב.אחזקות</title>
+<meta property="og:title" content="פרטי ספק — י.ב.אחזקות">
+<meta property="og:description" content="מילוי פרטי העסק והבנק לפתיחת כרטיס ספק. לוקח כשתי דקות.">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- v1124: the subcontractor's own page (link = kablan.html#<token>). Data goes to Apps Script v270: subFormGet / subFormSubmit. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Heebo,Arial,sans-serif;background:#eef2f3;color:#1d2b30;line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:#00838f;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+header .in,main{max-width:520px;margin:0 auto}
+header b{display:block;font-size:14px;font-weight:700;color:#ffe082}
+h1{font-size:24px;font-weight:900;line-height:1.25;margin-top:2px}
+header p{font-size:15px;margin-top:6px}
+main{padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+fieldset{border:none;background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+legend{float:right;width:100%;font-size:17px;font-weight:900;color:#006570;margin-bottom:12px}
+legend + *{clear:both}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}
+.row{display:flex;gap:12px}.row .f{flex:1;min-width:0}
+label,.lb{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #b4c3c8;border-radius:10px;font:500 16px Heebo,Arial,sans-serif;color:inherit;background:#fff;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23546e7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 14px center;padding-left:34px}
+input:focus,select:focus,.pick:focus-within,button:focus-visible{outline:3px solid #80deea;outline-offset:1px;border-color:#00838f}
+input[dir=ltr]{text-align:right}
+.err{display:none;color:#b71c1c;font-size:13.5px;font-weight:700;margin-top:4px}
+.bad input,.bad select,.bad .pick{border-color:#c62828;background-color:#fff5f5}.bad .err{display:block}
+.pick{position:relative;display:flex;align-items:center;gap:12px;border:2px dashed #7fa9b0;border-radius:12px;padding:14px;min-height:84px;background:#f5fafb;cursor:pointer;margin:0}
+.pick input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.pick img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #cfd8dc}
+.pick svg{flex:none}
+.pick strong{display:block;font-size:16px}.pick span{font-size:13.5px;font-weight:500;color:#4c626a}
+.note{font-size:13.5px;color:#43575e;margin:2px 4px 14px}
+button{width:100%;min-height:56px;border:none;border-radius:14px;background:#006f7a;color:#fff;font:900 18px Heebo,Arial,sans-serif;cursor:pointer}
+button:disabled{background:#78909c;cursor:default}
+#msg{display:none;background:#fdecea;color:#8e1515;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;margin-bottom:12px}
+.state{background:#fff;border-radius:14px;padding:32px 20px;text-align:center}
+.state h2{font-size:22px;font-weight:900;margin:12px 0 6px}.state p{font-size:16px;color:#43575e}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in"><b>י.ב.אחזקות</b><h1>פרטי ספק</h1><p id="hi">מילוי הפרטים לוקח כשתי דקות.</p></div></header>
+<main>
+  <div class="state" id="st"><p>טוען…</p></div>
+  <form id="fm" hidden novalidate>
+    <fieldset><legend>פרטי העסק</legend>
+      <div class="f"><label for="name">שם העסק</label><input id="name" autocomplete="organization" maxlength="120"><div class="err">צריך למלא שם עסק</div></div>
+      <div class="f"><label for="bizId">ח.פ / מספר עוסק</label><input id="bizId" dir="ltr" inputmode="numeric" maxlength="12"><div class="err">8 או 9 ספרות</div></div>
+      <div class="f"><label for="address">כתובת</label><input id="address" autocomplete="street-address" maxlength="160"><div class="err">צריך למלא כתובת</div></div>
+    </fieldset>
+    <fieldset><legend>איש קשר</legend>
+      <div class="f"><label for="contact">שם מלא</label><input id="contact" autocomplete="name" maxlength="80"><div class="err">צריך למלא שם</div></div>
+      <div class="f"><label for="phone">טלפון</label><input id="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20"><div class="err">מספר טלפון לא תקין</div></div>
+      <div class="f"><label for="email">אימייל</label><input id="email" type="email" dir="ltr" autocomplete="email" autocapitalize="off" maxlength="120"><div class="err">כתובת אימייל לא תקינה</div></div>
+    </fieldset>
+    <fieldset><legend>חשבון בנק</legend>
+      <div class="f"><label for="bankSel">בנק</label><select id="bankSel"><option value="">בחירת בנק</option></select><div class="err">צריך לבחור בנק</div></div>
+      <div class="f" id="bankOther" hidden><label for="bankTxt">שם הבנק</label><input id="bankTxt" maxlength="60"><div class="err">צריך למלא שם בנק</div></div>
+      <div class="row">
+        <div class="f"><label for="branch">מספר סניף</label><input id="branch" dir="ltr" inputmode="numeric" maxlength="5"><div class="err">עד 4 ספרות</div></div>
+        <div class="f"><label for="account">מספר חשבון</label><input id="account" dir="ltr" inputmode="numeric" maxlength="18"><div class="err">4 עד 13 ספרות</div></div>
+      </div>
+      <div class="f"><label for="holder">שם בעל החשבון</label><input id="holder" maxlength="120"><div class="err">צריך למלא שם בעל החשבון</div></div>
+      <div class="f" id="photoF"><div class="lb">אישור ניהול חשבון</div>
+        <label class="pick" id="pick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00838f" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><img id="thumb" alt="התמונה שנבחרה" hidden><div><strong id="pT">צילום או בחירת תמונה</strong><span id="pS">תמונה ברורה של האישור מהבנק</span></div><input type="file" id="photo" accept="image/*" aria-label="תמונה של אישור ניהול חשבון"></label>
+        <div class="err" id="photoErr">צריך לצרף תמונה של האישור</div></div>
+    </fieldset>
+    <p class="note">הפרטים נשלחים ל-י.ב.אחזקות ויועברו ללקוח שעבורו מבוצעת העבודה, לצורך פתיחת כרטיס ספק ותשלום.</p>
+    <div id="msg" role="alert"></div>
+    <button id="go" type="submit">סיום ושליחה</button>
+  </form>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbxqbXKwg-EkbwKxtmulN_u_RpUi_HLn3Q8Hbw1VkBsl5Go7dRPjIJM2ulJUxZuS01tuVw/exec';
+  var T = (location.hash || '').replace(/^#/, ''), $ = function (i) { return document.getElementById(i); }, photo = null, busy = false;
+  var BANKS = ['הפועלים (12)', 'לאומי (10)', 'דיסקונט (11)', 'מזרחי טפחות (20)', 'הבינלאומי (31)', 'מרכנתיל (17)', 'יהב (4)', 'מסד (46)', 'ירושלים (54)', 'וואן זירו (18)', 'בנק הדואר (9)'];
+  BANKS.concat(['בנק אחר']).forEach(function (b) { var o = document.createElement('option'); o.value = b; o.textContent = b; $('bankSel').appendChild(o); });
+  function post(o) { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function state(h, p, ok) {
+    $('fm').hidden = true; $('st').hidden = false; $('st').textContent = '';
+    if (ok) $('st').innerHTML = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+    if (h) { var a = document.createElement('h2'); a.textContent = h; $('st').appendChild(a); }
+    var b = document.createElement('p'); b.textContent = p; $('st').appendChild(b); window.scrollTo(0, 0);
+  }
+  function done(again) { $('hi').textContent = 'תודה!'; state(again ? 'הפרטים כבר נשלחו' : 'הפרטים נשלחו', 'אפשר לסגור את הדף. אם צריך לתקן משהו, בקשו קישור חדש.', true); }
+  function closed(s) {
+    if (s === 'done') done(true);
+    else if (s === 'expired') state('הקישור פג תוקף', 'בקשו קישור חדש ממי ששלח לכם אותו.');
+    else state('הקישור לא תקין', 'פתחו שוב את הקישור מההודעה, או בקשו קישור חדש.');
+  }
+  function load() {
+    if (!/^[a-f0-9]{32}$/.test(T)) { closed('none'); return; }
+    post({ action: 'subFormGet', t: T }).then(function (d) {
+      if (!d || d.state !== 'open') { if (d && d.state) closed(d.state); else throw 0; return; }
+      ['name', 'contact', 'phone'].forEach(function (k) { if (d[k] && !$(k).value) $(k).value = d[k]; });
+      $('st').hidden = true; $('fm').hidden = false;
+    }).catch(function () {
+      state('אין חיבור כרגע', 'בדקו את האינטרנט ונסו שוב.');
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'ניסיון נוסף'; b.style.marginTop = '18px'; b.onclick = function () { state('', 'טוען…'); load(); }; $('st').appendChild(b);
+    });
+  }
+  function wrap(id) { return id === 'photo' ? $('photoF') : $(id).closest('.f'); }
+  function mark(id, bad) { wrap(id).classList.toggle('bad', !!bad); var e = $(id); if (bad) e.setAttribute('aria-invalid', 'true'); else e.removeAttribute('aria-invalid'); }
+  function dig(v) { return String(v || '').replace(/\D/g, ''); }
+  var RULE = {
+    name: function (v) { return !!v; }, bizId: function (v) { return /^\d{8,9}$/.test(v.replace(/[\s\-]/g, '')); }, address: function (v) { return !!v; }, contact: function (v) { return !!v; },
+    phone: function (v) { var d = dig(v); if (d.indexOf('972') === 0) d = '0' + d.slice(3).replace(/^0/, ''); return /^0([57]\d{8}|[23489]\d{7})$/.test(d); },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }, bankSel: function (v) { return !!v; }, bankTxt: function (v) { return $('bankOther').hidden || !!v; },
+    branch: function (v) { return /^\d{1,4}$/.test(v.replace(/[\s\-]/g, '')); }, account: function (v) { return /^\d{4,13}$/.test(v.replace(/[\s\-\/]/g, '')); }, holder: function (v) { return !!v; }
+  };
+  var ORDER = ['name', 'bizId', 'address', 'contact', 'phone', 'email', 'bankSel', 'bankTxt', 'branch', 'account', 'holder'];
+  function ok(id) { return RULE[id]($(id).value.trim()); }
+  ORDER.forEach(function (id) {
+    $(id).addEventListener('input', function () { if (wrap(id).classList.contains('bad') && ok(id)) { mark(id, false); calm(); } });
+    $(id).addEventListener('blur', function () { if ($(id).value.trim() && !ok(id)) mark(id, true); });
+  });
+  $('bankSel').addEventListener('change', function () { $('bankOther').hidden = this.value !== 'בנק אחר'; mark('bankSel', !this.value); calm(); if (!$('bankOther').hidden) $('bankTxt').focus(); });
+  function shrink(file) {   // → Promise<dataURL jpeg>, long side ≤ 2000 px
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var s = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * s)); c.height = Math.max(1, Math.round(im.naturalHeight * s));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.86));
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('img')); };
+      im.src = u;
+    });
+  }
+  $('photo').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    $('pS').textContent = 'טוען את התמונה…';
+    shrink(f).then(function (d) {
+      photo = d; $('thumb').src = d; $('thumb').hidden = false; $('pick').querySelector('svg').style.display = 'none';
+      $('pT').textContent = 'התמונה צורפה'; $('pS').textContent = 'להחלפה, הקישו כאן'; mark('photo', false); calm();
+    }).catch(function () { photo = null; $('thumb').hidden = true; $('pick').querySelector('svg').style.display = ''; $('pT').textContent = 'צילום או בחירת תמונה'; $('pS').textContent = 'תמונה ברורה של האישור מהבנק'; $('photoErr').textContent = 'הקובץ לא נפתח. צלמו או בחרו תמונה אחרת'; mark('photo', true); });
+  });
+  function calm() { if (!document.querySelector('.bad')) say(''); }
+  function say(t) { $('msg').textContent = t || ''; $('msg').style.display = t ? 'block' : 'none'; }
+  function toFirst(bad) { var e = wrap(bad[0]); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (bad[0] !== 'photo') $(bad[0]).focus({ preventScroll: true }); say(bad.length === 1 ? 'יש שדה אחד שצריך להשלים.' : 'יש ' + bad.length + ' שדות שצריך להשלים.'); }
+  $('fm').addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (busy) return; say('');
+    var bad = ORDER.filter(function (id) { var b = !ok(id); mark(id, b); return b; });
+    if (!photo) { mark('photo', true); bad.push('photo'); }
+    if (bad.length) { toFirst(bad); return; }
+    var f = {}; ['name', 'bizId', 'address', 'contact', 'phone', 'email', 'branch', 'account', 'holder'].forEach(function (k) { f[k] = $(k).value.trim(); });
+    f.bank = $('bankOther').hidden ? $('bankSel').value : $('bankTxt').value.trim();
+    busy = true; $('go').disabled = true; $('go').textContent = 'שולח…';
+    post({ action: 'subFormSubmit', t: T, f: f, mime: 'image/jpeg', b64: photo.split(',')[1] }).then(function (d) {
+      if (d && d.ok) { done(false); return; }
+      if (d && d.state && d.state !== 'open') { closed(d.state); return; }
+      if (d && d.bad && d.bad.length) { var ids = d.bad.map(function (k) { return k === 'bank' ? 'bankSel' : k; }); ids.forEach(function (k) { mark(k, true); }); toFirst(ids); return; }
+      throw 0;
+    }).catch(function () { say('השליחה לא הצליחה. הפרטים עדיין כאן, נסו שוב.'); }).then(function () { busy = false; $('go').disabled = false; $('go').textContent = 'סיום ושליחה'; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

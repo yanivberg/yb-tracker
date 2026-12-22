@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1123</title>
+<title>י.ב.אחזקות — v1124</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -595,7 +595,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1123
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1124
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +606,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1124 · 22/12/2026 · דורש Apps Script v270 + kablan.html + sw.js (v1124 כולל את v1037–v1123)
+• 📲 קישור לקבלן: בכל מקום שמבקשים פרטי קבלן (חלון "מלא את פרטי הקבלן", הבאנר הסגול, בלוק 👷 ובלוק 🤝 בעריכת עבודה) — "שלח לקבלן קישור" ב-WhatsApp. הקבלן ממלא בדף קטן: פרטי עסק, איש קשר, חשבון בנק ותמונה של אישור ניהול חשבון. כשהוא מסיים — הפרטים נכנסים לעבודה, באנר ירוק וחלון עם הודעה מוכנה ללקוח: "בבקשה לפתוח כרטיס ספק לקבלן:" + הפרטים + התמונה. הקישור אישי, ל-30 יום ולמילוי אחד. פרטי הבנק נשמרים בגיליון "Supplier Cards" ולא במכשיר.
+
 v1123 · 22/12/2026 · דורש Apps Script v269 + gmail-po-import.gs חדש (v1123 כולל את v1037–v1122)
 • ✨ ייבוא PO מהמייל — התאמה לעבודה קיימת: אם בשורת "פרטים" ב-PO כתוב מספר הצעת מחיר (למשל 01/900261) והוא רשום בעבודה שממתינה להצעה / ניתנה הצעה — העבודה כבר נבחרת, עם תווית ירוקה. בלי מספר הצעה — אותו לקוח + אותו מחיר + תיאור דומה = "התאמה אפשרית — לבדוק" (צהוב). כמה עבודות מתאימות באותה מידה — לא נבחר כלום והן מוצגות. מחיר שונה מהעבודה — אזהרה. שום דבר לא נשמר לפני Confirm.
 
@@ -2364,7 +2367,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1123</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1124</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2380,6 +2383,7 @@ SHEET SYNC
       </div>
     </div>
     <div id="dayNoteBannerSetup" style="display:none;margin:0 8px 12px;"></div>
+    <div id="scBannerSetup" style="display:none;margin:0 8px 12px;"></div>   <!-- v1124: 📲 the subcontractor filled in his details -->
     <div id="supMissBannerSetup" style="display:none;margin:0 8px 12px;"></div>   <!-- v1109: 👷 supervision jobs without the sub's details -->   <!-- v1103: 📝 notes planned for today (+ overdue) -->
     <div id="poAlertBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="subPayBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -4033,6 +4037,7 @@ function init() {
   try { _qsRender(); } catch(e){}   // v1075: quotes waiting to be sent to the client
   try { _ynIconInit(); } catch(e){}
   try { _ldInit(); } catch(e){}   // v1110: the work day follows you between the iPhone and the Mac
+  try { _scInit(); } catch(e){}   // v1124 📲
   try { _supBannerRender(); setTimeout(function() { try { _supRefresh(); } catch (e2) {} }, 15000); } catch(e){}   // v1109 👷   // v1107: 📓 יומן card shown only after ✏️ (kept open for the day)
   try { _dnRender(); setInterval(function() { if (document.visibilityState === 'visible') _dnRender(); }, 60000); document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') _dnRender(); }); } catch(e){}   // v1103: 📝 today's notes card (new day at midnight, back to the app)
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
@@ -5533,6 +5538,7 @@ function _supBoxHtml(px) {   // px = 'mj' (Edit Job) | 'aj' (New Job)
       '<div style="margin-bottom:8px;">' + lbl('קבלן (שם העסק)') + '<input id="' + px + '_supName" list="' + px + 'SupList" autocomplete="off" style="' + inp + '"><datalist id="' + px + 'SupList"></datalist></div>' +
       '<div style="display:flex;gap:8px;margin-bottom:8px;"><div style="flex:1;min-width:0;">' + lbl('איש קשר') + '<input id="' + px + '_supContact" style="' + inp + '"></div>' +
         '<div style="flex:1;min-width:0;">' + lbl('טלפון') + '<input id="' + px + '_supPhone" type="tel" inputmode="tel" style="' + inp + 'direction:ltr;text-align:right;"></div></div>' +
+      (px === 'mj' ? '<div id="mjSupCard" style="margin:2px 0 11px;"></div>' : '<div style="font-size:11.5px;color:#7e57c2;margin-bottom:8px;">📲 קישור לקבלן למילוי עצמי נשלח אחרי השמירה (נפתח מיד).</div>') +   // v1124
       '<div style="margin-bottom:8px;">' + lbl('מה הקבלן מבצע') + '<input id="' + px + '_supDesc" style="' + inp + '"></div>' +
       '<div style="display:flex;gap:8px;"><div style="flex:1;min-width:0;">' + lbl('הצעת הקבלן שאושרה (לפני מע״מ)') + '<input id="' + px + '_supTotal" type="number" inputmode="decimal" oninput="_supCalc(\'' + px + '\')" style="' + inp + '"></div>' +
         '<div style="flex:0 0 84px;">' + lbl('עמלה %') + '<input id="' + px + '_supPct" type="number" inputmode="decimal" value="10" oninput="_supCalc(\'' + px + '\')" style="' + inp + '"></div></div>' +
@@ -5548,7 +5554,7 @@ function _supRender(px) {
   if (!sw) return;
   sw.style.background = st.on ? '#5e35b1' : '#ccc'; kn.style.left = st.on ? '' : '3px'; kn.style.right = st.on ? '3px' : '';
   body.style.display = st.on ? 'block' : 'none';
-  _supCalc(px);
+  _supCalc(px); if (px === 'mj') _scPaint();
 }
 function _supToggle(px, prevCat) {
   var st = _supState(px);
@@ -5677,6 +5683,172 @@ function _ajSupAfter(result, client, prev) {   // after addJob: save the sub's d
     .then(function() { setTimeout(function() { _supAsk([{ client: client, jobId: id }], true); }, 700); })
     .catch(function(e) { showToast('⚠️ פרטי הקבלן לא נשמרו: ' + e.message); });
 }
+// ── v1124: SUPPLIER CARD LINK 📲 — the subcontractor fills in his own details (Apps Script v270 + kablan.html) ──────────────────
+// 👷 (kind 'sup') and 🤝 (kind 'sub'). _scAsk → a personal link (30 days) sent on WhatsApp. When he taps "סיום ושליחה" the server fills the job;
+// the app notices (start, coming back, every minute while a link is open) → banner + _scCard: the message for the client, with the photo.
+// Bank details stay in memory only (never in localStorage); the owner actions need the signed login token.
+var SC_PAGE = 'https://yanivberg.github.io/yb-tracker/kablan.html';
+var SC_HEAD = 'בבקשה לפתוח כרטיס ספק לקבלן:';
+var _scRows = {}, _scLoaded = false, _scAuth = false, _scCur = null, _scPhotos = {};
+function _scKey(client, jobId, kind) { return String(client || '').trim() + '|' + String(jobId || '').trim() + '|' + (kind === 'sub' ? 'sub' : 'sup'); }
+function _scOf(client, jobId, kind) { return _scRows[_scKey(client, jobId, kind)] || null; }
+function _scPost(action, o) {
+  var s = null; try { s = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) {}
+  var b = { action: action, session: (s && s.token) || '' }; Object.keys(o || {}).forEach(function(k) { b[k] = o[k]; });
+  return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(_skJson).then(function(j) {
+    _scAuth = !!(j && j.error === 'AUTH');
+    if (!j || !j.ok) throw new Error(_scAuth ? 'צריך להתחבר מחדש לאפליקציה (Logout ואז כניסה)' : /unknown/i.test((j && j.error) || '') ? 'צריך Apps Script v270' : (j && j.error) || 'שגיאה');
+    return j;
+  });
+}
+function _scDate(ms) { var d = new Date(+ms || 0); return d.getDate() + '.' + (d.getMonth() + 1); }
+function _scSeen(k) { try { return (JSON.parse(localStorage.getItem('yb_scSeen') || '{}') || {})[k] || 0; } catch (e) { return 0; } }
+function _scSetSeen(k, v) { try { var m = JSON.parse(localStorage.getItem('yb_scSeen') || '{}') || {}; m[k] = v; localStorage.setItem('yb_scSeen', JSON.stringify(m)); } catch (e) {} }
+function _scPut(c) { if (c && c.jobId) _scRows[_scKey(c.client, c.jobId, c.kind)] = c; _scPaint(); }
+function _scWaiting() { return Object.keys(_scRows).map(function(k) { return _scRows[k]; }).filter(function(c) { return c.status === 'done' && !c.sent; }).sort(function(a, b) { return b.submitted - a.submitted; }); }
+function _scRefresh() {
+  if (!SHEETS_URL) return Promise.resolve();
+  return _scPost('subCardList').then(function(j) {
+    var old = _scRows, first = !_scLoaded; _scRows = {}; _scLoaded = true;
+    (j.rows || []).forEach(function(c) { _scRows[_scKey(c.client, c.jobId, c.kind)] = c; });
+    var fresh = Object.keys(_scRows).filter(function(k) { var c = _scRows[k], o = old[k]; return c.status === 'done' && (first ? !c.sent : (!o || o.submitted !== c.submitted)); });
+    if (fresh.length) { try { _supRefresh(); } catch (e) {} fresh.forEach(function(k) { _scFillForm(_scRows[k]); }); }
+    _scPaint();
+    var pop = _scWaiting().filter(function(c) { return _scSeen(_scKey(c.client, c.jobId, c.kind)) !== c.submitted; })[0];
+    if (pop) { var ae = document.activeElement, busy = (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) || _vsShown('mjEditOverlay') || _vsShown('addJobOverlay') || _vsShown('scOverlay') || _vsShown('poAttachOverlay');
+      if (busy) showToast('✅ ' + (pop.name || pop.jobId) + ' מילא את הפרטים'); else _scCard(pop.client, pop.jobId, pop.kind); }
+  }).catch(function() {});
+}
+function _scInit() {
+  setTimeout(_scRefresh, 9000);
+  document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') setTimeout(_scRefresh, 1500); });
+  setInterval(function() { if (document.visibilityState === 'visible' && Object.keys(_scRows).some(function(k) { return _scRows[k].status === 'open'; })) _scRefresh(); }, 60000);
+}
+function _scFillForm(c) {   // the job's edit form is open → show what he filled (the server already has it)
+  var j = _mjJobs[_mjIdx]; if (!j || !_vsShown('mjEditOverlay') || String(j.id).trim() !== c.jobId || String(j.client || _mjClient || '').trim() !== c.client) return;
+  if (c.kind === 'sub') { var n = document.getElementById('mj_subName'); if (n && !n.value.trim()) n.value = c.name; return; }
+  ['Name', 'Contact', 'Phone'].forEach(function(f) { var e = _supEl('mj', f); if (e) e.value = c[f.toLowerCase()] || e.value; });
+}
+function _scArgs(client, jobId, kind) { return '\'' + _stgAttr(client).replace(/'/g, '') + '\',\'' + _stgAttr(jobId).replace(/'/g, '') + '\',\'' + (kind === 'sub' ? 'sub' : 'sup') + '\''; }
+function _scBtn(txt, on, bg, fg, bd) { return '<button type="button" onclick="event.stopPropagation();' + on + '" style="flex:1 1 auto;padding:11px 12px;border:' + (bd ? '1.5px solid ' + bd : 'none') + ';border-radius:10px;background:' + bg + ';color:' + fg + ';font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + txt + '</button>'; }
+function _scRowHtml(client, jobId, kind) {   // the line inside the 👷 / 🤝 block of Edit Job
+  var c = _scOf(client, jobId, kind), a = _scArgs(client, jobId, kind), st = '<div style="font-size:12.5px;font-weight:700;color:#37474f;margin-bottom:7px;">', link = '#fff', lf = '#1b5e20', lb = '#25d366';
+  if (c && c.status === 'open') return st + '⏳ הקישור מחכה לקבלן (מ-' + _scDate(c.created) + ', בתוקף עד ' + _scDate(c.expires) + ')</div><div style="display:flex;gap:8px;flex-wrap:wrap;">' + _scBtn('📲 שלח שוב את הקישור', '_scAsk(' + a + ')', link, lf, lb) + (c.has ? _scBtn('📇 הפרטים הקודמים', '_scCard(' + a + ')', link, '#37474f', '#b0bec5') : '') + '</div>';
+  if (c && c.has) return st + '✅ ' + _geEsc(c.name) + ' מילא את הפרטים ב-' + _scDate(c.submitted) + (c.sent ? ' · נשלח ללקוח ב-' + _scDate(c.sent) : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;">' + _scBtn(c.sent ? '📇 כרטיס ספק' : '💬 שלח כרטיס ספק ללקוח', '_scCard(' + a + ')', c.sent ? link : '#25d366', c.sent ? '#37474f' : '#0b3d1c', c.sent ? '#b0bec5' : '') + _scBtn('בקש שוב', '_scAsk(' + a + ')', link, '#37474f', '#b0bec5') + '</div>';
+  return '<div style="display:flex;">' + _scBtn('📲 שלח לקבלן קישור למילוי הפרטים', '_scAsk(' + a + ')', link, lf, lb) + '</div>' + (c && c.status === 'expired' ? '<div style="font-size:12px;color:#b26a00;font-weight:700;margin-top:5px;">הקישור הקודם פג תוקף</div>' : '');
+}
+function _scPaint() {
+  try { _supBannerRender(); } catch (e) {}
+  try { _scBanner(); } catch (e2) {}
+  try {
+    var j = _mjJobs[_mjIdx]; if (!j) return; var cl = String(j.client || _mjClient || '').trim(), id = String(j.id || '').trim();
+    [['mjSupCard', 'sup'], ['mjSubCard', 'sub']].forEach(function(x) { var e = document.getElementById(x[0]); if (e) e.innerHTML = _scRowHtml(cl, id, x[1]); });
+  } catch (e3) {}
+}
+function _scBanner() {
+  var el = document.getElementById('scBannerSetup'); if (!el) return;
+  var w = _scWaiting(); if (!w.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  var c = w[0];
+  el.innerHTML = '<div onclick="_scCard(' + _scArgs(c.client, c.jobId, c.kind) + ')" role="button" style="display:flex;align-items:center;gap:8px;background:#e8f5e9;border:1.5px solid #2e7d32;border-radius:10px;padding:8px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#1b5e20;">' +
+    '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">✅ ' + _geEsc(c.jobId) + ' · מילא פרטים: ' + _geEsc(c.name) + (w.length > 1 ? ' <span style="direction:ltr;unicode-bidi:isolate;">+' + (w.length - 1) + '</span>' : '') + '</span>' +
+    '<span style="text-decoration:underline;white-space:nowrap;">שלח ללקוח</span></div>';
+  el.style.display = 'block';
+}
+function _scSheet(html) {
+  var ov = document.getElementById('scOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'scOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:20097;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.onclick = function(e) { if (e.target === ov) _scClose(); };
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;padding:16px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;box-sizing:border-box;">' + html + '</div>';
+}
+function _scClose() { _scCur = null; var ov = document.getElementById('scOverlay'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+function _scHeadHtml(t, sub) {
+  return '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;"><div style="flex:1;min-width:0;"><div style="font-size:16.5px;font-weight:900;color:#1b5e20;">' + t + '</div><div style="font-size:12.5px;color:#607d8b;">' + sub + '</div></div>' +
+    '<button onclick="_scClose()" aria-label="סגור" style="background:#eceff1;border:none;border-radius:10px;padding:7px 11px;font-size:14px;font-weight:800;color:#546e7a;cursor:pointer;">✕</button></div>';
+}
+// ── 1 · the link to the subcontractor ──
+function _scAsk(client, jobId, kind) {
+  var c = _scOf(client, jobId, kind), r = kind === 'sup' ? _supOf(client, jobId) : null, v = {};
+  var j = _mjJobs[_mjIdx], here = j && _vsShown('mjEditOverlay') && String(j.id).trim() === jobId;
+  if (here && kind === 'sup') v = _supVals('mj'); else if (here) v = { name: (document.getElementById('mj_subName') || {}).value || '' };
+  var x = { client: client, jobId: jobId, kind: kind, name: v.name || (r && r.name) || (c && c.name) || '', contact: v.contact || (r && r.contact) || (c && c.contact) || '', phone: v.phone || (r && r.phone) || (c && c.phone) || '', url: '' };
+  _scCur = x;
+  _scSheet(_scHeadHtml('📲 קישור לקבלן', _geEsc(jobId + (x.name ? ' · ' + x.name : ''))) +
+    '<div style="font-size:14px;line-height:1.55;color:#37474f;margin-bottom:12px;">הקבלן ימלא לבד: פרטי העסק, איש קשר, חשבון בנק ותמונה של אישור ניהול חשבון. כשיסיים, הפרטים ייכנסו לעבודה.</div>' +
+    '<label for="scPhone" style="display:block;font-size:12.5px;font-weight:800;color:#455a64;margin-bottom:5px;">טלפון של הקבלן (בלי מספר, בוחרים איש קשר ב-WhatsApp)</label>' +
+    '<input id="scPhone" type="tel" inputmode="tel" value="' + _geEsc(x.phone) + '" oninput="_scLinkPaint()" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b0bec5;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;direction:ltr;text-align:right;">' +
+    '<a id="scGo" target="_blank" rel="noopener" onclick="return _scGo()" style="display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;background:#cfd8dc;color:#455a64;border-radius:12px;font-size:15.5px;font-weight:900;">⏳ מכין קישור…</a>' +
+    '<button id="scCopy" onclick="_scCopy()" disabled style="width:100%;margin-top:8px;padding:12px;background:#f0f0f0;color:#455a64;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">📋 העתק קישור</button>');
+  _scPost('subCardNew', { client: client, jobId: jobId, kind: kind, name: x.name, contact: x.contact, phone: x.phone }).then(function(d) {
+    x.url = SC_PAGE + '#' + d.card.token; _scPut(d.card);
+    if (kind === 'sup' && !_supOf(client, jobId)) { try { _supRefresh(); } catch (e) {} }
+    if (_scCur === x) _scLinkPaint();
+  }).catch(function(e) { if (_scCur !== x) return; var g = document.getElementById('scGo'); if (g) { g.textContent = '⚠️ ' + e.message; g.style.background = '#ffebee'; g.style.color = '#b71c1c'; } });
+}
+function _scWaNum(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('972') === 0) d = '0' + d.slice(3).replace(/^0/, ''); return /^0[57]\d{8}$/.test(d) ? '972' + d.slice(1) : ''; }
+function _scMsg(x) { return 'שלום' + (x.contact ? ' ' + x.contact : '') + ', כאן יניב מ-י.ב.אחזקות.\nכדי לפתוח לך כרטיס ספק, בבקשה למלא את הפרטים בקישור (כשתי דקות):\n' + x.url; }
+function _scLinkPaint() {
+  var x = _scCur, g = document.getElementById('scGo'), p = document.getElementById('scPhone'), c = document.getElementById('scCopy'); if (!x || !x.url || !g) return;
+  var n = _scWaNum(p ? p.value : '');
+  g.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(_scMsg(x)); g.style.background = '#25d366'; g.style.color = '#0b3d1c';
+  g.textContent = n ? '💬 שלח לקבלן ב-WhatsApp' : '💬 פתח WhatsApp ובחר איש קשר'; if (c) c.disabled = false;
+}
+function _scGo() {
+  if (!_scCur || !_scCur.url) return false;
+  var x = _scCur, p = document.getElementById('scPhone'), n = _scWaNum(p && p.value);
+  if (n) { var tidy = '0' + n.slice(3, 5) + '-' + n.slice(5), e = _supEl('mj', 'Phone'), j = _mjJobs[_mjIdx];   // a number typed here also goes into the job
+    if (tidy !== x.phone) { if (x.kind === 'sup' && e && j && String(j.id).trim() === x.jobId && _vsShown('mjEditOverlay')) e.value = tidy;
+      _scPost('subCardNew', { client: x.client, jobId: x.jobId, kind: x.kind, phone: tidy }).then(function(d) { _scPut(d.card); try { _supRefresh(); } catch (e2) {} }).catch(function() {}); } }   // the same link; his form opens with the number
+  setTimeout(_scClose, 400); return true;
+}
+function _scCopy() {
+  if (!_scCur || !_scCur.url) return; var t = _scMsg(_scCur);
+  (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(function() { showToast('✓ ההודעה עם הקישור הועתקה'); }).catch(function() { prompt('העתק את הקישור:', _scCur ? _scCur.url : ''); });
+}
+// ── 2 · his details → the client ──
+function _scText(c) {
+  var L = [SC_HEAD, '', 'שם העסק: ' + c.name, 'ח.פ / עוסק: ' + c.bizId, 'כתובת: ' + c.address, 'איש קשר: ' + c.contact, 'טלפון: ' + c.phone, 'אימייל: ' + c.email, '',
+    'בנק: ' + c.bank, 'סניף: ' + c.branch, 'חשבון: ' + c.account, 'שם בעל החשבון: ' + c.holder];
+  if (c.photo) L.push('', 'מצורף אישור ניהול חשבון.');
+  return L.join('\n');
+}
+function _scCard(client, jobId, kind) {
+  var c = _scOf(client, jobId, kind); if (!c || !c.has) { showToast('אין עדיין פרטים'); return; }
+  var k = _scKey(client, jobId, kind); _scSetSeen(k, c.submitted);
+  var x = { client: client, jobId: jobId, kind: kind, card: c, blob: null, key: k + '|' + c.submitted }; _scCur = x;
+  _scSheet(_scHeadHtml('✅ ' + _geEsc(c.name) + ' מילא את הפרטים', _geEsc(jobId + ' · ' + _xrClientName(client)) + (c.sent ? ' · נשלח ב-' + _scDate(c.sent) : '')) +
+    '<label for="scText" style="display:block;font-size:12.5px;font-weight:800;color:#455a64;margin-bottom:5px;">ההודעה ללקוח (אפשר לערוך)</label>' +
+    '<textarea id="scText" rows="16" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b0bec5;border-radius:10px;font-size:16px;line-height:1.45;font-family:Heebo,sans-serif;direction:rtl;resize:vertical;"></textarea>' +
+    '<div id="scPhoto" style="margin-top:10px;font-size:13px;font-weight:700;color:#455a64;"></div>' +
+    '<button id="scSend" onclick="_scSend()" style="width:100%;margin-top:12px;padding:14px;background:#25d366;color:#0b3d1c;border:none;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💬 שלח ללקוח ב-WhatsApp</button>' +
+    '<button onclick="_scClose()" style="width:100%;margin-top:8px;padding:12px;background:#f0f0f0;color:#455a64;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך</button>');
+  document.getElementById('scText').value = _scText(c);
+  if (c.photo) _scPhoto(x);
+}
+function _scPhoto(x) {   // the photo is loaded before the tap: the iPhone share sheet needs a fresh tap
+  var box = document.getElementById('scPhoto'), b = document.getElementById('scSend'); if (!box) return;
+  var show = function(bl) { x.blob = bl; if (_scCur !== x) return; var u = URL.createObjectURL(bl); box.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="אישור ניהול חשבון" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid #cfd8dc;"></a><span>📎 אישור ניהול חשבון מצורף</span></div>'; b.disabled = false; b.style.opacity = ''; };
+  if (_scPhotos[x.key]) { show(_scPhotos[x.key]); return; }
+  box.textContent = '⏳ טוען את אישור ניהול החשבון…'; b.disabled = true; b.style.opacity = '.5';
+  _scPost('subCardPhoto', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) {
+    var s = atob(d.b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    _scPhotos[x.key] = new Blob([u], { type: d.mime || 'image/jpeg' }); show(_scPhotos[x.key]);
+  }).catch(function(e) { if (_scCur !== x) return; box.innerHTML = '<span style="color:#b71c1c;">⚠️ התמונה לא נטענה: ' + _geEsc(e.message) + '</span> <button onclick="_scPhoto(_scCur)" style="border:1px solid #b0bec5;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-family:Heebo,sans-serif;">נסה שוב</button><div>אפשר לשלוח בלי התמונה.</div>'; b.disabled = false; b.style.opacity = ''; });
+}
+function _scSend() {
+  var x = _scCur; if (!x) return;
+  var text = document.getElementById('scText').value, f = null;
+  if (x.blob) { try { f = new File([x.blob], 'Bank-Account-' + String(x.jobId).replace(/[^A-Za-z0-9]+/g, '-') + (/png/.test(x.blob.type) ? '.png' : '.jpg'), { type: x.blob.type }); } catch (e) {} }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function() {}); } catch (e0) {}
+  var sent = function() {
+    _scClose(); showToast('✓ נשלח. הטקסט גם הועתק, למקרה שצריך להדביק');
+    _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) { _scPut(d.card); }).catch(function(e) { showToast('⚠️ לא סומן כנשלח: ' + e.message); });
+  };
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text }).then(sent).catch(function() {}); return; }
+  if (f) { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }   // a computer: the photo is downloaded, the text opens in WhatsApp
+  try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {}
+  sent();
+}
 // ── the pop-up and the banner ──
 function _supAsk(list, fromNew) {
   if (!list || !list.length) return;
@@ -5691,7 +5863,9 @@ function _supAsk(list, fromNew) {
     '<div style="display:flex;gap:8px;padding:0 16px 16px;">' +
       '<button onclick="document.getElementById(\'supAskOverlay\').style.display=\'none\';_supOpenJob(\'' + a + '\',\'' + b + '\')" style="flex:1;padding:12px;border:none;border-radius:11px;background:#5e35b1;color:#fff;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + (fromNew ? 'צרף עכשיו' : 'מלא עכשיו') + '</button>' +
       '<button onclick="document.getElementById(\'supAskOverlay\').style.display=\'none\';_supBannerRender()" style="flex:1;padding:12px;border:none;border-radius:11px;background:#eceff1;color:#455a64;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך</button>' +
-    '</div></div>';
+    '</div>' +
+    (list.length === 1 && !(_scOf(f.client, f.jobId, 'sup') || {}).has ? '<div style="padding:0 16px 16px;margin-top:-6px;"><button onclick="document.getElementById(\'supAskOverlay\').style.display=\'none\';_supBannerRender();_scAsk(' + _scArgs(f.client, f.jobId, 'sup') + ')" style="width:100%;padding:12px;border:1.5px solid #25d366;border-radius:11px;background:#fff;color:#1b5e20;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">📲 שלח לקבלן קישור למילוי הפרטים</button></div>' : '') +   // v1124
+    '</div>';
   ov.style.display = 'flex';
 }
 function _supBannerRender() {
@@ -5701,9 +5875,14 @@ function _supBannerRender() {
   var f = miss[0], a = _stgAttr(f.client).replace(/'/g, ''), b = _stgAttr(f.jobId).replace(/'/g, '');
   var what = function(r) { var w = []; if (!String(r.name || '').trim()) w.push('שם'); if (!(+r.total > 0)) w.push('סכום'); if (!(+r.files > 0)) w.push('הצעה'); return w.join(' · '); };
   el.innerHTML = '<div onclick="_supOpenJob(\'' + a + '\',\'' + b + '\')" role="button" style="display:flex;align-items:center;gap:8px;background:#f6f2fc;border:1.5px solid #5e35b1;border-radius:10px;padding:8px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#4527a0;">' +
-    '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👷 חסרים פרטי קבלן ב-' + _geEsc(f.jobId) + ' <span style="font-weight:600;color:#7e57c2;">(' + what(f) + ')</span>' + (miss.length > 1 ? ' <span style="direction:ltr;unicode-bidi:isolate;">+' + (miss.length - 1) + '</span>' : '') + '</span>' +
-    '<span style="text-decoration:underline;white-space:nowrap;">מלא</span></div>';
+    '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (_scMiss(f) ? '👷 ' + _geEsc(f.jobId) + ' · חסרים פרטי קבלן' : '👷 חסרים פרטי קבלן ב-' + _geEsc(f.jobId) + ' <span style="font-weight:600;color:#7e57c2;">(' + what(f) + ')</span>') + (miss.length > 1 ? ' <span style="direction:ltr;unicode-bidi:isolate;">+' + (miss.length - 1) + '</span>' : '') + '</span>' +
+    '<span style="text-decoration:underline;white-space:nowrap;">מלא</span>' + _scMiss(f) + '</div>';
   el.style.display = 'block';
+}
+function _scMiss(r) {   // v1124: 📲 in the purple banner, until the subcontractor has filled in his details
+  var c = _scOf(r.client, r.jobId, 'sup'); if ((c && c.has) || String(r.name || '').trim()) return '';   // his name is known → the banner says what else is missing
+  var open = c && c.status === 'open';
+  return '<button onclick="event.stopPropagation();_scAsk(' + _scArgs(r.client, r.jobId, 'sup') + ')" style="flex:none;border:1.5px solid #25d366;background:#fff;color:#1b5e20;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + (open ? '⏳ אצל הקבלן' : '📲 קישור') + '</button>';
 }
 function _supOpenJob(client, jobId) {   // Manage Jobs → that job's edit form → the 👷 block
   try { openManageJobs(); } catch (e) { return; }
@@ -6039,6 +6218,7 @@ function _mjSubBoxHtml() {
         '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="mj_subName" list="mjSubList" autocomplete="off" oninput="_mjSubCalc()" style="' + inp + '"><datalist id="mjSubList"></datalist></div>' +
         '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">עלות הקבלן (לפני מע"מ)</div><input id="mj_subCost" type="number" inputmode="decimal" oninput="_mjSubCalc()" style="' + inp + '"></div>' +
       '</div>' +
+      '<div id="mjSubCard" style="margin-top:10px;"></div>' +   // v1124 📲
       '<div id="mjSubPaidInfo" style="font-size:12.5px;font-weight:700;margin:10px 0 4px;color:#888;">…</div>' +   // v1051: read-only — paid is marked/undone only in Suby Payments
       '<div id="mjSubSum" style="background:#e8f5e9;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px;color:#2e7d32;font-weight:800;line-height:1.7;"></div>' +
     '</div></div>';
@@ -6050,7 +6230,7 @@ function _mjSubRender() {
   kn.style.right = _mjSub.on ? '3px' : '';
   kn.style.left = _mjSub.on ? '' : '3px';
   body.style.display = _mjSub.on ? 'block' : 'none';
-  _mjSubCalc();
+  _mjSubCalc(); _scPaint();
 }
 function _mjSubToggle() {
   if (!_mjSub.loaded) { showToast('⏳ טוען נתוני קבלן…'); return; }
@@ -14768,7 +14948,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 269;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 270;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
