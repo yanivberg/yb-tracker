@@ -8,10 +8,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1124</title>
+<title>י.ב.אחזקות — v1126</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* v1126: subcontractor picker */
+#mj_subName,#aj_subName,#qsSubName,#mj_supName,#aj_supName{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23546e7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 11px center!important;padding-left:30px!important}
+.spk{margin-top:6px;background:#fff;border:1.5px solid #b0bec5;border-radius:10px;max-height:264px;overflow-y:auto;-webkit-overflow-scrolling:touch;direction:rtl;font-family:Heebo,sans-serif}
+.spk button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:none;border-bottom:1px solid #eceff1;background:none;color:#263238;font:inherit;font-size:14.5px;text-align:right;cursor:pointer}
+.spk button:last-child{border-bottom:none}.spk button[aria-selected=true]{background:#e8f5e9}.spk b{display:block;font-weight:800}.spk small{display:block;font-size:12px;color:#607d8b}
+.spk0{padding:12px;font-size:13.5px;font-weight:700;color:#607d8b}
 :root {
   --bg: #f5f5f5;
   --white: #ffffff;
@@ -595,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1124
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1126
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -606,6 +612,15 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1126 · 22/12/2026 · דורש Apps Script v272 (v1126 כולל את v1037–v1125)
+• ▼ בחירת קבלן: לחיצה על "שם הקבלן" (🤝, 👷, תדריך) פותחת את כל הקבלנים — גם פיקוח, גם קבלני משנה וגם כרטיסי ספק — גם אם כבר כתוב שם בשדה. הקלדה מסננת. ב-👷 הבחירה ממלאת גם איש קשר וטלפון. קודם הוצגו רק קבלני 🤝 שדומים למה שכתוב.
+• ⚠️ אם הכרטיס בעבודה שייך לקבלן אחר מהשם שבשדה — מוצגת אזהרה ולא מוצע לשלוח אותו.
+
+v1125 · 22/12/2026 · דורש Apps Script v271 (v1125 כולל את v1037–v1124)
+• 👷 תזכורת על פרטי קבלן חסרים: הבאנר הסגול במסך הראשי מציג כל עבודה פתוחה (לא "בוצע") עם קבלן — פיקוח 👷 וגם 🤝 — שחסר בה משהו: שם, איש קשר, טלפון, סכום, הצעת הקבלן, כרטיס ספק (מהקישור 📲) או שליחת הכרטיס ללקוח (רק ב-👷). לכל עבודה כפתור מתאים, ו"לא צריך" שמכבה את התזכורת לעבודה הזאת (אפשר להחזיר בעריכת עבודה).
+• 📇 קבלן שכבר מילא כרטיס: באותו לקוח לא מבקשים שוב; אצל לקוח אחר — "השתמש בכרטיס".
+• תיקון: טלפון של קבלן בפורמט +972 נשמר בגיליון כשגיאה (#ERROR!). מעכשיו נשמר כטקסט, והקיימים מתוקנים לבד.
+
 v1124 · 22/12/2026 · דורש Apps Script v270 + kablan.html + sw.js (v1124 כולל את v1037–v1123)
 • 📲 קישור לקבלן: בכל מקום שמבקשים פרטי קבלן (חלון "מלא את פרטי הקבלן", הבאנר הסגול, בלוק 👷 ובלוק 🤝 בעריכת עבודה) — "שלח לקבלן קישור" ב-WhatsApp. הקבלן ממלא בדף קטן: פרטי עסק, איש קשר, חשבון בנק ותמונה של אישור ניהול חשבון. כשהוא מסיים — הפרטים נכנסים לעבודה, באנר ירוק וחלון עם הודעה מוכנה ללקוח: "בבקשה לפתוח כרטיס ספק לקבלן:" + הפרטים + התמונה. הקישור אישי, ל-30 יום ולמילוי אחד. פרטי הבנק נשמרים בגיליון "Supplier Cards" ולא במכשיר.
 
@@ -2367,7 +2382,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1124</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1126</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5457,6 +5472,7 @@ function _supDelLocal(client, jobId) { var m = _supIdx(); delete m[_supKey(clien
 function _supMissing(r) { return !!r && (!String(r.name || '').trim() || !(+r.total > 0) || !(+r.files > 0)); }
 function _supMoney(n) { return '₪' + Math.round(+n || 0).toLocaleString('he-IL'); }
 function _supAfterChange() {
+  if (_scLoaded) _scSoon();   // v1125
   try { _supBannerRender(); } catch (e) {}
   try { var d = document.getElementById('screen-day'); if (d && d.classList.contains('active') && typeof renderProjectBtns === 'function') renderProjectBtns(); } catch (e) {}
 }
@@ -5535,7 +5551,7 @@ function _supBoxHtml(px) {   // px = 'mj' (Edit Job) | 'aj' (New Job)
       '<span id="' + px + 'SupSw" style="width:40px;height:23px;border-radius:12px;background:#ccc;position:relative;display:inline-block;flex-shrink:0;transition:background .15s;"><span id="' + px + 'SupKnob" style="position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:all .15s;"></span></span>' +
     '</div>' +
     '<div id="' + px + 'SupBody" style="display:none;margin-top:10px;direction:rtl;">' +
-      '<div style="margin-bottom:8px;">' + lbl('קבלן (שם העסק)') + '<input id="' + px + '_supName" list="' + px + 'SupList" autocomplete="off" style="' + inp + '"><datalist id="' + px + 'SupList"></datalist></div>' +
+      '<div style="margin-bottom:8px;">' + lbl('קבלן (שם העסק)') + '<input id="' + px + '_supName" autocomplete="off" style="' + inp + '"><datalist id="' + px + 'SupList"></datalist></div>' +
       '<div style="display:flex;gap:8px;margin-bottom:8px;"><div style="flex:1;min-width:0;">' + lbl('איש קשר') + '<input id="' + px + '_supContact" style="' + inp + '"></div>' +
         '<div style="flex:1;min-width:0;">' + lbl('טלפון') + '<input id="' + px + '_supPhone" type="tel" inputmode="tel" style="' + inp + 'direction:ltr;text-align:right;"></div></div>' +
       (px === 'mj' ? '<div id="mjSupCard" style="margin:2px 0 11px;"></div>' : '<div style="font-size:11.5px;color:#7e57c2;margin-bottom:8px;">📲 קישור לקבלן למילוי עצמי נשלח אחרי השמירה (נפתח מיד).</div>') +   // v1124
@@ -5641,7 +5657,7 @@ function _supNames(px) {   // the business names used before (supervision + 🤝
 }
 function _supFill(px, r) {
   var set = function(f, v) { var e = _supEl(px, f); if (e) e.value = v == null ? '' : v; };
-  set('Name', r.name); set('Contact', r.contact); set('Phone', r.phone); set('Desc', r.desc); set('Total', r.total || ''); set('Pct', r.pct == null || r.pct === '' ? 10 : r.pct);
+  set('Name', r.name); set('Contact', r.contact); set('Phone', String(r.phone || '').indexOf('#') === 0 ? '' : r.phone); set('Desc', r.desc); set('Total', r.total || ''); set('Pct', r.pct == null || r.pct === '' ? 10 : r.pct);
 }
 function _mjSupInit(j) {
   _mjSup = { on: false, has: false, loaded: false, row: null };
@@ -5705,12 +5721,13 @@ function _scDate(ms) { var d = new Date(+ms || 0); return d.getDate() + '.' + (d
 function _scSeen(k) { try { return (JSON.parse(localStorage.getItem('yb_scSeen') || '{}') || {})[k] || 0; } catch (e) { return 0; } }
 function _scSetSeen(k, v) { try { var m = JSON.parse(localStorage.getItem('yb_scSeen') || '{}') || {}; m[k] = v; localStorage.setItem('yb_scSeen', JSON.stringify(m)); } catch (e) {} }
 function _scPut(c) { if (c && c.jobId) _scRows[_scKey(c.client, c.jobId, c.kind)] = c; _scPaint(); }
-function _scWaiting() { return Object.keys(_scRows).map(function(k) { return _scRows[k]; }).filter(function(c) { return c.status === 'done' && !c.sent; }).sort(function(a, b) { return b.submitted - a.submitted; }); }
+function _scWaiting() { return Object.keys(_scRows).map(function(k) { return _scRows[k]; }).filter(function(c) { var x = _scJobOf(c.client, c.jobId, c.kind); return c.status === 'done' && !c.sent && !c.skip && !(x && (x.skip || (x.name && !_spkSame(x.name, c.name)))) && (c.kind !== 'sub' || _scSeen(_scKey(c.client, c.jobId, c.kind)) !== c.submitted); }).sort(function(a, b) { return b.submitted - a.submitted; }); }
 function _scRefresh() {
   if (!SHEETS_URL) return Promise.resolve();
   return _scPost('subCardList').then(function(j) {
     var old = _scRows, first = !_scLoaded; _scRows = {}; _scLoaded = true;
     (j.rows || []).forEach(function(c) { _scRows[_scKey(c.client, c.jobId, c.kind)] = c; });
+    if (Array.isArray(j.jobs)) _scKeepJobs(j.jobs);   // v1125
     var fresh = Object.keys(_scRows).filter(function(k) { var c = _scRows[k], o = old[k]; return c.status === 'done' && (first ? !c.sent : (!o || o.submitted !== c.submitted)); });
     if (fresh.length) { try { _supRefresh(); } catch (e) {} fresh.forEach(function(k) { _scFillForm(_scRows[k]); }); }
     _scPaint();
@@ -5723,6 +5740,7 @@ function _scInit() {
   setTimeout(_scRefresh, 9000);
   document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') setTimeout(_scRefresh, 1500); });
   setInterval(function() { if (document.visibilityState === 'visible' && Object.keys(_scRows).some(function(k) { return _scRows[k].status === 'open'; })) _scRefresh(); }, 60000);
+  setInterval(function() { if (document.visibilityState === 'visible' && _scMissList().length) _scRefresh(); }, 300000);   // v1125: a job finished on another device leaves the list
 }
 function _scFillForm(c) {   // the job's edit form is open → show what he filled (the server already has it)
   var j = _mjJobs[_mjIdx]; if (!j || !_vsShown('mjEditOverlay') || String(j.id).trim() !== c.jobId || String(j.client || _mjClient || '').trim() !== c.client) return;
@@ -5734,15 +5752,26 @@ function _scBtn(txt, on, bg, fg, bd) { return '<button type="button" onclick="ev
 function _scRowHtml(client, jobId, kind) {   // the line inside the 👷 / 🤝 block of Edit Job
   var c = _scOf(client, jobId, kind), a = _scArgs(client, jobId, kind), st = '<div style="font-size:12.5px;font-weight:700;color:#37474f;margin-bottom:7px;">', link = '#fff', lf = '#1b5e20', lb = '#25d366';
   if (c && c.status === 'open') return st + '⏳ הקישור מחכה לקבלן (מ-' + _scDate(c.created) + ', בתוקף עד ' + _scDate(c.expires) + ')</div><div style="display:flex;gap:8px;flex-wrap:wrap;">' + _scBtn('📲 שלח שוב את הקישור', '_scAsk(' + a + ')', link, lf, lb) + (c.has ? _scBtn('📇 הפרטים הקודמים', '_scCard(' + a + ')', link, '#37474f', '#b0bec5') : '') + '</div>';
+  var nm = _scFormName(client, jobId, kind);
+  if (c && c.has && nm && !_spkSame(nm, c.name)) return st + '⚠️ הכרטיס בעבודה הזאת הוא של ' + _geEsc(c.name) + ', לא של ' + _geEsc(nm) + '</div><div style="display:flex;">' + _scBtn('📲 שלח ל' + _geEsc(nm) + ' קישור למילוי הפרטים', '_scAsk(' + a + ')', link, lf, lb) + '</div>';   // v1126: never offer another subcontractor's bank details
   if (c && c.has) return st + '✅ ' + _geEsc(c.name) + ' מילא את הפרטים ב-' + _scDate(c.submitted) + (c.sent ? ' · נשלח ללקוח ב-' + _scDate(c.sent) : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;">' + _scBtn(c.sent ? '📇 כרטיס ספק' : '💬 שלח כרטיס ספק ללקוח', '_scCard(' + a + ')', c.sent ? link : '#25d366', c.sent ? '#37474f' : '#0b3d1c', c.sent ? '#b0bec5' : '') + _scBtn('בקש שוב', '_scAsk(' + a + ')', link, '#37474f', '#b0bec5') + '</div>';
   return '<div style="display:flex;">' + _scBtn('📲 שלח לקבלן קישור למילוי הפרטים', '_scAsk(' + a + ')', link, lf, lb) + '</div>' + (c && c.status === 'expired' ? '<div style="font-size:12px;color:#b26a00;font-weight:700;margin-top:5px;">הקישור הקודם פג תוקף</div>' : '');
+}
+function _scRemind(client, jobId, kind) {   // v1125: the reminder of this job, on / off
+  var x = _scJobOf(client, jobId, kind); if (!x || (!x.miss.length && !x.skip)) return '';
+  return '<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:700;color:#5b4a80;"><span style="flex:1;min-width:0;">' + (x.skip ? '🔕 בלי תזכורת על פרטים חסרים' : '🔔 חסר: ' + x.miss.map(function(k) { return _SC_MISS[k] || k; }).join(' · ')) + '</span>' +
+    '<button type="button" onclick="event.stopPropagation();_scSkip(' + _scArgs(client, jobId, kind) + ',' + !x.skip + ')" style="flex:none;border:1px solid #b39ddb;background:#fff;color:#4527a0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + (x.skip ? 'הזכר שוב' : 'לא צריך') + '</button></div>';
+}
+function _scFormName(client, jobId, kind) {   // the name written in the open edit form of this job
+  var j = _mjJobs[_mjIdx], e = document.getElementById(kind === 'sub' ? 'mj_subName' : 'mj_supName');
+  return j && e && _vsShown('mjEditOverlay') && String(j.id).trim() === jobId ? e.value.trim() : '';
 }
 function _scPaint() {
   try { _supBannerRender(); } catch (e) {}
   try { _scBanner(); } catch (e2) {}
   try {
     var j = _mjJobs[_mjIdx]; if (!j) return; var cl = String(j.client || _mjClient || '').trim(), id = String(j.id || '').trim();
-    [['mjSupCard', 'sup'], ['mjSubCard', 'sub']].forEach(function(x) { var e = document.getElementById(x[0]); if (e) e.innerHTML = _scRowHtml(cl, id, x[1]); });
+    [['mjSupCard', 'sup'], ['mjSubCard', 'sub']].forEach(function(x) { var e = document.getElementById(x[0]); if (e) e.innerHTML = _scRowHtml(cl, id, x[1]) + _scRemind(cl, id, x[1]); });
   } catch (e3) {}
 }
 function _scBanner() {
@@ -5771,7 +5800,9 @@ function _scAsk(client, jobId, kind) {
   var c = _scOf(client, jobId, kind), r = kind === 'sup' ? _supOf(client, jobId) : null, v = {};
   var j = _mjJobs[_mjIdx], here = j && _vsShown('mjEditOverlay') && String(j.id).trim() === jobId;
   if (here && kind === 'sup') v = _supVals('mj'); else if (here) v = { name: (document.getElementById('mj_subName') || {}).value || '' };
-  var x = { client: client, jobId: jobId, kind: kind, name: v.name || (r && r.name) || (c && c.name) || '', contact: v.contact || (r && r.contact) || (c && c.contact) || '', phone: v.phone || (r && r.phone) || (c && c.phone) || '', url: '' };
+  var nm = v.name || (r && r.name) || ((_scJobOf(client, jobId, kind) || {}).name) || (c && c.name) || '';
+  if (r && nm && r.name && !_spkSame(nm, r.name)) r = null; if (c && nm && c.name && !_spkSame(nm, c.name)) c = null;   // v1126: never the previous subcontractor's contact or phone
+  var inf = _spkInfo(nm), x = { client: client, jobId: jobId, kind: kind, name: nm, contact: v.contact || (r && r.contact) || (c && c.contact) || inf.contact || '', phone: v.phone || (r && r.phone) || (c && c.phone) || inf.phone || '', url: '' };
   _scCur = x;
   _scSheet(_scHeadHtml('📲 קישור לקבלן', _geEsc(jobId + (x.name ? ' · ' + x.name : ''))) +
     '<div style="font-size:14px;line-height:1.55;color:#37474f;margin-bottom:12px;">הקבלן ימלא לבד: פרטי העסק, איש קשר, חשבון בנק ותמונה של אישור ניהול חשבון. כשיסיים, הפרטים ייכנסו לעבודה.</div>' +
@@ -5821,6 +5852,7 @@ function _scCard(client, jobId, kind) {
     '<textarea id="scText" rows="16" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b0bec5;border-radius:10px;font-size:16px;line-height:1.45;font-family:Heebo,sans-serif;direction:rtl;resize:vertical;"></textarea>' +
     '<div id="scPhoto" style="margin-top:10px;font-size:13px;font-weight:700;color:#455a64;"></div>' +
     '<button id="scSend" onclick="_scSend()" style="width:100%;margin-top:12px;padding:14px;background:#25d366;color:#0b3d1c;border:none;border-radius:12px;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💬 שלח ללקוח ב-WhatsApp</button>' +
+    (kind === 'sup' && !c.sent ? '<button onclick="_scMarkSent()" style="width:100%;margin-top:8px;padding:12px;background:#fff;color:#1b5e20;border:1.5px solid #a5d6a7;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">✓ כבר נשלח / אצל הלקוח כבר יש כרטיס</button>' : '') +   // v1125
     '<button onclick="_scClose()" style="width:100%;margin-top:8px;padding:12px;background:#f0f0f0;color:#455a64;border:none;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך</button>');
   document.getElementById('scText').value = _scText(c);
   if (c.photo) _scPhoto(x);
@@ -5835,6 +5867,10 @@ function _scPhoto(x) {   // the photo is loaded before the tap: the iPhone share
     _scPhotos[x.key] = new Blob([u], { type: d.mime || 'image/jpeg' }); show(_scPhotos[x.key]);
   }).catch(function(e) { if (_scCur !== x) return; box.innerHTML = '<span style="color:#b71c1c;">⚠️ התמונה לא נטענה: ' + _geEsc(e.message) + '</span> <button onclick="_scPhoto(_scCur)" style="border:1px solid #b0bec5;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-family:Heebo,sans-serif;">נסה שוב</button><div>אפשר לשלוח בלי התמונה.</div>'; b.disabled = false; b.style.opacity = ''; });
 }
+function _scMarkSent() {   // v1125
+  var x = _scCur; if (!x) return; _scClose();
+  _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) { _scPut(d.card); showToast('✓ סומן כנשלח'); _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן: ' + e.message); });
+}
 function _scSend() {
   var x = _scCur; if (!x) return;
   var text = document.getElementById('scText').value, f = null;
@@ -5842,13 +5878,73 @@ function _scSend() {
   try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function() {}); } catch (e0) {}
   var sent = function() {
     _scClose(); showToast('✓ נשלח. הטקסט גם הועתק, למקרה שצריך להדביק');
-    _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) { _scPut(d.card); }).catch(function(e) { showToast('⚠️ לא סומן כנשלח: ' + e.message); });
+    _scPost('subCardSent', { client: x.client, jobId: x.jobId, kind: x.kind }).then(function(d) { _scPut(d.card); _scSoon(300); }).catch(function(e) { showToast('⚠️ לא סומן כנשלח: ' + e.message); });
   };
   if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text }).then(sent).catch(function() {}); return; }
   if (f) { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }   // a computer: the photo is downloaded, the text opens in WhatsApp
   try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {}
   sent();
 }
+// ── v1126: SUBCONTRACTOR PICKER ▼ — every subcontractor known to the app (👷 + 🤝 + supplier cards), in all the "שם הקבלן" fields ──
+// Tapping the field shows the whole list, whatever is already written there; typing filters it. A new name can still be typed.
+// In the 👷 block a picked name also brings his contact and phone.
+var _SPK_IDS = { mj_subName: 'sub', aj_subName: 'sub', qsSubName: 'sub', mj_supName: 'sup', aj_supName: 'sup' };
+var _spkDir = null, _spkAt = 0, _spkCur = '';
+function _spkNorm(n) { return String(n || '').replace(/בע["״”']?מ/g, '').replace(/[^\u05d0-\u05eaA-Za-z0-9]+/g, '').toLowerCase(); }
+function _spkSame(a, b) {   // "עוז" = "עוז אחזקות בע״מ" (every word of the shorter name is in the longer one), but not "עוזי כהן"
+  if (_spkNorm(a) === _spkNorm(b)) return !!_spkNorm(a);
+  var w = function(n) { return String(n || '').replace(/בע["״”']?מ/g, ' ').split(/[^\u05d0-\u05eaA-Za-z0-9]+/).filter(Boolean).map(function(x) { return x.toLowerCase(); }); }, x = w(a), y = w(b), t;
+  if (x.length > y.length) { t = x; x = y; y = t; }
+  return x.length > 0 && x.every(function(z) { return y.indexOf(z) !== -1; });
+}
+function _spkInfo(name) { var k = _spkNorm(name); return (k && _spkAll().filter(function(x) { return _spkNorm(x.name) === k; })[0]) || { contact: '', phone: '' }; }
+function _spkAll() {   // [{name, contact, phone, card}] one line per subcontractor, by name
+  var m = {}, add = function(n, c, p, card) { n = String(n || '').trim(); var k = _spkNorm(n); if (!k) return; var x = m[k] || (m[k] = { name: n, contact: '', phone: '', card: false });
+    c = String(c || '').trim(); p = String(p || '').trim(); if (p.indexOf('#') === 0) p = ''; var wn = _scWaNum(p); if (wn) p = '0' + wn.slice(3, 5) + '-' + wn.slice(5); if (c) x.contact = x.contact || c; if (p) x.phone = x.phone || p; if (card) x.card = true; };
+  Object.keys(_scRows).forEach(function(k) { var c = _scRows[k]; if (c.has) add(c.name, c.contact, c.phone, true); });
+  Object.keys(_supIdx()).forEach(function(k) { var r = _supIdx()[k]; add(r.name, r.contact, r.phone); });
+  if (_spkDir) { (_spkDir.sup || []).slice().reverse().forEach(function(r) { add(r.name, r.contact, r.phone); }); (_spkDir.subs || []).forEach(function(r) { add(r.name); }); }
+  return Object.keys(m).map(function(k) { return m[k]; }).sort(function(a, b) { return a.name.localeCompare(b.name, 'he'); });
+}
+function _spkLoad() {
+  if (!SHEETS_URL || (_spkDir && Date.now() - _spkAt < 60000)) return;
+  _spkAt = Date.now();
+  fetch(SHEETS_URL + '?action=listSubDirectory&_t=' + Date.now()).then(_skJson).then(function(j) { if (j && j.ok) { _spkDir = j; if (_spkCur) _spkDraw(_spkCur); } }).catch(function() { _spkAt = 0; });
+}
+function _spkBox(id) {   // the list sits under the field's row, inside the block
+  var inp = document.getElementById(id); if (!inp) return null;
+  var b = document.getElementById(id + 'Pick'); if (b) return b;
+  b = document.createElement('div'); b.id = id + 'Pick'; b.className = 'spk'; b.setAttribute('role', 'listbox'); b.setAttribute('aria-label', 'בחירת קבלן'); b.style.display = 'none';
+  var row = inp.parentNode; if (row.parentNode && getComputedStyle(row.parentNode).display === 'flex') row = row.parentNode;
+  row.parentNode.insertBefore(b, row.nextSibling); return b;
+}
+function _spkOpen(id) { if (_spkCur && _spkCur !== id) _spkClose(); _spkCur = id; var i = document.getElementById(id); if (i) i.setAttribute('data-spk-all', '1'); _spkLoad(); _spkDraw(id); }
+function _spkClose() { var b = _spkCur && document.getElementById(_spkCur + 'Pick'); if (b) b.style.display = 'none'; _spkCur = ''; }
+function _spkDraw(id) {
+  var inp = document.getElementById(id), b = _spkBox(id); if (!b) return;
+  var q = inp.getAttribute('data-spk-all') ? '' : _spkNorm(inp.value), all = _spkAll(), L = q ? all.filter(function(x) { return _spkNorm(x.name).indexOf(q) !== -1 || _spkNorm(x.contact).indexOf(q) !== -1; }) : all, now = _spkNorm(inp.value);
+  b.innerHTML = (L.length ? L.map(function(x) {
+    var sub = [x.contact !== x.name ? _geEsc(x.contact) : '', x.phone ? '<span dir="ltr">' + _geEsc(x.phone) + '</span>' : ''].filter(Boolean).join(' · '), on = _spkNorm(x.name) === now;
+    return '<button type="button" role="option" aria-selected="' + on + '" data-spk="' + _stgAttr(x.name) + '"><span style="flex:1;min-width:0;"><b>' + _geEsc(x.name) + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (x.card ? '<span title="יש כרטיס ספק" aria-label="יש כרטיס ספק">📇</span>' : '') + (on ? '<span aria-hidden="true">✓</span>' : '') + '</button>';
+  }).join('') : '<div class="spk0">' + (inp.value.trim() ? 'קבלן חדש: ' + _geEsc(inp.value.trim()) : _spkDir ? 'עוד אין קבלנים. הקלד שם חדש' : '⏳ טוען קבלנים…') + '</div>');
+  b.style.display = 'block';
+}
+function _spkPick(id, name) {
+  var inp = document.getElementById(id), x = _spkAll().filter(function(y) { return y.name === name; })[0]; if (!inp || !x) return;
+  var changed = !_spkSame(inp.value, name); inp.value = name; _spkClose();
+  if (_SPK_IDS[id] === 'sup') { var px = id.slice(0, 2), c = _supEl(px, 'Contact'), p = _supEl(px, 'Phone'); if (c && (changed || !c.value.trim())) c.value = x.contact; if (p && (changed || !p.value.trim())) p.value = x.phone; }   // another subcontractor → never keep the previous one's phone
+  try { inp.dispatchEvent(new Event('change', { bubbles: true })); if (id === 'mj_subName') _mjSubCalc(); if (id === 'aj_subName') _ajSubCalc(); if (/^mj/.test(id)) _scPaint(); } catch (e) {}
+  inp.blur();
+}
+document.addEventListener('focusin', function(e) { if (e.target && _SPK_IDS[e.target.id]) _spkOpen(e.target.id); });
+document.addEventListener('input', function(e) { if (e.target && _SPK_IDS[e.target.id]) { e.target.removeAttribute('data-spk-all'); if (_spkCur !== e.target.id) _spkCur = e.target.id; _spkDraw(e.target.id); } });
+document.addEventListener('click', function(e) {
+  var t = e.target; if (!t || !t.closest) return;
+  var o = t.closest('[data-spk]'); if (o) { e.preventDefault(); e.stopPropagation(); _spkPick(o.parentNode.id.replace(/Pick$/, ''), o.getAttribute('data-spk')); return; }
+  if (_SPK_IDS[t.id]) { if (_spkCur !== t.id) _spkOpen(t.id); return; }
+  if (_spkCur && !t.closest('.spk')) _spkClose();
+}, true);
+document.addEventListener('keydown', function(e) { if (_spkCur && (e.key === 'Escape' || e.key === 'Tab')) _spkClose(); });
 // ── the pop-up and the banner ──
 function _supAsk(list, fromNew) {
   if (!list || !list.length) return;
@@ -5868,22 +5964,56 @@ function _supAsk(list, fromNew) {
     '</div>';
   ov.style.display = 'flex';
 }
+// v1125: ONE purple banner for every open job (👷 + 🤝) with missing subcontractor details — list and "not needed" come from the server
+// (subCardList → jobs). Before the first answer / with an older Apps Script: the 👷 rows known on this device (name, amount, quotation).
+var _SC_MISS = { name: 'שם', contact: 'איש קשר', phone: 'טלפון', total: 'סכום', files: 'הצעת הקבלן', card: 'כרטיס ספק', sent: 'שליחת הכרטיס ללקוח' };
+var _scJobs = null, _scBanOpen = false;
+try { _scJobs = JSON.parse(localStorage.getItem('yb_scJobs') || 'null'); if (!Array.isArray(_scJobs)) _scJobs = null; } catch (eJ) { _scJobs = null; }
+function _scMissList() {
+  if (_scJobs) return _scJobs.filter(function(x) {
+    if (x.skip || !x.miss.length) return false;
+    var c = _scOf(x.client, x.jobId, x.kind);   // he filled it in and it only waits to be sent → the green banner says that
+    return !(c && c.has && !c.sent && x.miss.length === 1 && x.miss[0] === 'sent');
+  });
+  var m = _supIdx(); return Object.keys(m).map(function(k) { return m[k]; }).filter(_supMissing).map(function(r) {
+    var w = []; if (!String(r.name || '').trim()) w.push('name'); if (!(+r.total > 0)) w.push('total'); if (!(+r.files > 0)) w.push('files');
+    return { kind: 'sup', jobId: r.jobId, client: r.client, name: r.name || '', miss: w, from: null }; });
+}
 function _supBannerRender() {
   var el = document.getElementById('supMissBannerSetup'); if (!el) return;
-  var m = _supIdx(), miss = Object.keys(m).map(function(k) { return m[k]; }).filter(_supMissing);
-  if (!miss.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
-  var f = miss[0], a = _stgAttr(f.client).replace(/'/g, ''), b = _stgAttr(f.jobId).replace(/'/g, '');
-  var what = function(r) { var w = []; if (!String(r.name || '').trim()) w.push('שם'); if (!(+r.total > 0)) w.push('סכום'); if (!(+r.files > 0)) w.push('הצעה'); return w.join(' · '); };
-  el.innerHTML = '<div onclick="_supOpenJob(\'' + a + '\',\'' + b + '\')" role="button" style="display:flex;align-items:center;gap:8px;background:#f6f2fc;border:1.5px solid #5e35b1;border-radius:10px;padding:8px 12px;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer;font-size:13px;font-weight:900;color:#4527a0;">' +
-    '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (_scMiss(f) ? '👷 ' + _geEsc(f.jobId) + ' · חסרים פרטי קבלן' : '👷 חסרים פרטי קבלן ב-' + _geEsc(f.jobId) + ' <span style="font-weight:600;color:#7e57c2;">(' + what(f) + ')</span>') + (miss.length > 1 ? ' <span style="direction:ltr;unicode-bidi:isolate;">+' + (miss.length - 1) + '</span>' : '') + '</span>' +
-    '<span style="text-decoration:underline;white-space:nowrap;">מלא</span>' + _scMiss(f) + '</div>';
+  var L = _scMissList(); if (!L.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  var one = L.length === 1, open = one || _scBanOpen;
+  el.innerHTML = '<div style="background:#f6f2fc;border:1.5px solid #5e35b1;border-radius:10px;direction:rtl;font-family:Heebo,sans-serif;overflow:hidden;">' +
+    (one ? '' : '<button type="button" onclick="_scBanOpen=!_scBanOpen;_supBannerRender()" aria-expanded="' + open + '" style="width:100%;display:flex;align-items:center;gap:8px;border:none;background:none;padding:10px 12px;font-size:13.5px;font-weight:900;color:#4527a0;font-family:Heebo,sans-serif;cursor:pointer;text-align:right;"><span style="flex:1;">👷 חסרים פרטי קבלן ב-' + L.length + ' עבודות</span><span aria-hidden="true">' + (open ? '▲' : '▼') + '</span></button>') +
+    (open ? L.map(function(x, i) { return _scMissRow(x, i || !one); }).join('') : '') + '</div>';
   el.style.display = 'block';
 }
-function _scMiss(r) {   // v1124: 📲 in the purple banner, until the subcontractor has filled in his details
-  var c = _scOf(r.client, r.jobId, 'sup'); if ((c && c.has) || String(r.name || '').trim()) return '';   // his name is known → the banner says what else is missing
-  var open = c && c.status === 'open';
-  return '<button onclick="event.stopPropagation();_scAsk(' + _scArgs(r.client, r.jobId, 'sup') + ')" style="flex:none;border:1.5px solid #25d366;background:#fff;color:#1b5e20;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + (open ? '⏳ אצל הקבלן' : '📲 קישור') + '</button>';
+function _scMissRow(x, line) {
+  var a = _scArgs(x.client, x.jobId, x.kind), c = _scOf(x.client, x.jobId, x.kind), b = '', edit = x.miss.some(function(k) { return k !== 'card' && k !== 'sent'; });
+  var btn = function(t, on, green) { return '<button type="button" onclick="' + on + '" style="border:1.5px solid ' + (green ? '#25d366' : '#b39ddb') + ';background:#fff;color:' + (green ? '#1b5e20' : '#4527a0') + ';border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + t + '</button>'; };
+  if (x.miss.indexOf('sent') !== -1) b += x.from ? btn('💬 שלח כרטיס ללקוח', '_scCard(' + _scArgs(x.from.client, x.from.jobId, x.from.kind) + ')', true) : btn('💬 שלח כרטיס ללקוח', '_scCard(' + a + ')', true);
+  else if (x.miss.indexOf('card') !== -1 && x.from) b += btn('📇 השתמש בכרטיס מ-' + _geEsc(x.from.jobId), '_scCopyCard(' + a + ',' + _scArgs(x.from.client, x.from.jobId, x.from.kind) + ')', true);
+  else if (x.miss.indexOf('card') !== -1 || (!_scJobs && x.miss.indexOf('name') !== -1)) b += btn(c && c.status === 'open' ? '⏳ אצל הקבלן · שלח שוב' : '📲 שלח לו קישור', '_scAsk(' + a + ')', true);
+  if (edit) b += btn('✏️ מלא', '_scOpenJob(' + a + ')');
+  if (_scJobs) b += btn('לא צריך', '_scSkip(' + a + ',true)');
+  return '<div style="padding:10px 12px;' + (line ? 'border-top:1px solid #d9cdf0;' : '') + '"><div role="button" onclick="_scOpenJob(' + a + ')" style="cursor:pointer;"><div style="font-size:13.5px;font-weight:900;color:#4527a0;">' + (x.kind === 'sub' ? '🤝 ' : '👷 ') + _geEsc(x.jobId) + (x.name ? ' · ' + _geEsc(x.name) : '') + '</div>' +
+    '<div style="font-size:12.5px;font-weight:600;color:#5b4a80;margin:2px 0 8px;">חסר: ' + x.miss.map(function(k) { return _SC_MISS[k] || k; }).join(' · ') + '</div></div><div style="display:flex;flex-wrap:wrap;gap:7px;">' + b + '</div></div>';
 }
+function _scOpenJob(client, jobId, kind) { _supOpenJob(client, jobId); if (kind === 'sub') setTimeout(function() { var e = document.getElementById('mjSubBox'); if (e && _vsShown('mjEditOverlay')) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 1600); }
+function _scJobOf(client, jobId, kind) { return (_scJobs || []).filter(function(x) { return x.jobId === jobId && x.client === client && x.kind === kind; })[0] || null; }
+function _scKeepJobs(list) { _scJobs = list; try { localStorage.setItem('yb_scJobs', JSON.stringify(list)); } catch (e) {} }   // names and what is missing only, no bank details
+function _scSkip(client, jobId, kind, on) {
+  var x = _scJobOf(client, jobId, kind); if (!x) return;
+  x.skip = on; _scKeepJobs(_scJobs); _scPaint(); showToast(on ? '🔕 ' + jobId + ' — התזכורת כבויה' : '🔔 ' + jobId + ' — התזכורת חזרה');
+  _scPost('subCardSkip', { client: client, jobId: jobId, kind: kind, skip: on ? '1' : '0' }).catch(function(e) { x.skip = !on; _scKeepJobs(_scJobs); _scPaint(); showToast('⚠️ לא נשמר: ' + e.message); });
+}
+function _scCopyCard(client, jobId, kind, fc, fj, fk) {
+  showToast('⏳ מעתיק את הכרטיס…');
+  _scPost('subCardCopy', { client: client, jobId: jobId, kind: kind, from: { client: fc, jobId: fj, kind: fk } }).then(function(d) { _scPut(d.card); _scSetSeen(_scKey(client, jobId, kind), d.card.submitted); _scSoon(300); if (kind === 'sup') _scCard(client, jobId, kind); else showToast('✓ הכרטיס הועתק ל-' + jobId); })
+    .catch(function(e) { showToast('⚠️ לא הועתק: ' + e.message); });
+}
+var _scSoonT = null;
+function _scSoon(ms) { clearTimeout(_scSoonT); _scSoonT = setTimeout(_scRefresh, ms || 2500); }   // after a change that can complete the details
 function _supOpenJob(client, jobId) {   // Manage Jobs → that job's edit form → the 👷 block
   try { openManageJobs(); } catch (e) { return; }
   var sel = document.getElementById('mjClient'); if (!sel) return;
@@ -6162,7 +6292,7 @@ function _ajSubBoxHtml() {
     '</div>' +
     '<div id="ajSubBody" style="display:none;margin-top:10px;direction:rtl;">' +
       '<div style="display:flex;gap:8px;">' +
-        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="aj_subName" list="ajSubList" autocomplete="off" oninput="_ajSubCalc()" style="' + inp + '"><datalist id="ajSubList"></datalist></div>' +
+        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="aj_subName" autocomplete="off" oninput="_ajSubCalc()" style="' + inp + '"><datalist id="ajSubList"></datalist></div>' +
         '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">עלות הקבלן (לפני מע"מ)</div><input id="aj_subCost" type="number" inputmode="decimal" oninput="_ajSubCalc()" style="' + inp + '"></div>' +
       '</div>' +
       '<div style="font-size:12px;font-weight:700;margin:10px 0 4px;color:#888;">עוד לא שולם לקבלן — מסמנים ב-Suby Payments</div>' +
@@ -6215,7 +6345,7 @@ function _mjSubBoxHtml() {
     '</div>' +
     '<div id="mjSubBody" style="display:none;margin-top:10px;direction:rtl;">' +
       '<div style="display:flex;gap:8px;">' +
-        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="mj_subName" list="mjSubList" autocomplete="off" oninput="_mjSubCalc()" style="' + inp + '"><datalist id="mjSubList"></datalist></div>' +
+        '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">שם הקבלן</div><input id="mj_subName" autocomplete="off" oninput="_mjSubCalc()" style="' + inp + '"><datalist id="mjSubList"></datalist></div>' +
         '<div style="flex:1;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">עלות הקבלן (לפני מע"מ)</div><input id="mj_subCost" type="number" inputmode="decimal" oninput="_mjSubCalc()" style="' + inp + '"></div>' +
       '</div>' +
       '<div id="mjSubCard" style="margin-top:10px;"></div>' +   // v1124 📲
@@ -6348,7 +6478,7 @@ function mjSave() {
     return _supSave(String(j.client || _mjClient).trim(), String(j.id).trim(), _supP)
       .then(function(){ showToast('💾 ' + j.id + ' — נשמר · 👷'); })
       .catch(function(e){ showToast('⚠️ פרטי הפיקוח לא נשמרו: ' + e.message); });
-  }).then(function(){ if (!_dc) mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });
+  }).then(function(){ if (_scLoaded) _scSoon(600); if (!_dc) mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });   // v1125: _scSoon
 }
 var _mjAutoInv = false;
 var _mjReopenSaved = null;   // v1037
@@ -14948,7 +15078,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 270;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 272;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -17421,7 +17551,7 @@ function _qsWhoHtml() {
     '<div style="display:flex;gap:6px;"><div id="qsWho_self" onclick="_qsSetWho(\'self\')" style="' + seg + '">👷 אני בעצמי</div><div id="qsWho_sub" onclick="_qsSetWho(\'sub\')" style="' + seg + '">🤝 עם קבלן משנה</div></div>' +
     '<div id="qsSubPanel" style="display:none;background:#fff8ee;border:1.5px solid #ffb74d;border-radius:12px;padding:10px;margin-top:8px;">' +
       '<div style="font-size:11px;color:#888;margin-bottom:4px;">שם הקבלן</div>' +
-      '<input id="qsSubName" list="qsSubList" autocomplete="off" placeholder="בחר קבלן קודם או הקלד חדש" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;"><datalist id="qsSubList"></datalist>' +
+      '<input id="qsSubName" autocomplete="off" placeholder="בחר קבלן קודם או הקלד חדש" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;"><datalist id="qsSubList"></datalist>' +
       '<div style="font-size:11px;color:#888;margin:10px 0 4px;">חומרים — מי קונה? <span style="color:#aaa;">(אופציונלי)</span></div>' +
       '<div style="display:flex;gap:6px;"><div id="qsMat_me" onclick="_qsSetMat(\'me\')" style="' + seg + '">אני (מוחזר)</div><div id="qsMat_client" onclick="_qsSetMat(\'client\')" style="' + seg + '">הלקוח</div><div id="qsMat_incl" onclick="_qsSetMat(\'incl\')" style="' + seg + '">כלול במחיר הקבלן</div></div>' +
       '<div style="font-size:11px;color:#555;margin-top:8px;line-height:1.5;">💡 מחיר הקבלן נכנס בעריכת העבודה, והוא נספר כעלות כשהעבודה "בוצע".</div>' +
