@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1131</title>
+<title>י.ב.אחזקות — v1132</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1131
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1132
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1132 · 23/12/2026 · דורש Apps Script v274 (v1132 כולל את v1037–v1131)
+• 🗑️ בכרטיס ספק: "מחק תמונה" ליד אישור ניהול חשבון. המחיקה מתבצעת בשמירה, ועד אז אפשר "בטל".
+• אחרי המחיקה הכרטיס נשאר מלא בלי התמונה, ואין תזכורת עליה. אצל שאר הקבלנים התמונה עדיין נדרשת. "נשלח ללקוח" לא מתאפס ממחיקת תמונה בלבד.
+
 v1131 · 23/12/2026 · דורש Apps Script v273 (v1131 כולל את v1037–v1130)
 • 📇 "כרטיס ספק" בתוך עבודה פותח את הכרטיס המלא של הקבלן (אותו כרטיס של Subcontractors), גם כשאין עדיין כרטיס או שהוא חלקי. סגירה מחזירה לעבודה.
 • שליחה ללקוח היא מתוך הכרטיס: הלקוח של העבודה כבר נבחר, ואחרי השליחה גם העבודה מסומנת "נשלח".
@@ -2401,7 +2405,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1131</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1132</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -6042,7 +6046,7 @@ function _cdBest(name) {   // the newest card of this subcontractor
   return L.sort(function(a, b) { return (b.submitted || 0) - (a.submitted || 0) || (a.kind === 'dir' ? -1 : 1); })[0] || null;
 }
 function _cdLink(name) { var k = _spkNorm(_cdCanon(name)); return Object.keys(_scRows).some(function(x) { var c = _scRows[x]; return c.status === 'open' && _cdIs(c, k); }); }
-function _cdMissing(c) { return _CD_F.filter(function(f) { return !c || !c[f[0]]; }).map(function(f) { return f[1]; }).concat(c && c.photo ? [] : ['אישור ניהול חשבון']); }
+function _cdMissing(c) { return _CD_F.filter(function(f) { return !c || !c[f[0]]; }).map(function(f) { return f[1]; }).concat(c && (c.photo || c.noPhoto) ? [] : ['אישור ניהול חשבון']); }
 function _cdRowHtml(name) {   // the button line of each name in the directory
   var c = _cdBest(name), full = c && c.full, st = !_scLoaded ? '' : full ? '✓ מלא' + (c.sent ? ' · נשלח ' + _scDate(c.sent) : '') : _cdLink(name) ? '⏳ הקישור אצלו' : c && c.submitted ? 'חלקי' : 'אין עדיין';
   return '<div style="padding:0 13px 11px;"><button type="button" onclick="event.stopPropagation();_cdOpen(this.getAttribute(\'data-n\'))" data-n="' + _stgAttr(name) + '" style="width:100%;display:flex;align-items:center;gap:8px;border:1.5px solid ' + (full ? '#81c784' : '#b39ddb') + ';background:' + (full ? '#f1f8f2' : '#fff') + ';color:' + (full ? '#1b5e20' : '#4527a0') + ';border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;"><span>📇 כרטיס ספק</span><span style="flex:1;text-align:left;font-size:12px;font-weight:700;">' + st + '</span></button></div>';
@@ -6081,7 +6085,7 @@ function _cdClose() {
 }
 function _cdBank(sel) { if (sel.value === '*') { var n = (prompt('שם הבנק:') || '').trim(); if (n) { var o = document.createElement('option'); o.textContent = n; sel.insertBefore(o, sel.lastChild); sel.value = n; } else sel.value = _cd ? _cd.v.bank : ''; } _cdDirty(); }
 function _cdVals() { var o = {}; _CD_F.forEach(function(f) { var e = document.getElementById('cd_' + f[0]); o[f[0]] = e ? e.value.trim() : ''; }); return o; }
-function _cdChanged() { if (!_cd || !document.getElementById('cd_name')) return false; var n = _cdVals(); return !!_cd.photo || _CD_F.some(function(f) { return n[f[0]] !== String(_cd.v[f[0]] || ''); }); }
+function _cdChanged() { if (!_cd || !document.getElementById('cd_name')) return false; var n = _cdVals(); return !!_cd.photo || !!_cd.del || _CD_F.some(function(f) { return n[f[0]] !== String(_cd.v[f[0]] || ''); }); }
 function _cdDirty() { var ae = document.activeElement, k = ae && ae.id && ae.id.indexOf('cd_') === 0 ? ae.id.slice(3) : ''; if (k) _cdErr(k, ''); _cdPaint(); }
 function _cdErr(k, t) { var e = document.getElementById('cdE_' + k), i = document.getElementById('cd_' + k); if (e) { e.textContent = t; e.style.display = t ? 'block' : 'none'; } if (i) i.style.borderColor = t ? '#c62828' : '#b0bec5'; }
 function _cdPaint() {
@@ -6099,25 +6103,32 @@ function _cdPhotoHtml(src, note) {
   return '<label style="position:relative;display:flex;align-items:center;gap:12px;border:2px dashed #7fa9b0;border-radius:12px;padding:10px 12px;min-height:76px;background:#f5fafb;cursor:pointer;">' + (src ? '<img src="' + src + '" alt="אישור ניהול חשבון" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #cfd8dc;">' : '<span style="font-size:26px;" aria-hidden="true">📷</span>') +
     '<span style="font-size:14px;font-weight:800;color:#37474f;">' + note + '</span><input type="file" accept="image/*" aria-label="תמונה של אישור ניהול חשבון" onchange="_cdPick(this)" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;"></label>';
 }
+function _cdPhBtn(txt, on, fg, bd) { return '<button type="button" onclick="' + on + '" style="flex:1;min-height:44px;padding:8px 10px;border:1.5px solid ' + bd + ';border-radius:11px;background:#fff;color:' + fg + ';font-size:13.5px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + txt + '</button>'; }
+function _cdPhRow(h) { return '<div style="display:flex;gap:8px;margin-top:8px;">' + h + '</div>'; }
 function _cdPhotoLoad() {
-  var x = _cd, el = document.getElementById('cdPhoto'); if (!x || !el) return; var c = x.card;
-  if (!c || !c.photo) { el.innerHTML = _cdPhotoHtml('', 'צילום או בחירת תמונה'); return; }
-  var key = _scKey(c.client, c.jobId, c.kind) + '|' + c.submitted, show = function(b) { if (_cd !== x || x.photo) return; el.innerHTML = '<div style="display:flex;gap:8px;align-items:stretch;"><div style="flex:1;">' + _cdPhotoHtml(URL.createObjectURL(b), 'להחלפה, הקש כאן') + '</div><a href="' + URL.createObjectURL(b) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;padding:0 14px;border:1.5px solid #b0bec5;border-radius:12px;font-size:13px;font-weight:800;color:#37474f;text-decoration:none;">הצג</a></div>'; };
+  var x = _cd, el = document.getElementById('cdPhoto'); if (!x || !el) return; var c = x.card, del = _cdPhBtn('🗑️ מחק תמונה', '_cdPhotoDel()', '#b71c1c', '#ef9a9a');
+  if (x.del) { el.innerHTML = '<div role="status" style="display:flex;align-items:center;gap:10px;background:#fff8e1;border:1.5px solid #ffe082;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:800;color:#7a5c00;"><span style="flex:1;">🗑️ התמונה תימחק כשתשמור</span><button type="button" onclick="_cdPhotoUndo()" style="flex:none;min-height:44px;padding:8px 16px;border:1.5px solid #c9a227;border-radius:11px;background:#fff;color:#7a5c00;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">בטל</button></div>'; return; }   // v1132
+  if (!c || !c.photo) { el.innerHTML = _cdPhotoHtml('', c && c.noPhoto ? 'בלי תמונה (מחקת אותה). להוספה, הקש כאן' : 'צילום או בחירת תמונה'); return; }
+  var key = _scKey(c.client, c.jobId, c.kind) + '|' + c.submitted, show = function(b) { if (_cd !== x || x.photo || x.del) return; var u = URL.createObjectURL(b);
+    el.innerHTML = _cdPhotoHtml(u, 'להחלפה, הקש כאן') + _cdPhRow('<a href="' + u + '" target="_blank" rel="noopener" style="flex:1;box-sizing:border-box;min-height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid #b0bec5;border-radius:11px;font-size:13.5px;font-weight:800;color:#37474f;text-decoration:none;">הצג</a>' + del); };
   if (_scPhotos[key]) { show(_scPhotos[key]); return; }
   el.innerHTML = '<div style="font-size:13px;font-weight:700;color:#607d8b;padding:10px 0;">⏳ טוען תמונה…</div>';
   _scPost('subCardPhoto', { client: c.client, jobId: c.jobId, kind: c.kind }).then(function(d) { var s = atob(d.b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); _scPhotos[key] = new Blob([u], { type: d.mime || 'image/jpeg' }); show(_scPhotos[key]); })
-    .catch(function(e) { if (_cd === x) el.innerHTML = _cdPhotoHtml('', '⚠️ התמונה לא נטענה. אפשר לבחור חדשה'); });
+    .catch(function(e) { if (_cd === x && !x.photo && !x.del) el.innerHTML = _cdPhotoHtml('', '⚠️ התמונה לא נטענה. אפשר לבחור חדשה') + _cdPhRow(del); });
 }
+function _cdPhotoDel() { var x = _cd; if (!x || x.busy) return; x.del = true; x.photo = null; x.blob = null; _cdErr('photo', ''); _cdPhotoLoad(); _cdPaint(); }   // v1132: only marked; deleted on 💾
+function _cdPhotoUndo() { var x = _cd; if (!x || x.busy) return; x.del = false; x.photo = null; x.blob = null; _cdErr('photo', ''); _cdPhotoLoad(); _cdPaint(); }
 function _cdPick(inp) {
   var f = inp.files && inp.files[0], x = _cd; if (!f || !x) return;
-  _skShrink(f, 2000, 0.86).then(function(b) { return _skB64(b).then(function(d) { if (_cd !== x) return; x.photo = d.split(',')[1]; x.blob = b; document.getElementById('cdPhoto').innerHTML = _cdPhotoHtml(d, 'תמונה חדשה. להחלפה, הקש כאן'); _cdErr('photo', ''); _cdPaint(); }); }).catch(function() { _cdErr('photo', 'הקובץ לא נפתח. צלם או בחר תמונה אחרת'); });
+  _skShrink(f, 2000, 0.86).then(function(b) { return _skB64(b).then(function(d) { if (_cd !== x) return; x.photo = d.split(',')[1]; x.blob = b; x.del = false; document.getElementById('cdPhoto').innerHTML = _cdPhotoHtml(d, 'תמונה חדשה. להחלפה, הקש כאן') + _cdPhRow(_cdPhBtn('בטל', '_cdPhotoUndo()', '#455a64', '#b0bec5')); _cdErr('photo', ''); _cdPaint(); }); }).catch(function() { _cdErr('photo', 'הקובץ לא נפתח. צלם או בחר תמונה אחרת'); });
 }
 function _cdPost(keep) {
   var x = _cd, d = _cdDir(x.name), b = { kind: 'dir', jobId: d ? d.jobId : '', client: 'ALL', old: x.name, f: _cdVals(), base: x.card ? { jobId: x.card.jobId, client: x.card.client, kind: x.card.kind } : null, keep: keep ? 1 : 0 };
-  if (x.photo) { b.mime = 'image/jpeg'; b.b64 = x.photo; }
+  if (x.photo) { b.mime = 'image/jpeg'; b.b64 = x.photo; } else if (x.del) b.noPhoto = '1';
   var s = null; try { s = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) {} b.action = 'subCardSave'; b.session = (s && s.token) || '';
   return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(_skJson).then(function(j) {
     if (j && j.bad) return j; if (!j || !j.ok) throw new Error(j && j.error === 'AUTH' ? 'צריך להתחבר מחדש לאפליקציה (Logout ואז כניסה)' : /unknown/i.test((j && j.error) || '') ? 'צריך Apps Script v273' : (j && j.error) || 'שגיאה');
+    if (x.del && j.card.photo) throw new Error('התמונה לא נמחקה: צריך Apps Script v274'); if (x.del) Object.keys(_scPhotos).forEach(function(k) { delete _scPhotos[k]; });   // v1132
     if (x.blob) _scPhotos[_scKey('ALL', j.card.jobId, 'dir') + '|' + j.card.submitted] = x.blob;
     _scRows = {}; (j.rows || []).forEach(function(c) { var k = _scKey(c.client, c.jobId, c.kind); _scRows[k] = c; if (_cdIs(c, _spkNorm(j.card.name))) _scSetSeen(k, c.submitted); }); if (Array.isArray(j.jobs)) _scKeepJobs(j.jobs);
     return j;
@@ -15349,7 +15360,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 273;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 274;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
