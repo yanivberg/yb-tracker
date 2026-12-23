@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1133</title>
+<title>י.ב.אחזקות — v1134</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1133
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1134
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1134 · 24/12/2026 · דורש Apps Script v275 (v1134 כולל את v1037–v1133)
+• 📆 עבודה על כמה ימים מתעדכנת לפי הזמן שעבדת: בסיום יום העבודה חלון מציג לכל עבודה "הערכה · עבדת · נשארו", ואת השעות החדשות לימים הבאים (חלוקה שווה, עד 8 ש׳ ביום). "עדכן" או "השאר כמו שזה".
+• עברת את ההערכה? החלון שואל כמה שעות עוד צריך. ההערכה בעבודה לא משתנה.
+• בתכנון היומי: "עבדת · נשארו" ליד העבודה. ימים שעברו לא נספרים על חשבון מה שנשאר.
+• תיקון: שעות בפועל של עבודה על כמה ימים נשמרו לפעמים בלי הימים הקודמים. עכשיו כל הימים מסתכמים, והערות / מחיר של עבודה לא עוברים בטעות לעבודה אחרת.
+
 v1133 · 23/12/2026 · דורש Apps Script v275 (v1133 כולל את v1037–v1132)
 • 📝 הערות זהות באייפון ובמחשב: היומן 📓 והכרטיס "הערות להיום" נקראים מחדש כשפותחים או חוזרים לאפליקציה, וכל 30 שניות כשהיא על המסך.
 • ✓ במקום אחד = ✓ בכולם: יומן, הערות להיום, תכנון יום, ווידג׳ט, וגם העתקים בימים אחרים. ביטול ✓ בתכנון יום מחזיר את ההערה לכולם.
@@ -2410,7 +2416,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1133</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1134</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4061,7 +4067,7 @@ function init() {
   else if (dayStartTime) {
     var savedDate = new Date(dayStartTime).toDateString(); var todayDate = new Date().toDateString();
     if (savedDate !== todayDate) {
-      projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; p.locationSaved = false; p.jobStarted = false; } });
+      projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; p.locationSaved = false; p.jobStarted = false; } });
       dayStartTime = null; arrangementMs = 0; localStorage.removeItem('yb_dayStart'); saveState(); showScreen('setup'); renderSetup();
     } else { showScreen('day'); startMainLoop(); renderProjectBtns(); checkURLProjectStart();
       // Restore arrangementStart from localStorage if no project was active
@@ -4083,6 +4089,7 @@ function init() {
   try { _scInit(); } catch(e){}   // v1124 📲
   try { _supBannerRender(); setTimeout(function() { try { _supRefresh(); } catch (e2) {} }, 15000); } catch(e){}   // v1109 👷   // v1107: 📓 יומן card shown only after ✏️ (kept open for the day)
   try { _dnRender(); setInterval(function() { if (document.visibilityState === 'visible') _dnRender(); }, 60000); document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') _dnRender(); }); } catch(e){}   // v1103: 📝 today's notes card (new day at midnight, back to the app)
+  setTimeout(function() { try { _hrInit().then(_rsResume); } catch (e) {} }, 9000);   // v1134
   try { _nsInit(); } catch(e){}   // v1133: notes the same on every device
   try { setTimeout(_skIdxRefresh, 12000); } catch(e){}   // v1078: which jobs have sketches (📐 on day cards)
   setTimeout(function() { try { _pdStartup(); } catch(e){} }, 3000);   // v1070: today's plan → Today's Projects; finished jobs off later plan days
@@ -4477,27 +4484,27 @@ function _doAddJobAsProject(job, expensesOn) {
   // quote line that seeded the survey. Prefer an exact description match; otherwise take the most
   // recent unattached quotation briefing for the same client. localStorage-only, best-effort.
   try { if (job.id) _briefingAttach(job.id, job.desc, job.client); } catch (_e) {}   // v1006: shared matcher; a same-client guess is flagged, not silent
-  var proj = { name: name, title: job.title || name, client: job.client, jobId: job.id, jobClient: job.client, jobDateStart: null, estHours: job.hours || 0, jobPO: job.poNumber || job.po || '', jobPrice: job.price || 0, jobIncome: parseFloat(job.income) || 0, category: job.category || '', sessionNum: projects.length + 1, totalMs: 0, prevMs: 0, active: false, activeStart: null, done: false, notes: [], noteOpen: false, editOpen: false, _expensesOn: expensesOn || 'client' };
+  var proj = { name: name, title: job.title || name, client: job.client, jobId: job.id, jobClient: job.client, jobDateStart: null, estHours: job.hours || 0, jobPO: job.poNumber || job.po || '', jobPrice: job.price || 0, jobIncome: parseFloat(job.income) || 0, category: job.category || '', sessionNum: projects.length + 1, totalMs: 0, prevMs: 0, _prevOk: false, active: false, activeStart: null, done: false, notes: [], noteOpen: false, editOpen: false, _expensesOn: expensesOn || 'client' };
   projects.push(proj);
   try { if (SHEETS_URL && job.id) fetch(SHEETS_URL + '?action=setExpOn&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&on=' + encodeURIComponent(proj._expensesOn)).catch(function() {}); } catch (_eXo) {}   // v1080
   saveClient(job.client);
   saveState();
   if (SHEETS_URL) {
-    var idx = projects.length - 1;
+    var P = function() { return projects.filter(function(x) { return x.jobId === job.id && !x.done; })[0] || {}; };   // v1134: found by its Job ID. It was the place in the list, so hours and notes could land on another job when the list changed meanwhile
     fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client))
       .then(function(r) { return r.text(); })
       .then(function(hoursStr) {
-        var h = parseFloat(hoursStr) || 0;
-        if (h > 0) { var prevMs = Math.round(h * 3600000); projects[idx].prevMs = prevMs; saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup(); }
+        var h = _hrRead(hoursStr), p0 = P();
+        if (h !== null && p0.jobId && !p0._prevOk) { p0.prevMs = (p0.prevMs || 0) + Math.round(h * 3600000); p0._prevOk = true; p0._sheetH = h; saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup(); }
         showToast('📝 Loading notes…');
         // Also load PO + price from job details
         fetch(SHEETS_URL + '?action=getJobDetails&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client))
           .then(function(r){ return r.json(); })
           .then(function(d) {
-            if (d.po) projects[idx].jobPO = d.po;
-            if (d.price) projects[idx].jobPrice = parseFloat(d.price) || 0;
-            if (d.income) projects[idx].jobIncome = parseFloat(d.income) || 0;
-            if (d.progress !== undefined && d.progress !== '') projects[idx]._progress = parseInt(d.progress, 10) || 0;
+            if (d.po) P().jobPO = d.po;
+            if (d.price) P().jobPrice = parseFloat(d.price) || 0;
+            if (d.income) P().jobIncome = parseFloat(d.income) || 0;
+            if (d.progress !== undefined && d.progress !== '') P()._progress = parseInt(d.progress, 10) || 0;
             saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup();
           }).catch(function(){});
         return fetch(SHEETS_URL + '?action=getJobNotes&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client));
@@ -4507,10 +4514,10 @@ function _doAddJobAsProject(job, expensesOn) {
         if (notesStr && notesStr.trim() && notesStr !== 'none') {
           var existingNotes = notesStr.split('\n').filter(function(n) { return n.trim(); });
           if (existingNotes.length > 0) {
-            projects[idx].notes = existingNotes;
+            P().notes = existingNotes;
             var maxNoteNum = 0;
             existingNotes.forEach(function(n) { var m = n.match(/^(\d+)\./); if (m) { var num = parseInt(m[1]); if (num > maxNoteNum) maxNoteNum = num; } });
-            projects[idx].prevNoteCount = maxNoteNum;
+            P().prevNoteCount = maxNoteNum;
             saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup();
             showToast('💬 ' + existingNotes.length + ' note' + (existingNotes.length > 1 ? 's' : '') + ' loaded');
           }
@@ -7419,20 +7426,53 @@ function _reopenDayJob(p) {
 function revertInvoiceStatus(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('↩ יצאה חשבונית cleared'); else showToast('Revert status: ' + res); }).catch(function() { showToast('⚠️ Invoice revert failed'); }); }
 function setJobStatus(project, status) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&status=' + encodeURIComponent(status)).catch(function() {}); }
 
-function syncJobToSheets(project) { if (!SHEETS_URL || !project.jobId) return; var totalMs = project.totalMs + (project.prevMs || 0); if (project.active && project.activeStart) totalMs += Date.now() - project.activeStart; var hours = totalMs / 3600000; var today = new Date().toLocaleDateString('he-IL'); fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client)).then(function(r) { return r.text(); }).then(function(existing) { var existingHours = parseFloat(existing) || 0; var finalHours = Math.max(hours, existingHours); fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&hours=' + finalHours.toFixed(4) + '&dateStart=' + encodeURIComponent(project.jobDateStart || today)).catch(function() {}); }).catch(function() { fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&hours=' + hours.toFixed(4) + '&dateStart=' + encodeURIComponent(project.jobDateStart || today)).catch(function() {}); }); }
+// ── v1134: HOURS WORKED ── the job's total in the sheet = earlier days + today. Earlier days (prevMs) are loaded when a job joins the day; if that
+// load failed, the total used to be only today's time and max() kept the larger of the two, so days were lost. Now: _prevOk = earlier days are known;
+// _sheetH = the sheet's hours as last seen / _sheetTry = as last sent. A sheet that says something else was edited there → that change is kept.
+function _hrRead(t) { t = String(t == null ? '' : t).trim(); return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null; }   // an error page is not "0 hours"
+function _hrGet(jobId, client, n) {   // → Promise<hours>; tries again, then fails
+  return fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&_t=' + Date.now()).then(function(r) { return r.text(); }).then(function(t) { var h = _hrRead(t); if (h === null) throw new Error('hours'); return h; })
+    .catch(function(e) { if ((n || 0) >= 2) throw e; return new Promise(function(z) { setTimeout(z, n ? 6000 : 2000); }).then(function() { return _hrGet(jobId, client, (n || 0) + 1); }); });
+}
+function _hrLocal(p) { return ((p.prevMs || 0) + (p.totalMs || 0) + (p.active && p.activeStart ? Date.now() - p.activeStart : 0)) / 3600000; }
+function _hrOk(p) { return p._prevOk === true || (p._prevOk === undefined && p.prevMs > 0); }
+function _hrMerge(p, ex) {   // ex = the sheet's hours → fixes prevMs; returns the job's total hours
+  var near = function(a, b) { return b != null && Math.abs(a - b) < 0.02; }, loc = _hrLocal(p), H = 3600000, today = (p.totalMs || 0) + (p.active && p.activeStart ? Date.now() - p.activeStart : 0);
+  if (!_hrOk(p)) { if (!(p._prevOk === undefined && near(ex, loc))) p.prevMs = (p.prevMs || 0) + Math.round(ex * H); }
+  else if (p._sheetH == null) { if (ex > loc + 0.02) p.prevMs = Math.max(p.prevMs || 0, Math.round(ex * H - today)); }
+  else if (ex > 0 && !near(ex, p._sheetH) && !near(ex, p._sheetTry)) p.prevMs = Math.max(0, (p.prevMs || 0) + Math.round((ex - p._sheetH) * H));
+  p._prevOk = true; p._sheetH = ex; return _hrLocal(p);
+}
+function _hrWrite(jobId, client, h, o) {
+  return fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&hours=' + h.toFixed(4) + '&dateStart=' + encodeURIComponent(o.start) + (o.done ? '&dateDone=' + encodeURIComponent(o.done) : '')).then(function(r) { return r.text(); });
+}
+function _hrQ() { var q = []; try { q = JSON.parse(localStorage.getItem('yb_hrQ') || '[]'); } catch (e) {} return Array.isArray(q) ? q : []; }
+function _hrQPut(q) { try { localStorage.setItem('yb_hrQ', JSON.stringify(q.slice(-30))); } catch (e) {} }
+function _hrLive(p) { return projects.filter(function(x) { return x.jobId === p.jobId; })[0] || p; }   // ending the day makes new project records
+function _hrSync(p, done) {   // → Promise<total hours | null>
+  if (!SHEETS_URL || !p.jobId) return Promise.resolve(null);
+  var cl = p.jobClient || p.client, today = new Date().toLocaleDateString('he-IL'), o = { start: p.jobDateStart || today, done: done ? today : '' };
+  return _hrGet(p.jobId, cl).then(function(ex) {
+    p = _hrLive(p); var h = _hrMerge(p, ex); p._sheetTry = Math.round(h * 10000) / 10000; try { saveState(); } catch (e) {}
+    return _hrWrite(p.jobId, cl, h, o).then(function(t) { if (/^OK/.test(t)) { p = _hrLive(p); p._sheetH = p._sheetTry; try { saveState(); } catch (e) {} } return h; }, function() { return h; });
+  }, function() {   // the sheet can't be read: write only a total that is surely complete; a finished job's time waits for the next opening
+    p = _hrLive(p); if (_hrOk(p)) { var h = _hrLocal(p); p._sheetTry = Math.round(h * 10000) / 10000; return _hrWrite(p.jobId, cl, h, o).then(function() { return h; }, function() { return h; }); }
+    if (done) { var q = _hrQ(); q.push({ jobId: p.jobId, client: cl, h: _hrLocal(p), start: o.start, done: o.done }); _hrQPut(q); }
+    return null;
+  });
+}
+function syncJobToSheets(project) { return _hrSync(project, false); }
+function _hrInit() {   // app open: time that waited, and jobs whose earlier days are not known yet
+  if (!SHEETS_URL || window.__ybIsDuplicate) return Promise.resolve();
+  var c = _hrQ().reduce(function(a, x) { return a.then(function() { return _hrGet(x.jobId, x.client).then(function(ex) { _hrQPut(_hrQ().filter(function(y) { return JSON.stringify(y) !== JSON.stringify(x); })); return _hrWrite(x.jobId, x.client, ex + x.h, x); }).catch(function() {}); }); }, Promise.resolve());
+  return projects.filter(function(p) { return p.jobId && !p.done && p._sheetH == null; }).map(function(p) { return p.jobId; }).reduce(function(a, id) {
+    return a.then(function() { var p = projects.filter(function(x) { return x.jobId === id && !x.done; })[0]; if (!p) return;
+      return _hrGet(id, p.jobClient || p.client, 2).then(function(ex) { p = projects.filter(function(x) { return x.jobId === id && !x.done; })[0]; if (!p || p._sheetH != null) return; _hrMerge(p, ex); saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup(); }).catch(function() {}); });
+  }, c);
+}
 function syncDoneJobToSheets(project) {
   if (!SHEETS_URL || !project.jobId) return;
-  var hours = (project.totalMs + (project.prevMs || 0)) / 3600000;
-  var today = new Date().toLocaleDateString('he-IL');
-  fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client))
-    .then(function(r) { return r.text(); })
-    .then(function(existing) {
-      var existingHours = parseFloat(existing) || 0;
-      var finalHours = Math.max(hours, existingHours);
-      fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&hours=' + finalHours.toFixed(4) + '&dateStart=' + encodeURIComponent(project.jobDateStart || today) + '&dateDone=' + encodeURIComponent(today)).catch(function() {});
-    }).catch(function() {
-      fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&hours=' + hours.toFixed(4) + '&dateStart=' + encodeURIComponent(project.jobDateStart || today) + '&dateDone=' + encodeURIComponent(today)).catch(function() {});
-    });
+  _hrSync(project, true);
   setJobStatus(project, 'בוצע');
   // If expenses are on client — create separate expenses billing row
   if (project._expensesOn === 'client' && project.jobId) {
@@ -8850,6 +8890,11 @@ function _pdSplit(est, days, capOf) {   // even split; with capOf(day) each day 
   return h;
 }
 // v1072: hours of a picked job on the planned day, the load of a day without one job, and the room it leaves (≤ 8)
+// v1134: wk = {h: hours worked so far, d: up to which day, l: hours left that Yaniv gave after passing the estimate}. Days up to d keep what was planned;
+// only the days after d share the hours that are left.
+function _pdWkLeft(est, wk) { return !wk ? (+est || 0) : wk.l != null ? +wk.l || 0 : Math.max(0, Math.round(((+est || 0) - wk.h) * 10) / 10); }
+function _pdWkSum(days, hrs, wk, except) { return (days || []).reduce(function(a, d) { return d === except || (wk && d <= wk.d) ? a : a + (+(hrs || {})[d] || 0); }, 0); }
+function _pdWkText(est, wk) { return wk ? 'עבדת ' + _pdHrs(wk.h) + ' · נשארו ' + _pdHrs(_pdWkLeft(est, wk)) : ''; }
 function _pdHoursToday(id) { var sp = _pd.span[id]; return sp ? (+sp.hrs[_pd.day] || 0) : _pdTaskEst(id); }
 function _pdLoadOn(d, exceptId) {
   if (d === _pd.day) return Object.keys(_pd.sel).reduce(function(a, id) { return id === exceptId ? a : a + _pdHoursToday(id); }, 0);
@@ -8869,6 +8914,101 @@ function _pdAutoSpread(id) {   // a job over 8 hours: the planned day and the ne
   showToast('מעל 8 ש׳ — חולק ל-' + days.length + ' ימים · אפשר לשנות', 4000);
   return true;
 }
+// ── v1134: 📆 END OF DAY → THE DAYS AHEAD ── For a job worked on (or planned) that day which has more planned days: hours left = estimate − worked
+// (all days), split evenly between those days, each up to its free room (8 a day). A window shows old → new; ✓ changes, "השאר" keeps the hours.
+// Past the estimate: asks how many hours are still needed (kept in spWk.l; the job's estimate itself is never changed). Closed before an answer →
+// asked again when the app opens.
+var _rs = null;
+function _rsBase(start) {   // the work day that ends now; a session that ends before 5:00 belongs to the day before
+  var n = Date.now(), a = start || dayStartTime || n; return _pdDK(new Date(Math.min(a, n - 5 * 3600000)));
+}
+function _rsStep(R, days, room) {   // even split in half hours (quarters for little time), earlier days first; → {h:{day:hours}, left}
+  var n = days.length, st = R / n >= 0.5 ? 0.5 : 0.25, u = Math.max(1, Math.round(R / st)), b = Math.floor(u / n), x = u % n, h = {}, over = 0;
+  days.forEach(function(d, i) { var w = (b + (i < x ? 1 : 0)) * st, c = Math.max(0, Math.floor(room(d) / 0.25 + 0.001) * 0.25); if (w > c) { over += w - c; w = c; } h[d] = w; });
+  days.forEach(function(d) { if (over <= 0) return; var c = Math.max(0, Math.floor(room(d) / 0.25 + 0.001) * 0.25) - h[d]; if (c > 0) { var t = Math.min(c, over); h[d] += t; over -= t; } });
+  return { h: h, left: Math.round(over * 100) / 100 };
+}
+function _rsItems(base, ids, worked, open) {   // → [{id, client, desc, est, h, days, old, R, ask}]
+  var all = _pdAll(), out = [], ahead = Object.keys(all).filter(function(d) { return d > base; }).sort(), find = function(d, id) { return ((all[d] || {}).jobs || []).filter(function(j) { return String(j.jobId) === id; })[0]; };
+  ids.forEach(function(id) {
+    if (worked[id] == null) return; var o = open ? open.filter(function(t) { return String(t.jobId) === id; })[0] : null; if (open && !o) return;   // finished, or not open any more
+    var days = ahead.filter(function(d) { return find(d, id); }); if (!days.length) return;
+    var j = find(days[0], id), wk = j.spWk, est = (o && parseFloat(o.hours)) || +j.spEst || +j.est || 0; if (!(est > 0)) return;
+    var h = Math.round(worked[id] * 100) / 100, R = wk && wk.l != null && wk.d <= base ? wk.l - (h - wk.h) : est - h, old = {}; days.forEach(function(d) { old[d] = +find(d, id).est || 0; });
+    out.push({ id: id, client: j.client, desc: j.desc, est: est, h: h, days: days, old: old, R: Math.max(0, Math.round(R * 100) / 100), man: !!(wk && wk.l != null && wk.d <= base), ask: R < 0.13 });
+  });
+  return out;
+}
+function _rsCalc(items) {   // fills it.nw (day → hours) and it.over. Jobs that go down first, so they make room
+  var all = _pdAll(), sum = function(o) { return Object.keys(o).reduce(function(a, k) { return a + o[k]; }, 0); };
+  items.forEach(function(it) { it.nw = null; it.over = 0; });
+  items.slice().sort(function(a, b) { return (a.R - sum(a.old)) - (b.R - sum(b.old)); }).forEach(function(it) {
+    if (it.R < 0.13) return;
+    var r = _rsStep(it.R, it.days, function(d) { return PD_DAY_MAX - ((all[d] || {}).jobs || []).reduce(function(a, j) { if (String(j.jobId) === it.id) return a; var o = items.filter(function(x) { return x.id === String(j.jobId); })[0]; return a + (o && o.nw ? o.nw[d] : +j.est || 0); }, 0); });
+    it.nw = r.h; it.over = r.left;
+  });
+  items.forEach(function(it) { it.chg = !!it.nw && it.days.some(function(d) { return Math.abs(it.nw[d] - it.old[d]) >= 0.2; }); });
+}
+function _rsRun(base, ids, worked) {   // after the hours were saved
+  var done = function() { try { localStorage.removeItem('yb_rsPend'); } catch (e) {} };
+  return _pdSync({ force: true }).then(function() { return _pdFetchOpen(); }).then(function(open) {
+    var all = _pdAll(), want = ids.concat((((all[base] || {}).jobs) || []).map(function(j) { return String(j.jobId); })).filter(function(x, i, a) { return x && a.indexOf(x) === i; }), L = Object.keys(all).filter(function(d) { return d > base; });
+    want = want.filter(function(id) { return L.some(function(d) { return all[d].jobs.some(function(j) { return String(j.jobId) === id; }); }) && (!open || open.some(function(t) { return String(t.jobId) === id; })); });
+    return want.reduce(function(p, id) { return p.then(function() {
+      if (worked[id] != null) return; var j = null; L.concat([base]).some(function(d) { j = ((all[d] || {}).jobs || []).filter(function(x) { return String(x.jobId) === id; })[0]; return !!j; });
+      return _hrGet(id, j.client).then(function(h) { worked[id] = h; }).catch(function() {});
+    }); }, Promise.resolve()).then(function() {
+      var items = _rsItems(base, want, worked, open); _rsCalc(items);
+      if (!items.length) { done(); return; }
+      var show = items.filter(function(it) { return it.chg || it.ask; }), sig = base + '|' + show.map(function(it) { return it.id + ':' + Math.round(it.h * 10) + ':' + JSON.stringify(it.nw); }).join(',');
+      _rsApply(items.filter(function(it) { return show.indexOf(it) === -1; }), base, false);   // nothing to change: only "worked so far" is noted
+      if (!show.length || sig === localStorage.getItem('yb_rsNo')) { done(); return; }
+      _rs = { base: base, items: show, all: items, sig: sig }; _rsDraw();
+    });
+  });
+}
+function _rsResume() {
+  var p = null; try { p = JSON.parse(localStorage.getItem('yb_rsPend') || 'null'); } catch (e) {}
+  if (!p || _rs) return; if (!p.base || Date.now() - (p.at || 0) > 36 * 3600000) { localStorage.removeItem('yb_rsPend'); return; }
+  var w = {}; projects.forEach(function(x) { if (x.jobId && !x.done && x._sheetH != null && !x.active && Math.abs(x._sheetH - _hrLocal(x)) < 0.02) w[x.jobId] = x._sheetH; }); return _rsRun(p.base, p.ids || [], w).catch(function() {});
+}
+function _rsDraw() {
+  var x = _rs; if (!x) return; var ov = document.getElementById('rsOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'rsOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20070;display:flex;align-items:center;justify-content:center;padding:14px;font-family:Heebo,sans-serif;';
+  var q = function(n) { n = Math.round(n * 100) / 100; return String(n) + 'ש׳'; }, any = x.items.some(function(it) { return it.nw && !it.off && (it.chg || it.ask); });
+  var bt = 'width:40px;height:40px;border-radius:50%;border:1.5px solid #00838f;background:#fff;color:#00838f;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;flex:none;';
+  ov.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="rsT" style="background:#fff;border-radius:16px;width:100%;max-width:430px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.25);"><div style="background:#00838f;color:#fff;padding:13px 16px;"><div id="rsT" style="font-size:16.5px;font-weight:900;">📆 לעדכן את הימים הבאים?</div><div style="font-size:12.5px;opacity:.95;">לפי השעות שעבדת בפועל, עד ' + _pdDLabel(x.base) + '</div></div>' +
+    '<div style="overflow-y:auto;padding:12px 14px 4px;">' + x.items.map(function(it, i) {
+      var h = '<div style="border:1px solid #dfe7e9;border-radius:12px;padding:10px 12px;margin-bottom:10px;' + (it.off ? 'opacity:.55;' : '') + '"><div style="display:flex;align-items:flex-start;gap:8px;"><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">' + _pdE(it.desc) + '</div><div style="font-size:11.5px;color:#607d8b;">' + _pdE(it.id + ' · ' + it.client) + '</div></div>' +
+        (x.items.length > 1 ? '<button type="button" onclick="_rsOff(' + i + ')" role="switch" aria-checked="' + !it.off + '" aria-label="לעדכן את העבודה הזאת" style="flex:none;width:34px;height:34px;border-radius:9px;border:2px solid #00838f;background:' + (it.off ? '#fff' : '#00838f') + ';color:#fff;font-size:17px;font-weight:900;cursor:pointer;">' + (it.off ? '' : '✓') + '</button>' : '') + '</div>' +
+        '<div style="font-size:13px;font-weight:700;color:#37474f;margin:7px 0 4px;">הערכה ' + q(it.est) + ' · עבדת ' + _pdHrs(it.h) + (it.ask ? '' : ' · <b style="color:#00695c;">נשארו ' + _pdHrs(it.R) + '</b>') + '</div>';
+      if (it.ask) h += '<div style="background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:9px 10px;margin:4px 0 6px;"><div style="font-size:13px;font-weight:800;color:#7a5c00;margin-bottom:7px;">' + (it.man ? 'השעות שהוספת נגמרו' : it.h > it.est + 0.1 ? 'עברת את ההערכה' : 'הגעת להערכה') + '. כמה שעות עוד צריך?</div><div style="display:flex;align-items:center;gap:10px;"><button type="button" onclick="_rsMore(' + i + ',-0.5)" aria-label="פחות חצי שעה" style="' + bt + '">−</button><span id="rsMore' + i + '" style="min-width:64px;text-align:center;font-size:18px;font-weight:900;color:#00838f;">' + (it.R ? q(it.R) : '—') + '</span><button type="button" onclick="_rsMore(' + i + ',0.5)" aria-label="עוד חצי שעה" style="' + bt + '">+</button></div></div>';
+      if (it.nw) h += it.days.map(function(d) { var c = Math.abs(it.nw[d] - it.old[d]) >= 0.2; return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f0f3f4;font-size:14px;"><span style="flex:1;font-weight:700;">' + _pdDLabel(d) + '</span><span style="color:#90a4ae;' + (c ? 'text-decoration:line-through;' : '') + '">' + q(it.old[d]) + '</span>' + (c ? '<span aria-hidden="true" style="color:#90a4ae;">←</span><b style="color:#00695c;min-width:46px;text-align:left;">' + q(it.nw[d]) + '</b>' : '') + '</div>'; }).join('');
+      else h += '<div style="font-size:12.5px;color:#78909c;">' + it.days.map(function(d) { return _pdDLabel(d) + ' ' + q(it.old[d]); }).join(' · ') + '. בלי מספר, הימים לא ישתנו.</div>';
+      if (it.over) h += '<div style="font-size:12.5px;font-weight:800;color:#e65100;margin-top:5px;">⏳ ' + q(it.over) + ' לא נכנסות (עד 8ש׳ ביום). אפשר להוסיף יום בתכנון היומי.</div>';
+      return h + '</div>'; }).join('') + '</div>' +
+    '<div style="padding:10px 14px 14px;border-top:1px solid #eceff1;"><button type="button" id="rsYes" onclick="_rsYes()" ' + (any ? '' : 'disabled ') + 'style="width:100%;min-height:50px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;' + (any ? '' : 'opacity:.45;') + '">✓ עדכן את הימים</button><button type="button" id="rsNo" onclick="_rsNo()" style="width:100%;min-height:46px;margin-top:8px;border:none;border-radius:12px;background:#eceff1;color:#455a64;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;">השאר כמו שזה</button></div></div>';
+}
+function _rsOff(i) { if (!_rs) return; _rs.items[i].off = !_rs.items[i].off; _rsDraw(); }
+function _rsMore(i, d) { var it = _rs && _rs.items[i]; if (!it) return; it.R = Math.max(0, Math.min(80, Math.round((it.R + d) * 2) / 2)); it.l = it.R || null; _rsCalc(_rs.items); var sc = document.querySelector('#rsOverlay [role=dialog] > div:nth-child(2)'), t = sc ? sc.scrollTop : 0; _rsDraw(); sc = document.querySelector('#rsOverlay [role=dialog] > div:nth-child(2)'); if (sc) sc.scrollTop = t; }
+function _rsApply(items, base, hours) {   // hours=false: only "worked so far"
+  if (!items.length) return 0; var all = _pdAll(), touched = {}, n = 0;
+  items.forEach(function(it) {
+    var put = hours && it.nw && !it.off, wk = { h: it.h, d: base }; if (it.ask ? put && it.l : it.man) wk.l = it.R;
+    Object.keys(all).forEach(function(d) { (all[d].jobs || []).forEach(function(j) {
+      if (String(j.jobId) !== it.id) return; var fut = it.days.indexOf(d) !== -1, b4 = JSON.stringify([j.est, j.spHrs, j.spWk, j.spEst]);
+      if (!fut && !(j.spDays && j.spDays.some(function(x) { return it.days.indexOf(x) !== -1; }))) return;   // an old separate plan of the same job
+      j.spWk = Object.assign({}, wk); j.spEst = it.est;
+      if (put) { if (fut) j.est = it.nw[d]; if (j.spHrs) { j.spHrs = Object.assign({}, j.spHrs); (j.spDays || []).forEach(function(x) { if (it.nw[x] != null) j.spHrs[x] = it.nw[x]; }); } }
+      if (JSON.stringify([j.est, j.spHrs, j.spWk, j.spEst]) !== b4) { touched[d] = 1; all[d].upd = Date.now(); }
+    }); }); if (put) n++;
+  });
+  if (Object.keys(touched).length) { _pdPut(all); Object.keys(touched).forEach(function(d) { _pdTouch(d, 'jobs'); }); }
+  return n;
+}
+function _rsClose() { _rs = null; try { localStorage.removeItem('yb_rsPend'); } catch (e) {} var ov = document.getElementById('rsOverlay'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+function _rsYes() { var x = _rs; if (!x) return; var n = _rsApply(x.items, x.base, true); _rsClose(); showToast('✓ הימים הבאים עודכנו' + (n > 1 ? ' (' + n + ' עבודות)' : '')); }
+function _rsNo() { var x = _rs; if (!x) return; _rsApply(x.items.map(function(it) { return Object.assign({}, it, { off: true }); }), x.base, false); try { localStorage.setItem('yb_rsNo', x.sig); } catch (e) {} _rsClose(); showToast('השעות של הימים הבאים לא השתנו'); }
 function _pdDShort(k) { var p = String(k).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return _PD_DL[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
 function _pdSpanTag(j, day) {
   if (!j || !j.spDays || j.spDays.length < 2) return '';
@@ -8878,8 +9018,8 @@ function _pdIsCont(j, day) { return !!(j && j.spDays && j.spDays.length > 1 && j
 function _pdSpanFromPlan(pl) {
   _pd.span = {}; _pd.spOpen = '';
   if (pl) pl.jobs.forEach(function(j) {
-    if (j.spDays && j.spDays.length > 1) _pd.span[j.jobId] = { days: j.spDays.slice(), hrs: Object.assign({}, j.spHrs || {}), est: _pdTaskEst(j.jobId) || +j.spEst || 0, man: 1 };
-    else if (+j.spEst > 0 && +j.spEst !== +j.est) { var h = {}; h[pl.day] = +j.est || 0; _pd.span[j.jobId] = { days: [pl.day], hrs: h, est: +j.spEst, man: 1 }; }   // v1072: one day, fewer hours than the estimate
+    if (j.spDays && j.spDays.length > 1) _pd.span[j.jobId] = { days: j.spDays.slice(), hrs: Object.assign({}, j.spHrs || {}), est: _pdTaskEst(j.jobId) || +j.spEst || 0, man: 1, wk: j.spWk };
+    else if (+j.spEst > 0 && (+j.spEst !== +j.est || j.spWk)) { var h = {}; h[pl.day] = +j.est || 0; _pd.span[j.jobId] = { days: [pl.day], hrs: h, est: +j.spEst, man: 1, wk: j.spWk }; }   // v1072: one day, fewer hours than the estimate
   });
 }
 function _pdTaskEst(id) {
@@ -8909,24 +9049,24 @@ function _pdSpanDay(id, k) {   // v1073: removing a day removes only that day (o
     var free = Math.min(PD_DAY_MAX, _pdFree(k, id));
     if (k !== _pd.day && free <= 0) { showToast(_pdDLabel(k) + ' כבר מלא (8 ש׳)'); return; }
     if (k === _pd.day && !_pd.sel[id] && Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; }
-    var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0), left = Math.max(0, Math.round(((+sp.est || 0) - tot) * 10) / 10);
+    var tot = _pdWkSum(sp.days, sp.hrs, sp.wk), left = Math.max(0, Math.round((_pdWkLeft(sp.est, sp.wk) - tot) * 10) / 10);
     sp.days.push(k); sp.days.sort(); sp.hrs[k] = Math.max(0, Math.min(free, left));
     if (k === _pd.day) { _pd.sel[id] = 1; delete sp.off; }
   }
   sp.man = 1;
-  if (!sp.off && sp.days.length === 1 && sp.days[0] === _pd.day && +sp.hrs[_pd.day] === +sp.est) delete _pd.span[id]; else _pd.span[id] = sp;
+  if (!sp.off && !sp.wk && sp.days.length === 1 && sp.days[0] === _pd.day && +sp.hrs[_pd.day] === +sp.est) delete _pd.span[id]; else _pd.span[id] = sp;
   _pdRender();
 }
 function _pdSpanHrs(id, k, v, el) {
   var sp = _pd.span[id] || (k === _pd.day ? _pdSpanOne(id) : null); if (!sp) return;
   var h = Math.max(0, parseFloat(v) || 0), free = Math.min(PD_DAY_MAX, _pdFree(k, id));
   if (h > free) { h = free; if (el) el.value = free; showToast('ביום הזה נשארו ' + _pdHrs(free) + ' (עד 8 ש׳ ביום)'); }   // v1072
-  if (+sp.est > 0) {   // v1068: the days may add up to LESS than the estimate, never more
-    var others = sp.days.reduce(function(a, d) { return d === k ? a : a + (+sp.hrs[d] || 0); }, 0), room = Math.max(0, Math.round((sp.est - others) * 10) / 10);
-    if (h > room) { h = room; if (el) el.value = room; showToast('סה״כ השעות לא יכול לעבור את ההערכה (' + _pdHrs(sp.est) + ')'); }
+  if (+sp.est > 0 && !(sp.wk && (k <= sp.wk.d || !_pdWkLeft(sp.est, sp.wk)))) {   // v1068: the days may add up to LESS than the estimate, never more
+    var lim = _pdWkLeft(sp.est, sp.wk), others = _pdWkSum(sp.days, sp.hrs, sp.wk, k), room = Math.max(0, Math.round((lim - others) * 10) / 10);
+    if (h > room) { h = room; if (el) el.value = room; showToast(sp.wk ? 'הימים הבאים לא יכולים לעבור את מה שנשאר (' + _pdHrs(lim) + ')' : 'סה״כ השעות לא יכול לעבור את ההערכה (' + _pdHrs(sp.est) + ')'); }
   }
   sp.hrs[k] = h; sp.man = 1;
-  var el2 = document.getElementById('pdSpTot'); if (el2) el2.textContent = _pdHrs(sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0));
+  var el2 = document.getElementById('pdSpTot'); if (el2) el2.textContent = _pdHrs(_pdWkSum(sp.days, sp.hrs, sp.wk));
   _pdDayTotalPaint();
 }
 // v1069: − / + one hour on a day. Over the estimate, + takes the hour from the next day that still has hours (the total stays at the estimate)
@@ -8938,17 +9078,17 @@ function _pdSpanStep(id, k, delta) {
   var add = 1, free = Math.min(PD_DAY_MAX, _pdFree(k, id));
   if (cur >= free) { showToast(cur >= PD_DAY_MAX ? 'מקסימום 8 ש׳ ביום' : 'ביום הזה אין יותר מקום (8 ש׳ ביום)'); return; }   // v1072
   add = Math.min(add, Math.round((free - cur) * 10) / 10);
-  if (+sp.est > 0) {
-    var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0), room = Math.max(0, r1(sp.est - tot)), need = r1(add - Math.min(add, room)), want = add;
+  if (+sp.est > 0 && !(sp.wk && (k <= sp.wk.d || !_pdWkLeft(sp.est, sp.wk)))) {
+    var lim = _pdWkLeft(sp.est, sp.wk), tot = _pdWkSum(sp.days, sp.hrs, sp.wk), room = Math.max(0, r1(lim - tot)), need = r1(add - Math.min(add, room)), want = add;
     var i0 = sp.days.indexOf(k), order = [];
     for (var n = 1; n < sp.days.length; n++) order.push(sp.days[(i0 + n) % sp.days.length]);
-    order.forEach(function(d) { if (need <= 0) return; var h = +sp.hrs[d] || 0; if (h <= 0) return; var take = Math.min(need, h); sp.hrs[d] = r1(h - take); need = r1(need - take); });
+    order.forEach(function(d) { if (need <= 0 || (sp.wk && d <= sp.wk.d)) return; var h = +sp.hrs[d] || 0; if (h <= 0) return; var take = Math.min(need, h); sp.hrs[d] = r1(h - take); need = r1(need - take); });
     add = r1(want - need);
-    if (add <= 0) { showToast('כל ההערכה (' + _pdHrs(sp.est) + ') כבר ביום הזה'); return; }
+    if (add <= 0) { showToast((sp.wk ? 'כל מה שנשאר (' : 'כל ההערכה (') + _pdHrs(lim) + ') כבר ביום הזה'); return; }
   }
   sp.hrs[k] = r1(cur + add); sp.man = 1; _pdRender();
 }
-function _pdSpanEven(id) { var sp = _pd.span[id]; if (!sp) return; sp.hrs = _pdSplit(sp.est, sp.days, function(d) { return Math.min(PD_DAY_MAX, _pdFree(d, id)); }); sp.man = 0; _pdRender(); }
+function _pdSpanEven(id) { var sp = _pd.span[id]; if (!sp) return; var wd = sp.days.filter(function(d) { return !(sp.wk && d <= sp.wk.d); }); if (!wd.length) return; sp.hrs = Object.assign({}, sp.hrs, _pdSplit(_pdWkLeft(sp.est, sp.wk), wd, function(d) { return Math.min(PD_DAY_MAX, _pdFree(d, id)); })); sp.man = 0; _pdRender(); }
 function _pdSpanOne(id) {   // v1072: a one-day job's hours can be lowered too (to fit the 8-hour day)
   if (!_pd.span[id]) { var h = {}; h[_pd.day] = _pdTaskEst(id); _pd.span[id] = { days: [_pd.day], hrs: h, est: _pdTaskEst(id), man: 1 }; }
   return _pd.span[id];
@@ -8970,7 +9110,8 @@ function _pdSpanCtl(t) {
         return '<button onclick="_pdSpanDay(\'' + qid + '\',\'' + d + '\')" style="border-radius:14px;padding:5px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;border:1.5px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#00838f') + ';' + (me ? 'box-shadow:0 0 0 2px #ffca28;' : '') + '">' + (on ? '✓ ' : '') + _pdDShort(d) + '</button>';
       }).join('') + '</div>';
     if (true) { var sp0 = sp; sp = spv;
-      var tot = sp.days.reduce(function(a, d) { return a + (+sp.hrs[d] || 0); }, 0);
+      var tot = _pdWkSum(sp.days, sp.hrs, sp.wk), lft = _pdWkLeft(est, sp.wk);
+      if (sp.wk) html += '<div style="font-size:12px;font-weight:800;color:#00695c;background:#e0f2f1;border-radius:8px;padding:6px 9px;margin-top:9px;">⏱ ' + _pdWkText(est, sp.wk) + ' <span style="font-weight:600;">(עד ' + _pdDShort(sp.wk.d) + ')</span></div>';   // v1134
       html += '<div style="font-size:11.5px;font-weight:900;color:#546e7a;margin:10px 0 4px;">שעות בכל יום</div>' +
         sp.days.map(function(d, i) {
           var other = Math.round(_pdLoadOn(d, id) * 10) / 10;
@@ -8979,9 +9120,9 @@ function _pdSpanCtl(t) {
             '<input type="number" inputmode="decimal" min="0" step="0.5" value="' + (+sp.hrs[d] || 0) + '" oninput="_pdSpanHrs(\'' + qid + '\',\'' + d + '\',this.value,this)" style="width:54px;border:1.5px solid #cfd8dc;border-radius:8px;padding:6px;font-size:15px;text-align:center;font-family:inherit;">' +
             '<button onclick="_pdSpanStep(\'' + qid + '\',\'' + d + '\',1)" aria-label="עוד שעה" style="flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid #00838f;background:#00838f;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;">+</button><span style="font-size:12px;color:#78909c;">ש׳</span></div>';   // v1069: − / +
         }).join('') +
-        '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#455a64;"><span style="flex:1;">סה״כ <b id="pdSpTot">' + _pdHrs(tot) + '</b>' + (est ? ' מתוך הערכה ' + _pdHrs(est) + ' (לא יותר)' : '') + '</span>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#455a64;"><span style="flex:1;">סה״כ <b id="pdSpTot">' + _pdHrs(tot) + '</b>' + (est ? (sp.wk ? ' בימים הבאים, מתוך ' + _pdHrs(lft) + ' שנשארו' : ' מתוך הערכה ' + _pdHrs(est) + ' (לא יותר)') : '') + '</span>' +
         (sp.days.length > 1 ? '<button onclick="_pdSpanEven(\'' + qid + '\')" style="border:1px solid #00838f;background:#fff;color:#00838f;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">חלק שווה</button>' : '') + '</div>' +
-        (est > tot + 0.01 ? '<div style="font-size:11.5px;font-weight:800;color:#e65100;margin-top:4px;">⏳ נשארו ' + _pdHrs(est - tot) + ' לתזמון — סמן יום נוסף כשתצטרך</div>' : '') +
+        (est && lft > tot + 0.01 ? '<div style="font-size:11.5px;font-weight:800;color:#e65100;margin-top:4px;">⏳ נשארו ' + _pdHrs(lft - tot) + ' לתזמון — סמן יום נוסף כשתצטרך</div>' : '') +
         (sp.days.length < 2 ? '<div style="font-size:11.5px;color:#90a4ae;margin-top:6px;">סמן עוד ימים — שעות ההערכה יתחלקו ביניהם (עד 8 ש׳ ביום).</div>' : '');
       sp = sp0;
     }
@@ -9119,7 +9260,7 @@ function _pdSpanSync(day, newJobs, oldJobs, offJobs) {   // v1073: offJobs = job
     nd.forEach(function(d) {
       if (d === day) return;
       var p = all[d] || (all[d] = _pdNew(d)), e = p.jobs.filter(function(x) { return x.jobId === j.jobId; })[0];
-      var rec = { jobId: j.jobId, client: j.client, desc: j.desc, cat: j.cat, status: j.status, est: +(j.spHrs || {})[d] || 0, spEst: j.spEst };
+      var rec = { jobId: j.jobId, client: j.client, desc: j.desc, cat: j.cat, status: j.status, est: +(j.spHrs || {})[d] || 0, spEst: j.spEst, spWk: j.spWk };
       if (nd.length > 1) { rec.spDays = nd.slice(); rec.spHrs = Object.assign({}, j.spHrs); }
       if (e) { Object.assign(e, rec); if (nd.length < 2) { delete e.spDays; delete e.spHrs; } }
       else { p.jobs.push(rec); if (!p.coord[j.jobId]) p.coord[j.jobId] = []; if (cur.info && cur.info[j.jobId] && !p.info[j.jobId]) p.info[j.jobId] = cur.info[j.jobId]; }
@@ -9818,7 +9959,9 @@ function _pdFromRows(day, rows) {
   rows.jobs.forEach(function(r) {
     var m = {}; try { m = JSON.parse(r.q || '{}') || {}; } catch (e) {}
     var jr = { jobId: r.jobId, client: r.client, desc: r.t, cat: m.cat || '', est: m.est || 0, status: m.st || '' };
-    if (Array.isArray(m.spd) && m.spd.length > 1) { jr.spDays = m.spd; jr.spHrs = m.sph || {}; jr.spEst = +m.spe || 0; }   // v1067
+    if (Array.isArray(m.spd) && m.spd.length > 1) { jr.spDays = m.spd; jr.spHrs = {}; m.spd.forEach(function(d, i) { jr.spHrs[d] = +(Array.isArray(m.sph) ? m.sph[i] : (m.sph || {})[d]) || 0; }); }   // v1067
+    if (+m.spe > 0) jr.spEst = +m.spe;
+    if (Array.isArray(m.wk) && m.wk[1]) { jr.spWk = { h: +m.wk[0] || 0, d: String(m.wk[1]) }; if (m.wk[2] != null) jr.spWk.l = +m.wk[2] || 0; }   // v1134
     pl.jobs.push(jr);
     pl.info[r.jobId] = { cn: m.cn || '', ph: m.ph || '', sub: m.sub || '', po: m.po || '' };
     pl.coord[r.jobId] = [];
@@ -9939,7 +10082,7 @@ function _pdBuildClick(full) {
     [_pd.day].concat(sp.days).some(function(d) { var p = all[d]; o = p ? p.jobs.filter(function(x) { return x.jobId === id; })[0] : null; return !!o; });
     o = o || {};
     var od = o.spDays && o.spDays.length > 1 ? o.spDays.slice() : (pl && pl.jobs.some(function(x) { return x.jobId === id; }) ? [_pd.day] : []);
-    return { jobId: id, client: t.client || o.client || '', desc: t.desc || o.desc || id, cat: o.cat || '', status: t.status || o.status || '', est: 0, spDays: sp.days.slice(), spHrs: Object.assign({}, sp.hrs), spEst: sp.est, __od: od };
+    return { jobId: id, client: t.client || o.client || '', desc: t.desc || o.desc || id, cat: o.cat || '', status: t.status || o.status || '', est: 0, spDays: sp.days.slice(), spHrs: Object.assign({}, sp.hrs), spEst: sp.est, spWk: sp.wk, __od: od };
   });
   var same = pl && pl.jobs.map(function(j) { return j.jobId; }).sort().join('|') === ids.slice().sort().join('|');
   var old = {}; if (pl) pl.jobs.forEach(function(j) { old[j.jobId] = j; });
@@ -9949,7 +10092,8 @@ function _pdBuildClick(full) {
     if (!j.cat) { var b = _pdBriefOf(j); if (b.s && b.s.cat) j.cat = String(b.s.cat); }
     var sp = _pd.span[id];   // v1067: this day's share of a job over several days
     if (sp && sp.days.length > 1) { j.spDays = sp.days.slice(); j.spHrs = Object.assign({}, sp.hrs); j.spEst = sp.est; j.est = +sp.hrs[_pd.day] || 0; }
-    else if (sp) { j.spEst = sp.est; j.est = +sp.hrs[_pd.day] || 0; }   // v1072: one day, fewer hours than the estimate
+    if (sp ? sp.wk : o.spWk) j.spWk = sp ? sp.wk : o.spWk;   // v1134
+    if (sp && sp.days.length > 1) {} else if (sp) { j.spEst = sp.est; j.est = +sp.hrs[_pd.day] || 0; }   // v1072: one day, fewer hours than the estimate
     return j;
   });
   var dt = jobs.reduce(function(a, j) { return a + (+j.est || 0); }, 0);   // v1072: no day over 8 hours
@@ -10100,9 +10244,16 @@ function _pdTouch(day, part) {
   if (!pl) return;
   clearTimeout(_pd.timers[day + part]); _pd.timers[day + part] = setTimeout(function() { _pdPush(day, part); }, 1200);
 }
+function _pdJobQ(j, i) {   // v1134: the sheet keeps 400 characters: a long span is written short (hours as a list), then without the contact texts
+  var o = { cat: j.cat, est: j.est, st: j.status, cn: i.cn || '', ph: i.ph || '', sub: i.sub || '', po: i.po || '', spd: j.spDays || undefined, sph: j.spHrs || undefined, spe: j.spEst || undefined }, s;
+  if (j.spWk) { o.wk = [Math.round(j.spWk.h * 100) / 100, j.spWk.d]; if (j.spWk.l != null) o.wk.push(j.spWk.l); }
+  s = JSON.stringify(o); if (s.length > 395 && j.spDays) { o.sph = j.spDays.map(function(d) { return (j.spHrs || {})[d] || 0; }); s = JSON.stringify(o); }
+  ['sub', 'cn', 'po', 'cat', 'ph'].forEach(function(k) { if (s.length > 395) { o[k] = ''; s = JSON.stringify(o); } });
+  return s;
+}
 function _pdItems(pl, part) {
   var out = [];
-  if (part === 'jobs') pl.jobs.forEach(function(j) { var i = pl.info[j.jobId] || {}; out.push({ jobId: j.jobId, client: j.client, kind: 'job', t: j.desc, q: JSON.stringify({ cat: j.cat, est: j.est, st: j.status, cn: i.cn || '', ph: i.ph || '', sub: i.sub || '', po: i.po || '', spd: j.spDays || undefined, sph: j.spHrs || undefined, spe: j.spEst || undefined }), done: false, src: 'ai' }); });
+  if (part === 'jobs') pl.jobs.forEach(function(j) { var i = pl.info[j.jobId] || {}; out.push({ jobId: j.jobId, client: j.client, kind: 'job', t: j.desc, q: _pdJobQ(j, i), done: false, src: 'ai' }); });
   if (part === 'mt') _pdMtEntries(pl).forEach(function(e) { out.push({ jobId: e.jobId, client: (pl.jobs.filter(function(j) { return j.jobId === e.jobId; })[0] || {}).client || '', kind: e.kind, t: e.it.n, q: e.kind === 'material' ? (e.it.q || '') : '', done: e.done, src: e.it.src }); });   // v1047: one row per item per job
   if (part === 'coord') pl.jobs.forEach(function(j) { (pl.coord[j.jobId] || []).forEach(function(c) { out.push({ jobId: j.jobId, client: j.client, kind: c.k, t: c.t, q: '', done: !!c.done, src: c.src }); }); });
   if (part === 'coord') out = out.concat(_pdNoteRows(pl));   // v1101: the day's notes travel with the coord rows
@@ -10165,7 +10316,7 @@ function _pdHrsHtml(pl) {
   var rows = pl.jobs.map(function(j, i) {
     var cc = null; try { cc = clientColor(j.client); } catch (e) {}
     var h = +j.est || 0, multi = j.spDays && j.spDays.length > 1, left = 0, pos = '';
-    if (multi) { var sum = j.spDays.reduce(function(a, d) { return a + (+(j.spHrs || {})[d] || 0); }, 0); left = Math.round(((+j.spEst || 0) - sum) * 10) / 10; pos = 'יום ' + (j.spDays.indexOf(pl.day) + 1) + '/' + j.spDays.length; }
+    if (multi) { left = Math.round((_pdWkLeft(j.spEst, j.spWk) - _pdWkSum(j.spDays, j.spHrs, j.spWk)) * 10) / 10; pos = 'יום ' + (j.spDays.indexOf(pl.day) + 1) + '/' + j.spDays.length; }
     return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + ((cc && cc.solid) || '#00838f') + ';border-radius:12px;padding:10px 12px;margin-bottom:8px;">' +
       '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:900;color:#fff;background:' + ((cc && cc.grad) || '#00838f') + ';padding:2px 7px;border-radius:6px;">' + _pdE(j.client) + '</span>' +
         '<span style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + (pos ? ' · 📆 ' + pos : '') + '</span></div>' +
@@ -10175,6 +10326,7 @@ function _pdHrsHtml(pl) {
         '<button onclick="_pdHrsType(' + i + ')" aria-label="ערוך שעות" style="min-width:56px;height:38px;border:none;background:#e0f7fa;color:#00838f;border-radius:10px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;">' + (h ? _pdHrs(h) : '—') + '</button>' +
         '<button onclick="_pdHrsStep(' + i + ',1)" aria-label="עוד שעה" style="' + bt + '">+</button></div>' +
       (multi ? '<div style="font-size:11px;color:' + (left > 0 ? '#e65100' : '#90a4ae') + ';margin-top:5px;">' + (left > 0 ? '⏳ נשארו ' + _pdHrs(left) + ' לתזמון' : 'כל השעות של העבודה מתוזמנות') + ' · ' + j.spDays.map(function(d) { return (d === pl.day ? '<b>' : '') + _pdDLabel(d).replace(/^יום /, '') + ' ' + _pdHrs((j.spHrs || {})[d] || 0) + (d === pl.day ? '</b>' : ''); }).join(' · ') + '</div>' : '') +
+      (j.spWk ? '<div style="font-size:11.5px;font-weight:800;color:#00695c;margin-top:4px;">⏱ ' + _pdWkText(j.spEst, j.spWk) + ' (עד ' + _pdDShort(j.spWk.d) + ')</div>' : '') +
     '</div>';
   }).join('');
   return '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="font-size:15px;font-weight:900;">⏱ שעות ' + _pdDLabel(pl.day) + '</div>' +
@@ -11508,7 +11660,9 @@ function endDay() {
   saveState(); autoSaveSummary();
   // Save session to structured history
   saveSessionToHistory();
-  projects.forEach(function(p) { if (p.jobId) syncJobToSheets(p); });
+  var _rsB = _rsBase(), _rsT = projects.filter(function(p) { return p.jobId && !p.done && p.totalMs > 0; }).map(function(p) { return p.jobId; });
+  try { localStorage.setItem('yb_rsPend', JSON.stringify({ base: _rsB, ids: _rsT, at: Date.now() })); } catch (eR) {}   // v1134
+  Promise.all(projects.filter(function(p) { return p.jobId; }).map(function(p) { return syncJobToSheets(p).then(function(h) { return [p.jobId, h]; }, function() { return [p.jobId, null]; }); })).then(function(a) { var w = {}; a.forEach(function(x) { if (x[1] != null) w[x[0]] = x[1]; }); return _rsRun(_rsB, _rsT, w); }).catch(function() {});
   /* v1027: the Work Summary page is skipped. Everything above (sheet log, device history, job hours, clipboard) already ran; newDay() is exactly what its Back to Work button did. */
   newDay(); showToast('היום נשמר ✓');
 }
@@ -11959,7 +12113,7 @@ function startDay(at) {   // v1117: at = the widget's tap time (else now)
   try { requestNotificationPermission(); } catch (eN) {}
   dayStartTime = t0; arrangementStart = t0; arrangementMs = 0; _lastSavedCoords = null;
   localStorage.setItem('yb_arrangement', '0'); localStorage.removeItem('yb_lastSavedCoords'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
-  projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; } });
+  projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; } });
   saveState();
   projects.forEach(function(p, i) { if (!p.done) p.sessionNum = i + 1; });
   saveState();
