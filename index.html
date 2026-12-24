@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1134</title>
+<title>י.ב.אחזקות — v1136</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1134
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1136
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1136 · 24/12/2026 · דורש Apps Script v275 (v1136 כולל את v1037–v1135)
+• 📋 תדריך אחד לכמה עבודות: כל עבודה מקבלת את השורה ואת השלבים שלה בלבד, גם אחרי ששינית את שם העבודה (קודם הופיעו שם העבודה הראשונה וכל השלבים).
+• שורה שנוספה להצעה אחרי התדריך כבר לא מקבלת תדריך של עבודה אחרת.
+
+v1135 · 24/12/2026 · דורש Apps Script v275 (v1135 כולל את v1037–v1134)
+• המיקום כבוי בכל האפליקציה: הערות ביומן נשמרות בלי כתובת, ואין מיקום בעבודות, בכותרת או בגיליון "מיקום נוכחי". האפליקציה כבר לא מבקשת מהמכשיר מיקום.
+
 v1134 · 24/12/2026 · דורש Apps Script v275 (v1134 כולל את v1037–v1133)
 • 📆 עבודה על כמה ימים מתעדכנת לפי הזמן שעבדת: בסיום יום העבודה חלון מציג לכל עבודה "הערכה · עבדת · נשארו", ואת השעות החדשות לימים הבאים (חלוקה שווה, עד 8 ש׳ ביום). "עדכן" או "השאר כמו שזה".
 • עברת את ההערכה? החלון שואל כמה שעות עוד צריך. ההערכה בעבודה לא משתנה.
@@ -2416,7 +2423,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1134</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1136</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3515,23 +3522,9 @@ let dayStartTime = localStorage.getItem('yb_dayStart') ? parseInt(localStorage.g
 let arrangementMs = parseInt(localStorage.getItem('yb_arrangement') || '0');
 let arrangementStart = null;
 
-// v1064: the driving tracker was removed (no GPS speed detection, no Driving row, no "נסיעות" in summaries). Location tracking stays.
-var _lastSpeed = 0;
+// v1064: the driving tracker was removed (no GPS speed detection, no Driving row, no "נסיעות" in summaries).
 try { localStorage.removeItem('yb_drivingMs'); localStorage.removeItem('yb_drivingStart'); } catch (e) {}
 
-// ── Location change tracking ───────────────────────────
-var _lastSavedCoords = JSON.parse(localStorage.getItem('yb_lastSavedCoords') || 'null');
-var LOCATION_CHANGE_THRESHOLD = 200; // meters
-
-function haversineDistance(lat1, lng1, lat2, lng2) {
-  var R = 6371000; // Earth radius in meters
-  var dLat = (lat2 - lat1) * Math.PI / 180;
-  var dLng = (lng2 - lng1) * Math.PI / 180;
-  var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLng/2) * Math.sin(dLng/2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-}
 let dayEnded = localStorage.getItem('yb_dayEnded') === 'true';
 let mainInterval = null;
 
@@ -4062,7 +4055,6 @@ function init() {
   var engDays2 = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   if (el) el.textContent = engDays2[d.getDay()];
   if (el2) el2.textContent = d.getDate() + '.' + (d.getMonth()+1) + '.' + String(d.getFullYear()).slice(2);
-  startLocationWatch();
   if (dayEnded) { showScreen('summary'); renderSummary(); }
   else if (dayStartTime) {
     var savedDate = new Date(dayStartTime).toDateString(); var todayDate = new Date().toDateString();
@@ -6730,7 +6722,7 @@ function _mjBriefSubFor(j) {
   var jid = String(j.id || '').trim(), t = _efNorm(j.desc);
   for (var i = _mjBriefSubCache.list.length - 1; i >= 0; i--) {
     var b = _mjBriefSubCache.list[i];
-    if (Array.isArray(b.jobIds) && b.jobIds.indexOf(jid) !== -1) return b;
+    if (Array.isArray(b.jobIds) && b.jobIds.indexOf(jid) !== -1) { if (_briefLine(b, jid, j.desc) === -2) continue; return b; }
     if (String(b.jobId || '').trim() === jid && jid) return b;
     if (!(b.jobIds && b.jobIds.length) && t && ((Array.isArray(b.blines) && b.blines.some(function(l){ return _efNorm(l) === t; })) || (Array.isArray(b.lines) && b.lines.some(function(l){ return _efNorm(l) === t; })))) return b;
   }
@@ -7570,7 +7562,7 @@ function _saveLessonOnComplete(project) {
     // v1006: from the end screen = what was really used. Skipped summary = the plan, marked as unverified
     // (it used to be written as if every planned material had been used).
     materials:   (cc.fromEndForm ? (cc.materials||'') : ((survey && (survey.materials||[]).filter(Boolean).length) ? 'תוכנן (לא אומת): ' + (survey.materials||[]).filter(Boolean).join(', ') : (cc.materials||''))).slice(0,250),
-    steps:       survey ? _briefingStepsFor(survey, project.title || project.name).join('; ') : '',
+    steps:       survey ? _briefingStepsFor(survey, project.title || project.name, project.jobId).join('; ') : '',
     successKeys: [ (cc.successKeys||''), (survey ? (survey.successKeys||[]).join(', ') : '') ].filter(Boolean).join(', ').slice(0,250),
     tools:       cc.fromEndForm ? (cc.toolsUsed||[]).join(', ') : ((survey && (survey.tools||[]).filter(Boolean).length) ? 'תוכנן (לא אומת): ' + (survey.tools||[]).filter(Boolean).join(', ') : ''),
     notes:       (function(){
@@ -7632,75 +7624,8 @@ function closeSetupDrawer() { document.getElementById('setupDrawer').style.displ
 function updateDrawerClock() { var d = new Date(); var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; var dateEl = document.getElementById('drawerDate'); if (dateEl) dateEl.textContent = days[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth()+1) + '.' + d.getFullYear(); var clockEl = document.getElementById('drawerClock'); if (clockEl) clockEl.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
 setInterval(function() { if (document.getElementById('setupDrawer').style.display !== 'none') updateDrawerClock(); }, 1000);
 
-// ── Location ──────────────────────────────────────────
-var currentLocation = null;
-var locationWatchId = null;
-function startLocationWatch() {
-  if (!navigator.geolocation) return;
-  // One immediate fetch on start
-  navigator.geolocation.getCurrentPosition(onLocationUpdate, null, {enableHighAccuracy:true, timeout:10000});
-  // Then poll every 5 minutes instead of continuous watch
-  if (locationWatchId) clearInterval(locationWatchId);
-  locationWatchId = setInterval(function() {
-    navigator.geolocation.getCurrentPosition(onLocationUpdate, null, {enableHighAccuracy:true, timeout:10000});
-  }, 5 * 60 * 1000);
-}
-function onLocationUpdate(pos) {
-  var lat = pos.coords.latitude; var lng = pos.coords.longitude;
-  var speed = pos.coords.speed || 0;
-  _lastSpeed = speed;
-
-  // Check if moved >200m from last saved location
-  var moved = false;
-  if (_lastSavedCoords) {
-    var dist = haversineDistance(_lastSavedCoords.lat, _lastSavedCoords.lng, lat, lng);
-    if (dist > LOCATION_CHANGE_THRESHOLD) moved = true;
-  } else {
-    moved = true; // first fix — always save
-  }
-
-  fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=he')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var addr = data.address || {};
-      var street = addr.road || addr.pedestrian || addr.path || '';
-      var city = addr.city || addr.town || addr.village || addr.suburb || '';
-      var loc = street && city ? street + ', ' + city : city || street || '';
-      if (!loc) return;
-      currentLocation = loc;
-      updateLocationDisplay(loc);
-
-      // Update note overlay header if open
-      var ts = document.getElementById('dayNoteTimestamp');
-      if (ts && document.getElementById('dayNoteOverlay').style.display === 'flex') {
-        var now = new Date();
-        var timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-        var dateStr = now.getDate() + '.' + (now.getMonth()+1) + '.' + now.getFullYear();
-        ts.textContent = dateStr + ' · ' + timeStr + ' · 📍 ' + loc;
-      }
-
-      // If moved >200m — update sheet
-      if (moved && SHEETS_URL) {
-        _lastSavedCoords = { lat: lat, lng: lng };
-        try { localStorage.setItem('yb_lastSavedCoords', JSON.stringify(_lastSavedCoords)); } catch(e) {}
-        var now2 = new Date();
-        var t2 = now2.getHours().toString().padStart(2,'0') + ':' + now2.getMinutes().toString().padStart(2,'0');
-        var d2 = now2.getDate() + '.' + (now2.getMonth()+1) + '.' + now2.getFullYear();
-        fetch(SHEETS_URL + '?action=updateCurrentLocation' +
-          '&loc=' + encodeURIComponent(loc) +
-          '&lat=' + encodeURIComponent(lat.toFixed(5)) +
-          '&lng=' + encodeURIComponent(lng.toFixed(5)) +
-          '&date=' + encodeURIComponent(d2) +
-          '&time=' + encodeURIComponent(t2)
-        ).catch(function() {});
-      }
-    }).catch(function() {});
-}
-function updateLocationDisplay(loc) { var el = document.getElementById('headerLocation'); if (!el) return; if (loc) { el.style.display = 'block'; el.textContent = '📍 ' + loc; } else { el.style.display = 'none'; } }
-
-function appendLocationToSheet(project, loc) { if (!loc || !SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=appendLocation&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&loc=' + encodeURIComponent(loc)).catch(function() {}); }
-function addLocationNote(project, loc) { if (!loc || !SHEETS_URL || !project.jobId) return; var d = new Date(); var h = String(d.getHours()).padStart(2,'0'); var m = String(d.getMinutes()).padStart(2,'0'); var day = d.getDate() + '.' + (d.getMonth()+1); var noteNum = (project.notes ? project.notes.length : 0) + 1; var noteText = noteNum + '. (' + day + ' - ' + h + ':' + m + ') 📍 ' + loc; if (!project.notes) project.notes = []; project.notes.push(noteText); saveState(); fetch(SHEETS_URL + '?action=addNote&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&note=' + encodeURIComponent(noteText)).catch(function() {}); }
-function saveLocationToSheet(project) { if (!currentLocation || !SHEETS_URL || !project.jobId) return; appendLocationToSheet(project, currentLocation); }
+// ── v1135: LOCATION IS OFF ── the app never asks the device for its location: none in notes, in jobs ("אתר/מיקום"), in the header or in the sheet "מיקום נוכחי"
+try { localStorage.removeItem('yb_lastSavedCoords'); var _dnL = JSON.parse(localStorage.getItem('yb_dayNotes') || '[]'); if (_dnL.some(function(n) { return n && n.loc; })) { _dnL.forEach(function(n) { if (n) delete n.loc; }); localStorage.setItem('yb_dayNotes', JSON.stringify(_dnL)); } } catch (e) {}
 
 function saveState() { if (window.__ybIsDuplicate) return; try { localStorage.setItem('yb_projects', JSON.stringify(projects)); } catch(e) {} try { _nowSync(); } catch(e) {} try { if (typeof _ld !== 'undefined' && _ld.on) _ldWatch(); } catch(e) {} }   // v1110: note the change time at once
 // ── v1062: tell the server which job is running now (for the Home Screen widget). Sent only when it changes. ──
@@ -8243,11 +8168,6 @@ function toggleProject(i, _at) {   // v1063: _at = the time of a switch / pause 
     if (arrangementStart && !projects.some(function(p) { return p.active; })) { arrangementMs += now - arrangementStart; arrangementStart = null; localStorage.setItem('yb_arrangement', arrangementMs); localStorage.removeItem('yb_arrangementStart'); }
     proj.active = true; proj.activeStart = now;
     if (proj.jobId && !proj.jobDateStart) { proj.jobDateStart = new Date().toLocaleDateString('he-IL'); if (!proj.jobStarted) { proj.jobStarted = true; setJobStatus(proj, 'בתהליך ביצוע'); } }
-    // Save location only on first activation of this project today
-    if (proj.jobId && !proj.locationSaved) {
-      proj.locationSaved = true;
-      saveLocationToSheet(proj);
-    }
     var activeNames = projects.filter(function(p) { return p.active; }).map(function(p) { return p.name; });
     document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>' + activeNames.join(', ');
     cancelNotification(); notifyProjectStart(proj.name, proj.client);
@@ -8560,7 +8480,7 @@ function _stgAttr(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').
 function _stgEntry(p) {
   var k = _stgKey(p), e = _stgAll()[k];
   if (e && Array.isArray(e.stages)) return e;
-  var s = null, seeds = []; try { s = _surveyForProject(p); seeds = s ? _briefingStepsFor(s, p.title || p.name) : []; } catch (_e) {}
+  var s = null, seeds = []; try { s = _surveyForProject(p); seeds = s ? _briefingStepsFor(s, p.title || p.name, p.jobId) : []; } catch (_e) {}
   return { jobId: p.jobId || '', client: p.jobClient || p.client || '', cat: p.category || (s && s.cat) || '', desc: p.title || p.name || '', upd: 0, virtual: true,
     stages: seeds.map(function(t, n) { return { id: 'b' + n, t: _efNorm(t), done: false, doneAt: '', src: 'brief' }; }).filter(function(x) { return x.t; }) };
 }
@@ -9653,7 +9573,8 @@ var _ns = { ep: 0, busy: false, flush: null, old: false, at: 0, t: null, tried: 
 function _nsQ() { var q = []; try { q = JSON.parse(localStorage.getItem('yb_noteQ') || '[]'); } catch (e) {} return Array.isArray(q) ? q : []; }
 function _nsQPut(q) { try { localStorage.setItem('yb_noteQ', JSON.stringify(q.slice(-60))); } catch (e) {} }
 function _nsTxt(t) { return String(t || '').replace(/[^\u05d0-\u05eaA-Za-z0-9]+/g, '').toLowerCase().slice(0, 40); }
-function _nsHit(q, day, n) { return (!!q.id && q.day === day && q.id === n.id) || (!!q.row && q.row === n.row && (!q.t || _nsTxt(q.t) === _nsTxt(n.t))); }
+function _nsHit(q, day, n) { return (!!q.id && q.day === day && q.id === n.id) || (!!q.row && q.row === n.row && (!q.t || _nsSame(q.t, n.t))); }
+function _nsSame(a, b) { a = _nsTxt(a); b = _nsTxt(b); var n = Math.min(a.length, b.length); return n >= Math.min(8, Math.max(a.length, b.length)) && a.slice(0, n) === b.slice(0, n); }   // v1135: a day copy may still carry the old address after the text
 function _nsApplyQ(all) {   // marks made here that the sheet does not have yet → on the plans of this device
   var ch = false, Q = _nsQ(); if (!Q.length) return false;
   Object.keys(all).forEach(function(d) { ((all[d] && all[d].notes) || []).forEach(function(n) { Q.forEach(function(q) { if (_nsHit(q, d, n) && !!n.done !== !!q.done) { n.done = !!q.done; ch = true; } }); }); });
@@ -10070,7 +9991,7 @@ function _pdWatchToDay() {
 function _pdBriefOf(j) {
   var m = null; try { m = _briefingMatch(j.jobId, j.desc); } catch (e) {}
   var s = m && m.s; if (!s) return { s: null, b: {} };
-  var steps = []; try { steps = _briefingStepsFor(s, j.desc); } catch (e2) {}
+  var steps = []; try { steps = _briefingStepsFor(s, j.desc, j.jobId); } catch (e2) {}
   return { s: s, b: { tools: _pdArr(s.tools), materials: _pdArr(s.materials), steps: steps, keys: _pdArr(s.keys).join(', '), sub: _pdStr(s.sub), height: _pdStr(s.heightWork), workers: _pdStr(s.workers), agreement: _pdStr(s.needAgreement), power: _pdStr(s.powerSupply), location: _pdStr(s.location) } };
 }
 function _pdBuildClick(full) {
@@ -12111,8 +12032,8 @@ function startDay(at) {   // v1117: at = the widget's tap time (else now)
   if (activeProjects.length === 0) return;
   var t0 = (typeof at === 'number' && at > 0 && at <= Date.now()) ? at : Date.now();
   try { requestNotificationPermission(); } catch (eN) {}
-  dayStartTime = t0; arrangementStart = t0; arrangementMs = 0; _lastSavedCoords = null;
-  localStorage.setItem('yb_arrangement', '0'); localStorage.removeItem('yb_lastSavedCoords'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
+  dayStartTime = t0; arrangementStart = t0; arrangementMs = 0;
+  localStorage.setItem('yb_arrangement', '0'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
   projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; } });
   saveState();
   projects.forEach(function(p, i) { if (!p.done) p.sessionNum = i + 1; });
@@ -12913,8 +12834,7 @@ function openDayNote() {
   var now = new Date();
   var timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
   var dateStr = now.getDate() + '.' + (now.getMonth()+1) + '.' + now.getFullYear();
-  var loc = (typeof currentLocation !== 'undefined' && currentLocation) ? currentLocation : '';
-  ts.textContent = dateStr + ' · ' + timeStr + (loc ? ' · 📍 ' + loc : '');
+  ts.textContent = dateStr + ' · ' + timeStr;
   input.value = '';
   overlay.style.display = 'flex';
   setTimeout(function() { input.focus(); }, 100);
@@ -12934,12 +12854,11 @@ function submitDayNote() {
   var now = new Date();
   var timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
   var dateStr = now.getDate() + '.' + (now.getMonth()+1) + '.' + now.getFullYear();
-  var loc = (typeof currentLocation !== 'undefined' && currentLocation) ? currentLocation : '';
-  var note = { date: dateStr, time: timeStr, text: text, loc: loc, ts: Date.now() };
+  var note = { date: dateStr, time: timeStr, text: text, ts: Date.now() };
   _dayNotes.unshift(note);
   try { localStorage.setItem('yb_dayNotes', JSON.stringify(_dayNotes)); } catch(e) {}
   if (SHEETS_URL) {
-    fetch(SHEETS_URL + '?action=addDayNote&note=' + encodeURIComponent(text) + '&date=' + encodeURIComponent(dateStr) + '&time=' + encodeURIComponent(timeStr) + '&loc=' + encodeURIComponent(loc))
+    fetch(SHEETS_URL + '?action=addDayNote&note=' + encodeURIComponent(text) + '&date=' + encodeURIComponent(dateStr) + '&time=' + encodeURIComponent(timeStr))
       .then(function(r) { return r.text(); })
       .then(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה ביומן'); setTimeout(function() { _nsPull(true); }, 400); })
       .catch(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ נשמר מקומית'); });
@@ -17159,19 +17078,42 @@ function _briefingsSave(all) { try { localStorage.setItem('preProjectSurveys', J
     localStorage.setItem('yb_briefGuessCleared', '1040');
   } catch (e) {}
 })();
+// v1136: ONE BRIEFING FOR SEVERAL LINES ── blines = the lines the briefing was written for, lines / jobIds = the lines of the saved quotation and their
+// jobs (same order). A job gets its own line of the briefing also after its title was edited; a line added later to the quotation gets no briefing.
+function _brWords(t) { return String(t || '').toLowerCase().split(/[^a-z\u05d0-\u05ea]+/).filter(function(w, i, a) { return w.length > 1 && a.indexOf(w) === i; }); }
+function _brNear(a, b) { var x = _brWords(a), y = _brWords(b), n = Math.min(x.length, y.length); return n < 2 ? 0 : x.filter(function(w) { return y.indexOf(w) !== -1; }).length / n; }
+function _brBest(t, B, used) { var best = -1, v = 0.34; B.forEach(function(l, i) { if (used && used[i]) return; var r = _brNear(t, l); if (r > v) { v = r; best = i; } }); return best; }
+function _brAssign(B, L) {   // quotation line → briefing line (-1 = not in the briefing)
+  var used = {}, out = L.map(function(l) { for (var i = 0; i < B.length; i++) if (!used[i] && _efSameText(l, B[i])) { used[i] = 1; return i; } return -1; });
+  out = out.map(function(o, k) { if (o !== -1) return o; var b = _brBest(L[k], B, used); if (b !== -1) used[b] = 1; return b; });
+  if (B.length === L.length) out = out.map(function(o, k) { if (o !== -1 || used[k]) return o; used[k] = 1; return k; });   // a line that was fully rewritten
+  else if (B.length === 1 && out[0] === -1 && !used[0]) out[0] = 0;
+  return out;
+}
+function _briefLine(s, jobId, title) {   // → index in blines · -1 = not known · -2 = this job is not in the briefing
+  var B = s && Array.isArray(s.blines) ? s.blines.filter(Boolean) : [], jid = String(jobId || '').trim(), i, k; if (!B.length) return -1;
+  if (jid && s.jobLine && s.jobLine[jid] >= 0 && s.jobLine[jid] < B.length) return s.jobLine[jid];
+  k = jid && Array.isArray(s.jobIds) ? s.jobIds.indexOf(jid) : -1;
+  if (k !== -1 && Array.isArray(s.lines) && k < s.lines.length) { i = _brAssign(B, s.lines)[k]; return i === -1 ? -2 : i; }
+  for (i = 0; i < B.length; i++) if (_efSameText(title, B[i])) return i;
+  return B.length === 1 ? 0 : _brBest(title, B);
+}
+function _briefTitle(s, jobId, title) { var i = _briefLine(s, jobId, title); return i >= 0 ? s.blines.filter(Boolean)[i] : (s.desc || ''); }
+function _briefShared(s) { return s && Array.isArray(s.blines) ? s.blines.filter(Boolean).length : 0; }
 function _briefingMatch(jobId, title) {
   var all = _briefingsAll(); if (!all.length) return null;
   var jid = String(jobId || '').trim(), t = _efNorm(title), i, s;
   if (jid) {
     for (i = all.length - 1; i >= 0; i--) { s = all[i]; if (!s) continue;
-      if (Array.isArray(s.jobIds) && s.jobIds.indexOf(jid) !== -1) return { s: s, how: 'id', idx: i };
+      if (Array.isArray(s.jobIds) && s.jobIds.indexOf(jid) !== -1 && _briefLine(s, jid, title) !== -2) return { s: s, how: 'id', idx: i };
       if (String(s.jobId || '').trim() === jid && !s._guess) return { s: s, how: 'id', idx: i };   // v1040: a guessed link is never used
     }
   }
   if (t) {
     for (i = all.length - 1; i >= 0; i--) { s = all[i]; if (!s) continue;
+      if (jid && _briefLine(s, jid, title) === -2) continue;   // v1136
       if (_efSameText(s.desc, t)) return { s: s, how: 'line', idx: i };   // v1040: tolerant compare
-      if (Array.isArray(s.lines) && s.lines.some(function(l){ return _efSameText(l, t); })) return { s: s, how: 'line', idx: i };
+      if (Array.isArray(s.lines) && s.lines.some(function(l, k){ return _efSameText(l, t) && (!_briefShared(s) || _brAssign(s.blines.filter(Boolean), s.lines)[k] !== -1); })) return { s: s, how: 'line', idx: i };
       if (Array.isArray(s.blines) && s.blines.some(function(l){ return _efSameText(l, t); })) return { s: s, how: 'line', idx: i };
     }
   }
@@ -17188,6 +17130,7 @@ function _briefingAttach(jobId, desc, client) {
         var multi = (Array.isArray(s.lines) && s.lines.length > 1) || (Array.isArray(s.blines) && s.blines.length > 1) || !!String(s.jobId || '').trim();
         if (multi) { s.jobIds = s.jobIds || []; if (s.jobIds.indexOf(jid) === -1) s.jobIds.push(jid); }
         else s.jobId = jid;
+        var _bl = _briefLine(m.s, '', desc); if (_bl >= 0) { s.jobLine = s.jobLine || {}; s.jobLine[jid] = _bl; }   // v1136
         _briefingsSave(all);
       }
     }
@@ -17202,13 +17145,14 @@ function _linkBriefingToJobs(bid, jobIds, descs) {
   if (!bid) return;
   var made = parseInt(String(bid).slice(1), 10);
   if (!made || Date.now() - made > 7 * 86400000) return;                // v1040: 7 days (was 3 h) — older = stale briefing from an abandoned flow
-  var ids = (jobIds || []).map(function(j){ return String(j || '').trim(); }).filter(function(j){ return j && j.indexOf('Error') === -1; });
+  var pairs = (jobIds || []).map(function(j, k){ return [String(j || '').trim(), _efNorm((descs || [])[k])]; }).filter(function(p){ return p[0] && p[0].indexOf('Error') === -1; });   // v1136: a job and its line stay together
+  var ids = pairs.map(function(p){ return p[0]; });
   if (!ids.length) return;
   var all = _briefingsAll();
   for (var i = all.length - 1; i >= 0; i--) {
     if (all[i] && all[i].bid === bid) {
       all[i].jobIds = ids;
-      all[i].lines = (descs || []).map(function(d){ return _efNorm(d); }).filter(Boolean);
+      all[i].lines = pairs.map(function(p){ return p[1]; });
       delete all[i]._guess;
       _briefingsSave(all);
       return;
@@ -17232,8 +17176,9 @@ function _briefingGuessBanner(m, jobId) {
   '</div>';
 }
 // Steps that belong to THIS job: its own quotation line if the briefing covered several lines.
-function _briefingStepsFor(s, title) {
+function _briefingStepsFor(s, title, jobId) {
   if (!s) return [];
+  var bi = _briefLine(s, jobId, title); if (bi >= 0 && _briefShared(s) > 1 && Array.isArray(s.stepsByLine) && s.stepsByLine.length) return (s.stepsByLine[bi] || []).filter(Boolean);   // v1136: only this job's steps
   var t = _efNorm(title), sbl = Array.isArray(s.stepsByLine) ? s.stepsByLine : null, k;
   if (sbl && Array.isArray(s.blines)) { k = s.blines.map(_efLoose).indexOf(_efLoose(t)); if (k !== -1 && sbl[k] && sbl[k].length) return sbl[k].filter(Boolean); }
   if (sbl && Array.isArray(s.lines) && s.lines.length === sbl.length) { k = s.lines.map(_efLoose).indexOf(_efLoose(t)); if (k !== -1 && sbl[k] && sbl[k].length) return sbl[k].filter(Boolean); }
@@ -17263,7 +17208,7 @@ function openProjectSurvey(i, opts) {
 
 function _efStepsHtml() {
   var p = projects[_ef.idx], s = _ef.bm ? _ef.bm.s : null;
-  var steps = s ? _briefingStepsFor(s, p.title || p.name) : [], fromBrief = steps.length > 0;
+  var steps = s ? _briefingStepsFor(s, p.title || p.name, p.jobId) : [], fromBrief = steps.length > 0;
   if (!fromBrief) { var cat = _efCat(p); steps = PROCESS_STEPS_BY_CAT[cat] || PROCESS_STEPS_BY_CAT['default']; }
   return '<div style="font-size:12px;font-weight:900;color:#333;margin-bottom:8px;">📋 מה בוצע בפועל? ' +
       '<span style="font-weight:400;font-size:10px;color:#888;">' + (fromBrief ? '· השלבים מהתדריך של העבודה הזו' : '· רשימה כללית לקטגוריה') + '</span></div>' +
@@ -17293,7 +17238,7 @@ function _efRender() {
   // Briefing link
   var briefHtml;
   if (s && _ef.bm.how === 'guess') briefHtml = _briefingGuessBanner(_ef.bm, p.jobId);
-  else if (s) briefHtml = '<div style="background:#e8f5e9;border-radius:8px;padding:6px 9px;margin-bottom:10px;font-size:11px;color:#1b5e20;direction:rtl;">📋 מחובר לתדריך: <b>' + _efEsc(String(s.desc || '').slice(0, 60)) + '</b>' + (s.date ? ' · ' + _efEsc(s.date) : '') + '</div>';
+  else if (s) briefHtml = '<div style="background:#e8f5e9;border-radius:8px;padding:6px 9px;margin-bottom:10px;font-size:11px;color:#1b5e20;direction:rtl;">📋 מחובר לתדריך: <b>' + _efEsc(String(_briefTitle(s, p.jobId, p.title || p.name)).slice(0, 60)) + '</b>' + (s.date ? ' · ' + _efEsc(s.date) : '') + (_briefShared(s) > 1 ? '<div style="margin-top:2px;opacity:.8;">התדריך נכתב ל-' + _briefShared(s) + ' עבודות. מוצגים השלבים של העבודה הזאת בלבד.</div>' : '') + '</div>';
   else briefHtml = '<div style="background:#eceff1;border-radius:8px;padding:6px 9px;margin-bottom:10px;font-size:11px;color:#546e7a;direction:rtl;">לא נמצא תדריך לעבודה הזו — אין נתוני תכנון להשוואה.</div>';
 
   // Tools: planned first (unticked — tick only what was really used), then the usual suggestions
