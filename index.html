@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1136</title>
+<title>י.ב.אחזקות — v1137</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -601,7 +601,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1136
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1137
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +612,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1137 · 25/12/2026 · דורש Apps Script v276 (v1137 כולל את v1037–v1136)
+• ⏱ תכנון יום: גם עבודה שבוחרים עכשיו יודעת כמה שעות כבר עבדת עליה. אפשר לתזמן רק את מה שנשאר מההערכה, והרשימה מציגה "עבדת X ש׳".
+• ההערכה נוצלה? הבלוק אומר את זה ושואל כמה שעות עוד צריך. ההערכה בעבודה לא משתנה.
+
 v1136 · 24/12/2026 · דורש Apps Script v275 (v1136 כולל את v1037–v1135)
 • 📋 תדריך אחד לכמה עבודות: כל עבודה מקבלת את השורה ואת השלבים שלה בלבד, גם אחרי ששינית את שם העבודה (קודם הופיעו שם העבודה הראשונה וכל השלבים).
 • שורה שנוספה להצעה אחרי התדריך כבר לא מקבלת תדריך של עבודה אחרת.
@@ -2423,7 +2427,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1136</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1137</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -8814,7 +8818,48 @@ function _pdSplit(est, days, capOf) {   // even split; with capOf(day) each day 
 // only the days after d share the hours that are left.
 function _pdWkLeft(est, wk) { return !wk ? (+est || 0) : wk.l != null ? +wk.l || 0 : Math.max(0, Math.round(((+est || 0) - wk.h) * 10) / 10); }
 function _pdWkSum(days, hrs, wk, except) { return (days || []).reduce(function(a, d) { return d === except || (wk && d <= wk.d) ? a : a + (+(hrs || {})[d] || 0); }, 0); }
-function _pdWkText(est, wk) { return wk ? 'עבדת ' + _pdHrs(wk.h) + ' · נשארו ' + _pdHrs(_pdWkLeft(est, wk)) : ''; }
+function _pdOver(est, wk) { return !!wk && wk.l == null && _pdWkLeft(est, wk) <= 0; }
+function _pdWkText(est, wk) { return !wk ? '' : 'עבדת ' + _pdHrs(wk.h) + (_pdOver(est, wk) ? (wk.h > (+est || 0) + 0.05 ? ' · עברת את ההערכה (' + _pdHrs(est) + ')' : ' · כל ההערכה נוצלה (' + _pdHrs(est) + ')') : ' · נשארו ' + _pdHrs(_pdWkLeft(est, wk))); }
+// v1137: a job that is picked (or already in the plan) knows the hours really worked, not only after "end of day". From the sheet (act, Apps Script
+// v276; older: getJobHours) or from today's running job, whichever is more. So only what is LEFT of the estimate can be scheduled.
+_pd.act = {}; _pd.actQ = {}; _pd.actP = Promise.resolve();
+function _pdAct(id) {   // → hours worked, or null = not known yet
+  var t = (_pd.tasks || []).filter(function(x) { return x.jobId === id; })[0], a = t && t.act != null ? +t.act || 0 : _pd.act[id] != null ? _pd.act[id] : null;
+  var p = projects.filter(function(x) { return x.jobId === id && !x.done; })[0]; if (p && _hrOk(p)) a = Math.max(a || 0, Math.round(_hrLocal(p) * 100) / 100);
+  return a;
+}
+function _pdWkNew(id, sp) {   // → {h, d, l} for this job now, or null
+  var a = _pdAct(id), n = new Date(), today = _pdDK(n), est = _pdTaskEst(id) || (sp && sp.est) || 0; if (!(a > 0.05) || !(est > 0) || _pd.day < today) return null;
+  var y = new Date(n); y.setDate(n.getDate() - 1); y = _pdDK(y);
+  var wk = { h: a, d: _pd.day > today && !(sp && sp.days.indexOf(today) !== -1 && n.getHours() < 17) ? today : y }, o = sp && sp.wk;   // today still counts as a planned day until the late afternoon
+  if (o && o.l != null) { var l = Math.round((o.l - (a - o.h)) * 100) / 100; if (l > 0.12) wk.l = l; }
+  return wk;
+}
+function _pdWkFix(id) {   // puts the hours worked on the job's days panel
+  var sp = _pd.span[id]; if (!_pd.sel[id] && !sp) return;
+  if (_pdAct(id) == null) { _pdActLoad(id); return; }
+  var wk = _pdWkNew(id, sp); if (!wk) return;
+  if (sp && sp.wk && Math.abs(sp.wk.h - wk.h) < 0.05) return;
+  if (sp && sp.auto && !sp.wk) { delete _pd.span[id]; sp = null; if (_pdAutoSpread(id)) return; }   // spread by the full estimate before the hours were known
+  if (!sp) {
+    var pl = _pdPlan(), j = pl ? pl.jobs.filter(function(x) { return x.jobId === id; })[0] : null, est = _pdTaskEst(id), h = {};
+    h[_pd.day] = j ? +j.est || 0 : Math.round(Math.min(_pdWkLeft(est, wk), _pdFree(_pd.day, id)) * 10) / 10; sp = _pd.span[id] = { days: [_pd.day], hrs: h, est: est, man: 1 };
+    if (!j && _pdOver(est, wk)) { _pd.spOpen = id; showToast('⚠️ כל שעות ההערכה נוצלו — כמה שעות עוד צריך?', 4500); }
+  }
+  sp.wk = wk;
+}
+function _pdWkAll() { Object.keys(_pd.sel || {}).concat(Object.keys(_pd.span || {})).forEach(function(id, i, a) { if (a.indexOf(id) === i) try { _pdWkFix(id); } catch (e) {} }); }
+function _pdActLoad(id) {   // Apps Script before v276: ask for this job only
+  var t = (_pd.tasks || []).filter(function(x) { return x.jobId === id; })[0], pl = _pdPlan(), j = pl ? pl.jobs.filter(function(x) { return x.jobId === id; })[0] : null, cl = (t && t.client) || (j && j.client);
+  if (!_pd.tasks || !cl || _pd.actQ[id] || !SHEETS_URL) return; _pd.actQ[id] = 1;
+  _pd.actP = _pd.actP.then(function() { return _hrGet(id, cl, 2); }).then(function(h) { _pd.act[id] = Math.round(h * 100) / 100; delete _pd.actQ[id]; _pdWkFix(id); var ae = document.activeElement; if (_pd.screen === 'pick' && !(ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#pdOverlay'))) _pdRender(); }).catch(function() { delete _pd.actQ[id]; });
+}
+function _pdMore(id, d) {   // past the estimate: how many hours are still needed → split between the days ahead
+  var sp = _pd.span[id]; if (!sp || !sp.wk) return; var cur = sp.wk.l != null ? sp.wk.l : _pdWkSum(sp.days, sp.hrs, sp.wk), l = Math.max(0, Math.round((cur + d) * 2) / 2);
+  sp.wk = { h: sp.wk.h, d: sp.wk.d }; if (l) sp.wk.l = l; var days = sp.days.filter(function(x) { return x > sp.wk.d; });
+  if (days.length) { var r = _rsStep(l || 0.25, days, function(x) { return Math.min(PD_DAY_MAX, _pdFree(x, id)); }); days.forEach(function(x) { sp.hrs[x] = l ? r.h[x] : 0; }); }
+  sp.man = 1; _pdRender();
+}
 function _pdHoursToday(id) { var sp = _pd.span[id]; return sp ? (+sp.hrs[_pd.day] || 0) : _pdTaskEst(id); }
 function _pdLoadOn(d, exceptId) {
   if (d === _pd.day) return Object.keys(_pd.sel).reduce(function(a, id) { return id === exceptId ? a : a + _pdHoursToday(id); }, 0);
@@ -8823,14 +8868,14 @@ function _pdLoadOn(d, exceptId) {
 function _pdFree(d, id) { return Math.max(0, Math.round((PD_DAY_MAX - _pdLoadOn(d, id)) * 10) / 10); }
 function _pdDayTotal() { return Math.round(Object.keys(_pd.sel).reduce(function(a, id) { return a + _pdHoursToday(id); }, 0) * 10) / 10; }
 function _pdAutoSpread(id) {   // a job over 8 hours: the planned day and the next work days, each filled up to its free room
-  var est = _pdTaskEst(id); if (!(est > PD_DAY_MAX)) return false;
+  var full = _pdTaskEst(id), wk = _pdWkNew(id), est = wk ? _pdWkLeft(full, wk) : full; if (!(est > PD_DAY_MAX)) return false;   // v1137: only what is left
   var days = [], hrs = {}, left = est, cand = _pdWorkDays(_pd.day, 15);
   for (var i = 0; i < cand.length && left > 0; i++) {
     var d = cand[i], room = _pdFree(d, id);
     if (d !== _pd.day && room <= 0) continue;
     var h = Math.min(room, left); days.push(d); hrs[d] = Math.round(h * 10) / 10; left = Math.round((left - h) * 10) / 10;
   }
-  _pd.span[id] = { days: days, hrs: hrs, est: est, man: 1 }; _pd.spOpen = id;
+  _pd.span[id] = { days: days, hrs: hrs, est: full, man: 1, auto: 1 }; if (wk) _pd.span[id].wk = wk; _pd.spOpen = id;
   showToast('מעל 8 ש׳ — חולק ל-' + days.length + ' ימים · אפשר לשנות', 4000);
   return true;
 }
@@ -8941,6 +8986,7 @@ function _pdSpanFromPlan(pl) {
     if (j.spDays && j.spDays.length > 1) _pd.span[j.jobId] = { days: j.spDays.slice(), hrs: Object.assign({}, j.spHrs || {}), est: _pdTaskEst(j.jobId) || +j.spEst || 0, man: 1, wk: j.spWk };
     else if (+j.spEst > 0 && (+j.spEst !== +j.est || j.spWk)) { var h = {}; h[pl.day] = +j.est || 0; _pd.span[j.jobId] = { days: [pl.day], hrs: h, est: +j.spEst, man: 1, wk: j.spWk }; }   // v1072: one day, fewer hours than the estimate
   });
+  _pdWkAll();   // v1137
 }
 function _pdTaskEst(id) {
   var t = (_pd.tasks || []).filter(function(x) { return x.jobId === id; })[0];
@@ -9016,9 +9062,9 @@ function _pdSpanOne(id) {   // v1072: a one-day job's hours can be lowered too (
 function _pdSpanCtl(t) {
   var id = t.jobId, sp = _pd.span[id], open = _pd.spOpen === id, est = sp ? sp.est : _pdTaskEst(id);
   var qid = _stgAttr(id).replace(/'/g, '');
-  var sum = sp && sp.off ? 'לא ב' + _pdDLabel(_pd.day) + ' · ' + sp.days.map(_pdDShort).join(', ') : sp && sp.days.length > 1 ? sp.days.length + ' ימים: ' + sp.days.map(_pdDShort).join(', ') : 'יום אחד' + (sp && +sp.hrs[_pd.day] !== +sp.est ? ' · ' + _pdHrs(sp.hrs[_pd.day]) + ' מתוך' : '');
+  var sum = sp && sp.off ? 'לא ב' + _pdDLabel(_pd.day) + ' · ' + sp.days.map(_pdDShort).join(', ') : sp && sp.days.length > 1 ? sp.days.length + ' ימים: ' + sp.days.map(_pdDShort).join(', ') : 'יום אחד' + (sp && (sp.wk || +sp.hrs[_pd.day] !== +sp.est) ? ' · ' + _pdHrs(sp.hrs[_pd.day]) + (sp.wk ? '' : ' מתוך') : '');
   var html = '<div style="margin:-3px 0 7px;padding:0 6px 0 0;">' +
-    '<button onclick="_pdSpanToggle(\'' + qid + '\')" style="border:1.5px dashed #00838f;background:' + (sp ? '#e0f7fa' : '#fff') + ';color:#00838f;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;max-width:100%;text-align:right;">📆 ' + _pdE(sum) + (est ? ' · ' + _pdHrs(est) : '') + ' ' + (open ? '▴' : '▾') + '</button>';
+    '<button onclick="_pdSpanToggle(\'' + qid + '\')" style="border:1.5px dashed #00838f;background:' + (sp ? '#e0f7fa' : '#fff') + ';color:#00838f;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;max-width:100%;text-align:right;">📆 ' + _pdE(sum) + (est ? (sp && sp.wk ? (_pdOver(est, sp.wk) ? ' · ⚠️ ההערכה נוצלה' : ' · נשארו ' + _pdHrs(_pdWkLeft(est, sp.wk))) : ' · ' + _pdHrs(est)) : '') + ' ' + (open ? '▴' : '▾') + '</button>';
   if (open) {
     var base = sp && sp.days[0] < _pd.day ? sp.days[0] : _pd.day, list = _pdWorkDays(base, 10);
     (sp ? sp.days : []).forEach(function(d) { if (list.indexOf(d) === -1) list.push(d); }); list.sort();
@@ -9032,6 +9078,8 @@ function _pdSpanCtl(t) {
     if (true) { var sp0 = sp; sp = spv;
       var tot = _pdWkSum(sp.days, sp.hrs, sp.wk), lft = _pdWkLeft(est, sp.wk);
       if (sp.wk) html += '<div style="font-size:12px;font-weight:800;color:#00695c;background:#e0f2f1;border-radius:8px;padding:6px 9px;margin-top:9px;">⏱ ' + _pdWkText(est, sp.wk) + ' <span style="font-weight:600;">(עד ' + _pdDShort(sp.wk.d) + ')</span></div>';   // v1134
+      if (sp.wk && (sp.wk.l != null || _pdOver(est, sp.wk))) { var mb = 'width:40px;height:40px;border-radius:50%;border:1.5px solid #00838f;background:#fff;color:#00838f;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;flex:none;', mv = sp.wk.l != null ? sp.wk.l : tot;   // v1137
+        html += '<div style="background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:9px 10px;margin-top:8px;"><div style="font-size:13px;font-weight:800;color:#7a5c00;margin-bottom:7px;">כמה שעות עוד צריך?</div><div style="display:flex;align-items:center;gap:10px;"><button type="button" onclick="_pdMore(\'' + qid + '\',-0.5)" aria-label="פחות חצי שעה" style="' + mb + '">−</button><span style="min-width:64px;text-align:center;font-size:18px;font-weight:900;color:#00838f;">' + (mv ? _pdHrs(mv) : '—') + '</span><button type="button" onclick="_pdMore(\'' + qid + '\',0.5)" aria-label="עוד חצי שעה" style="' + mb + '">+</button></div><div style="font-size:11.5px;color:#7a5c00;margin-top:6px;">ההערכה בעבודה לא משתנה.</div></div>'; }
       html += '<div style="font-size:11.5px;font-weight:900;color:#546e7a;margin:10px 0 4px;">שעות בכל יום</div>' +
         sp.days.map(function(d, i) {
           var other = Math.round(_pdLoadOn(d, id) * 10) / 10;
@@ -9040,10 +9088,10 @@ function _pdSpanCtl(t) {
             '<input type="number" inputmode="decimal" min="0" step="0.5" value="' + (+sp.hrs[d] || 0) + '" oninput="_pdSpanHrs(\'' + qid + '\',\'' + d + '\',this.value,this)" style="width:54px;border:1.5px solid #cfd8dc;border-radius:8px;padding:6px;font-size:15px;text-align:center;font-family:inherit;">' +
             '<button onclick="_pdSpanStep(\'' + qid + '\',\'' + d + '\',1)" aria-label="עוד שעה" style="flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid #00838f;background:#00838f;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;">+</button><span style="font-size:12px;color:#78909c;">ש׳</span></div>';   // v1069: − / +
         }).join('') +
-        '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#455a64;"><span style="flex:1;">סה״כ <b id="pdSpTot">' + _pdHrs(tot) + '</b>' + (est ? (sp.wk ? ' בימים הבאים, מתוך ' + _pdHrs(lft) + ' שנשארו' : ' מתוך הערכה ' + _pdHrs(est) + ' (לא יותר)') : '') + '</span>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#455a64;"><span style="flex:1;">סה״כ <b id="pdSpTot">' + _pdHrs(tot) + '</b>' + (est ? (sp.wk ? ' בימים הבאים' + (lft > 0 ? ', מתוך ' + _pdHrs(lft) + ' שנשארו' : '') : ' מתוך הערכה ' + _pdHrs(est) + ' (לא יותר)') : '') + '</span>' +
         (sp.days.length > 1 ? '<button onclick="_pdSpanEven(\'' + qid + '\')" style="border:1px solid #00838f;background:#fff;color:#00838f;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;">חלק שווה</button>' : '') + '</div>' +
         (est && lft > tot + 0.01 ? '<div style="font-size:11.5px;font-weight:800;color:#e65100;margin-top:4px;">⏳ נשארו ' + _pdHrs(lft - tot) + ' לתזמון — סמן יום נוסף כשתצטרך</div>' : '') +
-        (sp.days.length < 2 ? '<div style="font-size:11.5px;color:#90a4ae;margin-top:6px;">סמן עוד ימים — שעות ההערכה יתחלקו ביניהם (עד 8 ש׳ ביום).</div>' : '');
+        (sp.days.length < 2 && !sp.wk ? '<div style="font-size:11.5px;color:#90a4ae;margin-top:6px;">סמן עוד ימים — שעות ההערכה יתחלקו ביניהם (עד 8 ש׳ ביום).</div>' : '');
       sp = sp0;
     }
     html += '</div>';
@@ -9265,7 +9313,7 @@ function _pdLoadTasks() {
   if (!SHEETS_URL) { _pd.tasksErr = 'אין חיבור לשרת'; _pdRender(); return; }
   _pd.tasksErr = '';
   fetch(SHEETS_URL + '?action=getOpenTasksForWeekly&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(a) {
-    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; try { _pdSweepFinished(a); } catch (_eSw) {} Object.keys(_pd.span || {}).forEach(function(id) { var t = a.filter(function(x) { return x.jobId === id; })[0], h = t ? (parseFloat(t.hours || 0) || 0) : 0; if (h) _pd.span[id].est = h; }); }   // v1070 / v1073: the job's estimate is the sheet's else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
+    if (Array.isArray(a)) { _pd.tasks = a; _pd.tasksErr = ''; try { _pdSweepFinished(a); } catch (_eSw) {} Object.keys(_pd.span || {}).forEach(function(id) { var t = a.filter(function(x) { return x.jobId === id; })[0], h = t ? (parseFloat(t.hours || 0) || 0) : 0; if (h) _pd.span[id].est = h; }); _pdWkAll(); }   // v1070 / v1073: the job's estimate is the sheet's else _pd.tasksErr = (a && a.error) || 'לא התקבלה רשימת עבודות';
     if (_pd.screen === 'pick') _pdRender();
   }).catch(function() { _pd.tasksErr = 'אין חיבור — לא ניתן לטעון עבודות'; if (_pd.screen === 'pick') _pdRender(); });
 }
@@ -9753,7 +9801,7 @@ function _pdTaskListHtml() {
         return '<div onclick="_pdTogglePick(\'' + _stgAttr(t.jobId).replace(/'/g, '') + '\')" style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid ' + (on ? '#00838f' : '#dfe7e9') + ';border-right:5px solid ' + accent + ';border-radius:10px;padding:9px 11px;margin-bottom:6px;cursor:pointer;">' +
           '<span style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #00838f;background:' + (on ? '#00838f' : '#fff') + ';color:#fff;font-weight:900;text-align:center;line-height:20px;">' + (on ? '✓' : '') + '</span>' +
           '<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;line-height:1.35;">' + _pdE(t.desc) + '</div>' +
-          '<div style="font-size:10.5px;color:#78909c;margin-top:1px;">' + _pdE(t.jobId) + ' · ' + (t._inPlan ? 'בתכנית' : (t.status === 'בתהליך ביצוע' ? 'בביצוע' : 'ממתין')) + (hrs ? ' · הערכה ' + (Math.round(hrs * 10) / 10) + ' ש׳' : '') + '</div></div></div>' + (on || (_pd.span[t.jobId] && _pd.span[t.jobId].off) ? _pdSpanCtl(t) : '');   // v1067 / v1073
+          '<div style="font-size:10.5px;color:#78909c;margin-top:1px;">' + _pdE(t.jobId) + ' · ' + (t._inPlan ? 'בתכנית' : (t.status === 'בתהליך ביצוע' ? 'בביצוע' : 'ממתין')) + (hrs ? ' · הערכה ' + (Math.round(hrs * 10) / 10) + ' ש׳' : '') + (function() { var a = _pdAct(t.jobId); return a > 0.05 ? ' · <b style="color:' + (hrs && a >= hrs - 0.05 ? '#c62828' : '#00695c') + ';">עבדת ' + (Math.round(a * 10) / 10) + ' ש׳</b>' : ''; })() + '</div></div></div>' + (on || (_pd.span[t.jobId] && _pd.span[t.jobId].off) ? _pdSpanCtl(t) : '');   // v1067 / v1073
       }).join('') + '</div>';
   }).join('');
 }
@@ -9859,7 +9907,7 @@ function _pdTogglePick(id) {
   var spx = _pd.span[id];
   if (_pd.sel[id] && spx && spx.days.some(function(d) { return d !== _pd.day; })) { _pdSpanDay(id, _pd.day); return; }   // v1073: its other days stay as they are
   if (!_pd.sel[id] && spx && spx.off) { _pdSpanDay(id, _pd.day); return; }
-  if (_pd.sel[id]) { delete _pd.sel[id]; delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = ''; } else { if (Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; } _pd.sel[id] = 1; if (!_pd.span[id]) _pdAutoSpread(id); }   // v1072
+  if (_pd.sel[id]) { delete _pd.sel[id]; delete _pd.span[id]; if (_pd.spOpen === id) _pd.spOpen = ''; } else { if (Object.keys(_pd.sel).length >= 8) { showToast('אפשר עד 8 עבודות ביום'); return; } _pd.sel[id] = 1; if (!_pd.span[id]) _pdAutoSpread(id); _pdWkFix(id); }   // v1072 / v1137
   _pdRender();
 }
 function _pdBack() { _pd.watch = false; if (_stg.drag) _stgDragEnd(true); _pd.form = null; _pd.ord = null; _pd.screen = 'pick'; var pl = _pdPlan(); _pd.sel = {}; if (pl) pl.jobs.forEach(function(j) { _pd.sel[j.jobId] = 1; }); _pdSpanFromPlan(pl); _pdRender(); }
@@ -15537,7 +15585,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 275;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 276;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
