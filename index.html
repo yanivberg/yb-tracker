@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1146</title>
+<title>י.ב.אחזקות — v1147</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1146
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1147
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1147 · 27/12/2026 · דורש Apps Script v282 (v1147 כולל את v1037–v1146)
+• ✏️ ציור סקיצות בעט (Apple Pencil) או באצבע: דף לבן או משובץ, או ציור על תמונה. עט, קו ישר, חץ עם מידה, מלבן, טקסט, מחק, ביטול ובצע שוב, 4 צבעים ו-3 עוביים. שתי אצבעות מגדילות ומזיזות. כשעט מצייר, היד לא מפריעה
+• איפה: בתיבת 📐 הסקיצות של העבודה, בתוך 📓 היומן (עמוד ראשי ועמוד עבודה), ובתדריך לפני הצעת מחיר
+• סקיצה בלי עבודה נשמרת כהערה ביומן, עם התמונה. ה-+ של ההערה: 💰 הצעה · 📅 ליום · 🔗 לעבודה (הסקיצה עוברת לעבודה וההערה נסגרת)
+• סקיצה שצוירה לפני הצעת מחיר עוברת לבד לעבודה כשההצעה נשמרת
+• בסקיצה פתוחה: ✏️ מצייר על עותק שלה, המקור נשאר
+
 v1146 · 27/12/2026 · דורש Apps Script v281 (v1146 כולל את v1037–v1145)
 • 🔄 תדריך לפני הצעת מחיר: כשה-AI לא מצליח להציע שלבים, כתוב למה, ויש כפתור "נסה שוב". מה שכבר כתבת או סימנת נשאר — ה-AI ממלא רק את השלבים הריקים ומוסיף כלים וחומרים
 • מחכים ל-AI עד 45 שניות (היה 18), ואחרי כישלון מהיר האפליקציה מנסה פעם נוספת לבד. תשובה שמגיעה באיחור כבר לא מוחקת מה שכתבת
@@ -2463,7 +2470,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1146</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1147</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2488,9 +2495,10 @@ SHEET SYNC
     <div id="quoteSendBannerSetup" style="display:none;margin:0 8px 12px;"></div>
     <div id="latestNotesCard" style="display:none;background:#fff;border:1px solid #e8eef3;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.06);margin:0 8px 12px;overflow:hidden;">
       <div onclick="toggleLatestNotes()" style="display:flex;align-items:center;gap:7px;padding:11px 13px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;">
-        <span style="font-size:13px;font-weight:900;color:#0d47a1;">📓 יומן</span>
-        <span id="latestNotesCount" style="margin-right:auto;font-size:10.5px;font-weight:700;color:#90a4ae;"></span>
-        <button onclick="event.stopPropagation();openDayNote();" style="display:inline-flex;align-items:center;gap:4px;background:#f0c020;color:#111;border:none;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;">+ הערה חדשה</button>
+        <span style="flex:none;white-space:nowrap;font-size:13px;font-weight:900;color:#0d47a1;">📓 יומן</span>
+        <span id="latestNotesCount" style="margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;font-size:10.5px;font-weight:700;color:#90a4ae;"></span>
+        <button onclick="event.stopPropagation();_dwOpen({note:1});" aria-label="צייר סקיצה" title="צייר סקיצה" style="display:inline-flex;align-items:center;gap:4px;background:#0d47a1;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;">✏️ צייר</button>
+        <button onclick="event.stopPropagation();openDayNote();" style="white-space:nowrap;display:inline-flex;align-items:center;gap:4px;background:#f0c020;color:#111;border:none;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;">+ הערה חדשה</button>
         <span id="latestNotesChev" style="font-size:12px;color:#90a4ae;transition:transform .2s;margin-right:8px;">▼</span>
       </div>
       <div id="latestNotesList" style="padding:0 13px 11px;"></div>
@@ -4073,6 +4081,7 @@ function _restorePreSurveySnapshotIfAny() {
     overlay.style.display = 'flex';
     showToast('↩️ שוחזר טופס שלא נשמר');
     setTimeout(_bfRestored, 1500);   // v1146
+    _dqRender();   // v1147
   } catch(e) {}
 }
 
@@ -7720,7 +7729,7 @@ function _nowNotes() {   // v1119: the day's notes for the widget — today's + 
   try {
     var l = _dnList(), today = _pdDK(new Date());
     l = l.filter(function(x) { return x.k === today; }).concat(l.filter(function(x) { return x.k < today; }));   // today's first, then the late ones
-    return { n: l.length, list: l.slice(0, 8).map(function(x) { return { k: x.k, id: String(x.n.id || ''), t: String(x.n.t || '').slice(0, 120), old: x.k < today }; }) };
+    return { n: l.length, list: l.slice(0, 8).map(function(x) { return { k: x.k, id: String(x.n.id || ''), t: _nkTxt(x.n.t || '').slice(0, 120), old: x.k < today }; }) };
   } catch (e) { return { n: 0, list: [] }; }
 }
 function _nowState() { var st = _nowState0(), pr = _nowPre(), rd = _nowReady(), nt = _nowNotes(); if (pr) st.pre = pr; if (rd) { st.ready = rd.jobs; st.readyFrom = rd.from; } st.notes = nt.list; st.notesN = nt.n; return st; }
@@ -9509,7 +9518,7 @@ function _pdNotesBox(pl, edit) {   // the day's notes — edit: ✓ and 🗑 (Da
       var id = _stgAttr(n.id).replace(/'/g, '');
       return '<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px dashed #f0d77a;">' +
         (edit ? '<button onclick="_pdNoteTick(\'' + id + '\')" aria-label="סמן" style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #f9a825;background:' + (n.done ? '#f9a825' : '#fff') + ';color:#fff;font-weight:900;cursor:pointer;padding:0;line-height:20px;">' + (n.done ? '✓' : '') + '</button>' : '<span style="flex:none;font-size:13px;line-height:20px;">' + (n.done ? '✅' : '•') + '</span>') +
-        '<div style="flex:1;min-width:0;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;' + (n.done ? 'text-decoration:line-through;color:#9e9e9e;' : 'color:#3e2723;') + '">' + _pdE(n.t) + '</div>' +
+        '<div style="flex:1;min-width:0;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;' + (n.done ? 'text-decoration:line-through;color:#9e9e9e;' : 'color:#3e2723;') + '">' + _pdE(_nkTxt(n.t)) + '</div>' + _nkThumb(n.t, 40) +
         (edit ? '<button onclick="_pdNoteDel(\'' + id + '\')" aria-label="מחק הערה" style="flex:none;border:none;background:none;font-size:15px;cursor:pointer;padding:2px 4px;opacity:0.7;">🗑</button>' : '') + '</div>';
     }).join('') + '</div>';
 }
@@ -9546,7 +9555,8 @@ function _ynMenu(idx, el) {   // v1101: the note's + → a row of 📋 העתק 
   var b = 'flex:1;border-radius:9px;padding:8px 4px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;';
   var row = document.createElement('div'); row.id = 'ynActs'; row.setAttribute('data-idx', idx);
   row.style.cssText = 'display:flex;gap:7px;padding:2px 2px 10px 2px;border-bottom:1px solid #eef2f6;';
-  row.innerHTML = '<button class="ycopy" onclick="_copyNote(' + idx + ');_ynMenuClose()" style="' + b + 'background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;">📋 העתק</button>' +
+  row.innerHTML = (_nkCode(((_yomanItems || [])[idx] || {}).note) ? '<button class="yjob" onclick="_nkAttach(' + idx + ')" style="' + b + 'background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;">🔗 לעבודה</button>'   // v1147
+    : '<button class="ycopy" onclick="_copyNote(' + idx + ');_ynMenuClose()" style="' + b + 'background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;">📋 העתק</button>') +
     '<button class="yquote" onclick="_ynMenuClose();_quoteFromNote(' + idx + ')" style="' + b + 'background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;">💰 הצעה</button>' +
     '<button class="yday" onclick="_ynToggle(' + idx + ',this)" style="' + b + 'background:#f3e5f5;border:1px solid #ce93d8;color:#6a1b9a;">📅 ליום</button>';
   entry.insertAdjacentElement('afterend', row);
@@ -9632,7 +9642,7 @@ function _dnRender() {
         '<button onclick="_dnTick(\'' + k + '\',\'' + id + '\')" aria-label="סמן כבוצע" title="בוצע" style="flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #f9a825;background:#fff;color:#2e7d32;font-size:15px;font-weight:900;cursor:pointer;padding:0;">✓</button>' +
         '<div style="flex:1;min-width:0;overflow-wrap:anywhere;">' +
           (old ? '<span style="display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:#c62828;border-radius:5px;padding:0 6px;margin-left:5px;">מ-' + _dnDM(k) + '</span>' : '') +
-          '<span style="font-size:13px;color:#3e2723;line-height:1.45;white-space:pre-wrap;">' + _pdE(x.n.t) + '</span></div>' +
+          '<span style="font-size:13px;color:#3e2723;line-height:1.45;white-space:pre-wrap;">' + _pdE(_nkTxt(x.n.t)) + '</span></div>' + _nkThumb(x.n.t, 40) +
         '<button onclick="_dnMoveOpen(\'' + k + '\',\'' + id + '\',this)" aria-label="העבר ליום אחר" title="העבר ליום אחר" style="flex:none;border:1px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;">📅 העבר</button></div>';
     }).join('') +
     (l.length > MAX ? '<button onclick="_dnExpanded=!_dnExpanded;_dnRender()" style="width:100%;border:none;background:none;color:#8d6e63;font-size:12px;font-weight:800;padding:6px 0 4px;cursor:pointer;font-family:Heebo,sans-serif;">' + (_dnExpanded ? '▲ הצג פחות' : '▼ עוד ' + (l.length - MAX)) + '</button>' : '<div style="height:3px;"></div>') +
@@ -10813,7 +10823,7 @@ function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week
       (nOut ? '<div style="position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:800;color:#78909c;background:#fff;border-radius:4px;padding:0 4px;">+' + nOut + ' לא נכנסו ב-8 ש׳</div>' : '') +   // v1093: no red overflow
       (!(pl && pl.jobs.length) ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>';
     // v1102: the day's notes sit at the TOP of the day (under its header); days without notes get an empty strip of the same height so the hour grids stay aligned
-    var notes = pl && (pl.notes || []).length ? '<div data-fitn="1" style="margin:6px 4px 0;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;line-height:1.25;color:#3e2723;"><div style="font-size:10.5px;overflow-wrap:anywhere;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').trim()); }).join(' · ') + '</div></div>'
+    var notes = pl && (pl.notes || []).length ? '<div data-fitn="1" style="margin:6px 4px 0;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;line-height:1.25;color:#3e2723;"><div style="font-size:10.5px;overflow-wrap:anywhere;">📝 ' + pl.notes.map(function(n) { return _pdE(_nkTxt(n.t).replace(/\s+/g, ' ').trim()); }).join(' · ') + '</div></div>'
       : anyNt ? '<div style="margin:6px 4px 0;height:42px;"></div>' : '';
     return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + (past ? '<div data-pdpast="1" style="display:flex;flex-direction:column;flex:1;">' + notes + body + '</div>' : notes + body) + '</div>';
   }).join('');
@@ -15087,8 +15097,8 @@ var _yomanItems = [];
 function _quoteFromNote(idx) {
   var n = (_yomanItems || [])[idx];
   if (!n) { showToast('הערה לא נמצאה'); return; }
-  var text = String(n.note || '').replace(/\s+/g, ' ').trim();   // quote line desc is single-line
-  if (!text) { showToast('ההערה ריקה'); return; }
+  var skc = _nkCode(n.note), text = (skc ? _nkBare(n.note) : String(n.note || '')).replace(/\s+/g, ' ').trim();   // quote line desc is single-line
+  if (!text && !skc) { showToast('ההערה ריקה'); return; }
   _quotePrefill = {};   // the survey builds it (_analyzeForQuotation / _skipToQuotation)
   _quoteMode = 'new';
   _editQuoteDoc = null;
@@ -15100,12 +15110,13 @@ function _quoteFromNote(idx) {
   openQuotationWithSurvey();   // renders the briefing body synchronously
   var first = document.querySelector('#qsLinesList .qs-line');
   if (first) { first.value = text; _guessQsCategory(); }   // same as the user typing it
+  if (skc && _nkMap()[skc]) _dqPut([Object.assign({}, _nkMap()[skc], { line: text })]);   // v1147: its sketch goes with the quotation
 }
 // v936: copy a journal note's FULL text to the clipboard — the on-screen note is clamped to 3 lines.
 function _copyNote(idx) {
   var n = (_yomanItems || [])[idx];
   if (!n) { showToast('הערה לא נמצאה'); return; }
-  var text = String(n.note || '');
+  var text = _nkTxt(n.note || '');
   if (!text.trim()) { showToast('ההערה ריקה'); return; }
   _copyToClipboard(text, '📋 ההערה הועתקה');
 }
@@ -15137,10 +15148,10 @@ function _copyToClipboard(text, okMsg) {
 function _renderYomanEntry(n, idx) {
   var clampToggle = "var b=this.querySelector('.ybody'); b.style.webkitLineClamp=(b.style.webkitLineClamp==='unset'?'3':'unset');";
   return '<div class="yentry" style="display:flex;gap:11px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid #eef2f6;overflow:hidden;max-height:500px;transition:opacity .35s ease,max-height .35s ease,padding .35s ease;">' +
-    '<div class="ycb" onclick="markYomanDone(this,' + (n.row||0) + ')" style="width:22px;height:22px;border:2px solid #bbb;border-radius:6px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;-webkit-tap-highlight-color:transparent;"></div>' +
+    '<div class="ycb" onclick="markYomanDone(this,' + (n.row||0) + ')" style="width:22px;height:22px;border:2px solid #bbb;border-radius:6px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;-webkit-tap-highlight-color:transparent;"></div>' + _nkThumb(n.note, 54) +   // v1147
     '<div class="ytext" onclick="' + clampToggle + '" style="flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere;">' +   // v1101: a long unbroken word wraps instead of running out
       '<div style="font-size:10.5px;font-weight:700;margin-bottom:3px;"><span style="color:#0d47a1;">' + _escNote(n.date||'') + '</span><span style="color:#e65100;margin-right:6px;">' + _escNote(n.time||'') + '</span><span class="yntag">' + _ynTag(n) + '</span></div>' +   // v1101
-      '<div class="ybody" style="font-size:13px;color:#222;line-height:1.5;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">' + _escNote(n.note||'') + '</div>' +
+      '<div class="ybody" style="font-size:13px;color:#222;line-height:1.5;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">' + _escNote(_nkTxt(n.note||'')) + '</div>' +
     '</div>' +
     '<button class="yplus" onclick="event.stopPropagation();_ynMenu(' + idx + ',this)" aria-label="פעולות להערה" title="העתק · הצעה · ליום" style="flex-shrink:0;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #b0bec5;background:#f5f7f9;color:#37474f;font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s;">+</button>' +   // v1101: one + opens 📋 העתק · 💰 הצעה · 📅 ליום
   '</div>';
@@ -15178,6 +15189,7 @@ function _ynRenderList(items) {   // v1133: also from the notes sync
         _applyNotesCollapse(); return;
       }
       _yomanItems = items;   // v933: so 💰 הצעה can resolve a note by index
+      _nkNeed(items.map(function(n) { return n.note; }), function() { if (!_nsJBusy()) _ynRenderList(_yomanItems); try { _dnRender(); } catch (e) {} });   // v1147
       _yn.open = -1;   // v1101: a fresh list closes the day calendar
       var html = items.slice(0, 5).map(function(n, i){ return _renderYomanEntry(n, i); }).join('');
       var extra = items.slice(5, 10);
@@ -15670,7 +15682,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 281;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 282;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -15734,7 +15746,8 @@ function _skRender(boxId) {
     : '<div style="font-size:12px;color:#90a4ae;">' + (q ? 'עוד לא צורפה הצעה.' : 'אין סקיצות לעבודה הזאת.') + '</div>';
   var btn = 'flex:1;padding:10px 8px;border-radius:10px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;';
   el.innerHTML = '<div style="background:' + (q ? '#fff' : '#f5f9fc') + ';border:1px solid ' + (q ? '#d1c4e9' : '#dbe7ef') + ';border-radius:12px;padding:10px 12px;margin-top:10px;direction:rtl;font-family:Heebo,sans-serif;">' + head + body +
-    '<div style="display:flex;gap:8px;margin-top:10px;">' +
+    (q ? '' : '<button type="button" onclick="_dwJob(\'' + boxId + '\')" style="' + btn + 'width:100%;margin-top:10px;background:#f0c020;color:#111;border:none;">✏️ צייר סקיצה</button>') +   // v1147
+    '<div style="display:flex;gap:8px;margin-top:' + (q ? 10 : 8) + 'px;">' +
       '<button onclick="_skPaste(\'' + boxId + '\')" style="' + btn + 'background:' + (q ? '#5e35b1' : '#0d47a1') + ';color:#fff;border:none;">' + (q ? '📋 הדבק' : '📋 הדבק סקיצה') + '</button>' +
       '<button onclick="document.getElementById(\'' + boxId + '_file\').click()" style="' + btn + 'background:#fff;color:' + (q ? '#5e35b1' : '#0d47a1') + ';border:1.5px solid ' + (q ? '#5e35b1' : '#0d47a1') + ';">➕ מתמונות / קבצים</button>' +
     '</div>' +
@@ -15802,17 +15815,19 @@ function _skLabelBox(job) {
   _skPending = job;
   var ov = document.getElementById('skLabelOverlay');
   if (!ov) { ov = document.createElement('div'); ov.id = 'skLabelOverlay'; document.body.appendChild(ov); }
-  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20080;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:' + (job.dw ? 20095 : 20080) + ';display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
+  var dql = job.quote ? _dqLines() : []; job.line = dql[0] || '';   // v1147
   var prev = job.pdf ? '<div style="font-size:46px;text-align:center;padding:16px 0;">📄</div>' : '<img src="' + job.thumb + '" alt="" style="display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:10px;">';
   ov.innerHTML = '<div style="background:#fff;border-radius:18px;width:100%;max-width:400px;direction:rtl;overflow:hidden;">' +
-    '<div style="background:' + (job.kind ? '#5e35b1' : '#0d47a1') + ';color:#fff;padding:13px 18px;font-size:15px;font-weight:900;">' + (job.kind ? '📎 הצעת קבלן ל-' : '📐 סקיצה ל-') + _geEsc(job.jobId) + '</div>' +
+    '<div style="background:' + (job.kind ? '#5e35b1' : '#0d47a1') + ';color:#fff;padding:13px 18px;font-size:15px;font-weight:900;">' + (job.note ? '📐 סקיצה להערות' : job.quote ? '📐 סקיצה להצעת מחיר' : (job.kind ? '📎 הצעת קבלן ל-' : '📐 סקיצה ל-') + _geEsc(job.jobId)) + '</div>' +
     '<div style="padding:14px 18px;">' + prev +
       '<div style="font-size:12px;font-weight:700;color:#555;margin:12px 0 4px;">שם <span style="font-weight:400;color:#aaa;">(רשות — למשל "תכנית גג")</span></div>' +
       '<input id="skLabel" maxlength="80" value="' + (job.kind ? 'הצעה שאושרה' : '') + '" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;">' +
+      (dql.length > 1 ? '<div style="font-size:12px;font-weight:700;color:#555;margin:12px 0 4px;">לאיזו שורה בהצעה?</div><select onchange="if(_skPending)_skPending.line=this.value" style="width:100%;height:44px;border:1.5px solid #ddd;border-radius:10px;padding:0 10px;font-size:16px;font-family:Heebo,sans-serif;background:#fff;direction:rtl;">' + dql.map(function(x) { return '<option value="' + _geEsc(x) + '">' + _geEsc(x) + '</option>'; }).join('') + '</select>' : '') +   // v1147
       '<div id="skErr" style="display:none;margin-top:10px;background:#ffebee;color:#c62828;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;word-break:break-word;"></div>' +   // v1079
       '<div style="display:flex;gap:8px;margin-top:14px;">' +
         '<button id="skSaveBtn" onclick="_skUpload()" style="flex:1;padding:12px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💾 שמור ב-Drive</button>' +
-        '<button onclick="_skLabelClose(true)" style="padding:12px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">ביטול</button>' +
+        '<button onclick="_skLabelClose(true)" style="padding:12px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">' + (job.dw ? 'חזור לציור' : 'ביטול') + '</button>' +
       '</div></div></div>';
   ov.style.display = 'flex';
 }
@@ -15827,20 +15842,25 @@ function _skUpload() {
   var b = document.getElementById('skSaveBtn'); if (b) { b.disabled = true; b.textContent = '⏳ שומר…'; }
   _skBusy = true;
   _skB64(job.blob).then(function(d) {
-    return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'addSketch', jobId: job.jobId, client: job.client, label: label,
-      mime: job.pdf ? 'application/pdf' : 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: job.thumb || '', kind: job.kind || '' }) });
+    return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'addSketch', jobId: job.jobId || '', client: job.client || '', label: label || (job.quote ? 'סקיצה להצעת מחיר' : ''),
+      mime: job.pdf ? 'application/pdf' : 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: job.thumb || '', kind: job.kind || '', note: job.note || job.quote ? 1 : '' }) });
   }).then(_skJson).then(function(j) {
     _skBusy = false;
     if (!j || !j.ok) throw new Error((j && j.error) || 'לא נשמר — Apps Script v' + (job.kind ? 262 : 258) + ' נדרש');
     if (job.kind && j.sketch.kind !== job.kind) throw new Error('נשמר כסקיצה רגילה — Apps Script v262 נדרש');
+    if (job.note || job.quote) {   // v1147: a journal note; for a quotation it also waits for its job
+      _skBlobs[j.sketch.id] = job.blob; _nkPut(j.sketch); if (job.quote) _dqPut(_dqGet().concat([Object.assign({}, j.sketch, { line: job.line || '' })]));
+      showToast(job.quote ? '✓ הסקיצה נשמרה להצעה' : '✓ הסקיצה נשמרה ביומן'); _skLabelClose(); _dwClose(); _nkRefresh(); return;
+    }
     var k = (job.kind ? job.kind + '#' : '') + _skKey(job.client, job.jobId); _skLists[k] = (_skLists[k] || []).concat([j.sketch]); _skIdxSet(k, _skLists[k].length);
     _skBlobs[j.sketch.id] = job.blob;
     _skRenderAll(k); showToast(job.kind ? '✓ ההצעה נשמרה ב-Drive' : '✓ הסקיצה נשמרה');
-    _skLabelClose();
+    _skLabelClose(); if (job.dw) _dwClose();   // v1147
   }).catch(function(e) { _skBusy = false; if (b) { b.disabled = false; b.textContent = '💾 שמור ב-Drive'; }
     _skWhy(e).then(function(m) { showToast('⚠️ הסקיצה לא נשמרה: ' + m); var er = document.getElementById('skErr'); if (er) { er.textContent = '⚠️ ' + m; er.style.display = 'block'; } }); });
 }
 function _skRenderAll(k) {
+  if (k === 'note#Q') { _dqPut((_skLists[k] || []).slice()); _nkRefresh(); return; } if (k.indexOf('note#') === 0) { delete _nkMap()[k.slice(5)]; _nkSave(); _nkRefresh(); return; }   // v1147: deleted from the viewer
   Array.prototype.forEach.call(document.querySelectorAll('[data-sk]'), function(el) { if (el.getAttribute('data-sk') === k && el.id) _skRender(el.id); });
   try { if (typeof renderProjectBtns === 'function' && document.getElementById('screen-day') && document.getElementById('screen-day').classList.contains('active')) renderProjectBtns(); } catch (e) {}
 }
@@ -15867,11 +15887,12 @@ function _skViewRender() {
   ov.style.cssText = 'position:fixed;inset:0;background:#000;z-index:20085;display:flex;flex-direction:column;font-family:Heebo,sans-serif;direction:rtl;';
   var nb = 'background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;';
   ov.innerHTML = '<div style="display:flex;align-items:center;gap:8px;padding:max(env(safe-area-inset-top,10px),10px) 12px 8px;color:#fff;">' +
-      '<div style="flex:1;min-width:0;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📐 ' + _geEsc(x.label || 'סקיצה') + ' <span style="opacity:.6;font-weight:400;">' + (v.i + 1) + '/' + l.length + ' · ' + _geEsc(x.jobId) + (x.created ? ' · ' + _geEsc(x.created) : '') + '</span></div>' +
+      '<div style="flex:1;min-width:0;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📐 ' + _geEsc(x.label || 'סקיצה') + ' <span style="opacity:.6;font-weight:400;">' + (v.i + 1) + '/' + l.length + ' · ' + _geEsc(x.kind === 'note' ? 'יומן' : x.jobId) + (x.created ? ' · ' + _geEsc(x.created) : '') + '</span></div>' +
       '<button onclick="_skViewClose()" aria-label="סגור" style="' + nb + 'padding:8px 12px;">✕</button></div>' +
     '<div id="skViewBody" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px;">⏳ טוען…</div>' +
     '<div style="display:flex;gap:8px;padding:10px 12px max(env(safe-area-inset-bottom,12px),12px);">' +
       (l.length > 1 ? '<button onclick="_skStep(-1)" aria-label="הקודם" style="' + nb + '">›</button>' : '') +
+      (x.kind !== 'subq' && x.mime !== 'application/pdf' ? '<button onclick="_dwOnSketch()" style="' + nb + 'flex:1;">✏️ צייר</button>' : '') +   // v1147
       '<button onclick="_skShare()" style="' + nb + 'flex:1;">📤 שתף</button>' +
       '<button id="skDelBtn" onclick="_skDelete()" style="' + nb + 'flex:1;' + (v.del ? 'background:#c62828;' : '') + '">' + (v.del ? 'לחץ שוב למחיקה' : '🗑 מחק') + '</button>' +
       (l.length > 1 ? '<button onclick="_skStep(1)" aria-label="הבא" style="' + nb + '">‹</button>' : '') + '</div>';
@@ -15925,6 +15946,289 @@ function _skDcOpen(i) {
     '<div id="skDcBox"></div></div>';
   ov.style.display = 'flex';
   _skMount('skDcBox', String(p.jobId).trim(), String(p.jobClient || p.client || '').trim());
+}
+// ── v1147: ✏️ DRAWING — with a pen (Apple Pencil) or a finger, on a blank / squared page or on a photo ──────────────────────────────
+// Every stroke is an object (undo, redo, erase), in page units; the saved file is a JPEG that goes through the 📐 sketches (Apps Script v282).
+// Where from: the job's 📐 box · an existing sketch (✏️ in the viewer → saved as a new one) · the 📓 journal (a note with a sketch) · the pre-quotation.
+// A sketch without a job is a journal note: "📐 name #SK<code>". The code ties the note to its sketch and is never shown in the app.
+var _dw = null, _DW_COL = ['#111111', '#d32f2f', '#1565c0', '#2e7d32'], _DW_PX = [2.2, 4.5, 9];
+function _dwEl(id) { return document.getElementById(id); }
+function _dwSvg(k) {
+  var p = { p: '<path d="M4 20l1-4L16.5 4.500a2.100 2.100 0 0 1 3 3L8 19z"/>', l: '<path d="M5 19L19 5"/>', d: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>', r: '<rect x="4" y="6" width="16" height="12"/>', t: '<path d="M5 6V4.500h14V6M12 4.500V20M9 20h6"/>',
+    e: '<path d="M8 20h12M4.500 14.500l9-9a2 2 0 0 1 2.800 0l3.200 3.200a2 2 0 0 1 0 2.800L11 20H8l-3.500-3.500a1.400 1.400 0 0 1 0-2z"/>', u: '<path d="M9 7l-5 5 5 5M4 12h10a5 5 0 0 1 0 10"/>', R: '<path d="M15 7l5 5-5 5M20 12H10a5 5 0 0 0 0 10"/>',
+    g: '<path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/>', i: '<path d="M4 7h4l1.500-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.500"/>', x: '<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>', f: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>' }[k];
+  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto;">' + p + '</svg>';
+}
+function _dwOpen(target, photo) {   // target: {boxId, jobId, client} | {note:1} | {quote:1}; photo = a Blob to draw on
+  var ov = _dwEl('dwOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'dwOverlay'; document.body.appendChild(ov); }
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'ציור סקיצה');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:20090;background:#eceff1;display:flex;flex-direction:column;font-family:Heebo,sans-serif;direction:rtl;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;';
+  _dw = { target: target, ops: [], hist: [[]], hi: 0, tool: 'p', col: 0, wid: 1, grid: false, pen: false, tch: {}, view: { s: 1, x: 0, y: 0 }, unit: 'ס״מ' };
+  try { _dw.unit = localStorage.getItem('yb_dwUnit') || 'ס״מ'; } catch (e) {}
+  var b = 'flex:1 1 0;min-width:0;height:42px;border:none;border-radius:10px;padding:0;cursor:pointer;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;', tb = function(id, k, lab, fn) { return '<button type="button" id="' + id + '" onclick="' + fn + '" aria-label="' + lab + '" title="' + lab + '" style="' + b + '">' + _dwSvg(k) + '</button>'; };
+  ov.innerHTML =
+    '<div style="display:flex;align-items:center;gap:8px;background:#0d47a1;color:#fff;padding:max(env(safe-area-inset-top,8px),8px) 10px 8px;">' +
+      '<button type="button" onclick="_dwExit()" aria-label="סגור" style="flex:none;width:42px;height:40px;border:none;border-radius:10px;background:rgba(255,255,255,0.16);color:#fff;font-size:17px;font-weight:800;cursor:pointer;">✕</button>' +
+      '<div style="flex:1;min-width:0;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _geEsc(_dwName(target)) + '</div>' +
+      '<button type="button" id="dwPen" onclick="_dwPenTgl()" style="display:none;flex:none;height:40px;border:1.5px solid rgba(255,255,255,0.6);border-radius:10px;background:none;color:#fff;font-size:12px;font-weight:800;padding:0 9px;cursor:pointer;font-family:Heebo,sans-serif;"></button>' +
+      '<button type="button" id="dwSave" onclick="_dwSave()" style="flex:none;height:40px;border:none;border-radius:10px;background:#f0c020;color:#111;font-size:14.5px;font-weight:900;padding:0 16px;cursor:pointer;font-family:Heebo,sans-serif;">💾 שמור</button></div>' +
+    '<div id="dwStage" style="position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;direction:ltr;"><canvas id="dwBase" style="position:absolute;inset:0;"></canvas><canvas id="dwLive" style="position:absolute;inset:0;touch-action:none;"></canvas>' +
+      '<button type="button" id="dwFit" onclick="_dwFitView()" aria-label="הצג את כל הדף" style="display:none;position:absolute;left:10px;bottom:10px;width:44px;height:44px;border:none;border-radius:12px;background:rgba(255,255,255,0.95);color:#37474f;box-shadow:0 2px 8px rgba(0,0,0,0.25);cursor:pointer;">' + _dwSvg('f') + '</button>' +
+      '<div id="dwAsk" style="display:none;position:absolute;left:0;right:0;top:0;padding:10px;direction:rtl;z-index:2;"></div></div>' +
+    '<div style="background:#fff;border-top:1px solid #cfd8dc;padding:7px 8px max(env(safe-area-inset-bottom,8px),8px);">' +
+      '<div style="display:flex;gap:4px;max-width:620px;margin:0 auto 6px;">' + tb('dwT_p', 'p', 'עט', "_dwTool('p')") + tb('dwT_l', 'l', 'קו ישר', "_dwTool('l')") + tb('dwT_d', 'd', 'חץ מידה', "_dwTool('d')") + tb('dwT_r', 'r', 'מלבן', "_dwTool('r')") + tb('dwT_t', 't', 'טקסט', "_dwTool('t')") + tb('dwT_e', 'e', 'מחק', "_dwTool('e')") +
+        '<span style="flex:none;width:1px;background:#cfd8dc;margin:6px 2px;"></span>' + tb('dwUndo', 'u', 'בטל', '_dwUndo(-1)') + tb('dwRedo', 'R', 'בצע שוב', '_dwUndo(1)') + '</div>' +
+      '<div style="display:flex;gap:4px;align-items:center;max-width:620px;margin:0 auto;">' +
+        ['שחור', 'אדום', 'כחול', 'ירוק'].map(function(n, i) { return '<button type="button" id="dwC' + i + '" onclick="_dwSet(\'col\',' + i + ')" aria-label="' + n + '" style="' + b + 'background:none;"><span style="display:block;width:24px;height:24px;border-radius:50%;margin:auto;background:' + _DW_COL[i] + ';"></span></button>'; }).join('') +
+        ['דק', 'בינוני', 'עבה'].map(function(n, i) { return '<button type="button" id="dwW' + i + '" onclick="_dwSet(\'wid\',' + i + ')" aria-label="קו ' + n + '" style="' + b + 'background:none;"><span style="display:block;width:' + [5, 9, 15][i] + 'px;height:' + [5, 9, 15][i] + 'px;border-radius:50%;margin:auto;background:#37474f;"></span></button>'; }).join('') +
+        '<span style="flex:none;width:1px;height:28px;background:#cfd8dc;margin:0 2px;"></span>' + tb('dwGrid', 'g', 'דף משובץ', "_dwSet('grid')") + tb('dwPhoto', 'i', 'צייר על תמונה', "_dwEl('dwFile').click()") + tb('dwClear', 'x', 'נקה הכל', '_dwClear()') + '</div>' +
+      '<input id="dwFile" type="file" accept="image/*" style="display:none;" onchange="_dwPhotoIn(this)"></div>';
+  var L = _dwEl('dwLive'), st = _dwEl('dwStage');
+  L.addEventListener('pointerdown', _dwDown); L.addEventListener('pointermove', _dwMove); L.addEventListener('pointerup', _dwUp); L.addEventListener('pointercancel', _dwCancel);
+  ['touchstart', 'touchmove'].forEach(function(ev) { L.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); }, { passive: false }); });   // no magnifier, no double-tap zoom, no page scroll
+  var r = st.getBoundingClientRect(); _dw.W = 1000; _dw.H = Math.max(400, Math.round(1000 * (r.height - 16) / Math.max(1, r.width - 16)));
+  _dwFitView(); _dw.px = 1 / _dw.s0; _dwPaint();
+  if (!_dw.onR) { _dw.onR = function() { if (_dw) _dwFitView(); }; window.addEventListener('resize', _dw.onR); }
+  if (photo) { _dwSetPhoto(photo); return; }
+  var d = _dwDraft(); if (d) _dwBar('יש ציור שלא נשמר (' + _geEsc(d.when) + (d.name ? ' · ' + _geEsc(d.name) : '') + ')', [['המשך אותו', '_dwResume()', 1], ['התחל חדש', '_dwDraftDel();_dwBarX()', 0]]);
+}
+function _dwName(t) { return t.note ? 'סקיצה להערות' : t.quote ? 'סקיצה להצעת מחיר' : 'סקיצה · ' + t.jobId; }
+// ── the unsaved drawing survives a page reload ──
+function _dwDraftPut() { if (!_dw) return; try { if (!_dw.ops.length && !_dw.bg) { localStorage.removeItem('yb_dwDraft'); return; } localStorage.setItem('yb_dwDraft', JSON.stringify({ ts: Date.now(), name: _dwName(_dw.target), W: _dw.W, H: _dw.H, px: _dw.px, grid: _dw.grid, bg: _dw.bgUrl || '', ops: _dw.ops })); } catch (e) { try { localStorage.removeItem('yb_dwDraft'); } catch (e2) {} } }
+function _dwDraftDel() { try { localStorage.removeItem('yb_dwDraft'); } catch (e) {} }
+function _dwDraft() { try { var d = JSON.parse(localStorage.getItem('yb_dwDraft') || 'null'); if (!d || Date.now() - d.ts > 3 * 864e5 || !(d.ops.length || d.bg)) return null; var t = new Date(d.ts); d.when = t.getDate() + '.' + (t.getMonth() + 1) + ' ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); return d; } catch (e) { return null; } }
+function _dwResume() {
+  var d = _dwDraft(); _dwBarX(); if (!d || !_dw) return; var go = function(im) { if (!_dw) return; _dw.W = d.W; _dw.H = d.H; _dw.px = d.px; _dw.grid = d.grid; _dw.bg = im || null; _dw.bgUrl = im ? d.bg : ''; _dw.ops = d.ops; _dw.hist = [[], d.ops.slice()]; _dw.hi = 1; _dwFitView(); };
+  if (!d.bg) { go(); return; } var im = new Image(); im.onload = function() { go(im); }; im.onerror = function() { go(); }; im.src = d.bg;
+}
+// ── photo under the drawing ──
+function _dwPhotoIn(inp) { var f = inp.files && inp.files[0]; inp.value = ''; if (f) _dwSetPhoto(f); }
+function _dwSetPhoto(blob) {
+  var me = _dw; _skShrink(blob, 1600, 0.85).then(_skB64).then(function(u) { var im = new Image(); im.onload = function() {
+    if (!_dw || _dw !== me) return; var k = 1600 / Math.max(im.naturalWidth, im.naturalHeight), oW = _dw.W, oS = _dw.s0; _dw.bg = im; _dw.bgUrl = u; _dw.W = Math.round(im.naturalWidth * k); _dw.H = Math.round(im.naturalHeight * k); _dw.grid = false;
+    var f = _dw.W / oW; if (_dw.ops.length) { var sc = function(o) { return _dwScale(o, f); }; _dw.hist = _dw.hist.map(function(h) { return h.map(sc); }); _dw.ops = _dw.hist[_dw.hi].slice(); }
+    _dwFitView(); _dw.px = 1 / _dw.s0; _dwDraftPut();
+  }; im.src = u; }).catch(function(e) { showToast('⚠️ ' + e.message); });
+}
+function _dwScale(o, f) { var n = Object.assign({}, o); if (n.w) n.w *= f; if (n.fs) n.fs *= f; if (n.a) n.a = n.a.map(function(v) { return v * f; }); if (n.k === 't') { n.x *= f; n.y *= f; } if (n.pts) n.pts = n.pts.map(function(v, i) { return i % 3 === 2 ? v : v * f; }); return n; }
+// ── view ──
+function _dwFitView() {
+  if (!_dw) return; var st = _dwEl('dwStage'), w = st.clientWidth, h = st.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1), m = 8; if (!w || !h) return;
+  ['dwBase', 'dwLive'].forEach(function(id) { var c = _dwEl(id); if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); } c.style.width = w + 'px'; c.style.height = h + 'px'; });
+  _dw.dpr = dpr; _dw.s0 = Math.min((w - 2 * m) / _dw.W, (h - 2 * m) / _dw.H); _dw.view = { s: _dw.s0, x: (w - _dw.W * _dw.s0) / 2, y: (h - _dw.H * _dw.s0) / 2 }; _dwPaint();
+}
+function _dwXY(e) { var r = _dwEl('dwLive').getBoundingClientRect(), v = _dw.view; return [(e.clientX - r.left - v.x) / v.s, (e.clientY - r.top - v.y) / v.s]; }
+function _dwTf(id) { var c = _dwEl(id).getContext('2d'), v = _dw.view, d = _dw.dpr; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(d * v.s, 0, 0, d * v.s, d * v.x, d * v.y); return c; }
+function _dwPage(c) {   // paper / photo, squares
+  c.fillStyle = '#fff'; c.fillRect(0, 0, _dw.W, _dw.H); if (_dw.bg) c.drawImage(_dw.bg, 0, 0, _dw.W, _dw.H);
+  if (_dw.grid) { var g = 20 * _dw.px, i; c.strokeStyle = '#c5d9ea'; c.lineWidth = 0.8 * _dw.px; c.beginPath(); for (i = g; i < _dw.W; i += g) { c.moveTo(i, 0); c.lineTo(i, _dw.H); } for (i = g; i < _dw.H; i += g) { c.moveTo(0, i); c.lineTo(_dw.W, i); } c.stroke(); }
+}
+function _dwPaint() {
+  if (!_dw || !_dw.dpr) return; var c = _dwTf('dwBase'); c.save(); c.beginPath(); c.rect(0, 0, _dw.W, _dw.H); c.clip(); _dwPage(c); _dw.ops.forEach(function(o) { if (o !== _dw.hide) _dwOp(c, o); }); c.restore(); _dwLive(); _dwBtns();
+}
+function _dwLive() { if (!_dw) return; var c = _dwTf('dwLive'); c.beginPath(); c.rect(0, 0, _dw.W, _dw.H); c.save(); c.clip(); if (_dw.live) _dwOp(c, _dw.live); c.restore();
+  if (_dw.er) { c.beginPath(); c.arc(_dw.er[0], _dw.er[1], 11 / _dw.view.s, 0, 7); c.lineWidth = 1.5 / _dw.view.s; c.strokeStyle = '#546e7a'; c.fillStyle = 'rgba(255,255,255,0.5)'; c.fill(); c.stroke(); } }
+function _dwLiveSoon() { if (_dw.raf) return; _dw.raf = requestAnimationFrame(function() { if (_dw) { _dw.raf = 0; _dwLive(); } }); }
+function _dwOp(c, o) {
+  c.strokeStyle = c.fillStyle = o.c; c.lineCap = c.lineJoin = 'round'; c.lineWidth = o.w || 1;
+  if (o.k === 'p') {
+    var p = o.pts, n = p.length / 3, i; if (n < 2) { c.beginPath(); c.arc(p[0], p[1], o.w * 0.65, 0, 7); c.fill(); return; }
+    var mx = function(j, a) { return (p[j * 3 + a] + p[j * 3 + 3 + a]) / 2; };
+    if (!o.v) { c.beginPath(); c.moveTo(p[0], p[1]); for (i = 1; i < n - 1; i++) c.quadraticCurveTo(p[i * 3], p[i * 3 + 1], mx(i, 0), mx(i, 1)); c.lineTo(p[n * 3 - 3], p[n * 3 - 2]); c.stroke(); return; }
+    var x = p[0], y = p[1]; for (i = 1; i < n; i++) { var ex = i < n - 1 ? mx(i, 0) : p[i * 3], ey = i < n - 1 ? mx(i, 1) : p[i * 3 + 1]; c.beginPath(); c.lineWidth = o.w * (0.45 + 1.1 * p[i * 3 + 2]); c.moveTo(x, y); c.quadraticCurveTo(p[i * 3], p[i * 3 + 1], ex, ey); c.stroke(); x = ex; y = ey; }
+    return;
+  }
+  var a = o.a;
+  if (o.k === 'r') { c.lineJoin = 'miter'; c.strokeRect(Math.min(a[0], a[2]), Math.min(a[1], a[3]), Math.abs(a[2] - a[0]), Math.abs(a[3] - a[1])); return; }
+  if (o.k === 'l' || o.k === 'd') {
+    var gp = o.k === 'd' && o.t ? _dwGap(o) : 0; c.beginPath(); c.moveTo(a[0], a[1]);
+    if (gp) { c.lineTo(a[0] + (a[2] - a[0]) * (0.5 - gp), a[1] + (a[3] - a[1]) * (0.5 - gp)); c.moveTo(a[0] + (a[2] - a[0]) * (0.5 + gp), a[1] + (a[3] - a[1]) * (0.5 + gp)); }
+    c.lineTo(a[2], a[3]);
+    if (o.k === 'd') { var an = Math.atan2(a[3] - a[1], a[2] - a[0]), L = Math.min(Math.hypot(a[2] - a[0], a[3] - a[1]) / 2.5, Math.max(o.w * 3.2, o.fs * 0.55)); [[0, 1, an], [2, 3, an + Math.PI]].forEach(function(q) { [-0.5, 0.5].forEach(function(t) { c.moveTo(a[q[0]], a[q[1]]); c.lineTo(a[q[0]] + L * Math.cos(q[2] + t), a[q[1]] + L * Math.sin(q[2] + t)); }); }); }
+    c.stroke(); if (o.k === 'd' && o.t) { var up = an > Math.PI / 2 + 0.01 ? an - Math.PI : an <= -Math.PI / 2 - 0.01 ? an + Math.PI : an; _dwTxt(c, o, (a[0] + a[2]) / 2, (a[1] + a[3]) / 2, up, gp ? 0 : -(o.fs * 0.72 + o.w / 2)); }
+    return;
+  }
+  if (o.k === 't') _dwTxt(c, o, o.x, o.y, 0, 0);
+}
+function _dwTxt(c, o, x, y, an, dy) {   // a white edge keeps it readable on a photo
+  c.save(); c.translate(x, y); c.rotate(an); c.font = '700 ' + o.fs + 'px Heebo, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.direction = /[\u0590-\u05ff]/.test(o.t) ? 'rtl' : 'ltr'; } catch (e) {}
+  c.lineJoin = 'round'; c.lineWidth = o.fs * 0.28; c.strokeStyle = 'rgba(255,255,255,0.92)'; c.strokeText(o.t, 0, dy); c.fillStyle = o.c; c.fillText(o.t, 0, dy); c.restore();
+}
+// ── hit test and size ──
+function _dwSeg(px, py, a, b, c, d) { var L = (c - a) * (c - a) + (d - b) * (d - b), t = L ? Math.max(0, Math.min(1, ((px - a) * (c - a) + (py - b) * (d - b)) / L)) : 0; return Math.hypot(px - a - t * (c - a), py - b - t * (d - b)); }
+function _dwTw(o) { var c = _dwEl('dwBase').getContext('2d'); c.save(); c.font = '700 ' + o.fs + 'px Heebo, Arial, sans-serif'; var w = c.measureText(o.t || '').width; c.restore(); return w; }
+function _dwGap(o) { var L = Math.hypot(o.a[2] - o.a[0], o.a[3] - o.a[1]), w = _dwTw(o) + o.fs * 0.7; return L > w + 3 * Math.max(o.w * 3.2, o.fs * 0.55) ? w / L / 2 : 0; }   // the size stands inside the arrow; above it when the arrow is short
+function _dwMid(o) { var a = o.a, an = Math.atan2(a[3] - a[1], a[2] - a[0]), up = an > Math.PI / 2 + 0.01 ? an - Math.PI : an <= -Math.PI / 2 - 0.01 ? an + Math.PI : an, d = _dwGap(o) ? 0 : o.fs * 0.72 + o.w / 2; return [(a[0] + a[2]) / 2 + d * Math.sin(up), (a[1] + a[3]) / 2 - d * Math.cos(up)]; }
+function _dwHit(o, x, y, r) {
+  r += (o.w || 0) / 2; var a = o.a, i, p = o.pts;
+  if (o.k === 'p') { if (p.length === 3) return Math.hypot(x - p[0], y - p[1]) <= r; for (i = 3; i < p.length; i += 3) if (_dwSeg(x, y, p[i - 3], p[i - 2], p[i], p[i + 1]) <= r) return true; return false; }
+  if (o.k === 't') return Math.abs(x - o.x) <= _dwTw(o) / 2 + r && Math.abs(y - o.y) <= o.fs * 0.6 + r;
+  if (o.k === 'r') return [[0, 1, 2, 1], [2, 1, 2, 3], [2, 3, 0, 3], [0, 3, 0, 1]].some(function(q) { return _dwSeg(x, y, a[q[0]], a[q[1]], a[q[2]], a[q[3]]) <= r; });
+  if (_dwSeg(x, y, a[0], a[1], a[2], a[3]) <= r) return true; if (o.k !== 'd' || !o.t) return false; var m = _dwMid(o); return Math.hypot(x - m[0], y - m[1]) <= Math.max(o.fs * 0.6, _dwTw(o) * 0.4) + r;
+}
+function _dwBox(o) {
+  var xs = [], ys = [], m = (o.w || 0), i; if (o.pts) for (i = 0; i < o.pts.length; i += 3) { xs.push(o.pts[i]); ys.push(o.pts[i + 1]); } if (o.a) { xs.push(o.a[0], o.a[2]); ys.push(o.a[1], o.a[3]); }
+  if (o.k === 't') { var w = _dwTw(o) / 2; xs.push(o.x - w, o.x + w); ys.push(o.y - o.fs * 0.7, o.y + o.fs * 0.7); } if (o.k === 'd' && o.t) { var c = _dwMid(o), h = Math.max(_dwTw(o) / 2, o.fs * 0.7); xs.push(c[0] - h, c[0] + h); ys.push(c[1] - h, c[1] + h); }
+  return [Math.min.apply(0, xs) - m, Math.min.apply(0, ys) - m, Math.max.apply(0, xs) + m, Math.max.apply(0, ys) + m];
+}
+// ── pointer: a pen draws and then the palm / finger does not; two fingers zoom and move ──
+function _dwDown(e) {
+  if (!_dw) return; e.preventDefault(); if (e.pointerType === 'mouse' && e.button) return; if (_dwEl('dwAsk').style.display !== 'none') { if (_dw.askOk) _dw.askOk(); return; }
+  if (e.pointerType === 'pen') { if (!_dw.pen && !_dw.fOk) { _dw.pen = true; _dwBtns(); } _dw.penOn = e.pointerId; _dw.pin = null; if (_dw.cur) _dwDrop(); }
+  if (e.pointerType === 'touch') {
+    _dw.tch[e.pointerId] = [e.clientX, e.clientY]; if (_dw.penOn != null) return; var k = Object.keys(_dw.tch);
+    if (k.length === 2) { _dwDrop(); var a = _dw.tch[k[0]], b = _dw.tch[k[1]]; _dw.pin = { ids: k, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, v: Object.assign({}, _dw.view) }; return; }
+    if (k.length > 2 || _dw.pin || _dw.pen) return;
+  }
+  if (_dw.cur) return; try { _dwEl('dwLive').setPointerCapture(e.pointerId); } catch (x) {}
+  var p = _dwXY(e), z = 1 / _dw.view.s, w = _DW_PX[_dw.wid] * _dw.px, c = _DW_COL[_dw.col]; _dw.cur = { id: e.pointerId, x0: p[0], y0: p[1], cx: e.clientX, cy: e.clientY };
+  if (_dw.tool === 'p') { _dw.live = { k: 'p', c: c, w: w, v: e.pointerType === 'pen' ? 1 : 0, pts: _dwPt(p, e) }; }
+  else if (_dw.tool === 'e') { _dw.er = p; _dwErase(p); }
+  else if (_dw.tool === 't') { var hit = _dw.ops.filter(function(o) { return (o.k === 't' || (o.k === 'd' && o.t)) && _dwHit(o, p[0], p[1], 8 * z); }).pop(); if (hit) { _dw.cur.hit = hit; if (hit.k === 't') { _dw.live = hit; _dw.hide = hit; _dwPaint(); } } }
+  else _dw.live = { k: _dw.tool, c: c, w: w, a: [p[0], p[1], p[0], p[1]], fs: _dwFs() };
+  _dwLiveSoon();
+}
+function _dwFs() { return [15, 18, 24][_dw.wid] * _dw.px; }
+function _dwPt(p, e) { var r = function(v) { return Math.round(v * 10) / 10; }; return [r(p[0]), r(p[1]), Math.round((e.pressure || 0.5) * 100) / 100]; }
+function _dwMove(e) {
+  if (!_dw) return; e.preventDefault(); if (e.pointerType === 'touch' && _dw.tch[e.pointerId]) _dw.tch[e.pointerId] = [e.clientX, e.clientY];
+  if (_dw.pin) { var a = _dw.tch[_dw.pin.ids[0]], b = _dw.tch[_dw.pin.ids[1]]; if (!a || !b) return; var q = _dw.pin, r = _dwEl('dwLive').getBoundingClientRect(), s = Math.max(_dw.s0 * 0.7, Math.min(_dw.s0 * 10, q.v.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / q.d)), f = s / q.v.s, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    _dw.view = { s: s, x: mx - r.left - (q.mx - r.left - q.v.x) * f, y: my - r.top - (q.my - r.top - q.v.y) * f }; if (!_dw.raf2) _dw.raf2 = requestAnimationFrame(function() { if (_dw) { _dw.raf2 = 0; _dwPaint(); } }); return; }
+  var c = _dw.cur; if (!c || c.id !== e.pointerId) return; var p = _dwXY(e);
+  if (_dw.tool === 'p' && _dw.live) { var ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!ev.length) ev = [e]; var P = _dw.live.pts, mn = 1.2 / _dw.view.s; ev.forEach(function(x) { var t = _dwXY(x), n = P.length; if (Math.hypot(t[0] - P[n - 3], t[1] - P[n - 2]) >= mn) { P.push.apply(P, _dwPt(t, x)); } }); }
+  else if (_dw.tool === 'e') { var o = _dw.er || p; for (var i = 1; i <= 4; i++) _dwErase([o[0] + (p[0] - o[0]) * i / 4, o[1] + (p[1] - o[1]) * i / 4]); _dw.er = p; }
+  else if (_dw.tool === 't') { if (c.hit && c.hit.k === 't' && (c.mv || Math.hypot(e.clientX - c.cx, e.clientY - c.cy) > 7)) { c.mv = 1; _dw.live = Object.assign({}, c.hit, { x: c.hit.x + p[0] - c.x0, y: c.hit.y + p[1] - c.y0 }); } }
+  else if (_dw.live) _dw.live = Object.assign({}, _dw.live, { a: _dw.tool === 'r' ? [c.x0, c.y0, p[0], p[1]] : _dwSnap(c.x0, c.y0, p[0], p[1]) });
+  _dwLiveSoon();
+}
+function _dwSnap(x, y, X, Y) { var a = Math.abs(Math.atan2(Y - y, X - x)) * 180 / Math.PI; return a < 5 || a > 175 ? [x, y, X, y] : Math.abs(a - 90) < 5 ? [x, y, x, Y] : [x, y, X, Y]; }   // almost straight = straight
+function _dwUp(e) {
+  if (!_dw) return; delete _dw.tch[e.pointerId]; if (_dw.penOn === e.pointerId) _dw.penOn = null;
+  if (_dw.pin) { if (!Object.keys(_dw.tch).length) { _dw.pin = null; if (_dw.view.s < _dw.s0 * 1.03) _dwFitView(); else _dwPaint(); } return; }
+  var c = _dw.cur; if (!c || c.id !== e.pointerId) return; _dw.cur = null; var L = _dw.live, p = _dwXY(e), z = _dw.view.s; _dw.er = null;
+  if (_dw.tool === 'e') { if (c.did) _dwPush(); _dwPaint(); return; }
+  if (_dw.tool === 't') {
+    _dw.live = null; _dw.hide = null; if (c.mv) { _dw.ops[_dw.ops.indexOf(c.hit)] = L; _dwPush(); _dwPaint(); return; } _dwPaint();
+    if (c.hit) { var h = c.hit; _dwAsk(h.k === 'd', h.t, function(t) { var i = _dw.ops.indexOf(h); if (i < 0) return; if (t || h.k === 'd') _dw.ops[i] = Object.assign({}, h, { t: t }); else _dw.ops.splice(i, 1); _dwPush(); }); return; }
+    if (Math.hypot(e.clientX - c.cx, e.clientY - c.cy) > 14) return; var col = _DW_COL[_dw.col], fs = _dwFs(); _dwAsk(false, '', function(t) { if (t) { _dw.ops.push({ k: 't', c: col, x: p[0], y: p[1], t: t, fs: fs }); _dwPush(); } }); return;
+  }
+  _dw.live = null; if (!L) return;
+  if (L.a && Math.hypot(L.a[2] - L.a[0], L.a[3] - L.a[1]) * z < 6) { _dwPaint(); return; }   // a tap, not a line
+  _dw.ops.push(L); _dwPush(); _dwPaint();
+  if (L.k === 'd') _dwAsk(true, '', function(t) { var i = _dw.ops.indexOf(L); if (i >= 0 && t) { _dw.ops[i] = Object.assign({}, L, { t: t }); _dw.hist[_dw.hi] = _dw.ops.slice(); _dwDraftPut(); } });   // the arrow and its size = one step back
+}
+function _dwDrop() { _dw.cur = null; _dw.live = null; _dw.er = null; _dw.hide = null; _dw.ops = _dw.hist[_dw.hi].slice(); _dwPaint(); }
+function _dwCancel(e) { if (!_dw) return; delete _dw.tch[e.pointerId]; if (_dw.penOn === e.pointerId) _dw.penOn = null; if (_dw.cur && _dw.cur.id === e.pointerId) _dwDrop(); if (_dw.pin && !Object.keys(_dw.tch).length) _dw.pin = null; }
+function _dwErase(p) { var r = 9 / _dw.view.s, n = _dw.ops.filter(function(o) { return !_dwHit(o, p[0], p[1], r); }); if (n.length !== _dw.ops.length) { _dw.ops = n; if (_dw.cur) _dw.cur.did = 1; _dwPaint(); } }
+// ── steps ──
+function _dwPush() { _dw.hist = _dw.hist.slice(0, _dw.hi + 1).concat([_dw.ops.slice()]).slice(-80); _dw.hi = _dw.hist.length - 1; _dwBtns(); _dwDraftPut(); }
+function _dwUndo(d) { if (!_dw) return; _dwAskX(); var i = _dw.hi + d; if (i < 0 || i >= _dw.hist.length) return; _dw.hi = i; _dw.ops = _dw.hist[i].slice(); _dwPaint(); _dwDraftPut(); }
+function _dwClear() { if (!_dw) return; _dwAskX(); if (_dw.ops.length) { _dw.ops = []; _dwPush(); _dwPaint(); showToast('הציור נוקה — ↩ מחזיר אותו'); } else if (_dw.bg) { _dw.bg = null; _dw.bgUrl = ''; _dwPaint(); _dwDraftPut(); showToast('התמונה הוסרה'); } }
+function _dwTool(t) { if (!_dw) return; _dwAskX(); _dw.tool = t; _dwBtns(); }
+function _dwSet(k, v) { if (!_dw) return; if (k === 'grid') { _dw.grid = !_dw.grid; _dwPaint(); _dwDraftPut(); return; } _dw[k] = v; if (_dw.tool === 'e') _dw.tool = 'p'; _dwBtns(); }
+function _dwPenTgl() { if (!_dw) return; _dw.pen = !_dw.pen; _dw.fOk = !_dw.pen; _dwBtns(); showToast(_dw.pen ? '✍️ רק העט מצייר — היד לא מפריעה' : '☝️ גם האצבע מציירת'); }
+function _dwBtns() {
+  if (!_dw || !_dwEl('dwT_p')) return; var on = function(id, y) { var b = _dwEl(id); b.style.background = y ? '#0d47a1' : '#eef2f5'; b.style.color = y ? '#fff' : '#37474f'; b.setAttribute('aria-pressed', y ? 'true' : 'false'); }, en = function(id, y) { var b = _dwEl(id); b.disabled = !y; b.style.opacity = y ? '1' : '0.35'; b.style.background = '#eef2f5'; b.style.color = '#37474f'; };
+  ['p', 'l', 'd', 'r', 't', 'e'].forEach(function(t) { on('dwT_' + t, _dw.tool === t); }); on('dwGrid', _dw.grid); on('dwPhoto', !!_dw.bg); en('dwUndo', _dw.hi > 0); en('dwRedo', _dw.hi < _dw.hist.length - 1); en('dwClear', _dw.ops.length || _dw.bg);
+  [0, 1, 2, 3].forEach(function(i) { var b = _dwEl('dwC' + i), y = _dw.col === i; b.firstChild.style.boxShadow = y ? '0 0 0 2.5px #fff,0 0 0 5px ' + _DW_COL[i] : 'none'; b.setAttribute('aria-pressed', y); }); [0, 1, 2].forEach(function(i) { var b = _dwEl('dwW' + i), y = _dw.wid === i; b.style.background = y ? '#cfe0f3' : 'none'; b.setAttribute('aria-pressed', y); });
+  var pb = _dwEl('dwPen'); pb.style.display = _dw.pen || _dw.fOk ? '' : 'none'; pb.textContent = _dw.pen ? '✍️ רק עט' : '☝️ גם אצבע'; _dwEl('dwFit').style.display = _dw.view.s > _dw.s0 * 1.03 ? '' : 'none';
+}
+// ── size / text box, at the top so the keyboard does not cover it ──
+function _dwAsk(dim, val, cb) {
+  var el = _dwEl('dwAsk'), m = dim && /^(.*?)\s*(ס״מ|מ״מ|מ׳)$/.exec(val || ''), un = dim ? (val ? (m ? m[2] : '') : _dw.unit) : '', done = false;
+  var paint = function() { el.querySelectorAll('[data-u]').forEach(function(b) { var y = b.getAttribute('data-u') === un; b.style.background = y ? '#0d47a1' : '#eef2f5'; b.style.color = y ? '#fff' : '#37474f'; }); };
+  el.innerHTML = '<div style="background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.28);padding:10px;max-width:460px;margin:0 auto;"><div style="display:flex;gap:7px;"><input id="dwIn" ' + (dim ? 'inputmode="decimal" ' : '') + 'autocomplete="off" maxlength="60" placeholder="' + (dim ? 'מידה, למשל 120' : 'טקסט') + '" style="flex:1;min-width:0;height:44px;border:1.5px solid #90a4ae;border-radius:10px;padding:0 12px;font-size:17px;font-weight:700;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;-webkit-user-select:text;user-select:text;">' +
+    '<button type="button" id="dwOk" style="flex:none;height:44px;padding:0 18px;border:none;border-radius:10px;background:#2e7d32;color:#fff;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✓ אישור</button></div>' +
+    (dim ? '<div style="display:flex;gap:6px;margin-top:8px;">' + ['ס״מ', 'מ׳', 'מ״מ', ''].map(function(u) { return '<button type="button" data-u="' + u + '" style="flex:1;height:36px;border:none;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">' + (u || 'בלי') + '</button>'; }).join('') + '</div>' : '') + '</div>';
+  el.style.display = 'block'; var inp = _dwEl('dwIn'); inp.value = m ? m[1] : (val || ''); paint();
+  _dw.askOk = function(no) { if (done) return; done = true; var t = inp.value.replace(/\s+/g, ' ').trim(); _dw.askOk = null; el.style.display = 'none'; el.innerHTML = ''; try { inp.blur(); } catch (e) {} if (dim && !val && t) { _dw.unit = un; try { localStorage.setItem('yb_dwUnit', un); } catch (e2) {} } if (!no) { cb(t && un ? t + ' ' + un : t); _dwPaint(); } };
+  _dwEl('dwOk').onclick = function() { _dw.askOk(); }; inp.onkeydown = function(e) { if (e.key === 'Enter') { e.preventDefault(); _dw.askOk(); } };
+  el.querySelectorAll('[data-u]').forEach(function(b) { b.onmousedown = function(e) { e.preventDefault(); }; b.onclick = function() { un = b.getAttribute('data-u'); paint(); }; }); inp.focus();
+}
+function _dwAskX() { if (_dw && _dw.askOk) _dw.askOk(); }
+function _dwBar(txt, btns) {
+  var el = _dwEl('dwAsk'); el.innerHTML = '<div style="background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.28);padding:12px;max-width:460px;margin:0 auto;"><div style="font-size:14.5px;font-weight:800;color:#263238;margin-bottom:10px;line-height:1.4;">' + txt + '</div><div style="display:flex;gap:7px;">' +
+    btns.map(function(b) { return '<button type="button" onclick="' + b[1] + '" style="flex:1;min-height:42px;border:none;border-radius:10px;font-size:13.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;background:' + (b[2] === 1 ? '#0d47a1' : b[2] === 2 ? '#ffebee' : '#eceff1') + ';color:' + (b[2] === 1 ? '#fff' : b[2] === 2 ? '#b71c1c' : '#37474f') + ';">' + b[0] + '</button>'; }).join('') + '</div></div>'; el.style.display = 'block'; _dw.askOk = null;
+}
+function _dwBarX() { var el = _dwEl('dwAsk'); if (el) { el.style.display = 'none'; el.innerHTML = ''; } }
+// ── out ──
+function _dwExit() { if (!_dw) return; _dwAskX(); if (!_dw.ops.length) { _dwClose(); return; } _dwBar('לצאת בלי לשמור את הציור?', [['💾 שמור', '_dwBarX();_dwSave()', 1], ['המשך לצייר', '_dwBarX()', 0], ['🗑 מחק ציור', '_dwClose()', 2]]); }
+function _dwClose() { if (!_dw) return; window.removeEventListener('resize', _dw.onR); _dw = null; _dwDraftDel(); var ov = _dwEl('dwOverlay'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+function _dwExport() {   // → Promise<Blob>. A blank page is cut to the drawing, a photo stays whole
+  var b = [0, 0, _dw.W, _dw.H], pad = 26 * _dw.px;
+  if (!_dw.bg) { var x = [1e9, 1e9, -1e9, -1e9]; _dw.ops.forEach(function(o) { var q = _dwBox(o); x = [Math.min(x[0], q[0]), Math.min(x[1], q[1]), Math.max(x[2], q[2]), Math.max(x[3], q[3])]; });
+    var mw = _dw.W * 0.45, cx = (x[0] + x[2]) / 2, cy = (x[1] + x[3]) / 2, hw = Math.max((x[2] - x[0]) / 2 + pad, mw / 2), hh = Math.max((x[3] - x[1]) / 2 + pad, mw / 2); b = [Math.max(0, cx - hw), Math.max(0, cy - hh), Math.min(_dw.W, cx + hw), Math.min(_dw.H, cy + hh)]; }
+  var w = b[2] - b[0], h = b[3] - b[1], s = 1600 / Math.max(w, h), c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s); var g = c.getContext('2d'); g.setTransform(s, 0, 0, s, -b[0] * s, -b[1] * s); _dwPage(g); _dw.ops.forEach(function(o) { _dwOp(g, o); });
+  return new Promise(function(res, rej) { c.toBlob(function(x) { x ? res(x) : rej(new Error('הציור לא נשמר')); }, 'image/jpeg', 0.9); });
+}
+function _dwSave() {
+  if (!_dw) return; _dwAskX(); _dwBarX(); if (!_dw.ops.length) { showToast(_dw.bg ? 'עוד לא ציירת על התמונה' : 'הדף ריק'); return; } var t = _dw.target;
+  _dwExport().then(function(b) { return _skShrink(b, 240, 0.6).then(_skB64).then(function(th) { _skLabelBox(Object.assign({ after: null, pdf: false, kind: '' }, t, { blob: b, thumb: th, dw: 1 })); }); }).catch(function(e) { showToast('⚠️ ' + e.message); });
+}
+function _dwJob(boxId) { var el = _dwEl(boxId); if (el) _dwOpen({ boxId: boxId, jobId: el.getAttribute('data-job'), client: el.getAttribute('data-client') }); }
+function _dwOnSketch() {   // ✏️ in the viewer: draws on a copy
+  var v = _skView; if (!v) return; var x = (_skLists[v.k] || [])[v.i], b = x && _skBlobs[x.id]; if (!b) { showToast('⏳ עוד טוען…'); return; }
+  _skViewClose(); _dwOpen(v.k === 'note#Q' ? { quote: 1 } : x.kind === 'note' ? { note: 1 } : { boxId: v.boxId, jobId: x.jobId, client: x.client }, b);
+}
+// ── a sketch in a journal note ──
+var _nk = { ask: {} };
+function _nkCode(t) { var m = /#SK([0-9A-Z]{6})\b/.exec(String(t || '')); return m ? m[1] : ''; }
+function _nkTxt(t) { return String(t == null ? '' : t).replace(/\s*#SK[0-9A-Z]{6}\b/g, ''); }
+function _nkBare(t) { t = _nkTxt(t).replace(/^\s*📐\s*/, '').trim(); return /^סקיצה( להצעת מחיר)?$/.test(t) ? '' : t; }   // only the name he gave
+function _nkMap() { if (!_nk.m) { try { _nk.m = JSON.parse(localStorage.getItem('yb_nSk') || '{}') || {}; } catch (e) { _nk.m = {}; } } return _nk.m; }
+function _nkSave() { var m = _nkMap(), k = Object.keys(m); if (k.length > 40) k.sort(function(a, b) { return (m[a].at || 0) - (m[b].at || 0); }).slice(0, k.length - 40).forEach(function(c) { delete m[c]; }); try { localStorage.setItem('yb_nSk', JSON.stringify(m)); } catch (e) {} }
+function _nkPut(s) { var c = /^NOTE-([0-9A-Z]{6})-/.exec(s.name || ''); if (!c) return ''; _nkMap()[c[1]] = Object.assign({ at: Date.now() }, s); _nkSave(); return c[1]; }
+function _nkNeed(texts, then) {   // loads the pictures that this device does not have yet
+  var m = _nkMap(), want = texts.map(_nkCode).filter(function(c, i, a) { return c && !m[c] && !(_nk.ask[c] > Date.now() - 6e4) && a.indexOf(c) === i; }); if (!want.length || !SHEETS_URL) return; want.forEach(function(c) { _nk.ask[c] = Date.now(); });
+  fetch(SHEETS_URL + '?action=noteSketches&codes=' + want.join(',') + '&_t=' + Date.now()).then(_skJson).then(function(j) { if (!j || !j.ok || !j.map) return; var n = 0; Object.keys(j.map).forEach(function(c) { if (_nkPut(j.map[c])) n++; }); if (n) then(); }).catch(function() {});
+}
+function _nkOpen(c) {
+  var x = _nkMap()[c]; if (!x) { delete _nk.ask[c]; _nkNeed(['#SK' + c], function() { _nkOpen(c); }); showToast('⏳ טוען את הסקיצה…'); return; }
+  _skLists['note#' + c] = [x]; _skView = { k: 'note#' + c, i: 0, boxId: '', del: false }; _skViewRender();
+}
+function _nkThumb(t, size) {   // the picture in the note, or an icon until it is loaded
+  var c = _nkCode(t); if (!c) return ''; var x = _nkMap()[c]; size = size || 52;
+  return '<button type="button" onclick="event.stopPropagation();_nkOpen(\'' + c + '\')" aria-label="פתח סקיצה" style="flex:none;width:' + size + 'px;height:' + size + 'px;border:1px solid #cfd8dc;border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:pointer;">' + (x && x.thumb ? '<img src="' + _geEsc(x.thumb) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : '<span style="font-size:' + Math.round(size * 0.45) + 'px;">📐</span>') + '</button>';
+}
+function _nkRefresh() { try { loadLatestNotes(true); } catch (e) {} try { _nsPull(true); } catch (e2) {} }
+// ── a note's sketch → a job ──
+function _nkAttach(idx) {
+  var n = (_yomanItems || [])[idx], c = n && _nkCode(n.note), x = c && _nkMap()[c]; _ynMenuClose(); if (!x) { showToast('⏳ הסקיצה עוד נטענת — נסה שוב'); if (c) { delete _nk.ask[c]; _nkNeed([n.note], function() { _nkRefresh(); }); } return; }
+  _nk.at = x; _nk.q = ''; var ov = _dwEl('nkOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'nkOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20070;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:480px;height:80vh;display:flex;flex-direction:column;direction:rtl;padding:14px 16px max(env(safe-area-inset-bottom,12px),12px);box-sizing:border-box;">' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' + _nkThumb('#SK' + c, 46) + '<div style="flex:1;font-size:15.5px;font-weight:900;color:#0d47a1;">לאיזו עבודה לצרף?</div><button onclick="_dwEl(\'nkOverlay\').style.display=\'none\'" aria-label="סגור" style="background:#f0f0f0;border:none;border-radius:10px;width:42px;height:40px;font-size:15px;cursor:pointer;">✕</button></div>' +
+    '<input id="nkQ" placeholder="חיפוש: מספר, לקוח או תיאור" oninput="_nk.q=this.value;_nkJobs()" style="height:44px;border:1.5px solid #b0bec5;border-radius:11px;padding:0 12px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;width:100%;flex:none;"><div id="nkErr" style="font-size:12.5px;color:#c62828;"></div><div id="nkList" style="flex:1;min-height:0;overflow-y:auto;margin-top:8px;"></div></div>';
+  _nkJobs(); fetch(SHEETS_URL + '?action=sketchJobs&_t=' + Date.now()).then(_skJson).then(function(j) { if (!j || !j.ok) throw new Error((j && j.error) || 'לא נטען'); _nk.jobs = j.jobs; _nkJobs(); }).catch(function(e) { _skWhy(e).then(function(m) { var el = _dwEl('nkErr'); if (el && !_nk.jobs) { el.textContent = '⚠️ ' + m; _dwEl('nkList').innerHTML = ''; } }); });
+}
+function _nkJobs() {
+  var el = _dwEl('nkList'); if (!el) return; if (!_nk.jobs) { el.innerHTML = '<div style="color:#90a4ae;font-size:13px;padding:10px 0;">⏳ טוען עבודות…</div>'; return; }
+  var w = String(_nk.q || '').split(/\s+/).map(_efLoose).filter(Boolean), l = _nk.jobs.filter(function(j) { var t = _efLoose(j.join(' ')); return w.every(function(x) { return t.indexOf(x) !== -1; }); }); _nk.show = l.slice(0, 60);
+  el.innerHTML = _nk.show.map(function(j, i) { var cc = null; try { cc = clientColor(j[1]); } catch (e) {} return '<button onclick="_nkGo(' + i + ')" style="display:block;width:100%;text-align:right;border:1px solid #e0e6ea;background:#fff;border-radius:11px;padding:9px 11px;margin-bottom:6px;cursor:pointer;font-family:Heebo,sans-serif;"><span style="font-size:11px;font-weight:900;color:#fff;background:' + ((cc && cc.solid) || '#00838f') + ';border-radius:5px;padding:1px 6px;">' + _geEsc(j[1]) + '</span> <span style="font-size:12px;color:#546e7a;font-weight:700;">' + _geEsc(j[0]) + (j[3] ? ' · ' + _geEsc(j[3]) : '') + '</span><span style="display:block;font-size:14px;color:#212121;margin-top:3px;line-height:1.35;">' + _geEsc(j[2] || '—') + '</span></button>'; }).join('') || '<div style="color:#90a4ae;font-size:13px;padding:10px 0;">לא נמצאה עבודה</div>';
+}
+function _nkGo(i) {
+  var j = (_nk.show || [])[i], x = _nk.at; if (!j || !x || _nk.busy) return; _nk.busy = 1; var er = _dwEl('nkErr'); er.style.color = '#546e7a'; er.textContent = '⏳ מצרף ל-' + j[0] + '…';
+  _nkSend(x, j[0], j[1]).then(function() { _nk.busy = 0; _dwEl('nkOverlay').style.display = 'none'; showToast('✓ הסקיצה עברה ל-' + j[0] + ' וההערה נסגרה'); _nkRefresh(); }).catch(function(e) { _nk.busy = 0; _skWhy(e).then(function(m) { er.style.color = '#c62828'; er.textContent = '⚠️ ' + m; }); });
+}
+function _nkSend(x, jobId, client) {   // → Promise
+  return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'attachSketch', id: x.id, jobId: jobId, client: client }) }).then(_skJson).then(function(r) {
+    if (!r || !r.ok) throw new Error((r && r.error) || 'לא צורף'); _nkPut(r.sketch); var k = _skKey(client, jobId); if (_skLists[k]) { _skLists[k] = _skLists[k].filter(function(y) { return y.id !== x.id; }).concat([r.sketch]); _skIdxSet(k, _skLists[k].length); } else _skIdxSet(k, (_skIdx()[k] || 0) + 1); _skRenderAll(k); return r.sketch; });
+}
+// ── sketches of a quotation that is being prepared: journal notes until the quotation is saved, then they move to its job ──
+function _dqGet() { try { var d = JSON.parse(localStorage.getItem('yb_qSk') || 'null'); return d && Date.now() - d.ts < 12 * 36e5 && Array.isArray(d.l) ? d.l : []; } catch (e) { return []; } }
+function _dqPut(l) { try { if (l.length) localStorage.setItem('yb_qSk', JSON.stringify({ ts: Date.now(), l: l })); else localStorage.removeItem('yb_qSk'); } catch (e) {} _skLists['note#Q'] = l; _dqRender(); }
+function _dqLines() { return _dwEl('qsLinesList') ? _getQsLines() : ((_preSurveyPendingJob && _preSurveyPendingJob._lines) || []); }
+function _dqRender() {
+  var l = _skLists['note#Q'] = _dqGet(); ['dqPre', 'dqQuote'].forEach(function(id) { var el = _dwEl(id); if (!el) return; var q = id === 'dqQuote'; if (q && !l.length) { el.innerHTML = ''; return; } el.setAttribute('data-sk', 'note#Q');
+    el.innerHTML = '<div style="background:#f5f9fc;border:1px solid #dbe7ef;border-radius:12px;padding:10px 12px;margin:0 0 10px;direction:rtl;font-family:Heebo,sans-serif;"><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;font-size:13px;font-weight:900;color:#0d47a1;">📐 סקיצות להצעה' + (l.length ? ' (' + l.length + ')' : '') + '</div>' + (q ? '' : '<button type="button" onclick="_dwOpen({quote:1})" style="min-height:40px;padding:0 16px;border:none;border-radius:10px;background:#0d47a1;color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✏️ צייר</button>') + '</div>' +
+      (l.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px;">' + l.map(function(x, i) { return '<div style="position:relative;flex:none;">' + _skThumbHtml(x, "_skOpen('" + id + "'," + i + ")") + '<button type="button" onclick="_dqDrop(' + i + ')" aria-label="הסר מההצעה" style="position:absolute;top:-2px;left:-2px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#546e7a;color:#fff;font-size:11px;font-weight:900;padding:0;cursor:pointer;">✕</button></div>'; }).join('') + '</div><div style="font-size:11px;color:#78909c;margin-top:4px;">כשההצעה תישמר, הסקיצות יצורפו לעבודה. עד אז הן ביומן.</div>' : '') + '</div>'; });
+}
+function _dqDrop(i) { var l = _dqGet(); l.splice(i, 1); _dqPut(l); showToast('הוסר מההצעה — הסקיצה נשארת ביומן'); }
+function _dqAttach(jobIds, descs, client) {   // the quotation was saved in the sheet
+  var l = _dqGet(); if (!l.length) return; var ok = jobIds.map(function(j) { j = String(j || '').trim(); return j && j.indexOf('Error') === -1 ? j : ''; }), first = ok.filter(Boolean)[0]; if (!first) return; _dqPut([]); var bad = 0, n = l.length;
+  var next = function() { var x = l.shift(); if (!x) { showToast(bad ? '⚠️ ' + bad + ' סקיצות לא צורפו — הן ביומן' : '📐 ' + (n > 1 ? n + ' סקיצות צורפו' : 'הסקיצה צורפה') + ' להצעה'); _nkRefresh(); return; }
+    var i = descs.map(_efLoose).indexOf(_efLoose(x.line || '')); _nkSend(x, (i >= 0 && ok[i]) || first, client).catch(function() { bad++; }).then(next); };
+  next();
 }
 // ── send-to-client box: the quote's sketches as ticks (off by default) ──
 var _qsSk = { list: [], sel: {} };
@@ -16118,7 +16422,7 @@ function _renderCaspitQuoteForm() {
       '<label style="font-size:12px;font-weight:700;color:#555;margin-bottom:0;">Line Items</label>' +
       '<span id="caspitRowCount" style="font-size:11px;color:#aaa;">1 row</span>' +
     '</div>' +
-    '<div id="caspitQuoteRows"></div>' +
+    '<div id="caspitQuoteRows"></div><div id="dqQuote"></div>' +   // v1147
     '<button onclick="addCaspitQuoteRow()" type="button" style="width:100%;padding:10px;background:none;border:2px dashed #0d47a1;border-radius:10px;color:#0d47a1;font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;margin-bottom:8px;">+ Add Row</button>' +
     '<button onclick="_getAIPriceRows()" id="aiRowsBtn" type="button" style="width:100%;padding:11px;background:#1565c0;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:6px;">💡 הצע מחיר לכל השורות</button>' +
     '<div id="aiRowsMsg" style="margin-bottom:12px;"></div>' +
@@ -16205,7 +16509,7 @@ function _renderCaspitQuoteForm() {
     _pendingQuoteIds = (_quotePrefill && _quotePrefill.pendingIds) ? _quotePrefill.pendingIds.slice() : [];
     _quotePrefill = {}; // consume — prevent re-apply on re-render
   }
-  setTimeout(_applyQuotePrefill, 150);
+  setTimeout(_applyQuotePrefill, 150); _dqRender();   // v1147
 
   // Load sheet clients and auto-select from prefill
   fetch(SHEETS_URL + '?action=getClients')
@@ -16565,6 +16869,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       _cqTags = {};
     } catch(e){}
     if (!jobIds.length) { showToast('⚠️ Step 1 failed: sheet save returned no IDs'); btn.textContent = '💼 Save & Send to Caspit'; btn.disabled = false; return; }
+    try { _dqAttach(jobIds, rowData.map(function(r) { return r.desc; }), sheetClient); } catch (_eDq) {}   // v1147
     try { _linkBriefingToJobs(_quoteBriefingId, jobIds, rowData.map(function(r){ return r.desc; })); _quoteBriefingId = null; } catch(_eLink) {}   // v1006
     _pbFastRefresh();   // accumulate these lines into מחירון כללי (fast, background)
     btn.textContent = '⏳ Sending to Caspit…';
@@ -17812,9 +18117,9 @@ function _bfForm(j, ai, why) {
   else if (!tools.length) tools = (getCategoryTools()[cat] || []).slice(0, 8);
   var ban = why ? _bfBanner('fail', why) : got && st.some(function(x) { return !x.length; }) ? _bfBanner('fail', 'part') : '';
   try {
-    body.innerHTML = '<div id="bfTop">' + ban + '</div>' + _qsSubBannerHtml(j._sub) + _renderPreSurveyBodyAI(ai.descSummary || '', steps, keys, tools, mats, L.join(' | '), cat, L);
+    body.innerHTML = '<div id="bfTop">' + ban + '</div>' + _qsSubBannerHtml(j._sub) + (j._forQuotation ? '<div id="dqPre"></div>' : '') + _renderPreSurveyBodyAI(ai.descSummary || '', steps, keys, tools, mats, L.join(' | '), cat, L);
     body.querySelectorAll('[data-val]').forEach(function(el) { if (el.dataset.val) el.value = el.dataset.val; });
-    body.scrollTop = 0;
+    body.scrollTop = 0; _dqRender();   // v1147
   } catch (e2) {
     body.innerHTML = '<div style="padding:16px;direction:rtl;"><div style="color:#c62828;font-size:13px;margin-bottom:12px;">⚠️ ' + _geEsc(e2.message || 'error') + '</div>' +
       '<button onclick="_submitBriefing()" style="width:100%;padding:13px;background:#0d47a1;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">המשך ←</button></div>';
@@ -18308,6 +18613,7 @@ function openQuotationWithSurvey() {
       '<div><div style="font-size:11px;color:#888;margin-bottom:4px;direction:rtl;">קטגוריה</div>' +
       '<select id="qsCat" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;"><option value="">⏳ טוען קטגוריות…</option></select>' +
       '<div id="qsCatRetry" style="display:none;font-size:11px;color:#c00;margin-top:4px;direction:rtl;">⚠️ טעינה נכשלה — <span onclick="_loadQsCategories(document.getElementById(\'qsClient\').value)" style="text-decoration:underline;cursor:pointer;">נסה שוב</span></div></div>' +
+    '<div id="dqPre"></div>' +   // v1147
     _qsWhoHtml() +
     '<div id="qsGoal"></div>' +   // v1142
     '</div>' +
@@ -18320,6 +18626,7 @@ function openQuotationWithSurvey() {
   _loadQsCategories('');
   _qsRenderWho();
   _pgWatch();   // v1142
+  _dqPut([]);   // v1147: a new quotation starts without sketches (older ones are in the journal)
 }
 
 function _loadQsClients(_isRetry) {
