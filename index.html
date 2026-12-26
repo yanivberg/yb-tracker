@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1142</title>
+<title>י.ב.אחזקות — v1143</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1142
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1143
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1143 · 26/12/2026 · דורש Apps Script v279 (v1143 כולל את v1037–v1142)
+• בדיקת הרווחיות בתדריך תמיד אומרת מה קרה: בודק, עבודות כאלה ביעד, אין מספיק עבודות דומות, או למה הבדיקה לא פעלה (למשל Apps Script ישן) עם "נסה שוב".
+
 v1142 · 26/12/2026 · דורש Apps Script v279 (v1142 כולל את v1037–v1141)
 • 🟠🔴 התראת רווחיות לפני שכותבים מחיר: אם עבודות דומות יצאו בדרך כלל מתחת ליעד לשעה, מופיע כרטיס בתדריך להצעת מחיר ותזכורת ליד המחיר.
 • הכרטיס מראה את העבודות הקודמות ומציע מחיר: השעות שלך × החריגה הרגילה × היעד + חומרים. שעות שהוכנסו בתדריך עוברות להצעה.
@@ -2449,7 +2452,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1142</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1143</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -18491,17 +18494,24 @@ function _pgLoad() {   // → Promise. The last answer on this device is used at
   if (_pg.load) return _pg.load; if (!_pg.jobs && _pg.fail && Date.now() - _pg.fail < 8000) return Promise.resolve(); var c = null; try { c = JSON.parse(localStorage.getItem('yb_pgJobs') || 'null'); } catch (e) {}
   if (!_pg.jobs && c && c.j) _pgSet(c.j);
   if (_pg.jobs && c && Date.now() - c.t < 216e5) return Promise.resolve();
-  var get = function() { return _scPost('pphJobs', {}); };
-  _pg.load = get().catch(function() { return new Promise(function(r) { setTimeout(r, 1800); }).then(get); }).then(function(j) {
+  // the briefing loads clients and categories at the same moment and Apps Script may turn one of the requests away: three tries
+  var get = function() { return _scPost('pphJobs', {}); }, again = function(ms) { return function(e) { if (_scAuth || /Apps Script/.test(e.message)) throw e; return new Promise(function(r) { setTimeout(r, ms); }).then(get); }; };
+  _pg.err = ''; _pg.load = get().catch(again(1800)).catch(again(4000)).then(function(j) {
     _pgSet(j.jobs || []); try { localStorage.setItem('yb_pgJobs', JSON.stringify({ t: Date.now(), j: j.jobs || [] })); } catch (e) {}
     _pg.load = null; _pgSoon(); _pgQSoon();
-  }).catch(function() { _pg.load = null; _pg.fail = Date.now(); });   // no connection / old Apps Script: no warning, nothing else is affected
+  }).catch(function(e) {   // v1143: never silent — the briefing and the quotation say why there is no check
+    _pg.fail = Date.now(); return _skWhy(e).then(function(m) { _pg.load = null; _pg.err = m || 'אין חיבור'; _pgSoon(); _pgQSoon(); });
+  });
   return _pg.load;
 }
+function _pgRetry() { _pg.fail = 0; _pg.err = ''; _pgLoad(); _pgSurvey(); _pgQuote(); }
+function _pgErrHtml() { return '⚠️ בדיקת הרווחיות לא פעלה: ' + _geEsc(_pg.err) + ' <button type="button" onclick="_pgRetry()" style="min-height:34px;padding:3px 11px;margin-top:4px;background:#fff;border:1.5px solid #ffb74d;border-radius:9px;color:#a34700;font-size:12px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">נסה שוב</button>'; }
 function _pgSum(l) { var a = 0, g = 0; l.forEach(function(j) { a += j.act; g += j.gp; }); return a > 0 ? g / a : 0; }
 // → null (nothing to warn about / not enough jobs) or {level, rate, goal, n, below, kind, cat, jobs, odd, factor, est, why}
 function _pgCheck(desc, cat, client) {
+  _pg.res = null;   // v1143: why there is no warning: {few} | {rate, n}
   if (!_pg.jobs || !String(desc || '').trim() || cat === 'פיקוח' || _PG_SUP.test(String(desc).trim())) return null;
+  _pg.res = { few: 1 };
   var base = _pg.jobs.filter(function(j) { return !j.sup && !j.sub; }), N = _pg.jobs.length, q = _pgWords(desc), idf = function(w) { return Math.log(1 + N / (_pg.df[w] || 0.5)) * (_PG_VERB[w] ? 0.35 : 1); };
   var tot = q.reduce(function(s, w) { return s + (_pg.df[w] ? idf(w) : 0); }, 0) || 1;
   var sim = base.map(function(j) {
@@ -18516,7 +18526,7 @@ function _pgCheck(desc, cat, client) {
     return top && by[top] === sim.length && near[0].s >= 0.6 ? _pgCheck(desc, top, client) : null;
   }
   if (sim.filter(ok).length < 3) { kind = 'cat'; all = base.filter(function(j) { return j.cat === cat; }); if (all.filter(ok).length < 3) return null; }
-  var l = all.filter(ok), goal = +AVG_PPH_TARGET || 500, rate = _pgSum(l); if (rate >= goal) return null;
+  var l = all.filter(ok), goal = +AVG_PPH_TARGET || 500, rate = _pgSum(l); if (rate >= goal) { _pg.res = { rate: Math.round(rate), n: l.length }; return null; }
   var e = l.filter(function(j) { return j.est > 0; }); if (e.length < 3) e = base.filter(function(j) { return ok(j) && j.est > 0 && j.cat === (cat || (l[0] || {}).cat); });
   var sa = 0, se = 0, sg = 0; e.forEach(function(j) { sa += j.act; se += j.est; sg += j.gp; }); var f = se > 0 && e.length >= 3 ? Math.min(2.5, Math.max(1, sa / se)) : 1; if (f < 1.05) f = 1;
   return { level: rate < goal * _PG_MIN ? 'red' : 'orange', rate: Math.round(rate), goal: goal, n: l.length, below: l.filter(function(j) { return j.gp / j.act < goal; }).length, kind: kind, cat: cat, client: client || '', desc: desc, jobs: all, factor: Math.round(f * 100) / 100,
@@ -18542,13 +18552,19 @@ function _pgWatch() {   // on opening the briefing
 }
 function _pgLine(d) { var k = String(d || '').trim(); return _pg.lines[k] || (_pg.lines[k] = { h: '', m: '' }); }
 function _pgSurvey() {
-  var el = document.getElementById('qsGoal'); if (!el) return; if (!_pg.jobs) _pgLoad();   // the first try may have failed
+  var el = document.getElementById('qsGoal'); if (!el) return; if (!_pg.jobs && !_pg.err) _pgLoad();   // the first try may have failed
   var cat = (document.getElementById('qsCat') || {}).value || '', client = (document.getElementById('qsClient') || {}).value || '', sub = ((document.getElementById('qsWhoVal') || {}).value === 'sub');
   _getQsLines().forEach(function(d) { var v = _pgLine(d); v.cat = cat; v.sub = sub; });   // the quotation form asks for these
-  var cs = sub ? [] : _getQsLines().map(function(d) { return _pgCheck(d, cat, client); }).filter(Boolean), many = _getQsLines().length > 1;
+  var info = '', typed = _getQsLines(), tiny = 'font-size:12.5px;line-height:1.5;border-radius:10px;padding:8px 11px;margin-top:8px;direction:rtl;';
+  var cs = sub ? [] : typed.map(function(d) {
+    var c = _pgCheck(d, cat, client), r = _pg.res, nm = typed.length > 1 ? _geEsc(d) + ': ' : '';
+    if (!c && r) info += '<div style="' + tiny + (r.few ? 'background:#f5f5f5;color:#616161;">' + nm + 'אין מספיק עבודות דומות כדי לבדוק רווחיות' + (cat ? '' : ' — בחר קטגוריה') : 'background:#e8f5e9;color:#1b5e20;">✓ ' + nm + 'עבודות כאלה ביעד: ₪' + _pgNum(r.rate) + ' לשעה (' + r.n + ' עבודות)') + '</div>';
+    return c;
+  }).filter(Boolean), many = _getQsLines().length > 1;
   // several lines judged by the same category = one card is enough
   var seen = false; cs = cs.filter(function(c) { if (c.kind !== 'cat') return true; if (seen) return false; seen = true; return true; });
-  var sig = JSON.stringify(cs.map(function(c) { return [c.desc, c.cat, c.client, c.rate, c.n, c.goal]; })); if (el.dataset.sig === sig) return; el.dataset.sig = sig; _pg.cur = cs;
+  if (!sub && typed.length && !_pg.jobs) info = _pg.err ? '<div style="' + tiny + 'background:#fff3e0;color:#8a4b00;font-weight:700;">' + _pgErrHtml() + '</div>' : '<div style="' + tiny + 'background:#f5f5f5;color:#616161;">⏳ בודק עבודות דומות…</div>';
+  var sig = JSON.stringify(cs.map(function(c) { return [c.desc, c.cat, c.client, c.rate, c.n, c.goal]; })) + info; if (el.dataset.sig === sig) return; el.dataset.sig = sig; _pg.cur = cs;
   var inp = 'width:100%;min-width:0;padding:9px 10px;border:1.5px solid #d7ccc8;border-radius:9px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;text-align:center;background:#fff;';
   el.innerHTML = cs.map(function(c, i) {
     var k = _pgCol(c), v = _pgLine(c.desc);
@@ -18561,7 +18577,7 @@ function _pgSurvey() {
         '<div style="display:flex;gap:8px;"><label style="flex:1;min-width:0;font-size:11.5px;color:#6d4c41;">כמה שעות זה ייקח לדעתך?<input type="number" inputmode="decimal" step="0.5" min="0" value="' + _geEsc(v.h) + '" placeholder="בדרך כלל ' + _pgH(c.hrs) + '" oninput="_pgIn(' + i + ',\'h\',this.value)" style="' + inp + '"></label>' +
         '<label style="flex:1;min-width:0;font-size:11.5px;color:#6d4c41;">חומרים שלך (₪)<input type="number" inputmode="decimal" min="0" value="' + _geEsc(v.m) + '" placeholder="0" oninput="_pgIn(' + i + ',\'m\',this.value)" style="' + inp + '"></label></div>' +
         '<div id="pgRes' + i + '" style="margin-top:8px;">' + _pgResHtml(c, v) + '</div></div></div>';
-  }).join('');
+  }).join('') + info;
 }
 function _pgResHtml(c, v) {
   var p = _pgPrice(c, +v.h, v.m); if (!p) return '<div style="font-size:12px;color:#795548;">הכנס שעות כדי לקבל מחיר מומלץ.</div>';
@@ -18580,7 +18596,11 @@ function _pgQuote() {
   var client = (document.getElementById('caspitQuoteSheetClient') || {}).value || '';
   Array.prototype.forEach.call(box.children, function(row, i) {
     var d = ((row.querySelector('.cq-desc') || {}).value || '').trim(), v = _pg.lines[d] || {}, c = v.sub ? null : _pgCheck(d, v.cat || (row.querySelector('.cq-cat') || {}).value || '', client), s = row.querySelector('.cq-goal');
-    if (!c) { if (s) s.remove(); row.__pgc = null; return; }
+    if (!c) {
+      row.__pgc = null; if (s) s.remove();
+      if (i === 0 && d && !_pg.jobs && _pg.err && !v.sub) { s = document.createElement('div'); s.className = 'cq-goal'; s.style.cssText = 'font-size:12px;line-height:1.5;background:#fff3e0;color:#8a4b00;font-weight:700;border-radius:9px;padding:7px 10px;margin:2px 0 9px;direction:rtl;'; s.innerHTML = _pgErrHtml(); var h0 = (row.querySelector('.cq-hours') || {}).parentNode; if (h0 && h0.parentNode === row) row.insertBefore(s, h0); }
+      return;
+    }
     if (!s) { s = document.createElement('div'); s.className = 'cq-goal'; var hb = (row.querySelector('.cq-hours') || {}).parentNode; if (hb && hb.parentNode === row) row.insertBefore(s, hb); else row.appendChild(s); }
     row.__pgc = c; var sig = [d, c.rate, c.n, c.goal].join('|');
     if (s.dataset.sig !== sig) {
