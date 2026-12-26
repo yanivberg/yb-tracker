@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1145</title>
+<title>י.ב.אחזקות — v1146</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1145
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1146
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1146 · 27/12/2026 · דורש Apps Script v281 (v1146 כולל את v1037–v1145)
+• 🔄 תדריך לפני הצעת מחיר: כשה-AI לא מצליח להציע שלבים, כתוב למה, ויש כפתור "נסה שוב". מה שכבר כתבת או סימנת נשאר — ה-AI ממלא רק את השלבים הריקים ומוסיף כלים וחומרים
+• מחכים ל-AI עד 45 שניות (היה 18), ואחרי כישלון מהיר האפליקציה מנסה פעם נוספת לבד. תשובה שמגיעה באיחור כבר לא מוחקת מה שכתבת
+• תוקן: Skip בזמן שה-AI עובד איבד את הלקוח ואת השורות של ההצעה
+
 v1145 · 26/12/2026 · דורש Apps Script v280 (v1145 כולל את v1037–v1144)
 • 🏷 תגית ליד הלקוח ב-PDF השבועי, בתצוגה השבועית ובתכנון היום: "פיקוח" סגולה (מתג הפיקוח או קטגוריה פיקוח), "קבלן" כתומה (קבלן משנה שאתה משלם לו). בלי תגית = עבודה שלך.
 
@@ -2458,7 +2463,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1145</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1146</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4067,12 +4072,14 @@ function _restorePreSurveySnapshotIfAny() {
     });
     overlay.style.display = 'flex';
     showToast('↩️ שוחזר טופס שלא נשמר');
+    setTimeout(_bfRestored, 1500);   // v1146
   } catch(e) {}
 }
 
 function _clearPreSurveySnapshot() {
   try { localStorage.removeItem(PRE_SURVEY_SNAPSHOT_KEY); } catch(e) {}
   if (_preSurveyObserver) { _preSurveyObserver.disconnect(); _preSurveyObserver = null; }
+  _bfStop();   // v1146: the briefing is closed — a late AI answer is ignored
 }
 
 var _preSurveyObserver = null;
@@ -15663,7 +15670,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 280;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 281;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -17743,67 +17750,119 @@ function openPreProjectSurvey(job) {
       '<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:3px 8px;font-size:10px;color:#fff;font-weight:700;">🤖 AI</div>' +
     '</div>';
 
-  // Show loading screen with Skip button
-  body.innerHTML =
-    '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 20px;gap:14px;">' +
-      '<div style="font-size:40px;">🤖</div>' +
-      '<div style="font-size:14px;font-weight:700;color:#333;text-align:center;">מנתח תיאור הפרויקט...</div>' +
-      '<div style="width:100%;background:#e0e0e0;border-radius:4px;height:5px;overflow:hidden;"><div style="width:60%;height:100%;background:linear-gradient(90deg,#0d47a1,#1565c0);border-radius:4px;"></div></div>' +
-      '<div style="font-size:11px;color:#aaa;text-align:center;direction:rtl;">קורא תיאור · בודק היסטוריה · מכין הצעות</div>' +
-      '<button onclick="_skipAIPreSurvey()" style="margin-top:10px;padding:10px 24px;background:#f0f0f0;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#555;cursor:pointer;font-family:Heebo,sans-serif;">Skip AI — Fill manually</button>' +
-    '</div>';
+  _preSurveyPendingJob = job;
+  _bfBegin();   // v1146: same AI call, retry and form as the quotation briefing
+}
 
-  function _skipAIPreSurvey() {
-    clearTimeout(_preSurveyTimer);
-    var cat = job.category || '';
-    try {
-      body.innerHTML = _renderPreSurveyBodyAI('', ['','','',''], SUCCESS_KEYS_BY_CAT[cat]||SUCCESS_KEYS_BY_CAT['default'], (getCategoryTools()[cat]||[]).slice(0,8), [], job.desc||'', cat);
-    } catch(e) {
-      body.innerHTML = '<div style="padding:20px;color:#e53935;direction:rtl;">⚠️ שגיאה: ' + e.message + '</div>';
-    }
-  }
-
-  // Fetch AI analysis
-  var params = '?action=analyzeJobForPreSurvey' +
-    '&desc='   + encodeURIComponent(job.desc   || job.name || '') +
-    '&cat='    + encodeURIComponent(job.category || '') +
-    '&client=' + encodeURIComponent(job.client  || '') +
-    '&notes='  + encodeURIComponent((job.notes||[]).join(' ') || '');
-
-  var _preSurveyTimer = setTimeout(function() {
-    var cat = job.category || '';
-    try {
-      body.innerHTML = _renderPreSurveyBodyAI('', ['','','',''], SUCCESS_KEYS_BY_CAT[cat]||SUCCESS_KEYS_BY_CAT['default'], (getCategoryTools()[cat]||[]).slice(0,8), [], job.desc||'', cat);
-    } catch(e) { body.innerHTML = '<div style="padding:20px;color:#e53935;direction:rtl;">⚠️ ' + e.message + '<br><button onclick="_skipAIPreSurvey()" style="margin-top:10px;padding:8px 16px;background:#f0f0f0;border:none;border-radius:8px;cursor:pointer;">Fill manually</button></div>'; }
-    showToast('⚠️ AI timeout — fill manually');
-  }, 15000);
-
-  fetch(SHEETS_URL + params)
-    .then(function(r){ return r.json(); })
-    .then(function(result) {
-      clearTimeout(_preSurveyTimer);
-      var ai = result.parsed || {};
-      var cat = job.category || '';
-      var fallbackKeys  = SUCCESS_KEYS_BY_CAT[cat] || SUCCESS_KEYS_BY_CAT['default'];
-      var fallbackTools = (getCategoryTools()[cat]||[]).concat(getMyToolbox().slice(0,6)).filter(function(t,i,a){ return a.indexOf(t)===i; }).slice(0,10);
-      var aiSteps   = (ai.steps   && ai.steps.length)   ? ai.steps    : ['','','',''];
-      var aiKeys    = (ai.keys    && ai.keys.length)     ? ai.keys     : fallbackKeys;
-      var aiTools   = (ai.tools   && ai.tools.length)   ? ai.tools    : fallbackTools;
-      var aiMats    = (ai.materials && ai.materials.length) ? ai.materials : [];
-      var aiSummary = ai.descSummary || '';
-      try {
-        body.innerHTML = _renderPreSurveyBodyAI(aiSummary, aiSteps, aiKeys, aiTools, aiMats, job.desc||'', cat);
-        // Set step values from data-val
-        body.querySelectorAll('[data-val]').forEach(function(el){ if(el.dataset.val) el.value = el.dataset.val; });
-      } catch(e) { body.innerHTML = '<div style="padding:20px;color:#e53935;direction:rtl;">⚠️ Render error: ' + e.message + '</div>'; }
-    })
-    .catch(function(err) {
-      clearTimeout(_preSurveyTimer);
-      var cat = job.category || '';
-      try {
-        body.innerHTML = _renderPreSurveyBodyAI('', ['','','',''], SUCCESS_KEYS_BY_CAT[cat]||SUCCESS_KEYS_BY_CAT['default'], (getCategoryTools()[cat]||[]).slice(0,8), [], job.desc||'', cat);
-      } catch(e) { body.innerHTML = '<div style="padding:20px;color:#e53935;direction:rtl;">⚠️ ' + (err.message||'error') + '</div>'; }
+// ── v1146: THE AI OF THE BRIEFING — waits 45 s, one quiet retry after a quick failure, and "try again" that keeps what he typed ──
+var _bf = { id: 0, wait: 45000, quick: 25000 };
+var _BF_WHY = { time: 'ה-AI לא הגיב בזמן', quota: 'הגעת למגבלת השימוש ב-AI — נסה שוב בעוד כמה דקות', busy: 'שירות ה-AI עמוס כרגע', cut: 'ה-AI החזיר תשובה לא שלמה', ai: 'ה-AI לא הצליח להציע שלבים',
+  server: 'השרת לא ענה', offline: 'אין חיבור לאינטרנט', key: 'מפתח ה-AI לא מוגדר ב-Apps Script', stop: 'ה-AI נעצר לפני שסיים', part: 'ה-AI לא הציע שלבים לכל השורות' };
+function _bfStop() { _bf.id++; clearTimeout(_bf.t); clearTimeout(_bf.s); }
+function _bfLines(j) { return j._forQuotation ? (j._lines || []) : [j.desc || j.name || '']; }
+function _bfUrl(j) {
+  var q = encodeURIComponent, cat = j.category || '', client = j.client || '';
+  if (!j._forQuotation) return '?action=analyzeJobForPreSurvey&desc=' + q(j.desc || j.name || '') + '&cat=' + q(cat) + '&client=' + q(client) + '&notes=' + q((j.notes || []).join(' '));
+  return '?action=analyzeQuotationLines&lines=' + q(JSON.stringify(_bfLines(j))) + '&cat=' + q(cat) + '&client=' + q(client) + '&recentTools=' + q(JSON.stringify(_recentToolsForQuote(client, cat, 3, 8))) +
+    (j._sub ? '&sub=1&subName=' + q(j._sub.name || '') + '&subMat=' + q(j._sub.matLabel || '') : '');
+}
+function _bfList(a) { return (Array.isArray(a) ? a : typeof a === 'string' ? [a] : []).filter(function(x) { return typeof x === 'string' || typeof x === 'number'; }).map(_efNorm).filter(Boolean); }
+function _bfSteps(j, ai) { var a = ai && (j._forQuotation ? ai.lineSteps : [ai.steps]); return _bfLines(j).map(function(l, i) { return _bfList(a && a[i]); }); }   // one list of steps per line
+function _bfWhy(r) {
+  if (/API_KEY/.test((r && r.error) || '')) return 'key'; if (r && _BF_WHY[r.why]) return r.why;
+  var t = String((r && r.text) || '');   // Apps Script before v281
+  return /quota|exhausted|429/i.test(t) ? 'quota' : /overloaded|unavailable|503/i.test(t) ? 'busy' : t && !/^(שגיאה|בוצע חסימה)/.test(t) ? 'cut' : 'ai';
+}
+function _bfAsk(j, note, done) {   // done(ai) or done(null, why)
+  _bfStop(); var id = _bf.id, t0 = Date.now(), n = 0;
+  var end = function(ai, why) { if (id !== _bf.id) return; _bfStop(); done(ai, why); };
+  var go = function() {
+    if (id !== _bf.id) return; n++;
+    fetch(SHEETS_URL + _bfUrl(j) + '&_t=' + Date.now()).then(function(r) { return r.text(); }).then(function(t) {
+      var r; try { r = JSON.parse(t); } catch (e) { throw 'server'; }
+      if (r && r.parsed && _bfSteps(j, r.parsed).some(function(x) { return x.length; })) return r.parsed;
+      throw _bfWhy(r);
+    }).then(end, function(e) {
+      if (id !== _bf.id) return; var why = navigator.onLine === false ? 'offline' : typeof e === 'string' ? e : 'server';
+      if (n < 2 && !/^(key|quota|offline)$/.test(why) && Date.now() - t0 < _bf.quick) { note('הניסיון הראשון לא הצליח — מנסה שוב…'); setTimeout(go, 1500); } else end(null, why);
     });
+  };
+  _bf.t = setTimeout(function() { end(null, 'time'); }, _bf.wait); go();
+}
+function _bfBegin() {   // the waiting screen, then the form
+  var j = _preSurveyPendingJob, body = document.getElementById('preSurveyBody'); if (!j || !body) return;
+  body.innerHTML =
+    '<div id="bfLoad" style="display:flex;flex-direction:column;align-items:center;padding:40px 20px;gap:14px;">' +
+    '<div style="font-size:40px;">🤖</div>' +
+    '<div style="font-size:14px;font-weight:700;color:#333;text-align:center;">מנתח את הפרויקט...</div>' +
+    '<div style="width:100%;background:#e0e0e0;border-radius:4px;height:5px;overflow:hidden;"><div style="width:60%;height:100%;background:linear-gradient(90deg,#0d47a1,#1565c0);border-radius:4px;"></div></div>' +
+    '<div id="bfNote" role="status" style="font-size:12.5px;color:#757575;text-align:center;direction:rtl;min-height:18px;"></div>' +
+    '<button onclick="' + (j._forQuotation ? '_skipToQuotation()' : '_bfSkip()') + '" style="margin-top:10px;padding:9px 20px;background:#f0f0f0;border:none;border-radius:8px;font-size:12px;font-weight:700;color:#555;cursor:pointer;font-family:Heebo,sans-serif;">Skip</button>' +
+    '</div>';
+  var note = function(t) { var e = document.getElementById('bfNote'); if (e) e.textContent = t; };
+  _bfAsk(j, note, function(ai, why) { _bfForm(j, ai, why); });
+  _bf.s = setTimeout(function() { note('לוקח קצת יותר זמן מהרגיל…'); }, 14000);
+}
+function _bfSkip() { _bfStop(); _bfForm(_preSurveyPendingJob, null, ''); }
+function _bfForm(j, ai, why) {
+  var body = document.getElementById('preSurveyBody'), cat = j.category || '', L = _bfLines(j), st = _bfSteps(j, ai), got = !!ai; ai = ai || {};
+  var steps = st.map(function(x) { return x.length ? x : ['', '', '', '']; }), keys = _bfList(ai.keys), tools = _bfList(ai.tools), mats = _bfList(ai.materials);
+  if (!keys.length) keys = SUCCESS_KEYS_BY_CAT[cat] || SUCCESS_KEYS_BY_CAT['default'];
+  if (j._forQuotation) _recentToolsForQuote(j.client || '', cat, 3, 8).forEach(function(t) { if (tools.indexOf(t) < 0 && tools.length < 12) tools.push(t); });   // v1011
+  else if (!tools.length) tools = (getCategoryTools()[cat] || []).slice(0, 8);
+  var ban = why ? _bfBanner('fail', why) : got && st.some(function(x) { return !x.length; }) ? _bfBanner('fail', 'part') : '';
+  try {
+    body.innerHTML = '<div id="bfTop">' + ban + '</div>' + _qsSubBannerHtml(j._sub) + _renderPreSurveyBodyAI(ai.descSummary || '', steps, keys, tools, mats, L.join(' | '), cat, L);
+    body.querySelectorAll('[data-val]').forEach(function(el) { if (el.dataset.val) el.value = el.dataset.val; });
+    body.scrollTop = 0;
+  } catch (e2) {
+    body.innerHTML = '<div style="padding:16px;direction:rtl;"><div style="color:#c62828;font-size:13px;margin-bottom:12px;">⚠️ ' + _geEsc(e2.message || 'error') + '</div>' +
+      '<button onclick="_submitBriefing()" style="width:100%;padding:13px;background:#0d47a1;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">המשך ←</button></div>';
+  }
+}
+function _bfBanner(st, why) {
+  var c = st === 'ok' ? ['#e8f5e9', '#1b5e20', '#a5d6a7'] : st === 'run' ? ['#e3f2fd', '#0d47a1', '#90caf9'] : ['#fff3e0', '#a34700', '#ffb74d'];
+  var btn = function(fn, t, css) { return '<button type="button" onclick="' + fn + '" style="flex:none;min-height:40px;padding:7px 18px;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;' + css + '">' + t + '</button>'; };
+  return '<div id="bfBanner" role="status" data-st="' + st + '" style="background:' + c[0] + ';border:1.5px solid ' + c[2] + ';border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;font-weight:800;line-height:1.45;color:' + c[1] + ';direction:rtl;">' +
+    (st === 'ok' ? '✓ ה-AI השלים את השלבים' :
+     st === 'run' ? '<div style="display:flex;align-items:center;gap:10px;"><span style="flex:1;">🤖 <span id="bfNote">מנסה שוב…</span><br><span style="font-weight:500;font-size:12px;">אפשר להמשיך לכתוב בינתיים</span></span>' + btn('_bfHalt()', 'עצור', 'background:#fff;color:#0d47a1;border:1.5px solid #90caf9;') + '</div>' :
+     '⚠️ ' + (_BF_WHY[why] || _BF_WHY.ai) + '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">' + btn('_bfRetry()', '🔄 נסה שוב', 'background:#e65100;color:#fff;border:none;') + '<span style="font-weight:500;font-size:12.5px;">או מלא ידנית</span></div>') + '</div>';
+}
+function _bfSet(st, why) { var t = document.getElementById('bfTop'); if (t) t.innerHTML = st ? _bfBanner(st, why) : ''; }
+function _bfHalt() { _bfStop(); _bfSet('fail', 'stop'); }
+function _bfRetry() {   // from the form: it stays open and editable
+  var j = _preSurveyPendingJob; if (!j || !document.getElementById('bfTop')) return; _bfSet('run');
+  _bfAsk(j, function(t) { var e = document.getElementById('bfNote'); if (e) e.textContent = t; }, function(ai, why) {
+    if (!ai) { _bfSet('fail', why); return; }
+    _bfMerge(j, ai); var gap = _bfSteps(j, ai).some(function(x, i) { return !x.length && !_bfTyped(i).length; });
+    if (gap) { _bfSet('fail', 'part'); return; }
+    _bfSet('ok'); setTimeout(function() { var b = document.getElementById('bfBanner'); if (b && b.dataset.st === 'ok') _bfSet(''); }, 5000);
+  });
+}
+function _bfInputs(li) { return Array.from(document.querySelectorAll('.strategySteps[data-line="' + li + '"] input')); }
+function _bfTyped(li) { return _bfInputs(li).filter(function(i) { return i.value.trim(); }); }
+function _bfMerge(j, ai) {   // his text and ticks stay; the AI only fills what is empty and adds
+  _bfSteps(j, ai).forEach(function(st, li) {
+    var mine = _bfTyped(li).map(function(i) { return _efLoose(i.value); }), left = st.filter(function(x) { return mine.indexOf(_efLoose(x)) < 0; });
+    _bfInputs(li).forEach(function(i) { if (!i.value.trim() && i !== document.activeElement && left.length) i.value = left.shift(); });
+    if (!mine.length) left.forEach(function(x) { _addPreSurveyStep(li); _bfInputs(li).pop().value = x; });   // he wrote nothing here → all the AI's steps
+  });
+  var sum = document.getElementById('preDescSum'); if (sum && !sum.textContent.trim() && typeof ai.descSummary === 'string') sum.textContent = ai.descSummary;
+  var has = function(sel, k) { var o = {}; document.querySelectorAll(sel).forEach(function(e) { o[_efLoose(e.dataset[k])] = 1; }); return o; };
+  var row = function(kind, i, t, on) { return '<label style="display:flex;align-items:center;gap:' + (kind === 'key' ? 6 : 5) + 'px;font-size:12px;direction:rtl;cursor:pointer;padding:3px 0;"><input type="checkbox" id="p' + kind + '_a' + i + '" ' + (on ? 'checked ' : '') + 'data-' + kind + '="' + _geEsc(t) + '"> ' + _geEsc(t) + '</label>'; };
+  var keys = _bfList(ai.keys), kb = document.getElementById('preSurveyCustomKey'); kb = kb && kb.previousElementSibling;
+  if (keys.length && kb) {
+    kb.querySelectorAll('input[data-key]').forEach(function(c) { if (!c.checked) c.closest('label').remove(); });   // the general ones that he did not tick make room
+    var hk = has('[data-key]', 'key'); keys.forEach(function(k, i) { if (!hk[_efLoose(k)]) kb.insertAdjacentHTML('beforeend', row('key', i, k, false)); });
+  }
+  var tb = document.getElementById('preToolsList'), ht = has('#preSurveyBody [data-tool]', 'tool'), nt = 0;
+  if (tb) _bfList(ai.tools).forEach(function(t, i) { if (ht[_efLoose(t)] || nt >= 12) return; nt++; tb.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:6px;'; tb.insertAdjacentHTML('beforeend', row('tool', i, t, true)); });
+  var mb = document.getElementById('preMaterialsList'), hm = has('#preMaterialsList [data-mat]', 'mat');
+  if (mb) _bfList(ai.materials).forEach(function(m) { if (!hm[_efLoose(m)]) mb.insertAdjacentHTML('beforeend', '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f5f5f5;"><span style="font-size:12px;direction:rtl;" data-mat="' + _geEsc(m) + '">' + _geEsc(m) + '</span><span onclick="this.parentElement.remove()" style="color:#e53935;font-size:14px;cursor:pointer;">×</span></div>'); });
+}
+function _bfRestored() {   // the page reloaded in the middle of an AI call
+  var j = _preSurveyPendingJob, b = document.getElementById('bfBanner'); if (!j || document.getElementById('preProjectSurveyOverlay').style.display === 'none') return;
+  if (document.getElementById('bfLoad') && _bfLines(j).length) _bfBegin(); else if (b && b.dataset.st === 'run') _bfSet('fail', 'stop'); else if (b && b.dataset.st === 'ok') _bfSet('');
 }
 
 function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, suggestedTools, materials, rawDesc, cat, lines) {
@@ -17816,7 +17875,7 @@ function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, su
   if (rawDesc || descSummary) {
     html += '<div style="background:#e8eaf6;border-radius:12px;padding:10px 14px;margin-bottom:10px;border-right:3px solid #3949ab;">' +
       '<div style="font-size:10px;font-weight:700;color:#3949ab;margin-bottom:4px;">📄 מתיאור הפרויקט</div>' +
-      (descSummary ? '<div style="font-size:12px;color:#333;direction:rtl;line-height:1.5;margin-bottom:4px;">' + descSummary + '</div>' : '') +
+      '<div id="preDescSum" style="font-size:12px;color:#333;direction:rtl;line-height:1.5;margin-bottom:4px;">' + (descSummary || '') + '</div>' +
       (rawDesc ? '<div style="font-size:11px;color:#666;direction:rtl;line-height:1.4;font-style:italic;">' + rawDesc + '</div>' : '') +
     '</div>';
   }
@@ -18213,6 +18272,7 @@ function openQuotationWithSurvey() {
   _caspitAccordionVisuals('quote');
   _quoteBriefingId = null;   // v1006: a new quotation flow never inherits the previous flow's briefing
   // Show optional pre-survey overlay
+  _bfStop();   // v1146
   _preSurveyPendingJob = { desc: '', client: '', category: '', id: '', _forQuotation: true };
   var overlay = document.getElementById('preProjectSurveyOverlay');
   var header  = document.getElementById('preSurveyHeader');
@@ -18343,15 +18403,16 @@ function _getQsLines() {
 
 function _skipToQuotation() {
   _pgSurvey();   // v1142: keep the category and the hours of each line
-  var lines = _getQsLines();
-  var client = (document.getElementById('qsClient')||{}).value || '';
+  var _skJ = document.getElementById('qsLinesList') ? null : (_preSurveyPendingJob || {});   // v1146: from the waiting screen the fields are gone
+  var lines = _skJ ? (_skJ._lines || []).slice() : _getQsLines();
+  var client = _skJ ? (_skJ.client || '') : (document.getElementById('qsClient')||{}).value || '';
   // v1017: "Skip" must not lose "with a subcontractor" — keep a minimal, flagged briefing so the jobs of this quotation still link to it
-  var _skSub = null; try { _skSub = _qsGetSub(); } catch (_eSk) {}
+  var _skSub = null; try { _skSub = _skJ ? (_skJ._sub || null) : _qsGetSub(); } catch (_eSk) {}
   if (_skSub && lines.length) {
     try {
       var _skAll = JSON.parse(localStorage.getItem('preProjectSurveys') || '[]');
       var _skBid = 'b' + Date.now();
-      _skAll.push({ jobId:'', client:client, desc:lines[0], cat:(document.getElementById('qsCat')||{}).value || '', date:new Date().toLocaleDateString('he-IL'), steps:[], keys:[], tools:[], materials:[], _forQuotation:true, _subOnly:true, sub:_skSub, bid:_skBid, blines:lines.slice(), stepsByLine:[] });
+      _skAll.push({ jobId:'', client:client, desc:lines[0], cat:_skJ ? (_skJ.category || '') : (document.getElementById('qsCat')||{}).value || '', date:new Date().toLocaleDateString('he-IL'), steps:[], keys:[], tools:[], materials:[], _forQuotation:true, _subOnly:true, sub:_skSub, bid:_skBid, blines:lines.slice(), stepsByLine:[] });
       localStorage.setItem('preProjectSurveys', JSON.stringify(_skAll));
       _quoteBriefingId = _skBid;
     } catch (_eSk2) {}
@@ -18403,59 +18464,7 @@ function _analyzeForQuotation() {
   var _qsSub = _qsGetSub();   // v1017
   _preSurveyPendingJob = { desc: lines[0], client:client, category:cat, id:'', _forQuotation:true, _lines:lines, _sub:_qsSub };
 
-  var body = document.getElementById('preSurveyBody');
-  body.innerHTML =
-    '<div style="display:flex;flex-direction:column;align-items:center;padding:40px 20px;gap:14px;">' +
-    '<div style="font-size:40px;">🤖</div>' +
-    '<div style="font-size:14px;font-weight:700;color:#333;text-align:center;">מנתח את הפרויקט...</div>' +
-    '<div style="width:100%;background:#e0e0e0;border-radius:4px;height:5px;overflow:hidden;"><div style="width:60%;height:100%;background:linear-gradient(90deg,#0d47a1,#1565c0);border-radius:4px;"></div></div>' +
-    '<button onclick="_skipToQuotation()" style="margin-top:10px;padding:9px 20px;background:#f0f0f0;border:none;border-radius:8px;font-size:12px;font-weight:700;color:#555;cursor:pointer;font-family:Heebo,sans-serif;">Skip</button>' +
-    '</div>';
-
-  var fallbackKeys  = SUCCESS_KEYS_BY_CAT[cat] || SUCCESS_KEYS_BY_CAT['default'];
-  var recentTools = _recentToolsForQuote(client, cat, 3, 8);   // v1011: newest similar jobs only
-
-  function _showAnalysisForm(ai, isError) {
-    // ai.lineSteps: array of arrays (one per quotation line). ai.keys/tools/materials: shared across the whole quote.
-    var lineSteps = (ai.lineSteps && ai.lineSteps.length) ? ai.lineSteps : lines.map(function(){ return ['','','','']; });
-    var keys   = (ai.keys  && ai.keys.length)  ? ai.keys  : fallbackKeys;
-    // v1011: AI tools (derived from the quotation lines) first, then tools from the client's latest similar jobs.
-    var tools  = (ai.tools && ai.tools.length) ? ai.tools.slice() : [];
-    recentTools.forEach(function(t){ if (tools.indexOf(t) < 0 && tools.length < 12) tools.push(t); });
-    var mats   = (ai.materials && ai.materials.length) ? ai.materials : [];
-    var errBanner = isError
-      ? '<div style="background:#fff3e0;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:#e65100;direction:rtl;">⚠️ AI לא הגיב — ערוך שלבים ידנית</div>'
-      : '';
-    try {
-      body.innerHTML = errBanner + _qsSubBannerHtml(_qsSub) + _renderPreSurveyBodyAI(ai.descSummary||'', lineSteps, keys, tools, mats, lines.join(' | '), cat, lines);
-      body.querySelectorAll('[data-val]').forEach(function(el){ if(el.dataset.val) el.value = el.dataset.val; });
-      // v944: the briefing button now self-routes via _submitBriefing() (the pending job is
-      // flagged _forQuotation here), so no runtime onclick-rebind is needed. Removing that
-      // rebind closes the failure mode where a missed rebind ran the "add to Today" handler.
-    } catch(e2) {
-      body.innerHTML = '<div style="padding:16px;direction:rtl;">' +
-        '<div style="color:#c62828;font-size:13px;margin-bottom:12px;">⚠️ ' + (e2.message||'error') + '</div>' +
-        '<button onclick="submitQuotationSurvey()" style="width:100%;padding:13px;background:#0d47a1;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">עבור להצעת מחיר ←</button></div>';
-    }
-  }
-
-  var _qTimer = setTimeout(function(){ _showAnalysisForm({}, true); showToast('AI timeout'); }, 18000);
-
-  fetch(SHEETS_URL + '?action=analyzeQuotationLines' +
-    '&lines='  + encodeURIComponent(JSON.stringify(lines)) +
-    '&cat='    + encodeURIComponent(cat) +
-    '&client=' + encodeURIComponent(client) +
-    '&recentTools=' + encodeURIComponent(JSON.stringify(recentTools)) +
-    (_qsSub ? ('&sub=1&subName=' + encodeURIComponent(_qsSub.name) + '&subMat=' + encodeURIComponent(_qsSub.matLabel)) : ''))   // v1011: hint for the backend (ignored until AS is updated)
-    .then(function(r){ return r.json(); })
-    .then(function(result) {
-      clearTimeout(_qTimer);
-      _showAnalysisForm(result.parsed || {}, !result.parsed);
-    })
-    .catch(function() {
-      clearTimeout(_qTimer);
-      _showAnalysisForm({}, true);
-    });
+  _bfBegin();   // v1146
 }
 
 function submitQuotationSurvey() {
