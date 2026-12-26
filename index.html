@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1143</title>
+<title>י.ב.אחזקות — v1145</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1143
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1145
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1145 · 26/12/2026 · דורש Apps Script v280 (v1145 כולל את v1037–v1144)
+• 🏷 תגית ליד הלקוח ב-PDF השבועי, בתצוגה השבועית ובתכנון היום: "פיקוח" סגולה (מתג הפיקוח או קטגוריה פיקוח), "קבלן" כתומה (קבלן משנה שאתה משלם לו). בלי תגית = עבודה שלך.
+
+v1144 · 26/12/2026 · דורש Apps Script v279 (v1144 כולל את v1037–v1143)
+• 📄 PDF שבועי: כתב קטן יותר בבלוקים, כך שרואים את התיאור המלא של העבודות. הבלוקים קצת גבוהים יותר, ומה שלא נכנס מסתיים ב-"…" ולא בשורה חתוכה.
+
 v1143 · 26/12/2026 · דורש Apps Script v279 (v1143 כולל את v1037–v1142)
 • בדיקת הרווחיות בתדריך תמיד אומרת מה קרה: בודק, עבודות כאלה ביעד, אין מספיק עבודות דומות, או למה הבדיקה לא פעלה (למשל Apps Script ישן) עם "נסה שוב".
 
@@ -2452,7 +2458,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1143</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1145</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5542,6 +5548,7 @@ function _supAfterChange() {
 }
 function _supRefresh() {   // the whole list (a few rows) — after start and whenever Manage Jobs / the directory opens
   if (!SHEETS_URL) return Promise.resolve();
+  setTimeout(function() { try { _whoLoad(); } catch (e) {} }, 2500);   // v1145
   return fetch(SHEETS_URL + '?action=listSup&_t=' + Date.now()).then(_skJson).then(function(j) {
     if (!j || !j.ok || !Array.isArray(j.rows)) return;
     var m = {}; j.rows.forEach(function(r) { m[_supKey(r.client, r.jobId)] = r; });
@@ -5581,7 +5588,23 @@ function _supDcBox(p) {   // day card (working page): the sub's details inside t
       (_supMissing(r) ? '<button onclick="event.stopPropagation();_supOpenJob(\'' + _stgAttr(cl).replace(/'/g, '') + '\',\'' + _stgAttr(p.jobId).replace(/'/g, '') + '\')" style="border:none;background:#5e35b1;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">מלא פרטים</button>' : '') +
     '</div></div>';
 }
-function _supTagText(client, jobId) { var r = _supOf(client, jobId); return r ? '👷 ' + (r.name || 'פיקוח') : ''; }
+function _supTagText(client, jobId) { var r = _supOf(client, jobId); return r && r.name ? '👷 ' + r.name : ''; }   // v1145: "פיקוח" itself is a tag now
+// ── v1145: WHO DOES THE JOB → a tag beside the client in the plan: פיקוח (the 👷 switch, or category פיקוח) · קבלן (a 🤝 subcontractor he pays) ──
+// The switch is known at once (yb_supIdx); the rest comes from Apps Script v280 jobWho and is kept on the device. With an older Apps Script
+// the subcontractors still come from listSubDirectory; only "category פיקוח without the switch" is missing then.
+var _who = { t: 0, p: null };
+function _whoMap() { if (!_who.m) { try { _who.m = JSON.parse(localStorage.getItem('yb_whoIdx') || '{}') || {}; } catch (e) { _who.m = {}; } } return _who.m; }
+function _whoOf(client, jobId) { if (_supOf(client, jobId)) return 1; return +_whoMap()[_supKey(client, jobId)] || 0; }
+function _whoLoad(force) {   // → Promise; at most every 5 minutes unless forced
+  if (!SHEETS_URL) return Promise.resolve(); if (_who.p) return _who.p; if (!force && Date.now() - _who.t < 3e5) return Promise.resolve();
+  var put = function(m) { _who.m = m; _who.t = Date.now(); try { localStorage.setItem('yb_whoIdx', JSON.stringify(m)); } catch (e) {} };
+  _who.p = fetch(SHEETS_URL + '?action=jobWho&_t=' + Date.now()).then(_skJson).then(function(j) { if (!j || !j.ok || !j.w) throw new Error('jobWho'); put(j.w); })
+    .catch(function() { return fetch(SHEETS_URL + '?action=listSubDirectory&_t=' + Date.now()).then(_skJson).then(function(j) { if (!j || !j.ok) return; var m = {}; (j.subs || []).forEach(function(r) { m[_supKey(r.client, r.jobId)] = 2; }); (j.sup || []).forEach(function(r) { m[_supKey(r.client, r.jobId)] = 1; }); put(m); }); })
+    .catch(function() {}).then(function() { _who.p = null; });
+  return _who.p;
+}
+function _whoChip(j, css) { var w = _whoOf(j.client, j.jobId); return w ? '<span data-who="' + w + '" style="flex:none;font-weight:900;' + (w === 1 ? 'color:#fff;background:#5e35b1' : 'color:#4e2600;background:#ffb300') + ';white-space:nowrap;' + (css || 'font-size:10px;padding:2px 7px;border-radius:6px;') + '">' + (w === 1 ? 'פיקוח' : 'קבלן') + '</span>' : ''; }
+function _whoChipIn(j) { var c = _whoChip(j, 'display:inline-block;font-size:9.5px;line-height:15px;padding:0 6px;border-radius:5px;margin-left:4px;'); return c ? c + ' ' : ''; }   // inside a line of text
 function _supCoordFact(j) {
   var r = _supOf(j.client, j.jobId); if (!r) return '';
   var tel = String(r.phone || '').replace(/[^\d+]/g, '');
@@ -6802,7 +6825,7 @@ function mjSave() {
     return _supSave(String(j.client || _mjClient).trim(), String(j.id).trim(), _supP)
       .then(function(){ showToast('💾 ' + j.id + ' — נשמר · 👷'); })
       .catch(function(e){ showToast('⚠️ פרטי הפיקוח לא נשמרו: ' + e.message); });
-  }).then(function(){ if (_mjOk && _oneN) setTimeout(function() { _oneAsk(j.client || _mjClient, j.id, _oneN); }, 500); if (_scLoaded) _scSoon(600); if (!_dc) mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });   // v1125: _scSoon
+  }).then(function(){ if (_mjOk) setTimeout(function() { _whoLoad(true); }, 1500); if (_mjOk && _oneN) setTimeout(function() { _oneAsk(j.client || _mjClient, j.id, _oneN); }, 500); if (_scLoaded) _scSoon(600); if (!_dc) mjRenderList(); }).catch(function(){ showToast('⚠️ שמירה נכשלה'); });   // v1125: _scSoon
 }
 var _mjAutoInv = false;
 var _mjReopenSaved = null;   // v1037
@@ -9331,6 +9354,7 @@ function openDayPlanner() {
   _pd.screen = 'pick'; _pd.form = null; _pd.ord = null; _pd.tq = '';
   _pdSetDay(_pdDK(t), true);
   _pdLoadTasks(); _pdLoadPast(); _rnRefresh();   // v1100
+  setTimeout(function() { _whoLoad().then(function() { if ((_pd.screen === 'week' || _pd.screen === 'plan') && !document.querySelector('#pdOverlay input:focus, #pdOverlay textarea:focus')) try { _pdRender(); } catch (e) {} }); }, 1200);   // v1145
 }
 function closeDayPlanner() {
   if (_stg.drag) _stgDragEnd(true); _pd.watch = false;   // v1089
@@ -10046,7 +10070,7 @@ function _pdRenderWeek() {   // v1054: strip of day tiles (count + workload bar)
     html += spl.jobs.map(function(j) {
       var cc = clientColor(j.client);
       return '<div style="display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dfe7e9;border-radius:11px;padding:9px 11px;margin-bottom:7px;' + (j._out ? 'opacity:.55;' : '') + '">' +
-        '<span style="flex:none;font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;margin-top:2px;">' + _pdE(j.client) + '</span>' +
+        '<div style="flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:2px;text-align:center;"><span style="font-size:10px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 7px;border-radius:6px;">' + _pdE(j.client) + '</span>' + _whoChip(j) + '</div>' +
         '<div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.35;">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div><div style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + _pdSpanTag(j, sel) + (_supTagText(j.client, j.jobId) ? ' · <span style="color:#5e35b1;font-weight:800;">' + _pdE(_supTagText(j.client, j.jobId)) + '</span>' : '') + '</div></div>' +
         (j._out ? '<span style="flex:none;font-size:11px;font-weight:800;color:#c62828;">לא נכנס ב-8 ש׳</span>' : j.est ? '<span style="flex:none;font-size:12px;font-weight:900;color:#00838f;">' + _pdHrs(j.est) + (j._full ? ' <span style="font-weight:700;color:#90a4ae;">מתוך ' + _pdHrs(j._full) + '</span>' : '') + '</span>' : '') + '</div>';   // v1093
     }).join('') + '<button onclick="_pdOpenDay(\'' + sel + '\')" style="width:100%;margin-top:4px;padding:12px;border:none;border-radius:12px;background:#00838f;color:#fff;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;">פתח את תכנית היום</button>';
@@ -10321,7 +10345,7 @@ function _pdHrsHtml(pl) {
     var h = +j.est || 0, multi = j.spDays && j.spDays.length > 1, left = 0, pos = '';
     if (multi) { left = Math.round((_pdWkLeft(j.spEst, j.spWk) - _pdWkSum(j.spDays, j.spHrs, j.spWk)) * 10) / 10; pos = 'יום ' + (j.spDays.indexOf(pl.day) + 1) + '/' + j.spDays.length; }
     return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + ((cc && cc.solid) || '#00838f') + ';border-radius:12px;padding:10px 12px;margin-bottom:8px;">' +
-      '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:900;color:#fff;background:' + ((cc && cc.grad) || '#00838f') + ';padding:2px 7px;border-radius:6px;">' + _pdE(j.client) + '</span>' +
+      '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;font-weight:900;color:#fff;background:' + ((cc && cc.grad) || '#00838f') + ';padding:2px 7px;border-radius:6px;">' + _pdE(j.client) + '</span>' + _whoChip(j) +
         '<span style="font-size:10.5px;color:#90a4ae;">' + _pdE(j.jobId) + (pos ? ' · 📆 ' + pos : '') + '</span></div>' +
       '<div style="display:flex;align-items:center;gap:10px;margin-top:6px;">' +
         '<div style="flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">' + _pdE(j.desc || '—') + '</div>' +
@@ -10494,7 +10518,7 @@ function _pdMtHtml(pl) {
   var cards = pl.jobs.map(function(j, ji) {
     var f = _pdMtFor(pl, j.jobId), cc = null; try { cc = clientColor(j.client); } catch (x) {}
     return '<div style="background:#f7fafb;border:1px solid #dfe7e9;border-right:5px solid ' + ((cc && cc.solid) || '#00838f') + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
-      '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div>' + _pdContNote(j, pl.day, 'mt') +
+      '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _whoChipIn(j) + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div>' + _pdContNote(j, pl.day, 'mt') +
       _pdMtSec(pl, 'tool', f.tools, j.jobId, ji) + _pdMtSec(pl, 'material', f.materials, j.jobId, ji) + '</div>';
   });
   var g = _pdMtFor(pl, '');
@@ -10525,7 +10549,7 @@ function _pdStepsHtml(pl) {
       sug.map(function(t, n) { return '<div style="display:flex;gap:7px;align-items:flex-start;padding:3px 0;"><button onclick="_pdSugAdd(' + ji + ',' + n + ')" style="flex:none;width:26px;height:26px;border-radius:8px;border:2px dashed #00838f;background:#fff;color:#00838f;font-weight:900;cursor:pointer;padding:0;">＋</button><span style="flex:1;font-size:12.5px;color:#455a64;line-height:1.45;padding-top:3px;">' + _pdE(t) + '</span></div>'; }).join('') + '</div>';
     var add = (_pd.form && !_pd.form.id && _pd.form.part === 'steps' && _pd.form.ji === ji) ? _pdFormHtml('steps', 'step', ji, '', false) : '';
     return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + accent + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
-      '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div></div>' +
+      '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _whoChipIn(j) + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div></div>' +
       (ord ? _pdBtn('סיום', "_pdOrdToggle('" + j.jobId.replace(/'/g, '') + "')", true) : ((e.stages.length > 1 ? _pdBtn('סדר', "_pdOrdToggle('" + j.jobId.replace(/'/g, '') + "')") : '') + _pdBtn('✨', '_pdSuggest(' + ji + ')') + _pdBtn('＋', "_pdFormOpen('steps','step'," + ji + ",'')"))) + '</div>' +
       rows + sugHtml + add + '</div>';
   }).join('');
@@ -10570,7 +10594,7 @@ function _pdCoordHtml(pl) {
     var facts = (inf.cn || inf.ph ? '<span>👤 ' + _pdE(inf.cn || '') + (phone ? ' <a href="tel:' + phone + '" style="color:#00838f;font-weight:800;text-decoration:none;">📞 ' + _pdE(inf.ph) + '</a>' : '') + '</span>' : '') +
       (inf.sub ? '<span>🤝 ' + _pdE(inf.sub) + '</span>' : '') + _supCoordFact(j) + (inf.po ? '<span>📄 ' + _pdE(inf.po) + '</span>' : '');
     return '<div style="background:#fff;border:1px solid #dfe7e9;border-right:5px solid ' + accent + ';border-radius:12px;padding:9px 11px;margin-bottom:10px;">' +
-      '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div>' + _pdContNote(j, pl.day, 'coord') +
+      '<div style="font-size:13.5px;font-weight:900;line-height:1.3;">' + _pdE(j.desc) + '</div><div style="font-size:10.5px;color:#78909c;">' + _whoChipIn(j) + _pdE(j.client) + ' · ' + _pdE(j.jobId) + _pdSpanTag(j, pl.day) + '</div>' + _pdContNote(j, pl.day, 'coord') +
       (facts ? '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:5px 0 2px;">' + facts + '</div>' : '') +
       secs.map(function(sc) {
         var items = list.filter(function(c) { return c.k === sc[0]; });
@@ -10631,7 +10655,7 @@ function _pdPdfBlocks(pl) {
   var B = [], names = { client: 'מה לתאם עם הלקוח', sub: 'קבלן / עוזר', order: 'הזמנות ואיסופים' };
   B.push('<div style="border-bottom:2px solid #00838f;padding-bottom:8px;margin-bottom:6px;"><div style="font-size:26px;font-weight:900;color:#00838f;">תכנון יום — ' + _pdDLabel(pl.day) + '</div>' +
     '<div style="font-size:12px;color:#546e7a;margin-top:4px;">י.ב.אחזקות · ' + pl.jobs.length + ' עבודות</div>' +
-    pl.jobs.map(function(j) { return '<div style="font-size:13px;padding:2px 0;">• <b>' + _pdE(j.client) + '</b> — ' + _pdE(j.desc) + ' <span style="color:#78909c;font-size:11px;">' + _pdE(j.jobId) + '</span></div>'; }).join('') + '</div>');
+    pl.jobs.map(function(j) { return '<div style="font-size:13px;padding:2px 0;">• ' + _whoChipIn(j) + '<b>' + _pdE(j.client) + '</b> — ' + _pdE(j.desc) + ' <span style="color:#78909c;font-size:11px;">' + _pdE(j.jobId) + '</span></div>'; }).join('') + '</div>');
   // 1 · tools & materials
   var first = true;   // v1047: one block per job
   pl.jobs.map(function(j) { return { t: j.client + ' — ' + j.desc, jid: j.jobId }; }).concat([{ t: 'כללי', jid: '' }]).forEach(function(g) {
@@ -10726,6 +10750,18 @@ function _pdPdf() {
   } else go();
 }
 // ── v1071: 📄 PDF of the weekly view — one A4 landscape page: a column per day (Sun–Thu, + Fri/Sat when planned) ──
+// v1144: what does not fit in its block is shortened at a word, with "…" (html2canvas can't do line-clamp)
+function _pdCutWords(el, ok) { var w = el.textContent.split(' '); while (w.length > 1 && !ok()) { w.pop(); el.textContent = w.join(' ').replace(/[\s,.·*-]+$/, '') + '…'; } }
+function _pdFit(root) {
+  Array.prototype.forEach.call(root.querySelectorAll('[data-fitn]'), function(b) {   // the day's notes: a little smaller first
+    var t = b.firstChild, ok = function() { return t.scrollHeight <= b.clientHeight - 3; }, z = 10.5; while (z > 9 && !ok()) { z -= 0.5; t.style.fontSize = z + 'px'; } _pdCutWords(t, ok);
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-fit]'), function(b) {
+    var box = b.firstChild, d = b.querySelector('[data-d]'), m = b.querySelector('[data-m]'), cs = getComputedStyle(b), room = b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 0.5, ok = function() { return box.getBoundingClientRect().height <= room; };
+    if (!ok()) m.style.display = 'none';
+    _pdCutWords(d, ok);
+  });
+}
 function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week)
   var off = typeof offArg === 'number' ? offArg : (_pd.wk || 0), keys = _pdWkDays(off), all = _pdCapAll(_pdAll()), todayK = _pdDK(new Date());   // v1093: capped at 8 a day
   var days = keys.filter(function(k, i) { return i <= 4 || all[k]; });
@@ -10738,7 +10774,7 @@ function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week
   var maxH = PD_DAY_MAX; days.forEach(function(k) { maxH = Math.max(maxH, dispOf(all[k])); });
   var anyRn = days.some(function(k) { return !!_rnDay(k); });   // v1100: a rain line in the headers → same height on every day
   var anyNt = days.some(function(k) { return all[k] && (all[k].notes || []).length; });   // v1101: room for the 📝 notes strip
-  var PXH = Math.floor((H - 2 * PAD - 70 - 84 - 14 - (anyRn ? 26 : 0) - (anyNt ? 50 : 0)) / Math.ceil(maxH));   // px per hour
+  var PXH = Math.floor((H - 168 - (anyRn ? 26 : 0) - (anyNt ? 50 : 0)) / Math.ceil(maxH));   // px per hour
   var cols = days.map(function(k) {
     var pl = all[k], h = hrsOf(pl), di = keys.indexOf(k), d = k.split('-'), rn = _rnDay(k);   // v1100
     var past = k < todayK;   // v1114/v1115: a day before today → grey header, its content greyscale + lighter on the canvas (_pdBlurPast)
@@ -10751,13 +10787,13 @@ function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week
     var blocks = jobs.map(function(j) {
       var hh = +j.est || 0, noEst = !hh, ht = (noEst ? 0.5 : hh) * scale;
       var cc = null; try { cc = clientColor(j.client); } catch (e) {}
-      var col = (cc && cc.solid) || '#00838f', small = ht < 52, tiny = ht < 30;
-      var b = '<div style="position:absolute;top:' + (top + 1) + 'px;right:22px;left:3px;height:' + Math.max(12, ht - 3) + 'px;box-sizing:border-box;overflow:hidden;background:' + (noEst ? '#fff' : '#fff') + ';border:1px ' + (noEst ? 'dashed #90a4ae' : 'solid #cfd8dc') + ';border-right:5px solid ' + col + ';border-radius:6px;padding:' + (tiny ? '1px 5px' : '3px 6px') + ';">' +
-        '<div style="display:flex;align-items:center;gap:4px;white-space:nowrap;"><span style="font-size:9.5px;font-weight:900;color:#fff;background:' + col + ';border-radius:4px;padding:0 5px;">' + _pdE(j.client) + '</span>' +
-          (tiny ? '<span style="font-size:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;">' + _pdE(String(j.desc || '').slice(0, 30)) + '</span>' : '') + '<span style="flex:1;"></span>' +
-          '<span style="font-size:11px;font-weight:900;color:' + (noEst ? '#90a4ae' : '#00838f') + ';">' + (noEst ? 'ללא הערכה' : _pdHrs(hh) + (j._full ? ' / ' + _pdHrs(j._full) : '')) + '</span></div>' +
-        (tiny ? '' : '<div style="font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px;' + (small ? 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : '') + '">' + _pdE(String(j.desc || '').slice(0, 80)) + '</div>' +
-          (small ? '' : '<div style="font-size:9.5px;color:#78909c;margin-top:1px;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + (_supTagText(j.client, j.jobId) ? ' · <span style="color:#5e35b1;font-weight:800;">' + _pdE(_supTagText(j.client, j.jobId)) + '</span>' : '') + '</div>')) + '</div>';
+      var col = (cc && cc.solid) || '#00838f', tiny = ht < 40;
+      // v1144: one small size for every description; _pdFit drops the job number, and then shortens with "…", only where it does not fit
+      var sup = _supTagText(j.client, j.jobId), b = '<div data-fit="1" style="position:absolute;top:' + (top + 1) + 'px;right:22px;left:3px;height:' + Math.max(12, ht - 3) + 'px;box-sizing:border-box;overflow:hidden;background:#fff;border:1px ' + (noEst ? 'dashed #90a4ae' : 'solid #cfd8dc') + ';border-right:5px solid ' + col + ';border-radius:6px;padding:' + (tiny ? '1px 5px 0' : '3px 6px') + ';"><div>' +
+        '<div style="display:flex;align-items:center;gap:4px;white-space:nowrap;"><span style="height:12px;line-height:12px;font-size:9px;font-weight:900;color:#fff;background:' + col + ';border-radius:4px;padding:0 5px;">' + _pdE(j.client) + '</span>' + _whoChip(j, 'height:12px;line-height:12px;font-size:9px;border-radius:4px;padding:0 5px;') + '<span style="flex:1;"></span>' +
+          '<span style="font-size:10.5px;font-weight:900;color:' + (noEst ? '#90a4ae' : '#00838f') + ';">' + (noEst ? 'ללא הערכה' : _pdHrs(hh) + (j._full ? ' / ' + _pdHrs(j._full) : '')) + '</span></div>' +
+        '<div data-d="1" style="font-size:9px;font-weight:700;line-height:1.25;margin-top:1px;overflow-wrap:anywhere;">' + _pdE(String(j.desc || '').replace(/\s+/g, ' ').trim()) + '</div>' +
+        '<div data-m="1" style="font-size:9px;color:#78909c;">' + _pdE(j.jobId) + _pdSpanTag(j, k) + (sup ? ' · <span style="color:#5e35b1;font-weight:800;">' + _pdE(sup) + '</span>' : '') + '</div></div></div>';
       top += ht; return b;
     }).join('');
     var gridH = Math.ceil(maxH) * scale, lines = '';
@@ -10770,7 +10806,7 @@ function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week
       (nOut ? '<div style="position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:800;color:#78909c;background:#fff;border-radius:4px;padding:0 4px;">+' + nOut + ' לא נכנסו ב-8 ש׳</div>' : '') +   // v1093: no red overflow
       (!(pl && pl.jobs.length) ? '<div style="position:absolute;top:' + (3.5 * scale) + 'px;right:0;left:0;text-align:center;color:#b0bec5;font-size:13px;">לא תוכנן</div>' : '') + '</div>';
     // v1102: the day's notes sit at the TOP of the day (under its header); days without notes get an empty strip of the same height so the hour grids stay aligned
-    var notes = pl && (pl.notes || []).length ? '<div style="margin:6px 4px 0;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;font-size:10.5px;line-height:1.3;color:#3e2723;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').slice(0, 90)); }).join(' · ') + '</div>'
+    var notes = pl && (pl.notes || []).length ? '<div data-fitn="1" style="margin:6px 4px 0;height:42px;box-sizing:border-box;overflow:hidden;background:#fffde7;border:1px solid #fbc02d;border-radius:6px;padding:2px 6px;line-height:1.25;color:#3e2723;"><div style="font-size:10.5px;overflow-wrap:anywhere;">📝 ' + pl.notes.map(function(n) { return _pdE(String(n.t).replace(/\s+/g, ' ').trim()); }).join(' · ') + '</div></div>'
       : anyNt ? '<div style="margin:6px 4px 0;height:42px;"></div>' : '';
     return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid #cfd8dc;border-radius:11px;background:#f5f8f9;">' + head + (past ? '<div data-pdpast="1" style="display:flex;flex-direction:column;flex:1;">' + notes + body + '</div>' : notes + body) + '</div>';
   }).join('');
@@ -10781,6 +10817,7 @@ function _pdWeekPdfPage(offArg) {   // v1121: offArg = which week (0 = this week
     '<div style="display:flex;gap:8px;align-items:flex-start;">' + cols + '</div>' +
     '<div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;color:#90a4ae;">י.ב.אחזקות · הופק ' + new Date().toLocaleDateString('he-IL') + '</div>';
   host.appendChild(el);
+  _pdFit(el);   // v1144
   var er = el.getBoundingClientRect(), past = Array.prototype.map.call(el.querySelectorAll('[data-pdpast]'), function(n) { var r = n.getBoundingClientRect(); return { x: r.left - er.left, y: r.top - er.top, w: r.width, h: r.height }; });   // v1114
   return { host: host, el: el, W: W, H: H, past: past, name: 'תכנית שבועית ' + keys[0].split('-').reverse().join('-') + '.pdf' };
 }
@@ -10805,7 +10842,7 @@ function _pdWeekPdf(extra, startOff) {   // extra = {toDay} → the card has "�
   _pd.pdfBusy = true; showToast('מכין PDF של שבועיים…', 2500);
   var done = function(msg) { _pd.pdfBusy = false; if (msg) showToast('⚠️ ' + msg); };
   var keysAll = _pdWkDays(w0).concat(_pdWkDays(w0 + 1));
-  var loaded = (SHEETS_URL ? Promise.all([_pdSync({ keys: keysAll }), _rnLoad()]) : Promise.resolve()).catch(function() {});   // + rain forecast
+  var loaded = (SHEETS_URL ? Promise.all([_pdSync({ keys: keysAll }), _rnLoad(), _whoLoad()]) : Promise.resolve()).catch(function() {});   // + rain forecast
   function page(off) {   // → Promise<{w, h, bytes, land}>
     var b = null; try { b = _pdWeekPdfPage(off); } catch (e) { return Promise.reject(e); }
     return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function() {
@@ -15626,7 +15663,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 279;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 280;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
