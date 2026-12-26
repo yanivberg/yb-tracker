@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1140</title>
+<title>י.ב.אחזקות — v1141</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -556,7 +556,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
       <!-- v1023: AI — Plan Day + AI Business Advisor, same accordion pattern (Weekly Planning removed in v1053). -->
       <div id="aiHeader" onclick="_aiToggle()" style="background:#e0f7fa;border:1.5px solid #00838f;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🤖</span>
-        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום · יועץ עסקי</div></div>
+        <div style="flex:1;"><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום · יועץ עסקי · מנתח הוצאות</div></div>
         <span id="aiChevron" style="font-size:15px;color:#bbb;display:inline-block;transition:transform 0.18s;">&#9656;</span>
       </div>
       <div id="aiBody" style="display:none;margin:0 6px 8px 0;padding-right:10px;border-right:3px solid #00838f;">
@@ -564,6 +564,8 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
         <span style="font-size:24px;flex-shrink:0;">🗓️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Plan Day</div><div style="font-size:11px;color:#888;margin-top:1px;">תכנון יום — ציוד · חומרים · תיאום · תצוגה שבועית</div></div></div>
       <div onclick="closeSetupDrawer();openAIAdvisor();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
+      <div id="axDrawerItem" onclick="closeSetupDrawer();_axOpen();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1141 -->
+        <span style="font-size:24px;flex-shrink:0;">🔎</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Expenses Analyser</div><div style="font-size:11px;color:#888;margin-top:1px;">מנתח הוצאות — לאן הכסף הולך · טעויות · חיסכון</div></div></div>
       </div>
       <!-- v1026: Profile — personal / business / security / accounts. Sits above Reset All. -->
       <div id="profHeader" onclick="_profToggle()" style="background:#fce4ec;border:1.5px solid #c2185b;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -602,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1140
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1141
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -613,6 +615,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1141 · 26/12/2026 · דורש Apps Script v278 (v1141 כולל את v1037–v1140)
+• 🔎 מנתח הוצאות חדש במגירה › AI, עם הוצאות כלליות והוצאות עבודות בנפרד: לאן הכסף הולך, טעויות אפשריות עם כפתורי תיקון, איפה אפשר לחסוך, מה חסר, ותיבת שאלות.
+• הסכומים מחושבים באפליקציה מהגיליון. ה-AI רק קורא את התיאורים. שום דבר לא משתנה בלי אישור שלך.
+
 v1140 · 26/12/2026 · דורש Apps Script v277 (v1140 כולל את v1037–v1139)
 • דף העבודה: פס הכפתורים זהה לדף הראשי, עם שעה ותאריך קטנים מעל הטיימר, ושוליים בצדדים לכל הדף.
 
@@ -2439,7 +2445,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1140</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1141</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -11142,10 +11148,12 @@ function _addExpenseCore(i, rcptUrl, onOk) {   // v1080: was addExpense; addExpe
 var _xrPend = {}, _xrBlobs = {}, _xrExp = {}, _xrView = null;
 function _xrJson(r) { return (typeof _skJson === 'function') ? _skJson(r) : r.json(); }
 function _xrOnOf(key) {
+  if (key === 'ax') return _ax.ed ? _ax.ed.on : '';   // v1141
   if (key === 'mj') return _xpMj ? _xpMj.on : '';
   var i = parseInt(String(key).slice(2), 10), p = projects[i]; return p ? (p._expensesOn || '') : '';
 }
 function _xrCtx(key) {   // {jobId, client}
+  if (key === 'ax') return _ax.ed ? { jobId: _ax.ed.jobId, client: _ax.ed.client } : null;   // v1141
   if (key === 'mj') return _xpMj ? { jobId: _xpMj.jobId, client: _xpMj.client } : null;
   var i = parseInt(String(key).slice(2), 10), p = projects[i]; return p ? { jobId: p.jobId, client: p.jobClient || p.client || '' } : null;
 }
@@ -11447,6 +11455,7 @@ function _xeGot(file) {
 }
 function _xeRefresh(key, jobId) {
   try { if (_expCache) _expCache[jobId] = null; } catch (e) {}
+  if (key === 'ax') { _axLoad(); return; }   // v1141
   if (key === 'mj') { if (_xpMj) _xpLoad(); return; }
   var i = parseInt(String(key).slice(2), 10); if (projects[i]) _loadExpenses(i);
   if (_xpMj && String(_xpMj.jobId) === String(jobId)) _xpLoad();
@@ -15610,7 +15619,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 277;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 278;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -20218,6 +20227,7 @@ function _geSubmit() {
     /* v1138: the expense is saved; now its picture. If that fails, the expense stays and 📷 on the row offers the same picture again. */
     var done = function (err) {
       _geBusy = false; _geCacheClear();
+      if (_axOn()) _axLoad();   /* v1141 */
       if (_giBack && !err) { _giCancel(); showToast('✓ הוצאה כללית נשמרה · ' + _geMoney(total)); return; }   /* v1139: started from 📷 in the top panel → back to that page */
       if (date) _giShowDate(date);
       _geLoad();
@@ -20651,6 +20661,339 @@ function _giPdfGo() {
     me.blob = _pdfFromJpegs(pages); me.pages = pages.length; me.failed = failed; me.busy = false; _giRedraw();
     showToast('✓ ה-PDF מוכן — לחץ "שתף"');
   }).catch(function(e) { _giPdf = null; _giRedraw(); _giErr(e); });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1141 — AI EXPENSES ANALYSER (Apps Script v278) · drawer › AI › Expenses Analyser
+   Two separate tabs, never added together: 🏢 General Expenses · 👷 job expenses. Every number is calculated here from the sheet rows (exData).
+   The AI (exAI) only reads the descriptions: supplier, product, quantity, wrong category, belongs to a job, tips — and for a question, which rows
+   it is about. Its answers are kept on this device per row (yb_exLab), so opening again or changing the period costs no AI request; only new or
+   changed rows are sent for reading. Nothing changes in the sheet without a tap and a confirmation.
+   ═══════════════════════════════════════════════════════════════════════════ */
+var _ax = { data: null, tab: 'g', per: '3m', open: {}, ai: '', aiErr: '', err: '', load: 0, q: '', ans: null, asking: false, all: {} };
+function _axOn() { var o = document.getElementById('axOverlay'); return !!(o && o.style.display !== 'none'); }
+function _axStore(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || '{}') || {}; localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return {}; }
+function _axOpen() {
+  var ov = document.getElementById('axOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'axOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:#eef5f6;z-index:10005;display:flex;justify-content:center;font-family:Heebo,sans-serif;direction:rtl;';
+  _ax.ans = null; _ax.err = ''; _axFrame(); _axLoad();
+}
+function _axClose() { var o = document.getElementById('axOverlay'); if (o) o.style.display = 'none'; }
+function _axFrame() {
+  var tb = function(k, t) { var on = _ax.tab === k; return '<button onclick="_axTab(\'' + k + '\')" aria-pressed="' + on + '" style="flex:1;min-height:44px;border-radius:11px;border:1.5px solid ' + (on ? '#fff' : 'rgba(255,255,255,0.45)') + ';background:' + (on ? '#fff' : 'transparent') + ';color:' + (on ? '#006064' : '#fff') + ';font-size:14.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">' + t + '</button>'; };
+  document.getElementById('axOverlay').innerHTML = '<div style="width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:#eef5f6;">' +
+    '<div style="background:#00838f;color:#fff;padding:max(env(safe-area-inset-top,12px),12px) 16px 12px;flex-shrink:0;">' +
+      '<div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;font-size:19px;font-weight:900;">🔎 מנתח הוצאות</div>' +
+        '<button onclick="_axClose()" aria-label="סגור" style="width:44px;height:40px;background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:11px;font-size:16px;font-weight:900;cursor:pointer;">✕</button></div>' +
+      '<div id="axTabs" style="display:flex;gap:8px;margin-top:10px;">' + tb('g', '🏢 הוצאות כלליות') + tb('j', '👷 הוצאות עבודות') + '</div></div>' +
+    '<div id="axBody" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px max(env(safe-area-inset-bottom,20px),20px);"></div></div>';
+}
+function _axTab(k) { if (_ax.tab === k) return; _ax.tab = k; _axFrame(); _axRender(); }
+function _axLoad() {
+  var n = ++_ax.load; if (!_ax.data) _axRender();
+  return _scPost('exData', {}).then(function(j) {
+    if (n !== _ax.load) return; _ax.err = ''; _ax.data = _axPrep(j); _axRender(); _axAI(false);
+  }).catch(function(e) { if (n !== _ax.load) return; return _skWhy(e).then(function(m) { _ax.err = m; _axRender(); }); });
+}
+// ── rows: one shape for both kinds. a = the amount in the totals (general: before VAT, like the General Expenses screen), p = what was paid ──
+function _axHash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+function _axNorm(s) { return String(s || '').toLowerCase().replace(/[\u200e\u200f\u202a-\u202e'"׳״`]/g, '').replace(/[^0-9a-z\u05d0-\u05ea.]+/g, ' ').trim(); }
+function _axPrep(j) {
+  var rows = [];
+  (j.gen || []).forEach(function(r) { rows.push({ s: 'g', id: r.id, d: r.date, t: String(r.desc || '').trim(), a: +r.ex || 0, p: +r.total || 0, grp: r.cat, catId: r.catId, link: r.link, raw: r, k: 'g' + r.id + '#' + _axHash(_axNorm(r.desc)) }); });
+  (j.job || []).forEach(function(r) { rows.push({ s: 'j', id: 'r' + r.row, d: r.date, t: String(r.desc || '').trim(), a: +r.amount || 0, p: +r.amount || 0, grp: r.client, job: r.jobId, link: r.receipt, raw: r, k: 'j' + _axHash([r.jobId, r.createdAt, r.date, r.amount, _axNorm(r.desc)].join('|')) }); });
+  rows.forEach(function(r, i) { r.n = i; });
+  return { rows: rows, cats: j.cats || [], subs: j.subs || [] };
+}
+function _axOf(s) { return _ax.data.rows.filter(function(r) { return r.s === s; }); }
+function _axM(n) { return '₪' + Math.round(+n || 0).toLocaleString('en-US'); }
+function _axM2(n) { return '₪' + (Math.round((+n || 0) * 100) / 100).toLocaleString('en-US'); }
+function _axSum(l, f) { return l.reduce(function(s, r) { return s + (+r[f || 'a'] || 0); }, 0); }
+function _axD(iso) { var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + '/' + +m[2] + '/' + m[1].slice(2) : 'בלי תאריך'; }
+function _axShort(c) { return String(c || '—').split(' — ')[0].split(' - ')[0]; }
+function _axName(r) { return r.s === 'g' ? _axShort(r.grp) : (_xrClientName(r.grp) || r.grp || '—'); }
+function _axDays(a, b) { return Math.abs(new Date(a + 'T12:00:00') - new Date(b + 'T12:00:00')) / 864e5; }
+function _axPer(per) {   // {from, to, pf, pt} — p… = the same stretch right before, up to the same day
+  var n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = n.getDate(), iso = _giIso, clamp = function(yy, mm) { return iso(new Date(yy, mm, Math.min(d, new Date(yy, mm + 1, 0).getDate()))); }, to = iso(n);
+  if (per === 'm') return { from: iso(new Date(y, m, 1)), to: to, pf: iso(new Date(y, m - 1, 1)), pt: clamp(y, m - 1) };
+  if (per === '3m') return { from: iso(new Date(y, m - 2, 1)), to: to, pf: iso(new Date(y, m - 5, 1)), pt: clamp(y, m - 3) };
+  if (per === 'y') return { from: y + '-01-01', to: to, pf: (y - 1) + '-01-01', pt: clamp(y - 1, m) };
+  return { from: '', to: '9999', pf: '', pt: '' };
+}
+function _axIn(l, from, to) { return l.filter(function(r) { return (!from || r.d >= from) && (!to || r.d <= to); }); }
+// ── the AI's reading of the rows (kept on this device) ──
+function _axLab(r) { return (_ax.lab && _ax.lab.m && _ax.lab.m[r.k]) || null; }
+function _axAI(all) {
+  if (!_ax.data || _ax.ai === 'busy') return Promise.resolve();
+  _ax.lab = all ? {} : _axStore('yb_exLab'); if (!_ax.lab.m) _ax.lab = { m: {}, cat: {}, proj: {}, tips: null };
+  var use = _ax.data.rows.slice().sort(function(a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 600).filter(function(r) { return r.t; }), round = 0;
+  var need = function() { return use.filter(function(r) { return !_ax.lab.m[r.k]; }); };
+  if (!need().length) { _ax.ai = 'done'; _axRender(); return Promise.resolve(); }
+  _ax.ai = 'busy'; _ax.aiErr = ''; _axRender();
+  var step = function() {
+    var todo = need().slice(0, 120), w = {}; if (!todo.length || ++round > 6) return;
+    todo.forEach(function(r) { w[r.n] = 1; });
+    return _scPost('exAI', { mode: 'label', cats: _ax.data.cats.filter(function(c) { return c.active; }), rows: use.map(function(r) { return { n: r.n, s: r.s, d: r.d, t: r.t, a: r.p, c: r.grp, w: w[r.n] || 0 }; }) }).then(function(j) {
+      var by = {}, L = _ax.lab; todo.forEach(function(r) { by[r.n] = r; L.m[r.k] = { s: '', i: '', q: null }; delete L.cat[r.k]; delete L.proj[r.k]; });
+      (j.rows || []).forEach(function(x) { if (by[x.n]) L.m[by[x.n].k] = { s: x.sup || '', i: x.item || '', q: x.q || null }; });
+      (j.cat || []).forEach(function(x) { var r = by[x.n]; if (r && x.catId !== r.catId) L.cat[r.k] = { to: x.catId, from: r.catId, why: x.why || '' }; });
+      (j.proj || []).forEach(function(x) { var r = by[x.n]; if (r) L.proj[r.k] = { why: x.why || '' }; });
+      if (j.tips) L.tips = j.tips;
+      var keep = {}; _ax.data.rows.forEach(function(r) { keep[r.k] = 1; }); ['m', 'cat', 'proj'].forEach(function(f) { Object.keys(L[f]).forEach(function(k) { if (!keep[k]) delete L[f][k]; }); });
+      _axStore('yb_exLab', L); return step();
+    });
+  };
+  return Promise.resolve().then(step).then(function() { _ax.ai = 'done'; _axRender(); }).catch(function(e) { _ax.ai = 'err'; _ax.aiErr = _axAiErr(e); if (all) _ax.lab = _axStore('yb_exLab'); _axRender(); });
+}
+function _axAiErr(e) { var m = (e && e.message) || String(e); return /quota|exhausted|rate limit|429/i.test(m) ? 'נגמרו בקשות ה-AI החינמיות להיום. המספרים מוצגים כרגיל — נסה שוב מחר.' : m; }
+// ── findings (over all the rows, not only the shown period) ──
+function _axOkd() { return _axStore('yb_exOk'); }
+function _axOk(key) { var o = _axOkd(); o[key] = 1; _axStore('yb_exOk', o); _axRender(); }
+function _axOkReset() { _axStore('yb_exOk', {}); _axRender(); }
+function _axDups(s) {   // same amount + same text (jobs: same job), up to 3 days apart → [{rows, keep, extra}]
+  var by = {}, out = [];
+  _axOf(s).forEach(function(r) { var t = _axNorm(r.t); if (!t || !(r.p > 0) || !r.d) return; var k = [r.p, t, r.job || ''].join('|'); (by[k] = by[k] || []).push(r); });
+  Object.keys(by).forEach(function(k) {
+    var l = by[k].sort(function(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n; }), g = [];
+    var end = function() { if (g.length > 1) { var keep = g.filter(function(r) { return r.link; })[0] || g[0]; out.push({ rows: g, keep: keep, extra: g.filter(function(r) { return r !== keep; }) }); } g = []; };
+    l.forEach(function(r) { if (g.length && _axDays(g[g.length - 1].d, r.d) > 3) end(); g.push(r); }); end();
+  });
+  return out;
+}
+function _axFind(s) {   // → [{key, type, title, sub, rows, act}]
+  var out = [], L = _ax.lab || {}, today = _giIso(new Date()), used = {}, cats = {}; _ax.data.cats.forEach(function(c) { cats[c.id] = c; });
+  _axDups(s).forEach(function(d) {
+    d.rows.forEach(function(r) { used[r.k] = 1; });
+    out.push({ key: 'dup' + d.rows.map(function(r) { return r.k; }).sort().join(), type: 'dup', title: 'אותה הוצאה רשומה ' + (d.rows.length === 2 ? 'פעמיים' : d.rows.length + ' פעמים'), rows: d.rows, extra: d.extra });
+  });
+  if (s === 'g') {
+    var jobs = _axOf('j');
+    _axOf('g').forEach(function(r) {   // the same purchase may also be on a job
+      if (used[r.k] || !(r.p > 0) || !r.d) return; var w = _axNorm(r.t).split(' ').filter(function(x) { return x.length > 2; });
+      var m = jobs.filter(function(q) { return q.p === r.p && q.d && _axDays(q.d, r.d) <= 3 && _axNorm(q.t).split(' ').some(function(x) { return w.indexOf(x) >= 0; }); })[0];
+      if (m) out.push({ key: 'x' + r.k + m.k, type: 'cross', title: 'אולי רשומה גם בעבודה ' + m.job, rows: [r], other: m });
+    });
+    var mv = {};
+    Object.keys(L.cat || {}).forEach(function(k) {
+      var c = L.cat[k], r = _axOf('g').filter(function(x) { return x.k === k; })[0]; if (!r || r.catId !== c.from || r.catId === c.to || !cats[c.to]) return;
+      if (_axOkd()['c' + k + c.to]) return; (mv[c.to] = mv[c.to] || []).push(r);
+    });
+    Object.keys(mv).forEach(function(to) { out.push({ key: '', type: 'cat', to: to, title: (mv[to].length === 1 ? 'מתאימה יותר' : mv[to].length + ' הוצאות מתאימות יותר') + ' ל"' + _axShort(cats[to].name) + '"', rows: mv[to] }); });
+    _axOf('g').forEach(function(r) { var p = (L.proj || {})[r.k]; if (p) out.push({ key: 'p' + r.k, type: 'proj', title: 'אולי שייכת לעבודה של לקוח', sub: 'אם כן — רשום אותה בעבודה ומחק אותה כאן. אחרת הרווח של אותה עבודה נראה גבוה ממה שהיה.', rows: [r] }); });
+  }
+  _axOf(s).forEach(function(r) {
+    if (/ניסיון|נסיון|בדיקה|\btest\b/i.test(r.t)) out.push({ key: 't' + r.k, type: 'test', title: 'נראית כמו רישום לבדיקה', rows: [r] });
+    if (r.d && r.d > today) out.push({ key: 'f' + r.k, type: 'future', title: 'תאריך עתידי', rows: [r] });
+    if (!r.t) out.push({ key: 'n' + r.k, type: 'nodesc', title: 'בלי תיאור', rows: [r] });
+  });
+  var ok = _axOkd(); return out.filter(function(f) { return !f.key || !ok[f.key]; });
+}
+function _axHidden() { return Object.keys(_axOkd()).length; }
+function _axSave(s) {   // products bought more than once (without the extra copies of a double entry)
+  var by = {}, dup = {}; _axDups(s).forEach(function(d) { d.extra.forEach(function(r) { dup[r.k] = 1; }); });
+  _axOf(s).forEach(function(r) { var l = _axLab(r); if (dup[r.k] || !l || !l.i || !(r.p > 0)) return; var k = _axNorm(l.i); (by[k] = by[k] || { name: l.i, rows: [] }).rows.push(r); });
+  return Object.keys(by).map(function(k) {
+    var g = by[k], u = g.rows.map(function(r) { var q = _axLab(r).q; return q ? { r: r, q: q, u: r.p / q } : null; }).filter(Boolean); g.sum = _axSum(g.rows, 'p');
+    if (u.length > 1) {
+      var min = u.reduce(function(a, b) { return b.u < a.u ? b : a; }), near = u.filter(function(x) { return x.u <= min.u * 2.5; });   // much dearer = probably another size
+      if (near.length > 1) { g.min = min; g.max = near.reduce(function(a, b) { return b.u > a.u ? b : a; }); g.saved = near.reduce(function(a, x) { return a + (x.u - min.u) * x.q; }, 0); }
+    }
+    return g;
+  }).filter(function(g) { return g.rows.length > 1; }).sort(function(a, b) { return b.sum - a.sum; });
+}
+var _AX_MISS = [
+  ['דלק', /דלק|סולר|בנזין|תדלוק|סונול|דור אלון/], ['ביטוח רכב וטסט', /ביטוח רכב|ביטוח חובה|ביטוח מקיף|טסט|רישוי/], ['טיפולים ותיקוני רכב', /מוסך|טיפול ל?רכב|צמיג|תיקון רכב/],
+  ['טלפון ואינטרנט', /סלולר|פלאפון|פרטנר|סלקום|בזק|אינטרנט|חשבון טלפון/], ['רואה חשבון', /רואה חשבון|רו"ח|רו״ח|הנהלת חשבונות|הנה"ח|הנה״ח/], ['ביטוח עסק ואחריות', /ביטוח עסק|צד ג|אחריות מקצועית|פוליסה|ביטוח קבלנים/],
+  ['חניה וכבישי אגרה', /חניה|חניון|כביש 6|כביש אגרה|מנהרות הכרמל/], ['תוכנות ומנויים', /מנוי|תוכנה|תוכנת|קלוד|אפליקצי|כספית|icloud|google/i], ['עמלות בנק וסליקה', /עמלת|עמלות|סליקה|דמי ניהול/]
+];
+function _axMiss() {
+  var l = _axOf('g'), ok = _axOkd(), today = _giIso(new Date());
+  return _AX_MISS.map(function(m) {
+    var h = l.filter(function(r) { return m[1].test(r.t); }).map(function(r) { return r.d; }).sort(), last = h[h.length - 1] || '';
+    return { name: m[0], last: last };
+  }).filter(function(m) { return !ok['m' + m.name + m.last] && (!m.last || _axDays(m.last, today) > 45); });
+}
+// ── drawing ──
+function _axCard(icon, title, inner, side) { return '<div style="background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,60,70,0.08);"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><div style="flex:1;font-size:16px;font-weight:900;color:#004d55;">' + icon + ' ' + title + '</div>' + (side || '') + '</div>' + inner + '</div>'; }
+function _axBtn(t, on, kind) { var c = kind === 'red' ? 'background:#fff;color:#c62828;border:1.5px solid #ef9a9a;' : kind === 'main' ? 'background:#00838f;color:#fff;border:1.5px solid #00838f;' : 'background:#f4f7f8;color:#546e7a;border:1.5px solid #dfe7ea;'; return '<button onclick="' + on + '" style="' + c + 'min-height:38px;padding:6px 12px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">' + t + '</button>'; }
+function _axRow(r, tap) {   // one expense line; a job expense opens its edit window
+  var on = tap !== false && r.s === 'j';
+  return '<div' + (on ? ' onclick="_axEdit(' + r.n + ')" role="button"' : '') + ' style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #f0f4f5;' + (on ? 'cursor:pointer;' : '') + '"><div style="flex:1;min-width:0;"><div style="font-size:13px;color:#263238;line-height:1.35;overflow-wrap:anywhere;">' + _geEsc(r.t || '— בלי תיאור —') + '</div>' +
+    '<div style="font-size:11px;color:#78909c;">' + _geEsc([_axD(r.d), r.job, _axName(r)].filter(Boolean).join(' · ')) + (r.link ? ' · 🧾' : '') + '</div></div><b style="font-size:13.5px;color:#263238;white-space:nowrap;">' + _axM2(r.p) + '</b>' + (on ? '<span style="color:#90a4ae;font-size:13px;">✏️</span>' : '') + '</div>';
+}
+function _axTog(k) { _ax.open[k] = !_ax.open[k]; _axRender(); }
+function _axBars(list, tot, pre, color) {   // [{name, sum, rows}] horizontal, tap = its expenses
+  var max = list.reduce(function(m, x) { return Math.max(m, x.sum); }, 0) || 1, all = _ax.all[pre], show = all ? list : list.slice(0, 6);
+  return show.map(function(x, i) {
+    var k = pre + x.name, op = _ax.open[k];
+    return '<div style="margin-bottom:8px;"><div onclick="_axTog(this.dataset.k)" data-k="' + _geEsc(k) + '" role="button" aria-expanded="' + !!op + '" style="cursor:pointer;"><div style="display:flex;gap:8px;font-size:13px;line-height:1.5;"><span style="flex:1;min-width:0;color:#37474f;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (op ? '▾ ' : '◂ ') + _geEsc(x.name) + '</span><b style="color:#263238;">' + _axM(x.sum) + '</b><span style="color:#78909c;min-width:34px;text-align:left;">' + (tot ? Math.round(x.sum / tot * 100) : 0) + '%</span></div>' +
+      '<div style="height:8px;background:#eceff1;border-radius:4px;overflow:hidden;"><div style="height:100%;width:' + Math.max(2, x.sum / max * 100) + '%;background:' + (color || '#00838f') + ';border-radius:4px;"></div></div></div>' +
+      (op ? '<div style="padding:2px 6px 0;">' + x.rows.slice().sort(function(a, b) { return a.d < b.d ? 1 : -1; }).map(_axRow).join('') + '</div>' : '') + '</div>';
+  }).join('') + (list.length > 6 && !all ? '<button onclick="_ax.all[\'' + pre + '\']=1;_axRender()" style="background:none;border:none;color:#00838f;font-size:13px;font-weight:800;cursor:pointer;padding:6px 0;font-family:Heebo,sans-serif;">עוד ' + (list.length - 6) + '…</button>' : '');
+}
+function _axGroup(l, f) { var by = {}; l.forEach(function(r) { var k = f(r); if (!k) return; (by[k] = by[k] || { name: k, sum: 0, rows: [] }).rows.push(r); by[k].sum += r.a; }); return Object.keys(by).map(function(k) { return by[k]; }).sort(function(a, b) { return b.sum - a.sum; }); }
+function _axMonths(l, from, to) {   // vertical bars, up to the last 12 months
+  var ds = l.map(function(r) { return r.d; }).filter(Boolean).sort(); if (!ds.length) return '';
+  var a = (from || ds[0]).slice(0, 7), today = _giIso(new Date()), b = (to && to < '9000' ? to : ds[ds.length - 1] > today ? ds[ds.length - 1] : today).slice(0, 7), out = [], d = new Date(+a.slice(0, 4), +a.slice(5, 7) - 1, 1);
+  if (a < ds[0].slice(0, 7)) d = new Date(+ds[0].slice(0, 4), +ds[0].slice(5, 7) - 1, 1);
+  for (var g = 0; g < 60; g++) { var ym = _giIso(d).slice(0, 7); if (ym > b) break; out.push({ ym: ym, sum: _axSum(l.filter(function(r) { return r.d.slice(0, 7) === ym; })) }); d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+  out = out.slice(-12); if (out.length < 2) return ''; var max = out.reduce(function(m, x) { return Math.max(m, x.sum); }, 0) || 1;
+  return '<div style="display:flex;align-items:flex-end;gap:6px;height:118px;margin:4px 0 14px;">' + out.map(function(x) {
+    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;"><span style="font-size:10.5px;font-weight:800;color:#37474f;white-space:nowrap;">' + (x.sum ? (x.sum >= 10000 || out.length > 7 && x.sum >= 1000 ? '₪' + (Math.round(x.sum / 100) / 10) + 'K' : _axM(x.sum)) : '0') + '</span>' +
+      '<div style="width:100%;max-width:38px;height:' + Math.max(2, Math.round(x.sum / max * 76)) + 'px;background:' + (x.ym === today.slice(0, 7) ? '#80cbc4' : '#00838f') + ';border-radius:5px 5px 0 0;margin-top:3px;"></div><span style="font-size:11px;color:#607d8b;margin-top:3px;white-space:nowrap;">' + (+x.ym.slice(5, 7)) + '/' + x.ym.slice(2, 4) + '</span></div>';
+  }).join('') + '</div>';
+}
+function _axMoney(s) {
+  var per = _axPer(_ax.per), all = _axOf(s), l = _axIn(all, per.from, per.to), tot = _axSum(l), first = all.map(function(r) { return r.d; }).filter(Boolean).sort()[0] || '';
+  var h = '<div style="display:flex;gap:6px;margin-bottom:12px;">' + [['m', 'החודש'], ['3m', '3 חודשים'], ['y', 'השנה'], ['all', 'הכל']].map(function(o) { var on = _ax.per === o[0]; return '<button onclick="_ax.per=\'' + o[0] + '\';_axRender()" aria-pressed="' + on + '" style="flex:1;min-height:38px;border-radius:10px;border:1.5px solid ' + (on ? '#00838f' : '#dfe7ea') + ';background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#546e7a') + ';font-size:13px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">' + o[1] + '</button>'; }).join('') + '</div>';
+  if (!l.length) return h + '<div style="text-align:center;color:#90a4ae;font-size:14px;padding:14px 0;">אין הוצאות בתקופה הזו</div>' + (s === 'j' ? _axSubs(per) : '');
+  var months = Math.max(1, (function() { var a = per.from > first ? per.from : first, n = new Date(); return (n.getFullYear() - +a.slice(0, 4)) * 12 + n.getMonth() + 1 - +a.slice(5, 7) + 1; })());
+  h += '<div style="font-size:30px;font-weight:900;color:#004d55;line-height:1.15;">' + _axM(tot) + '</div><div style="font-size:12.5px;color:#607d8b;">' + (s === 'g' ? 'לפני מע״מ · שולם ' + _axM(_axSum(l, 'p')) + ' · ' : 'חומרים וכוח אדם, כפי שנרשם · ') + (l.length === 1 ? 'הוצאה אחת' : l.length + ' הוצאות') + (months > 1 ? ' · בממוצע ' + _axM(tot / months) + ' לחודש' : '') + '</div>';
+  if (per.pf && first && first <= per.pf) {
+    var pr = _axSum(_axIn(all, per.pf, per.pt)), df = tot - pr;
+    h += '<div style="font-size:13px;font-weight:800;margin-top:4px;color:' + (df > 0 ? '#b23c17' : '#2e7d32') + ';">' + (Math.round(df) === 0 ? 'כמו' : _axM(Math.abs(df)) + (df > 0 ? ' יותר' : ' פחות')) + (Math.round(df) === 0 ? ' ב' : ' מ') + 'תקופה המקבילה הקודמת <span style="font-weight:400;color:#78909c;">(' + _axD(per.pf) + '–' + _axD(per.pt) + ': ' + _axM(pr) + ')</span></div>';
+  }
+  var ex = 0, ok = _axOkd(); _axFind(s).forEach(function(f) { if (f.type === 'dup') ex += _axSum(_axIn(f.extra, per.from, per.to)); });
+  if (ex) h += '<div style="font-size:12.5px;color:#b26a00;font-weight:700;margin-top:4px;">⚠️ כולל ' + _axM(ex) + ' שנראים רשומים פעמיים</div>';
+  h += '<div style="height:10px;"></div>' + (_ax.per === 'm' ? '' : _axMonths(l, per.from, per.to));
+  var sub = function(t) { return '<div style="font-size:13px;font-weight:900;color:#455a64;margin:12px 0 7px;">' + t + '</div>'; };
+  h += sub(s === 'g' ? 'לפי קטגוריה' : 'לפי לקוח') + _axBars(_axGroup(l, _axName), tot, s + 'c:');
+  var sup = _axGroup(l, function(r) { var b = _axLab(r); return b && b.s; }), no = l.filter(function(r) { var b = _axLab(r); return !b || !b.s; }).length;
+  if (sup.length) h += sub('לפי ספק <span style="font-weight:400;color:#78909c;font-size:12px;">(' + (no ? 'ב-' + no + ' הוצאות לא כתוב ספק' : 'בכל ההוצאות') + ')</span>') + _axBars(sup, tot, s + 's:', '#5c8a93');
+  h += sub('הקניות הגדולות') + l.slice().sort(function(a, b) { return b.a - a.a; }).slice(0, 5).map(_axRow).join('');
+  return h + (s === 'j' ? _axSubs(per) : '');
+}
+function _axSubs(per) {
+  var l = _axIn(_ax.data.subs.map(function(x) { return { d: x.date, a: x.cost, x: x }; }), per.from, per.to); if (!l.length) return '';
+  return '<div style="margin-top:12px;background:#f3e5f5;border-radius:12px;padding:10px 12px;"><div style="display:flex;font-size:13.5px;font-weight:900;color:#4a148c;"><span style="flex:1;">🤝 קבלני משנה — בנפרד, לא בסכום למעלה</span><span>' + _axM(_axSum(l)) + '</span></div>' + l.map(function(r) { return '<div style="display:flex;font-size:12.5px;color:#4a4a4a;padding-top:4px;"><span style="flex:1;">' + _geEsc(r.x.name + ' · ' + r.x.jobId) + (r.x.paid ? '' : ' · <b style="color:#b26a00;">לא שולם</b>') + '</span><span>' + _axM(r.a) + '</span></div>'; }).join('') + '</div>';
+}
+function _axErrors(s) {
+  var f = _axFind(s), all = _ax.all[s + 'err'], show = all ? f : f.slice(0, 8), hid = _axHidden();
+  var h = show.map(function(x) {
+    var i = f.indexOf(x), b = [], ns = x.rows.map(function(r) { return r.n; }).join();
+    if (x.type === 'dup' && s === 'g') b.push(_axBtn('🗑 השאר אחת, מחק ' + (x.extra.length === 1 ? 'את השנייה' : x.extra.length), '_axDelAsk([' + x.extra.map(function(r) { return r.n; }).join() + '])', 'red'));
+    if (x.type === 'cat') b.push(_axBtn(x.rows.length === 1 ? '↪ העבר' : '↪ העבר…', '_axMoveAsk([' + ns + '],\'' + _geEsc(x.to) + '\')', 'main'));
+    if (s === 'g' && /cross|test|proj/.test(x.type)) b.push(_axBtn('🗑 מחק מהכלליות', '_axDelAsk([' + ns + '])', 'red'));
+    if (x.key) b.push(_axBtn('✓ זה בסדר', '_axOk(this.dataset.k)').replace('<button ', '<button data-k="' + _geEsc(x.key) + '" '));
+    var why = x.type === 'cat' && x.rows.length === 1 ? ((_ax.lab.cat[x.rows[0].k] || {}).why || '') : x.type === 'proj' ? ((_ax.lab.proj[x.rows[0].k] || {}).why || '') : '';
+    return '<div style="border:1.5px solid #ffe0b2;background:#fffaf2;border-radius:13px;padding:11px 12px;margin-bottom:9px;"><div style="font-size:14px;font-weight:900;color:#8a4b00;">' + _geEsc(x.title) + '</div>' + (why ? '<div style="font-size:12px;color:#6d5a3a;">🤖 ' + _geEsc(why) + '</div>' : '') + (x.sub ? '<div style="font-size:12px;color:#6d5a3a;line-height:1.45;">' + x.sub + '</div>' : '') +
+      '<div style="margin:5px 0 9px;">' + x.rows.map(_axRow).join('') + (x.other ? _axRow(x.other) : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;">' + b.join('') + '</div></div>';
+  }).join('');
+  if (!f.length) h = '<div style="font-size:14px;color:#2e7d32;font-weight:700;">✓ לא מצאתי טעויות' + (_ax.ai === 'busy' ? ' עד עכשיו — ה-AI עוד בודק קטגוריות' : _ax.ai === 'err' ? '. הקטגוריות לא נבדקו (ה-AI לא זמין)' : '') + '</div>';
+  if (f.length > 8 && !all) h += '<button onclick="_ax.all[\'' + s + 'err\']=1;_axRender()" style="width:100%;min-height:42px;background:#fff;border:1.5px solid #ffe0b2;border-radius:11px;color:#8a4b00;font-size:13.5px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">הצג עוד ' + (f.length - 8) + '</button>';
+  if (hid) h += '<div style="text-align:center;margin-top:8px;"><button onclick="_axOkReset()" style="background:none;border:none;color:#78909c;font-size:12px;text-decoration:underline;cursor:pointer;font-family:Heebo,sans-serif;">הצג שוב את כל מה שסימנתי "בסדר" או "לא רלוונטי" (' + hid + ')</button></div>';
+  return h;
+}
+function _axAiLine() {
+  var at = 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13px;font-weight:700;';
+  if (_ax.ai === 'busy') return '<div style="' + at + 'background:#e0f2f1;color:#00695c;">⏳ ה-AI קורא את התיאורים (ספקים, מוצרים, קטגוריות)… המספרים כבר נכונים</div>';
+  if (_ax.ai === 'err') return '<div style="' + at + 'background:#fff3e0;color:#8a4b00;"><span style="flex:1;">⚠️ ' + _geEsc(_ax.aiErr) + '</span>' + _axBtn('נסה שוב', '_axAI(false)') + '</div>';
+  return '';
+}
+function _axSaveHtml(s) {
+  var l = _axSave(s), tips = (_ax.lab && _ax.lab.tips && _ax.lab.tips[s]) || [], all = _ax.all[s + 'sv'], show = all ? l : l.slice(0, 5), h = '';
+  h += show.map(function(g) {
+    var k = s + 'v:' + g.name, op = _ax.open[k], x = '';
+    if (g.min) x = '<div style="font-size:12.5px;color:#455a64;line-height:1.5;">מחיר ליחידה: ' + (g.max.u - g.min.u < 0.01 ? _axM2(g.min.u) + ' בכל פעם' : 'מ-<b style="color:#2e7d32;">' + _axM2(g.min.u) + '</b> עד <b style="color:#b23c17;">' + _axM2(g.max.u) + '</b> · הזול: ' + _geEsc([(_axLab(g.min.r) || {}).s, _axD(g.min.r.d)].filter(Boolean).join(', '))) + '</div>' + (g.saved >= 5 ? '<div style="font-size:12.5px;font-weight:800;color:#2e7d32;">אם הכול היה נקנה במחיר הזול: ' + _axM(g.saved) + ' פחות</div>' : '');
+    return '<div style="border-top:1px solid #eceff1;padding:9px 0;"><div onclick="_axTog(this.dataset.k)" data-k="' + _geEsc(k) + '" role="button" aria-expanded="' + !!op + '" style="cursor:pointer;"><div style="display:flex;gap:8px;font-size:14px;"><b style="flex:1;color:#263238;">' + (op ? '▾ ' : '◂ ') + _geEsc(g.name) + '</b><span style="color:#607d8b;">' + g.rows.length + ' פעמים</span><b>' + _axM(g.sum) + '</b></div>' + x + '</div>' + (op ? g.rows.map(_axRow).join('') : '') + '</div>';
+  }).join('');
+  if (l.length > 5 && !all) h += '<button onclick="_ax.all[\'' + s + 'sv\']=1;_axRender()" style="background:none;border:none;color:#00838f;font-size:13px;font-weight:800;cursor:pointer;padding:6px 0;font-family:Heebo,sans-serif;">עוד ' + (l.length - 5) + ' מוצרים…</button>';
+  if (!l.length) h = '<div style="font-size:13.5px;color:#78909c;">' + (_ax.ai === 'busy' ? '⏳ מחפש מוצרים שחוזרים…' : 'אין עדיין מוצרים שנקנו יותר מפעם אחת') + '</div>';
+  else h = '<div style="font-size:12px;color:#78909c;margin-bottom:4px;">קניות שחוזרות, מכל התקופה' + (s === 'g' ? ', כולל מע״מ' : '') + '</div>' + h;
+  if (tips.length) h += '<div style="background:#e0f7fa;border-radius:12px;padding:10px 12px;margin-top:8px;"><div style="font-size:12px;font-weight:900;color:#006064;">🤖 הצעות של ה-AI</div>' + tips.map(function(t) { return '<div style="font-size:13px;color:#37474f;line-height:1.5;margin-top:4px;">• ' + _geEsc(t) + '</div>'; }).join('') + '</div>';
+  return h;
+}
+function _axMissHtml() {
+  var l = _axMiss(); if (!l.length) return '<div style="font-size:14px;color:#2e7d32;font-weight:700;">✓ כל ההוצאות הרגילות של עסק כזה רשומות</div>';
+  return '<div style="font-size:12.5px;color:#607d8b;line-height:1.5;margin-bottom:6px;">הוצאות שיש בדרך כלל לעסק כמו שלך. אולי הן משולמות מהחשבון הפרטי או נמצאות רק אצל רואה החשבון — שאל אותו מה מוכר.</div>' + l.map(function(m) {
+    return '<div style="display:flex;align-items:center;gap:8px;border-top:1px solid #eceff1;padding:8px 0;"><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;color:#263238;">' + _geEsc(m.name) + '</div><div style="font-size:12px;color:#78909c;">' + (m.last ? 'נרשם לאחרונה ' + _axD(m.last) : 'לא נרשם אף פעם') + '</div></div>' +
+      _axBtn('＋ רשום', '_axAdd(this.dataset.k)', 'main').replace('<button ', '<button data-k="' + _geEsc(m.name) + '" ') + _axBtn('לא רלוונטי', '_axOk(this.dataset.k)').replace('<button ', '<button data-k="' + _geEsc('m' + m.name + m.last) + '" ') + '</div>';
+  }).join('');
+}
+function _axAskHtml() {
+  var h = '<div style="display:flex;gap:8px;"><input id="axQ" type="text" value="' + _geEsc(_ax.q) + '" oninput="_ax.q=this.value" onkeydown="if(event.key===\'Enter\')_axAsk()" placeholder="כמה הוצאתי על אלקטרודות השנה?" aria-label="שאלה על ההוצאות" style="flex:1;min-width:0;padding:11px 12px;border:1.5px solid #b2dfdb;border-radius:11px;font-size:16px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;">' +
+    '<button onclick="_axAsk()"' + (_ax.asking ? ' disabled' : '') + ' style="min-width:64px;background:#00838f;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">' + (_ax.asking ? '⏳' : 'שאל') + '</button></div>';
+  var a = _ax.ans; if (!a) return h;
+  if (a.err) return h + '<div style="font-size:13px;color:#c62828;font-weight:700;margin-top:10px;">⚠️ ' + _geEsc(a.err) + '</div>';
+  h += '<div style="margin-top:12px;background:#f1f8f9;border-radius:13px;padding:12px;"><div style="font-size:12.5px;color:#607d8b;">' + _geEsc(a.q) + '</div>' + (a.text ? '<div style="font-size:14px;color:#263238;line-height:1.5;margin-top:3px;">🤖 ' + _geEsc(a.text) + '</div>' : '');
+  ['g', 'j'].forEach(function(s) {
+    var l = a.rows.filter(function(r) { return r.s === s; }); if (!l.length) return; var p = _axSum(l, 'p'), k = 'ans' + s, op = _ax.open[k], big = l.reduce(function(x, r) { return r.p > x.p ? r : x; });
+    h += '<div style="background:#fff;border-radius:11px;padding:10px 12px;margin-top:9px;"><div style="display:flex;align-items:baseline;gap:8px;"><span style="flex:1;font-size:13px;font-weight:800;color:#455a64;">' + (s === 'g' ? '🏢 כלליות' : '👷 עבודות') + '</span><b style="font-size:21px;color:#004d55;">' + _axM2(p) + '</b></div>' +
+      '<div style="font-size:12px;color:#607d8b;">' + (l.length === 1 ? 'הוצאה אחת' : l.length + ' הוצאות · בממוצע ' + _axM2(p / l.length) + ' · הגדולה ' + _axM2(big.p) + ' (' + _axD(big.d) + ')') + (s === 'g' ? ' · כולל מע״מ' : '') + '</div>' + _axMonths(l.map(function(r) { return { d: r.d, a: r.p }; }), '', '') +
+      '<div onclick="_axTog(\'' + k + '\')" role="button" aria-expanded="' + !!op + '" style="font-size:13px;font-weight:800;color:#00838f;cursor:pointer;padding:4px 0;">' + (op ? '▾ הסתר' : '◂ הצג את ההוצאות') + '</div>' + (op ? l.slice().sort(function(x, y) { return x.d < y.d ? 1 : -1; }).map(_axRow).join('') : '') + '</div>';
+  });
+  if (a.rows.length) h += '<div style="font-size:11.5px;color:#90a4ae;margin-top:7px;">' + (a.from || a.to ? 'תקופה: ' + (a.from ? _axD(a.from) : 'מההתחלה') + '–' + (a.to ? _axD(a.to) : 'היום') + ' · ' : 'כל התקופה · ') + 'ה-AI בחר את השורות, האפליקציה חיברה</div>';
+  return h + '</div>';
+}
+function _axRender() {
+  var b = document.getElementById('axBody'); if (!b) return;
+  if (!_ax.data) {
+    b.innerHTML = _ax.err ? '<div style="text-align:center;padding:40px 16px;color:#c62828;font-size:14px;font-weight:700;">⚠️ ' + _geEsc(_ax.err) + '<div style="margin-top:14px;">' + _axBtn('נסה שוב', '_ax.err=\'\';_axLoad()', 'main') + '</div></div>' : '<div style="text-align:center;padding:50px 0;color:#607d8b;font-size:15px;">⏳ קורא את ההוצאות מהגיליון…</div>';
+    return;
+  }
+  var y = b.scrollTop, f = document.activeElement && document.activeElement.id === 'axQ', s = _ax.tab, n = _axFind(s).length;
+  b.innerHTML = (_ax.err ? '<div style="background:#ffebee;color:#c62828;border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13px;font-weight:700;">⚠️ לא התרענן: ' + _geEsc(_ax.err) + '</div>' : '') + _axAiLine() +
+    _axCard('💬', 'שאל על ההוצאות', _axAskHtml()) +
+    _axCard('📊', 'לאן הכסף הולך', _axMoney(s)) +
+    _axCard('⚠️', 'טעויות אפשריות', _axErrors(s), n ? '<span style="background:#ff9800;color:#fff;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:900;">' + n + '</span>' : '') +
+    _axCard('💡', 'איפה אפשר לחסוך', _axSaveHtml(s)) +
+    (s === 'g' ? _axCard('🧩', 'מה חסר', _axMissHtml()) : '') +
+    '<div style="text-align:center;padding:2px 0 8px;">' + _axBtn('🔄 נתח הכול מחדש', '_axAgain()') + '<div style="font-size:11.5px;color:#90a4ae;margin-top:6px;">משתמש בבקשת AI אחת · הסכומים מחושבים באפליקציה מהגיליון</div></div>';
+  b.scrollTop = y; if (f) { var q = document.getElementById('axQ'); if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} } }
+}
+function _axAgain() { if (_ax.ai === 'busy') return; _ax.ai = ''; _axAI(true); var b = document.getElementById('axBody'); if (b) b.scrollTop = 0; }
+// ── question ──
+function _axAsk() {
+  var q = String(_ax.q || '').trim(); if (!q || _ax.asking || !_ax.data) return;
+  var use = _ax.data.rows.slice().sort(function(a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 600); _ax.asking = true; _ax.ans = null; delete _ax.open.ansg; delete _ax.open.ansj;
+  try { document.activeElement.blur(); } catch (e) {} _axRender();
+  _scPost('exAI', { mode: 'ask', q: q, rows: use.map(function(r) { return { n: r.n, s: r.s, d: r.d, t: r.t, a: r.p, c: r.grp }; }) }).then(function(j) {
+    var by = {}; use.forEach(function(r) { by[r.n] = r; });
+    var l = _axIn((j.rows || []).map(function(n) { return by[n]; }).filter(Boolean), j.from, j.to);
+    _ax.ans = { q: q, text: j.text || (l.length ? '' : 'לא מצאתי הוצאות שמתאימות לשאלה.'), rows: l, from: j.from, to: j.to };
+    if (j.rows && j.rows.length && !l.length) _ax.ans.text = 'אין הוצאות כאלה בתקופה שביקשת.';
+  }).catch(function(e) { _ax.ans = { err: _axAiErr(e) }; }).then(function() { _ax.asking = false; _axRender(); });
+}
+// ── fixes: always a list of exactly what will change, then his tap ──
+function _axPickRows(ns) { return ns.map(function(n) { return _ax.data.rows[n]; }).filter(function(r) { return r && r.s === 'g'; }); }
+function _axDelAsk(ns) {
+  var l = _axPickRows(ns); if (!l.length) return; _ax.fix = l;
+  _giSheet('<div style="font-size:16px;font-weight:900;color:#c62828;">🗑 למחוק ' + (l.length === 1 ? 'את ההוצאה הזאת' : l.length + ' הוצאות') + ' מההוצאות הכלליות?</div><div style="max-height:40vh;overflow-y:auto;margin-top:6px;">' + l.map(function(r) { return _axRow(r, false); }).join('') + '</div>' +
+    '<button id="axFixBtn" onclick="_axDel()" style="' + _GI_B + 'background:#c62828;color:#fff;border:none;">🗑 מחק</button><button onclick="_giSheetClose()" style="' + _GI_B + 'background:#f0f0f0;color:#555;border:none;">ביטול</button>');
+}
+function _axFixBusy(t) { var b = document.getElementById('axFixBtn'); if (!b) return; b.disabled = true; b.textContent = t; }
+function _axDel() {
+  var l = _ax.fix || [], done = 0; if (!l.length) return; _ax.fix = null; _axFixBusy('⏳ מוחק…');
+  l.reduce(function(p, r) { return p.then(function() { return _gePost('deleteGeneralExpense', { id: r.id }); }).then(function(j) { if (!j || j.ok !== true) throw new Error((j && j.error) || 'לא נמחק'); done++; }); }, Promise.resolve())
+    .then(function() { showToast('🗑 ' + (done === 1 ? 'ההוצאה נמחקה' : done + ' הוצאות נמחקו')); }).catch(function(e) { _skWhy(e).then(function(m) { alert('⚠️ נמחקו ' + done + ' מתוך ' + l.length + ': ' + m); }); })
+    .then(function() { _giSheetClose(); _geCacheClear(); _axLoad(); });
+}
+function _axMoveAsk(ns, to) {
+  var l = _axPickRows(ns); if (!l.length) return; _ax.fix = l;
+  _giSheet('<div style="font-size:16px;font-weight:900;color:#006064;">↪ העברה לקטגוריה</div><select id="axTo" aria-label="קטגוריה" style="width:100%;margin-top:8px;padding:11px 12px;border:1.5px solid #b2dfdb;border-radius:11px;font-size:15px;font-family:Heebo,sans-serif;direction:rtl;background:#fff;color:#263238;">' +
+    _ax.data.cats.filter(function(c) { return c.active; }).map(function(c) { return '<option value="' + _geEsc(c.id) + '"' + (c.id === to ? ' selected' : '') + '>' + _geEsc(c.name) + '</option>'; }).join('') + '</select>' +
+    '<div style="max-height:40vh;overflow-y:auto;margin-top:8px;">' + l.map(function(r, i) { return '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox" class="axMv" data-i="' + i + '" checked style="width:22px;height:22px;flex:0 0 auto;accent-color:#00838f;"><div style="flex:1;min-width:0;">' + _axRow(r, false) + '</div></label>'; }).join('') + '</div>' +
+    '<button id="axFixBtn" onclick="_axMove(\'' + _geEsc(to) + '\')" style="' + _GI_B + 'background:#00838f;color:#fff;border:none;">↪ העבר את המסומנות</button><button onclick="_axMoveNo(\'' + _geEsc(to) + '\')" style="' + _GI_B + 'background:#fff;color:#546e7a;border:1.5px solid #dfe7ea;">✓ הקטגוריה הקיימת בסדר</button><button onclick="_giSheetClose()" style="' + _GI_B + 'background:#f0f0f0;color:#555;border:none;">ביטול</button>');
+}
+function _axMoveNo(to) { var o = _axOkd(); (_ax.fix || []).forEach(function(r, i) { var c = document.querySelector('.axMv[data-i="' + i + '"]'); if (!c || c.checked) o['c' + r.k + to] = 1; }); _axStore('yb_exOk', o); _ax.fix = null; _giSheetClose(); _axRender(); }
+function _axMove() {
+  var l = (_ax.fix || []).filter(function(r, i) { var c = document.querySelector('.axMv[data-i="' + i + '"]'); return c && c.checked; }), to = (document.getElementById('axTo') || {}).value; if (!l.length) { showToast('לא סומנה אף הוצאה'); return; }
+  l = l.filter(function(r) { return r.catId !== to; }); if (!l.length) { showToast('הן כבר בקטגוריה הזאת'); return; }
+  _axFixBusy('⏳ מעביר…');
+  _scPost('exSetCategory', { categoryId: to, items: l.map(function(r) { return { id: r.id, old: r.catId }; }) }).then(function(j) {
+    var o = _axOkd(); l.forEach(function(r) { var c = _ax.lab && _ax.lab.cat[r.k]; if (c && c.to !== to) o['c' + r.k + c.to] = 1; }); _axStore('yb_exOk', o);   // he chose another category: don't suggest again
+    showToast('✓ ' + (j.moved.length === 1 ? 'הועברה' : j.moved.length + ' הועברו') + ' ל"' + _axShort(j.category) + '"' + (j.skipped.length ? ' · ' + j.skipped.length + ' השתנו בינתיים ולא הועברו' : ''));
+  }).catch(function(e) { return _skWhy(e).then(function(m) { alert('⚠️ ' + m); }); }).then(function() { _ax.fix = null; _giSheetClose(); _geCacheClear(); _axLoad(); });
+}
+function _axEdit(n) {   // a job expense → the edit window of v1113
+  var r = _ax.data.rows[n]; if (!r || r.s !== 'j') return; var w = r.raw;
+  var lp = (projects || []).filter(function(p) { return p && String(p.jobId) === w.jobId && String(p.jobClient || p.client || '') === w.client; })[0];
+  _ax.ed = { jobId: w.jobId, client: w.client, on: w.on || (lp && lp._expensesOn) || '' };
+  _xrExp[w.row] = { row: w.row, jobId: w.jobId, client: w.client, date: w.date, category: w.cat, desc: w.desc, amount: w.amount, receipt: w.receipt }; _xeOpen('ax', w.row);
+}
+function _axAdd(name) {   // "missing" → the new general expense form, back here afterwards
+  _giCats().then(function() { var ov = document.getElementById('geOverlay'); ++_geSeq; _geStale(false); ov.style.display = 'flex'; _giBack = true; _geAddForm(); var d = document.getElementById('geFDesc'); if (d) { d.value = name; _giTouch('geFDesc'); } }).catch(function(e) { _giErr(e); });
 }
 
 /* Flag off => remove the entry point entirely. */
