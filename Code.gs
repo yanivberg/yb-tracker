@@ -1,134 +1,4 @@
-// Apps Script – v270
-// v270: SUPPLIER CARD LINK (HTML v1124 + kablan.html). A subcontractor fills in his own details from a personal link → sheet "Supplier
-//       Cards" (system sheet) + a photo in a private Drive folder. Public: subFormGet, subFormSubmit (by the link's token, no bank details
-//       returned). Owner, with the signed login token: subCardNew, subCardList, subCardPhoto, subCardSent. moveJob moves the card too.
-// v269: PO ↔ PROJECT MATCH (HTML v1123). getPendingQuote also returns `quote` (the הצעת מחיר column), so the app can match a PO whose
-//       "פרטים" line names the quote number. Needs the new gmail-po-import.gs too (POSCAN_RETURN returns `ref` + `quotes`).
-// v268: FIX — a Start / Pause tapped in the widget rebuilt YB_NOW_STATE without the day's notes, so the widget lost them while a job ran
-//       (until the app sent its state again). switch / pause now keep `notes` / `notesN` (and `pre`, as before).
-// v267: WIDGET DAY NOTES (HTML v1119). saveNowState also stores `notes` (≤8 {k: day, id, t ≤120, old}) and `notesN` (all of today's +
-//       overdue notes). nowCommand takes cmd=notedone&k=<day>|<note id>: queued like the others and the note leaves YB_NOW_STATE at once.
-// v266: WIDGET "START THE DAY" (HTML v1117). saveNowState also stores `ready` (≤12 jobs {k, jobId, client, title}) and `readyFrom`
-//       ('list' = the main screen, 'plan' = today's Day Planning) while no work day runs. nowCommand takes cmd=startday (refused while a
-//       job is running): queued like the others; YB_NOW_STATE gets dayPending:true until the app sends its next state.
-// v265: WIDGET PRE-PROJECT TIMER (HTML v1116). saveNowState also stores `pre` = the app's pre-project timer {on, since, ms, label}
-//       (kept also when no work day is running). nowCommand takes cmd=prestart / cmd=prestop (no job needed): queued like switch /
-//       pause and shown at once in YB_NOW_STATE.pre (prestart: on from the tap; prestop: the clock frozen at the tap). Job commands keep
-//       the pre field. Nothing else changed.
-// v264: EDIT / DELETE AN EXPENSE (HTML v1113). New editExpense (POST or GET {row, jobId, category, desc, amount, expensesOn?,
-//       setReceipt=1 + receipt}) — only when the row still belongs to that job; changes category/description/amount and, with
-//       setReceipt=1, the invoice photo link (col I; '' removes it). A photo that is replaced or removed goes to the Drive trash
-//       (only files under "YB Tracker — Receipts"). deleteExpense: the row's photo also goes to the Drive trash; with guard=1 + jobId
-//       it refuses a row that now belongs to another job; עלויות is recalculated only when the job's expenses are on me (before,
-//       deleting an expense of a "🏢 על הלקוח" job wrote all its expenses into עלויות). The client rollup line stays in sync.
-// v263: LIVE DAY (HTML v1110) — the running work day is shared by the iPhone and the Mac. Sheet "Live Day" A1 holds one JSON
-//       {rev, ts, saved, dev, st} (+ 6-hour CacheService copy). getLiveDay → {ok, rev, ts, saved, dev, st}; setLiveDay (POST {baseRev,
-//       dev, ts, st, force?}) is accepted only when baseRev is the current rev, else {ok:false, conflict:true, rev, ts, dev, st}.
-// v262: SUPERVISION JOBS 👷 (HTML v1109). Yaniv supervises a subcontractor and gets a commission (10% default) of the sub's approved
-//       quotation; the client pays the sub directly (no cost here, not in Suby Payments). New system sheet "Supervision"
-//       (JobID | Client | SubName | Contact | Phone | SubDesc | SubTotal | Pct | Commission | Updated). Actions: getJobSup, setJobSup
-//       (POST or GET; on=0 removes; only the fields sent change — the PO import first writes a flag-only row), listSup, listSubDirectory
-//       (supervision rows + the 🤝 Subcontractors rows). The approved quotation files are SKETCHES with a new 11th column Kind = 'subq'
-//       (same Drive folder "YB Tracker — Sketches/<client>/<jobId>"): addSketch accepts kind; listSketches&kind=subq lists them; plain
-//       listSketches / sketchIndex / quote e-mail attachments ignore them. moveJob also moves Supervision rows.
-// v261: deleteExpenseReceipts (POST {items:[{row, jobId, receipt}]}, HTML v1084 — after sharing the expenses appendix PDF): for each row
-//       whose jobId AND receipt link still match, the photo goes to Drive's trash (restorable 30 days) and col I is cleared. The expense
-//       row itself stays. A file outside "YB Tracker — Receipts" is not trashed (only the link is cleared). → {ok, trashed, cleared, skipped}.
-// v260: DATA (HTML v1081, Profile → Data). New action getDataFolders → {ok, receipts:{id,url,path}, sketches:{…}, sheet:{id,url,name}}.
-//       Creates the two main Drive folders ("YB Tracker — Receipts", "YB Tracker — Sketches") when they do not exist yet. Read-only otherwise.
-// v259: EXPENSE INVOICE PHOTOS (HTML v1080). addExpense also writes col H (link) and col I (receipt URL); getExpenses returns `receipt`.
-//       New: uploadExpenseReceipt (POST {jobId, client, b64, mime, row?}) saves the photo/PDF to Drive "YB Tracker — Receipts/<client>/<jobId>"
-//       and, with row, writes its URL to that Expenses row (col I) — the row must belong to the job · receiptAI (POST {b64, mime}) — Gemini reads
-//       total, total before VAT, supplier, items, date · getReceiptFile&row (b64 of the Drive file in col I of that row only) ·
-//       getExpOn / setExpOn — "expenses on whom" per job (script property YB_EXPON; recalcJobCosts also records it).
-// v258: SKETCHES per job (HTML v1078). Files live in Drive: "YB Tracker — Sketches/<client>/<jobId>" (root id in script property
-//       YB_SKETCH_ROOT). New system sheet "Sketches": ID | JobID | Client | Label | FileID | Name | Mime | Created | Deleted | Thumb.
-//       Actions: addSketch (POST {jobId, client, label, name, mime, b64, thumb}) · deleteSketch (POST {id}: marks Deleted, the file goes
-//       to Drive's trash, restorable for 30 days) · listSketches (jobId+client, or quote=<doc number> → the quote's jobs from
-//       "Caspit Documents" and the client sheets) · sketchIndex ({ "<client>|<jobId>": count }) · getSketch&id (b64; only files
-//       listed in the sheet). emailQuote&toClient=1 also takes sketchIds [] and attaches them (YB-Sketch-<job>-<n>.<ext>).
-// v257: QUOTE PDF FILE NAME. The quote email's attachment was named "הצעת מחיר 01/900265.pdf": the slash from the branch number plus the
-//       Hebrew made the MIME name an RFC 2047 word ("=?UTF-8?Q?=D7=94…") that iPhone Mail showed raw, without .pdf, so it would not open.
-//       Now "YB-Quote-01-900265.pdf" (letters, digits, dashes only) for the review copy, the client email and the edit-quote email.
-// v256: QUOTE → CLIENT (HTML v1075). emailQuote takes toClient=1: the quote email goes to the CLIENT's address (after Yaniv reviewed his copy)
-//       and is sent FROM yanivberg@icloud.com when that address is a Gmail "Send mail as" alias of this account (GmailApp.getAliases());
-//       otherwise from the Gmail account as before. The reply says which: {ok, mailSent, from}. toClient needs a valid address in `to`.
-//       The review copy (no toClient) is unchanged.
-// v255: PO-TO-ME (HTML v1074 + gmail-po-import.gs of 18/12/2026). New action getPOPdf&msg=<messageId>&att=<attachment index> → {ok, name, b64}:
-//       the PDF of a GOLMAT/ROLLMAT PO that is NOT addressed to י.ב.אחזקות, so the app can share it on WhatsApp. Read-only (Gmail).
-//       Only PDF attachments of messages that carry a POG/POR PO file ("הדפסת" in the name) are served.
-//       POHOURLYCHECK remembers all unprocessed PO threads (not only the scan's threadIds), so other suppliers' POs do not force a re-scan every hour.
-// v254: COMPANY NAME — every email subject, email body, sender name, printed page and AI prompt now writes the name as "י.ב.אחזקות"
-//       (was "י.ב אחזקות"): monthly documents email, expense report, quote email, transaction-log email and its pages. Nothing else changed.
-// v253: WIDGET — TODAY'S JOBS + SWITCH / PAUSE (HTML v1063+). saveNowState also takes `jobs` (the day's cards: [{k, jobId, client, title,
-//       done, run}], as a JSON string in a parameter or in a POSTed JSON body) and stores it in YB_NOW_STATE. New: nowCommand (POST from
-//       the Home Screen widget; cmd=switch&k=<card> or cmd=pause) queues {id, cmd, k, at} in YB_NOW_CMDS (30 at most) and updates
-//       YB_NOW_STATE at once so the widget shows the change; getNowCommands (the app reads the queue) and ackNowCommands&upto=<id>
-//       (the app removes what it applied). The timer itself stays in the app: it applies each command with its time when it is open.
-//       doPost forwards saveNowState and nowCommand to doGet. Nothing else changed.
-// v252: NOW WORKING ON (HTML v1062+, Home Screen widget). saveNowState&s=running|none[&jobId&client&title&since] stores what the app
-//       is timing right now in ONE script property (YB_NOW_STATE, JSON {s, jobId, client, title, since, ts}); getNowState returns it
-//       as JSON ({s:'none'} when never set). Read-only for everything else; no sheet is touched. Nothing else changed.
-// v251: INVOICE ADJUST (HTML v1060+). New action invoiceAdjust&jobId&client&total[&desc][&note] — called by the app ONLY after a Caspit document
-//       was created with an edited job line (new total and/or description). It (1) sets the job's total: unit price = total / qty (qty kept,
-//       empty → 1) so the הכנסה formula recomputes; a hand-typed הכנסה value (no formula) is overwritten with the total as well; a sheet with no
-//       unit-price column gets the total in הכנסה; (2) replaces תיאור when desc is sent; (3) adds the note line to הערות, kept ABOVE the 🤝
-//       subcontractor line (which stays last). Answers JSON {ok, oldTotal, newTotal, oldDesc, desc, qty, price}; {ok:false,error} otherwise.
-//       Nothing else changed.
-// v250: listSubPayments rows carry `ended` = the job's end date (the "תאריך סיום" cell of its client sheet, dd/MM/yyyy when it is a real date, else the cell text,
-//       '' when empty) so the app can list the subcontractor whose job ended FIRST at the top (HTML v1059+). Nothing else changed; an older app ignores the field.
-// v249: "subcontractor was paid" is marked ONLY from Suby Payments (HTML v1051+), with an undo. (1) listSubPayments&all=1 also returns
-//       `paid`: subcontractors marked paid in the last 30 days (by paid date or by the time of marking), newest first, so the app can offer
-//       "↩ בטל תשלום" (setSubPaid&paid=0, unchanged). (2) setJobSub&keepPaid=1 keeps the stored paid flag + date of an existing row, so saving
-//       the job (name/cost) can never un-pay or re-pay a subcontractor; without keepPaid it behaves exactly as before.
-// v248: SUBY PAYMENTS "paid in advance" (HTML v1050+). listSubPayments takes an optional all=1: besides finished jobs (status בוצע) it also lists
-//       jobs still being executed (בתהליך ביצוע / ממתין לביצוע / להוציא חש) that have a subcontractor cost and are not paid yet, so the app can
-//       mark "paid in advance" (setSubPaid, unchanged) before the work is done. Every row now carries done:true/false and status.
-//       Without all=1 the answer is the same as before (plus the two new fields). Nothing else changed.
-// v247: DAY PLANNER (HTML v1043+). "Plan the upcoming day": he picks a day and jobs; the app asks for three SEPARATE parts —
-//       mt (tools to take + materials to buy), steps (working stages per job that has none on its card), coord (client contact,
-//       subcontractor/helper, orders & pickups). New sheet "Day Plans" (created on first save; listed in isSystemSheet):
-//       Updated | Day | Part | JobID | Client | Kind | Item | Qty | Done | Source   (Part = jobs|mt|steps|coord; jobs rows keep the job list + contact facts in Qty as JSON).
-//       New actions: planDay (POST text/plain JSON {day, parts[], jobs[], toolbox[]} -> ONE Gemini request for the requested parts, with the
-//       sheet facts of every job: client contact + phone (Clients), subcontractor (Subcontractors), PO/qty/place (client sheet), similar jobs,
-//       real stages of similar jobs and what was planned/ticked on earlier plans; if the AI fails or there is no key, a deterministic plan from
-//       the briefing + history is returned and `fb` lists the parts built that way), saveDayPlan (POST {day, part, items[]} replaces the rows
-//       of that day+part), getDayPlans (GET day=yyyy-MM-dd -> rows by part, or list=1 -> recent days). Request-scoped sheet cache (ybDcVals)
-//       used by ybJtSimilar so several jobs do not rescan every sheet. doPost routes planDay and saveDayPlan to doGet. Includes v246.
-// v246: JOB STAGES (01/12/2026). The working stages of a job (the "שלבי ביצוע" of the 📋 תדריך on the day card, HTML v1041+) are now
-//       saved per job and LEARNED. New sheet "Job Stages" (created on first save; listed in isSystemSheet so no client scan reads it):
-//       Updated | JobID | Client | Category | Description | Order | Stage | Done | DoneAt | Source. New actions:
-//       saveJobStages (POST text/plain JSON {jobId,client,cat,desc,stages:[{t,done,doneAt,src}]} — replaces ALL rows of that job),
-//       getJobStages (GET jobId[,client,desc,cat,similar=1] -> {own:[...], similar:{id,client,desc,stages:[done only]}|null}),
-//       suggestJobStages (GET desc,cat,client,jobId,have[JSON] -> Gemini proposes up to 6 NEW stages from the REAL stages of similar jobs).
-//       getJobTips now also reads the real stages of similar jobs (ticked = what he actually did) and the stages already on this job.
-//       Only TICKED stages count as real history; unticked are stored as planned. doPost routes saveJobStages to doGet.
-//       NOTE (found, not changed): in doPost the v236 SURVEY_POST_ACTIONS block sits after `return doGet(syntheticE)` inside the AI_ACTIONS
-//       `if`, so it is unreachable — saveProjectSurvey/savePreProjectSurvey POSTs still end in 'OK'. saveJobStages has its own working route.
-// v245: JOB TIPS RESET (01/12/2026). New action getJobTips (the 💫 button on a job card, HTML v1039+) replaces getProjectTips
-//       for the app (getProjectTips is left in place, unused). Four tips: working stages (numbered, with the likely current
-//       stage), a lesson learned from earlier SIMILAR jobs, the materials & tools the job needs, and efficiency. The similar
-//       jobs are scored on the server (ybJtSimilar): description-word overlap + category + client, across ALL client sheets
-//       (finished jobs, newest wins ties), the Pre-Project Surveys sheet (briefings), Lessons Learned and Job Surveys; the
-//       ids actually used are returned in `sources`, so the app shows what the lesson is based on. No weather.
-//       Fixes vs getProjectTips: history was the OLDEST 10 jobs of one client; past surveys matched any row of the same
-//       client or category; 'done' tips arrived as [object Object]. Includes v244. Nothing else changed.
-// v244: REOPENING A FINISHED JOB (01/12/2026). When a job's status changes FROM a finished status (בוצע / להוציא חש) TO any other
-//       status, its end date is cleared, and its invoice status is cleared IF it still says להוציא חש (an invoice already issued —
-//       יצאה חש / הופקה — is kept). The client-expenses line that ending the job created ('הוצאות …', notes SRC:<jobId>) is removed
-//       when it was not invoiced yet (invoice empty / להוציא חש), and the 'billed' stamps on that job's Expenses rows (col J) are
-//       cleared so ending the job again rebuilds the line with the full total. The expenses themselves are never touched; an
-//       already-invoiced expenses line is kept. Applies to setStatus and updateJobFull (ybReopenClear + ybReopenExpenses);
-//       with &rv=1 both answer JSON {ok:true, reopen:{invoice, expRemoved, expKept}|null} instead of 'OK'.
-//       New action ybVersion -> {ok:true, v:244} so the app can show which Apps Script is live. Nothing else changed.
-// v243: GROSS PROFIT — LIST OF JOBS (29/11/2026). getGrossProfitSummary now also returns result.jobs = { client: [ {id, desc, gp, d, x} ] }
-//       (the jobs behind each client's subtotal for the chosen period/scope, newest first; x:1 = reimbursed-expense line). Additive only:
-//       total, clients, expenses and every other field are exactly as in v242. Nothing else changed.
-// v242: MOVE A JOB TO ANOTHER CLIENT (29/11/2026). New action moveJob (jobId, client, newClient): creates the job under the target client
-//       with a new id from that client's series, copies the rest of the row, re-points Tags / Expenses / Job Surveys / Pre-Project
-//       Surveys / Lessons Learned / Weekly Plan / Subcontractors / the Caspit document log to the new id, adds a "moved from" note, then
-//       clears the original row (kept as a numbered blank when the sheet is pre-numbered, otherwise deleted). updateQuote accepts
-//       noMail:true to change the quotation without e-mailing the PDF. Nothing else changed.
+// Apps Script – v241
 // v241: PROFILE · SECURITY · EDITABLE HOURLY GOAL (28/11/2026). New actions getProfile, saveProfile, changeAdminPassword, twofaStart,
 //       twofaConfirm, twofaDisable. Profile data is stored in the 'Profile' sheet (key/value). Login: password may now live as a salted
 //       hash (ADMIN_PASS_HASH, set by changeAdminPassword); optional 2-step verification (Google Authenticator TOTP or an e-mail code);
@@ -301,7 +171,7 @@
 // v192: added getClientJobs (list all rows for a client), updateJobFull (edit every editable field; never touches computed columns), deleteJob (delete row) — powers Manage Jobs screen (HTML v806)
 // v191: added setProgress action (writes "אחוז התקדמות" column, auto-creates it if missing) + getJobDetails now returns progress — powers persistent progress meter (HTML v803)
 // v190: getOpenTasksForWeekly now returns hours (הערכת שעות / estimate) per task — powers Weekly Planning estimated-hours display (HTML v801)
-// Google Sheets backend for י.ב.אחזקות time tracker
+// Google Sheets backend for י.ב אחזקות time tracker
 // Deploy as Web App → Anyone → New deployment each update
 // v47: saveWorkLog + searchWorkLog
 // v48: dateStart added to getJobs, getPendingQuote, getCompletedJobs, getInvoices
@@ -587,501 +457,9 @@ function isSystemSheet(name) {
   var lower = name.toLowerCase();
   return ['sheet 1','projects list','בקשות הצעה','golmat הצעות','clients',
           'מיקום נוכחי','יומן','לוג עבודה','caspit documents','caspit log',
-          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile','job stages','day plans','sketches','supervision','live day','supplier cards'].indexOf(lower) !== -1;   // v258: + sketches · v262: + supervision
+          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile'].indexOf(lower) !== -1;
 }
 
-
-// v245: materials knowledge base (copied from getProjectTips) for getJobTips.
-var YB_MATERIALS_KB = {
-    'sikaflex':     'Sikaflex (polyurethane sealant/adhesive): Surface must be dry, dust-free and grease-free before application. Apply primer on porous substrates. Optimal temp 10–35C; above 30C skin forms in ~20min — do not disturb after. Max joint depth = 2x width; use backer rod for deep joints. Tool smooth within 5–10min. Full cure 24–48h. Keep uncured product away from water and rain.',
-    'weber':        'Weber tile adhesive: Mix to lump-free paste, let rest 5min, re-stir. Open time 20–30min (shorter in heat/sun). Back-butter large format tiles. Match notch trowel size to tile size. Never add water after initial mix. Clean tools before adhesive hardens (~45min). In heat, work small sections.',
-    'mapei':        'Mapei grout/adhesive: Follow water-to-powder ratio precisely — too much water weakens. For epoxy grout: work in 0.5m2 sections, pot life 30min in heat. Damp-cure cement-based grout for 24h with misting. Remove haze before full cure with damp sponge. Seal grout in wet areas after 7 days.',
-    'felt':         'Felt waterproofing membrane: Overlap joints min 10cm, seam in direction of water flow. Torch-apply in 2 passes — first tack bond, second full bond. Surface temp must be above 5C. Avoid overheating — membrane should bubble slightly not smoke or blister. Seal all penetrations with collar flashing. Lap up walls min 20cm.',
-    'bitumen':      'Bitumen waterproofing: Prime surface with bitumen primer, let flash off fully before membrane. Apply in 2 layers — second layer perpendicular to first. Protect from UV within 48h (protection board or reflective coating). Bring up min 20cm onto vertical surfaces at edges and penetrations.',
-    'silicone':     'Silicone sealant: Surface must be 100% dry — moisture kills adhesion completely. Use masking tape for clean lines. Cut nozzle at 45 to joint width. Smooth with soapy water and tool within 2min of application. Never paint over silicone (use paintable acrylic instead for painted joints). Full cure 24h — keep dry.',
-    'epoxy':        'Epoxy (coating/adhesive/grout): Mix Part A and Part B at exact manufacturer ratio — wrong ratio means it never cures. Pot life 20–45min — work fast. Apply thin coats, thick coats trap heat and crack. Surface temp 10–30C, above dew point. If doing second coat: within 24h window or re-abrade surface first.',
-    'polyurethane': 'Polyurethane expanding foam: Shake can vigorously 60sec. Wet surface slightly — moisture activates cure. Fill max 50% of cavity (foam expands 2–3x). Do not disturb until tack-free (30min). Trim only after full cure (4h min, 24h full). Exposed foam degrades in UV — must be covered or painted within 48h.',
-    'plaster':      'Plaster/render: Dampen substrate — not soaking wet. Apply scratch coat, score diagonally before it sets. Apply second coat after first is firm but not dry. Keep moist for 3 days to prevent rapid drying and cracking. In heat or direct sun, mist and shade. Max single coat 15mm — build up in layers for more.',
-    'paint':        'Paint (interior/exterior): Surface clean, dry, primed. Stir well, never shake (bubbles). Two thin coats better than one thick. Min recoat time: water-based 2–4h, oil-based 24h. Apply between 10–30C, humidity below 80%. For exterior: avoid applying in direct midday sun — paint dries too fast and bubbles.',
-    'grout':        'Tile grout: Wait min 24h after tile adhesive before grouting. Dampen tile surface lightly. Mix to toothpaste consistency. Apply diagonally with rubber float. Remove excess within 15–20min. Buff haze before fully cured with damp cloth. Seal grout joints in wet areas after full cure (7 days).',
-    'waterproof':   'Liquid waterproofing membrane: Apply 2 coats — second coat perpendicular to first. Minimum wet film thickness per coat per spec. Reinforce corners and joints with fabric tape embedded in first coat. Each coat fully cured before next (4–24h). Flood test: fill with water 24h before tiling.',
-    'screed':       'Floor screed: Do not add excess water — too wet causes shrinkage cracks. Compact thoroughly and level with screed board. Cover with polythene sheeting for 7-day slow cure. No foot traffic 24–48h, no heavy loads for 7 days. Always prime before tiling.',
-    'caulk':        'Acrylic caulk: For internal painted joints only — never use in wet areas (use silicone there). Apply bead, smooth with wet finger, paintable when dry (1–2h). Not structural — do not use to fill structural gaps. Check it is acrylic not silicone before painting over.',
-    'adhesive':     'Construction adhesive: Apply in serpentine bead or dots. Press and twist firmly to spread contact. Most require 24–48h before full load. Temp above 5C. Do not use to gap-fill — needs solid contact. Combine with mechanical fasteners on heavy or overhead loads.',
-    'primer':       'Primer/bonding agent: Apply to clean dry surface only. Allow to become tacky (not wet, not fully dry) before applying next layer — timing varies 15min to 2h. Do not apply over painted or contaminated surfaces without abrading first. Recoat window usually 1–8h.',
-    'pvc':          'PVC/uPVC profile/pipe: Solvent cement joint: deburr, dry-fit first, apply cement fast and assemble immediately — sets in 30sec. Do not rotate after. Support pipes every 60–80cm. Thermal expansion: leave 10mm gap per 3m length at joints.',
-    'rockwool':     'Rockwool/mineral wool insulation: Always wear gloves and mask — fibres irritate skin and lungs. Keep dry — moisture destroys insulation value. Cut with serrated knife, friction fit tight to framing. No gaps at edges. Vapour barrier on warm side (inside) in cold climates.',
-    'mastic':       'Mastic/bitumen mastic: Apply with trowel at 2–3mm thickness. Not for standing water areas. Above 20C applies more easily. Minimum 3h before traffic. Solvent-based: ensure ventilation. Can bridge cracks up to 3mm.',
-    'metal primer': 'Metal primer (red oxide/zinc): Degrease metal first with solvent wipe. Apply within 1h of cleaning in humid conditions. 2 coats minimum. Recoat window 4–24h. Do not apply over rust — treat rust first with converter or grinder.'
-};
-
-// v245: Hebrew-friendly word set: words of 3+ letters, plus the word without a leading ה/ו/ב/ל/מ/ש/כ prefix.
-function ybJtWords(s) {
-  var out = {};
-  String(s || '').toLowerCase().split(/[\s,.;:()\[\]\/\\"'\-–—+_!?״׳]+/).forEach(function (w) {
-    w = w.trim(); if (w.length < 3 || /^\d+$/.test(w)) return;
-    out[w] = 1;
-    if (w.length >= 4 && 'הובלמשכ'.indexOf(w.charAt(0)) !== -1) out[w.slice(1)] = 1;
-  });
-  return out;
-}
-function ybJtHits(words, text) {
-  var t = ybJtWords(text), n = 0;
-  for (var k in t) if (words[k]) n++;
-  return n;
-}
-// v245: scored similar records for a job. Returns { jobs, briefings, lessons, surveys } (top few each, best first).
-function ybJtSimilar(ss, desc, cat, client, jobId) {
-  var words = ybJtWords(desc), out = { jobs: [], briefings: [], lessons: [], surveys: [] };
-  var catOk = function (c) { c = String(c || '').trim(); return cat && c && (c === cat || c.indexOf(cat) !== -1 || cat.indexOf(c) !== -1); };
-  var skip = { 'job surveys': 1, 'pre-project surveys': 1, 'tags': 1, 'ai log': 1 };
-  // 1) finished jobs in every client sheet
-  var jobs = [];
-  ss.getSheets().forEach(function (sh) {
-    var name = sh.getName();
-    if (isSystemSheet(name) || skip[name.toLowerCase()]) return;
-    var data; try { data = ybDcVals(sh); } catch (e0) { return; }
-    var cols = findColumns(data);
-    if (cols.headerRow === -1 || cols.jobId === -1 || cols.desc === -1 || cols.status === -1) return;
-    for (var r = cols.headerRow + 1; r < data.length; r++) {
-      var id = String(data[r][cols.jobId] || '').trim(), d = String(data[r][cols.desc] || '').trim();
-      if (!id || !d || id === jobId) continue;
-      var st = String(data[r][cols.status] || '').trim();
-      if (st !== 'בוצע' && st !== 'להוציא חש') continue;
-      if (d.indexOf('הוצאות ') === 0) continue;   // client-expenses lines
-      var hits = ybJtHits(words, d); if (!hits) continue;
-      var c = cols.category !== -1 ? String(data[r][cols.category] || '').trim() : '';
-      var score = hits * 3 + (catOk(c) ? 2 : 0) + (name === client ? 1 : 0);
-      var de = cols.dateEnd !== -1 ? data[r][cols.dateEnd] : '';
-      var dt = de instanceof Date ? de.getTime() : (function (p) { try { p = ybPDate(de); return p ? p.getTime() : 0; } catch (e1) { return 0; } })();
-      jobs.push({ s: score, t: dt, o: {
-        id: id, client: name, desc: d.slice(0, 90), cat: c,
-        est: cols.hours !== -1 ? Math.round((parseFloat(data[r][cols.hours]) || 0) * 10) / 10 : 0,
-        act: cols.hoursActual !== -1 ? Math.round((parseFloat(data[r][cols.hoursActual]) || 0) * 10) / 10 : 0,
-        notes: cols.notes !== -1 ? String(data[r][cols.notes] || '').replace(/SRC:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 160) : '',
-        date: dt ? Utilities.formatDate(new Date(dt), 'Asia/Jerusalem', 'dd/MM/yyyy') : '' } });
-    }
-  });
-  jobs.sort(function (a, b) { return (b.s - a.s) || (b.t - a.t); });
-  out.jobs = jobs.slice(0, 6).map(function (x) { return x.o; });
-  // 2) sheets of briefings / lessons / surveys: [sheet, descCol, catCol, clientCol, jobIdCol, mapper]
-  var tabs = [
-    ['briefings', 'Pre-Project Surveys', 3, 4, 2, 1, function (r) { return { id: String(r[1] || ''), desc: String(r[3] || '').slice(0, 90), strategy: String(r[5] || '').slice(0, 220), keys: String(r[6] || '').slice(0, 160), tools: String(r[7] || '').slice(0, 160), materials: String(r[8] || '').slice(0, 160), height: String(r[9] || '') }; }],
-    ['lessons', 'Lessons Learned', 4, 3, 2, 1, function (r) { return { id: String(r[1] || ''), desc: String(r[4] || '').slice(0, 90), act: r[5] || 0, est: r[6] || 0, outcome: String(r[8] || ''), materials: String(r[9] || '').slice(0, 140), steps: String(r[10] || '').slice(0, 200), keys: String(r[11] || '').slice(0, 140), tools: String(r[12] || '').slice(0, 140), notes: String(r[13] || '').slice(0, 160), rating: r[14] || '' }; }],
-    ['surveys', 'Job Surveys', 3, 4, 2, 1, function (r) { return { id: String(r[1] || ''), desc: String(r[3] || '').slice(0, 90), hrs: r[5] || '', rating: r[6] || '', tools: String(r[7] || '').slice(0, 140), steps: String(r[8] || '').slice(0, 200), issues: String(r[9] || '').slice(0, 120), issueNotes: String(r[10] || '').slice(0, 160) }; }]
-  ];
-  tabs.forEach(function (tb) {
-    var sh = ss.getSheetByName(tb[1]); if (!sh) return;
-    var data; try { data = ybDcVals(sh); } catch (e2) { return; }
-    var sc = [];
-    for (var r = 1; r < data.length; r++) {
-      var row = data[r], d = String(row[tb[2]] || '').trim(); if (!d) continue;
-      var own = jobId && String(row[tb[5]] || '').trim() === jobId;
-      var hits = ybJtHits(words, d); if (!hits && !own) continue;
-      var score = (own ? 50 : 0) + hits * 3 + (catOk(row[tb[3]]) ? 2 : 0) + (String(row[tb[4]] || '').trim() === client ? 1 : 0);
-      var o = tb[6](row); o.client = String(row[tb[4]] || ''); if (own) o.thisJob = true;
-      sc.push({ s: score, i: r, o: o });
-    }
-    sc.sort(function (a, b) { return (b.s - a.s) || (b.i - a.i); });
-    out[tb[0]] = sc.slice(0, 4).map(function (x) { return x.o; });
-  });
-  return out;
-}
-
-// ── v246: Job Stages ────────────────────────────────────────────────────────────────────────────────
-var YB_STG_SHEET = 'Job Stages';
-var YB_STG_HEAD = ['Updated', 'JobID', 'Client', 'Category', 'Description', 'Order', 'Stage', 'Done', 'DoneAt', 'Source'];
-function ybStgSheet(ss, create) {
-  var sh = ss.getSheetByName(YB_STG_SHEET);
-  if (!sh && create) {
-    sh = ss.insertSheet(YB_STG_SHEET);
-    sh.appendRow(YB_STG_HEAD);
-    sh.getRange(1, 1, 1, YB_STG_HEAD.length).setFontWeight('bold').setBackground('#4a148c').setFontColor('#ffffff');
-    sh.setFrozenRows(1);
-  }
-  return sh;
-}
-function ybStgIsDone(v) { return v === true || String(v).toUpperCase() === 'TRUE'; }
-function ybStgFmt(v) { try { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Jerusalem', "yyyy-MM-dd'T'HH:mm") : String(v || ''); } catch (e) { return String(v || ''); } }
-// body: {jobId, client, cat, desc, stages:[{t, done, doneAt, src}]} — replaces every row of that job. Returns {ok, n}.
-function ybStgSave(ss, body) {
-  var jobId = String(body && body.jobId || '').trim();
-  if (!jobId) return { ok: false, error: 'jobId required' };
-  var list = (Array.isArray(body.stages) ? body.stages : []).map(function (x) {
-    return { t: String(x && x.t || '').replace(/\s+/g, ' ').trim().slice(0, 140), done: !!(x && x.done), doneAt: String(x && x.doneAt || '').slice(0, 40), src: String(x && x.src || 'manual').slice(0, 12) };
-  }).filter(function (x) { return x.t; }).slice(0, 30);
-  var lock = LockService.getScriptLock();
-  try { lock.waitLock(20000); } catch (eL) { return { ok: false, error: 'busy' }; }
-  try {
-    var sh = ybStgSheet(ss, true), last = sh.getLastRow();
-    if (last > 1) {
-      var ids = sh.getRange(2, 2, last - 1, 1).getValues();
-      for (var r = ids.length - 1; r >= 0; r--) if (String(ids[r][0]).trim() === jobId) sh.deleteRow(r + 2);
-    }
-    if (list.length) {
-      var now = Utilities.formatDate(new Date(), 'Asia/Jerusalem', "yyyy-MM-dd'T'HH:mm");
-      var rows = list.map(function (x, i) {
-        return [now, jobId, String(body.client || '').slice(0, 60), String(body.cat || '').slice(0, 60), String(body.desc || '').slice(0, 160), i + 1, x.t, x.done, x.doneAt, x.src];
-      });
-      sh.getRange(sh.getLastRow() + 1, 1, rows.length, YB_STG_HEAD.length).setValues(rows);
-    }
-    return { ok: true, n: list.length };
-  } finally { try { lock.releaseLock(); } catch (eR) {} }
-}
-// every job in the sheet: {jobId: {id, client, cat, desc, upd, stages:[{t, done, doneAt, src, ord}]}}
-function ybStgAll(ss) {
-  var out = {}, sh = ybStgSheet(ss, false);
-  if (!sh || sh.getLastRow() < 2) return out;
-  var data = sh.getRange(2, 1, sh.getLastRow() - 1, YB_STG_HEAD.length).getValues();
-  data.forEach(function (r) {
-    var id = String(r[1] || '').trim(), t = String(r[6] || '').trim(); if (!id || !t) return;
-    var j = out[id] || (out[id] = { id: id, client: String(r[2] || ''), cat: String(r[3] || ''), desc: String(r[4] || ''), upd: ybStgFmt(r[0]), stages: [] });
-    j.stages.push({ t: t, done: ybStgIsDone(r[7]), doneAt: ybStgFmt(r[8]), src: String(r[9] || ''), ord: parseFloat(r[5]) || 0 });
-  });
-  Object.keys(out).forEach(function (k) { out[k].stages.sort(function (a, b) { return a.ord - b.ord; }); });
-  return out;
-}
-function ybStgOwn(ss, jobId) { jobId = String(jobId || '').trim(); if (!jobId) return []; var j = ybStgAll(ss)[jobId]; return j ? j.stages : []; }
-// similar jobs that have at least one TICKED stage (a ticked stage = what he really did). Best first. Each: {id, client, desc, cat, stages:[{t, done}]} — max 12 stages.
-function ybStgSimilar(ss, desc, cat, client, jobId, limit) {
-  var words = ybJtWords(desc), all = ybStgAll(ss), res = [];
-  var catOk = function (c) { c = String(c || '').trim(); return cat && c && (c === cat || c.indexOf(cat) !== -1 || cat.indexOf(c) !== -1); };
-  Object.keys(all).forEach(function (id) {
-    var j = all[id]; if (id === String(jobId || '').trim()) return;
-    if (!j.stages.some(function (x) { return x.done; })) return;
-    var hits = ybJtHits(words, j.desc); if (!hits) return;
-    res.push({ s: hits * 3 + (catOk(j.cat) ? 2 : 0) + (j.client === client ? 1 : 0), u: j.upd, o: { id: id, client: j.client, desc: j.desc.slice(0, 90), cat: j.cat, stages: j.stages.slice(0, 12).map(function (x) { return { t: x.t, done: x.done }; }) } });
-  });
-  res.sort(function (a, b) { return (b.s - a.s) || (a.u < b.u ? 1 : a.u > b.u ? -1 : 0); });
-  return res.slice(0, limit || 3).map(function (x) { return x.o; });
-}
-
-// ── v247: Day Planner ───────────────────────────────────────────────────────────────
-var YB_PD_SHEET = 'Day Plans';
-var YB_PD_HEAD = ['Updated', 'Day', 'Part', 'JobID', 'Client', 'Kind', 'Item', 'Qty', 'Done', 'Source'];
-var YB_PD_PARTS = ['jobs', 'mt', 'steps', 'coord'];
-var YB_DC = {};   // request-scoped cache of sheet values (a new execution starts empty)
-function ybDcVals(sh) {
-  var k = String(sh.getSheetId());
-  if (!YB_DC[k]) YB_DC[k] = sh.getDataRange().getValues();
-  return YB_DC[k];
-}
-function ybPdSheet(ss, create) {
-  var sh = ss.getSheetByName(YB_PD_SHEET);
-  if (!sh && create) {
-    sh = ss.insertSheet(YB_PD_SHEET);
-    sh.appendRow(YB_PD_HEAD);
-    sh.getRange(1, 1, 1, YB_PD_HEAD.length).setFontWeight('bold').setBackground('#00838f').setFontColor('#ffffff');
-    sh.getRange('B:B').setNumberFormat('@');   // keep yyyy-MM-dd as text, not a date
-    sh.setFrozenRows(1);
-  }
-  return sh;
-}
-function ybPdDay(v) { try { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Jerusalem', 'yyyy-MM-dd') : String(v || '').trim(); } catch (e) { return String(v || '').trim(); } }
-function ybPdTxt(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/^[=+\-@]+/, '').slice(0, n); }
-// body: {day, part:'jobs'|'mt'|'steps'|'coord', items:[{jobId,client,kind,t,q,done,src}]} — replaces every row of (day, part).
-function ybPdSave(ss, body) {
-  var day = String(body && body.day || '').trim(), part = String(body && body.part || '').trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false, error: 'bad day' };
-  if (YB_PD_PARTS.indexOf(part) === -1) return { ok: false, error: 'bad part' };
-  var items = (Array.isArray(body.items) ? body.items : []).slice(0, 300).map(function (x) {
-    return { jobId: ybPdTxt(x && x.jobId, 80), client: ybPdTxt(x && x.client, 60), kind: ybPdTxt(x && x.kind, 12), t: ybPdTxt(x && x.t, 160),
-             q: String(x && x.q == null ? '' : x.q).replace(/\s+/g, ' ').trim().slice(0, part === 'jobs' ? 400 : 40), done: !!(x && x.done), src: ybPdTxt(x && x.src, 12) || 'manual' };
-  }).filter(function (x) { return x.t; });
-  var lock = LockService.getScriptLock();
-  try { lock.waitLock(20000); } catch (eL) { return { ok: false, error: 'busy' }; }
-  try {
-    var sh = ybPdSheet(ss, true), last = sh.getLastRow();
-    if (last > 1) {
-      var key = sh.getRange(2, 2, last - 1, 2).getValues();
-      for (var r = key.length - 1; r >= 0; r--) if (ybPdDay(key[r][0]) === day && String(key[r][1]).trim() === part) sh.deleteRow(r + 2);
-    }
-    if (items.length) {
-      var now = Utilities.formatDate(new Date(), 'Asia/Jerusalem', "yyyy-MM-dd'T'HH:mm");
-      var rows = items.map(function (x) { return [now, day, part, x.jobId, x.client, x.kind, x.t, x.q, x.done, x.src]; });
-      var from = sh.getLastRow() + 1;
-      sh.getRange(from, 2, rows.length, 1).setNumberFormat('@');
-      sh.getRange(from, 1, rows.length, YB_PD_HEAD.length).setValues(rows);
-    }
-    return { ok: true, n: items.length };
-  } finally { try { lock.releaseLock(); } catch (eR) {} }
-}
-function ybPdRows(ss) {
-  var sh = ybPdSheet(ss, false); if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, YB_PD_HEAD.length).getValues().map(function (r) {
-    return { upd: ybStgFmt(r[0]), day: ybPdDay(r[1]), part: String(r[2] || '').trim(), jobId: String(r[3] || '').trim(), client: String(r[4] || ''),
-             kind: String(r[5] || ''), t: String(r[6] || ''), q: String(r[7] == null ? '' : r[7]), done: ybStgIsDone(r[8]), src: String(r[9] || '') };
-  }).filter(function (x) { return x.day && x.t; });
-}
-// ?day=yyyy-MM-dd → {ok, day, rows:{jobs:[],mt:[],steps:[],coord:[]}}   ?list=1 → {ok, days:[{day, jobs, mt, steps, coord, upd}]} newest first (max 14)
-function ybPdGet(ss, P) {
-  var all = ybPdRows(ss);
-  if (String(P.list || '') === '1') {
-    var m = {};
-    all.forEach(function (x) {
-      var d = m[x.day] || (m[x.day] = { day: x.day, jobs: 0, mt: 0, steps: 0, coord: 0, upd: '' });
-      d[x.part] = (d[x.part] || 0) + 1; if (x.upd > d.upd) d.upd = x.upd;
-    });
-    var days = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; }).slice(0, 14);
-    return { ok: true, days: days };
-  }
-  var day = String(P.day || '').trim(), out = { jobs: [], mt: [], steps: [], coord: [] };
-  all.forEach(function (x) { if (x.day === day && out[x.part]) out[x.part].push(x); });
-  return { ok: true, day: day, rows: out };
-}
-// what he really used on earlier plans: {jobId: {tool:[], material:[], client:[], sub:[], order:[], step:[]}} — only hand-added or ticked items, never the plan of `day` itself
-function ybPdHistory(ss, idSet, day) {
-  var out = {};
-  ybPdRows(ss).forEach(function (x) {
-    if (x.day === day || x.part === 'jobs' || !(x.src === 'manual' || x.done)) return;
-    x.jobId.split(',').forEach(function (id) {
-      id = id.trim(); if (!id || !idSet[id]) return;
-      var o = out[id] || (out[id] = {}), a = o[x.kind] || (o[x.kind] = []);
-      if (a.indexOf(x.t) === -1 && a.length < 6) a.push(x.t);
-    });
-  });
-  return out;
-}
-// facts from the sheets about one job: client contact, subcontractor, PO / qty / price / place from the client's own sheet
-function ybPdJobInfo(ss, j) {
-  var inf = { cn: '', ph: '', sub: '', po: '', qty: '', price: '', loc: '' };
-  try {
-    var cs = ss.getSheetByName('Clients');
-    if (cs) {
-      var cd = ybDcVals(cs), want = String(j.client || '').trim().toLowerCase();
-      for (var i = 1; i < cd.length; i++) if (String(cd[i][0] || '').trim().toLowerCase() === want && want) { inf.cn = String(cd[i][2] || '').trim().slice(0, 40); inf.ph = String(cd[i][4] || '').trim().slice(0, 24); break; }
-    }
-  } catch (e1) {}
-  try {
-    var ss2 = _subSheet(ss, false);
-    if (ss2) {
-      var sd = ybDcVals(ss2);
-      for (var k = 1; k < sd.length; k++) if (String(sd[k][0]).trim() === j.jobId && String(sd[k][1]).trim() === j.client) { inf.sub = String(sd[k][2] || '').trim().slice(0, 40); break; }
-    }
-  } catch (e2) {}
-  try {
-    var sh = ss.getSheetByName(j.client);
-    if (sh && !isSystemSheet(sh.getName())) {
-      var d = ybDcVals(sh), c = findColumns(d);
-      if (c.headerRow !== -1 && c.jobId !== -1) {
-        for (var r = c.headerRow + 1; r < d.length; r++) if (String(d[r][c.jobId] || '').trim() === j.jobId) {
-          if (c.po !== -1) inf.po = String(d[r][c.po] || '').trim().slice(0, 40);
-          if (c.qty !== -1) inf.qty = String(d[r][c.qty] || '').trim().slice(0, 12);
-          if (c.price !== -1) inf.price = String(d[r][c.price] || '').trim().slice(0, 12);
-          if (c.location !== -1) inf.loc = String(d[r][c.location] || '').trim().slice(0, 60);
-          break;
-        }
-      }
-    }
-  } catch (e3) {}
-  return inf;
-}
-function ybPdList(v, cap) {
-  var a = Array.isArray(v) ? v : String(v || '').split(/[,;\n،•]+/), out = [];
-  a.forEach(function (x) { x = String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, 60); if (x && out.indexOf(x) === -1) out.push(x); });
-  return out.slice(0, cap || 25);
-}
-// no-AI plan, built only from what is known: his briefing, the stages / plans of similar jobs, the sheets. Same shape as the AI answer.
-function ybPdFallback(jobs, info, sims, hist, toolbox) {
-  var tools = {}, mats = {}, steps = {}, coord = {};
-  var add = function (map, n, id) { n = String(n || '').trim(); if (!n) return; var o = map[n] || (map[n] = { n: n, jobs: [] }); if (o.jobs.indexOf(id) === -1) o.jobs.push(id); };
-  jobs.forEach(function (j) {
-    var id = j.jobId, b = j.brief || {}, inf = info[id] || {};
-    var h = {}, sm0 = sims[id] || { sm: { jobs: [], briefings: [], lessons: [], surveys: [] }, sg: [] };   // this job's own earlier plans + those of similar jobs
-    [id].concat(sm0.sm.jobs.map(function (x) { return x.id; }), sm0.sm.briefings.map(function (x) { return x.id; }), sm0.sg.map(function (x) { return x.id; })).forEach(function (hid) {
-      var one = hist[hid]; if (!one) return;
-      Object.keys(one).forEach(function (k) { var a = h[k] || (h[k] = []); one[k].forEach(function (t) { if (a.indexOf(t) === -1 && a.length < 6) a.push(t); }); });
-    });
-    ybPdList(b.tools).forEach(function (n) { add(tools, n, id); });
-    ybPdList(b.materials).forEach(function (n) { add(mats, n, id); });
-    var sm = sims[id] || { sm: { briefings: [] }, sg: [] };
-    sm.sm.briefings.slice(0, 2).forEach(function (bf) {
-      ybPdList(bf.tools, 8).forEach(function (n) { add(tools, n, id); });
-      ybPdList(bf.materials, 8).forEach(function (n) { add(mats, n, id); });
-    });
-    ybPdList(sm.sm.surveys.map(function (s) { return s.tools; }).join(','), 8).forEach(function (n) { add(tools, n, id); });
-    (h.tool || []).forEach(function (n) { add(tools, n, id); });
-    (h.material || []).forEach(function (n) { add(mats, n, id); });
-    // steps — only for jobs that have none on the card
-    if (!(j.stages && j.stages.length)) {
-      var st = ybPdList(b.steps, 8);
-      if (!st.length) { sm.sg.forEach(function (g) { g.stages.forEach(function (x) { if (x.done && st.indexOf(x.t) === -1 && st.length < 6) st.push(x.t); }); }); }
-      if (st.length) steps[id] = st;
-    }
-    // coordinating
-    var co = [];
-    var who = (inf.cn ? inf.cn : '') + (inf.ph ? ' ' + inf.ph : '');
-    co.push({ k: 'client', t: 'לתאם עם ' + (who.trim() || 'הלקוח') + ': גישה, שעת הגעה' + (b.keys ? ' ומפתחות (' + String(b.keys).slice(0, 40) + ')' : ' ומי מחזיק מפתח') });
-    var subName = inf.sub || String(b.sub || '').trim().slice(0, 40);
-    if (subName) co.push({ k: 'sub', t: 'לתאם עם ' + subName + ': שעה ומה לבצע' });
-    if (inf.po) co.push({ k: 'order', t: 'הזמנת רכש ' + inf.po + ' – לוודא שמצורפת לעבודה' });
-    var ms = ybPdList(b.materials, 6); if (ms.length) co.push({ k: 'order', t: 'להזמין / לאסוף: ' + ms.join(', ') });
-    (h.client || []).slice(0, 2).forEach(function (t) { co.push({ k: 'client', t: t }); });
-    (h.order || []).slice(0, 2).forEach(function (t) { co.push({ k: 'order', t: t }); });
-    coord[id] = co.slice(0, 8);
-  });
-  var toArr = function (m) { return Object.keys(m).map(function (k) { return m[k]; }); };
-  return {
-    mt: { tools: toArr(tools).slice(0, 30).map(function (x) { return { n: x.n, jobs: x.jobs, why: '' }; }), materials: toArr(mats).slice(0, 30).map(function (x) { return { n: x.n, q: '', jobs: x.jobs }; }) },
-    steps: steps, coord: coord
-  };
-}
-function ybPdStrArr(a, cap, len) {
-  return (Array.isArray(a) ? a : []).map(function (x) { return ybPdTxt(typeof x === 'string' ? x : (x && (x.t || x.n)) || '', len || 140); }).filter(function (x) { return x; }).slice(0, cap);
-}
-// Gemini answer → the safe shape (job ids limited to the ones asked for)
-function ybPdClean(p, parts, jobs) {
-  var ok = {}; jobs.forEach(function (j) { ok[j.jobId] = 1; });
-  var ids = function (a) { return (Array.isArray(a) ? a : []).map(function (x) { return String(x).trim(); }).filter(function (x) { return ok[x]; }); };
-  var out = {};
-  if (parts.indexOf('mt') !== -1 && p && p.mt) {
-    out.mt = {
-      tools: (Array.isArray(p.mt.tools) ? p.mt.tools : []).map(function (x) { return { n: ybPdTxt(x && x.n, 40), jobs: ids(x && x.jobs), why: ybPdTxt(x && x.why, 60) }; }).filter(function (x) { return x.n; }).slice(0, 30),
-      materials: (Array.isArray(p.mt.materials) ? p.mt.materials : []).map(function (x) { return { n: ybPdTxt(x && x.n, 50), q: ybPdTxt(x && x.q, 30), jobs: ids(x && x.jobs) }; }).filter(function (x) { return x.n; }).slice(0, 30)
-    };
-    if (!out.mt.tools.length && !out.mt.materials.length) delete out.mt;
-  }
-  if (parts.indexOf('steps') !== -1 && p && p.steps && typeof p.steps === 'object') {
-    var s = {}; jobs.forEach(function (j) { if (j.stages && j.stages.length) return; var a = ybPdStrArr(p.steps[j.jobId], 8); if (a.length) s[j.jobId] = a; });
-    if (Object.keys(s).length) out.steps = s;
-  }
-  if (parts.indexOf('coord') !== -1 && p && p.coord && typeof p.coord === 'object') {
-    var c = {}; jobs.forEach(function (j) {
-      var a = (Array.isArray(p.coord[j.jobId]) ? p.coord[j.jobId] : []).map(function (x) { var k = String(x && x.k || '').trim(); return { k: (k === 'sub' || k === 'order') ? k : 'client', t: ybPdTxt(x && x.t, 160) }; }).filter(function (x) { return x.t; }).slice(0, 8);
-      if (a.length) c[j.jobId] = a;
-    });
-    if (Object.keys(c).length) out.coord = c;
-  }
-  return out;
-}
-// body: {day, parts:['mt','steps','coord'], jobs:[{jobId, client, desc, cat, est, status, notes, brief:{…}, stages:[{t,done}]}], toolbox:[names]}
-function ybPdPlan(ss, body) {
-  YB_DC = {};
-  var parts = (Array.isArray(body.parts) && body.parts.length ? body.parts : ['mt', 'steps', 'coord']).filter(function (p) { return ['mt', 'steps', 'coord'].indexOf(p) !== -1; });
-  if (!parts.length) return { ok: false, error: 'no parts' };
-  var day = /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || '')) ? String(body.day) : '';
-  var jobs = (Array.isArray(body.jobs) ? body.jobs : []).slice(0, 8).map(function (j) {
-    var b = j && j.brief || {};
-    return { jobId: String(j && j.jobId || '').trim().slice(0, 40), client: String(j && j.client || '').trim().slice(0, 60), desc: String(j && j.desc || '').trim().slice(0, 160),
-      cat: String(j && j.cat || '').slice(0, 60), est: parseFloat(j && j.est) || 0, status: String(j && j.status || '').slice(0, 30), notes: String(j && j.notes || '').replace(/\s+/g, ' ').slice(0, 300),
-      brief: { tools: ybPdList(b.tools), materials: ybPdList(b.materials), steps: ybPdList(b.steps, 10), keys: String(b.keys || '').slice(0, 60), sub: String(b.sub || '').slice(0, 60),
-               height: String(b.height || '').slice(0, 30), workers: String(b.workers || '').slice(0, 20), agreement: String(b.agreement || '').slice(0, 40), power: String(b.power || '').slice(0, 40), location: String(b.location || '').slice(0, 60) },
-      stages: (Array.isArray(j && j.stages) ? j.stages : []).slice(0, 20).map(function (x) { return { t: ybPdTxt(x && x.t, 140), done: !!(x && x.done) }; }).filter(function (x) { return x.t; }) };
-  }).filter(function (j) { return j.jobId; });
-  if (!jobs.length) return { ok: false, error: 'no jobs' };
-  var toolbox = ybPdList(body.toolbox, 60);
-  var info = {}, sims = {}, idSet = {};
-  jobs.forEach(function (j) {
-    idSet[j.jobId] = 1;
-    info[j.jobId] = ybPdJobInfo(ss, j);
-    var sm = { jobs: [], briefings: [], lessons: [], surveys: [] }, sg = [];
-    try { sm = ybJtSimilar(ss, j.desc, j.cat, j.client, j.jobId); } catch (e1) {}
-    try { sg = ybStgSimilar(ss, j.desc, j.cat, j.client, j.jobId, 2); } catch (e2) {}
-    sims[j.jobId] = { sm: sm, sg: sg };
-    ['jobs', 'briefings', 'lessons', 'surveys'].forEach(function (k) { sm[k].forEach(function (x) { if (x.id) idSet[x.id] = 1; }); });
-    sg.forEach(function (x) { idSet[x.id] = 1; });
-  });
-  var hist = {}; try { hist = ybPdHistory(ss, idSet, day); } catch (e3) {}
-  var fb = ybPdFallback(jobs, info, sims, hist, toolbox);
-  var res = { ok: true, ai: false, fb: [], warn: '', info: info };
-  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY'), ai = {};
-  if (!apiKey) res.warn = 'GEMINI_API_KEY not set';
-  else {
-    var pack = jobs.map(function (j) {
-      var s = sims[j.jobId], h = {};
-      // history of the job itself and of its similar jobs
-      var own = hist[j.jobId] || {}; Object.keys(own).forEach(function (k) { h[k] = own[k]; });
-      return { id: j.jobId, client: j.client, desc: j.desc, cat: j.cat, estHours: j.est, status: j.status, notes: j.notes, briefing: j.brief,
-        stagesOnCard: j.stages, sheet: info[j.jobId],
-        similarJobs: s.sm.jobs.slice(0, 3).map(function (x) { return { id: x.id, desc: x.desc, act: x.act, notes: x.notes }; }),
-        similarBriefings: s.sm.briefings.slice(0, 2), lessons: s.sm.lessons.slice(0, 2), surveys: s.sm.surveys.slice(0, 2),
-        realStagesOfSimilar: s.sg, plannedBefore: (function () { var m = {}; (s.sm.jobs.concat(s.sm.briefings, s.sg)).forEach(function (x) { if (x.id && hist[x.id]) m[x.id] = hist[x.id]; }); return m; })(), plannedBeforeSameJob: h };
-    });
-    var needSteps = jobs.filter(function (j) { return !(j.stages && j.stages.length); }).map(function (j) { return j.jobId; });
-    var schema = [];
-    if (parts.indexOf('mt') !== -1) schema.push('"mt":{"tools":[{"n":"tool name","jobs":["job ids"],"why":"2-5 words"}],"materials":[{"n":"material","q":"quantity with unit, or empty","jobs":["job ids"]}]}');
-    if (parts.indexOf('steps') !== -1) schema.push('"steps":{"<jobId>":["short working stage"]}');
-    if (parts.indexOf('coord') !== -1) schema.push('"coord":{"<jobId>":[{"k":"client|sub|order","t":"what to coordinate"}]}');
-    var prompt =
-      'You are the day-planning assistant of Yaniv Berg (one-man maintenance business in Israel). He works alone, sometimes with a subcontractor. Plan his working day ' + (day || '') + ' for the jobs below.\n' +
-      'Ask yourself, per job and for the whole day: which tools to take, which materials to buy or collect, what to coordinate before arriving.\n' +
-      'JOBS (with his briefing, what is on the card, facts from his sheets, and what he really did / planned on similar jobs): ' + JSON.stringify(pack) + '\n' +
-      (toolbox.length ? 'TOOLS HE OWNS (his toolbox): ' + JSON.stringify(toolbox) + '\n' : '') +
-      'PARTS REQUESTED: ' + parts.join(', ') + '.\n' +
-      'RULES: Hebrew only, short items. Everything specific to these jobs — no generic filler. The briefing and the real history are the main sources; use them first, then add only what the job clearly needs. ' +
-      '"mt": merge the same tool/material across jobs into ONE item and list all the job ids that need it; list tools he would really carry (not the toolbox as a whole); materials with a quantity when it can be worked out from the job (qty, size), otherwise leave q empty. ' +
-      (parts.indexOf('steps') !== -1 ? '"steps": 3-6 short working stages in order (up to 8 words each) ONLY for these job ids that have no stages on the card: ' + JSON.stringify(needSteps) + '; skip the others. ' : '') +
-      (parts.indexOf('coord') !== -1 ? '"coord": per job, 2-5 items: k="client" = what to confirm with the client contact (access, arrival time, who holds the key, permits); k="sub" = only if a subcontractor/helper is involved (sheet.sub or briefing.sub or workers>1): what to agree with him; k="order" = purchase order / materials to order or pick up (sheet.po, briefing materials). Name the person when the sheet gives a name. Do not invent phone numbers or names. ' : '') +
-      'Use job ids exactly as given. Return ONLY valid JSON, no markdown: {' + schema.join(',') + '}';
-    try {
-      var resp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey, {
-        method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 50,
-        payload: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 6000, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
-      });
-      var raw = resp.getContentText(), rj = null; try { rj = JSON.parse(raw); } catch (eP) { res.warn = 'Gemini: ' + raw.slice(0, 160); }
-      if (rj && rj.error) res.warn = 'Gemini: ' + (rj.error.message || 'error').slice(0, 160);
-      else if (rj) {
-        var txt = ''; try { txt = rj.candidates[0].content.parts[0].text || ''; } catch (eT) {}
-        var cl = txt.replace(/```json|```/g, '').trim(), a0 = cl.indexOf('{'), a1 = cl.lastIndexOf('}');
-        if (a0 !== -1 && a1 !== -1) cl = cl.slice(a0, a1 + 1);
-        var pj = null; try { pj = JSON.parse(cl); } catch (eJ) { pj = null; }
-        if (pj) ai = ybPdClean(pj, parts, jobs); else if (!res.warn) res.warn = 'Could not read the answer';
-      }
-    } catch (eF) { res.warn = 'Gemini: ' + String(eF && eF.message || eF).slice(0, 160); }
-  }
-  var needAny = jobs.some(function (j) { return !(j.stages && j.stages.length); });
-  parts.forEach(function (p) {
-    if (ai[p]) { res[p] = ai[p]; res.ai = true; return; }
-    if (p === 'steps' && !needAny) { res.steps = {}; return; }   // every job already has its stages: nothing to propose
-    res[p] = fb[p]; res.fb.push(p);
-  });
-  var based = {}; jobs.forEach(function (j) { var s = sims[j.jobId]; s.sm.jobs.concat(s.sm.briefings, s.sm.lessons, s.sm.surveys, s.sg).forEach(function (x) { if (x.id) based[x.id] = 1; }); });
-  res.basedOn = Object.keys(based).slice(0, 20);
-  return res;
-}
-
-// v244: a finished job (בוצע / להוציא חש) moved to any other status → clear the end date, and the invoice status when it is still
-// 'להוציא חש'. r is the 0-based data index (sheet row r+1). Returns '' (no reopen), 'cleared', or 'kept:<invoice value>'.
-var YB_DONE_STATUSES = ['בוצע', 'להוציא חש'];
-function ybReopenClear(sheet, cols, r, oldStatus, newStatus) {
-  var o = String(oldStatus || '').trim(), n = String(newStatus || '').trim();
-  if (!n || YB_DONE_STATUSES.indexOf(o) === -1 || YB_DONE_STATUSES.indexOf(n) !== -1) return '';
-  if (cols.dateEnd !== -1) sheet.getRange(r + 1, cols.dateEnd + 1).setValue('');
-  if (cols.invoice === -1) return 'cleared';
-  var inv = String(sheet.getRange(r + 1, cols.invoice + 1).getValue() || '').trim();
-  if (inv === 'להוציא חש') { sheet.getRange(r + 1, cols.invoice + 1).setValue(''); return 'cleared'; }
-  return inv ? 'kept:' + inv : 'cleared';
-}
-
-// v244: remove the not-yet-invoiced client-expenses line(s) of a reopened job and un-stamp its Expenses rows. → {expRemoved, expKept}
-function ybReopenExpenses(ss, client, jobId) {
-  var out = { expRemoved: 0, expKept: 0 };
-  var sh = ss.getSheetByName(client); if (!sh || !jobId) return out;
-  var dat = sh.getDataRange().getValues(); var cols = findColumns(dat);
-  if (cols.headerRow === -1 || cols.notes === -1) return out;
-  var SRC = 'SRC:' + jobId, del = [];
-  for (var r = cols.headerRow + 1; r < dat.length; r++) {
-    var nv = String(dat[r][cols.notes] || '');
-    var i = nv.indexOf(SRC); if (i === -1) continue;
-    var after = nv.charAt(i + SRC.length); if (after && /[0-9A-Za-z]/.test(after)) continue;   // SRC:R0080 must not match SRC:R00801
-    var inv = cols.invoice !== -1 ? String(dat[r][cols.invoice] || '').trim() : '';
-    if (inv === '' || inv === 'להוציא חש') del.push(r); else out.expKept++;
-  }
-  for (var d = del.length - 1; d >= 0; d--) { sh.deleteRow(del[d] + 1); out.expRemoved++; }
-  if (out.expRemoved && !out.expKept) {
-    var expSh = ss.getSheetByName('Expenses');
-    if (expSh) {
-      var ed = expSh.getDataRange().getValues();
-      for (var er = 1; er < ed.length; er++)
-        if (String(ed[er][0]).trim() === jobId && String(ed[er][9] || '').trim() !== '') expSh.getRange(er + 1, 10).setValue('');
-    }
-  }
-  return out;
-}
-function ybReopenReply(e, info) {
-  if (!e || !e.parameter || e.parameter.rv !== '1') return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, reopen: info || null })).setMimeType(ContentService.MimeType.JSON);
-}
 
 function doGet(e) {
   // v236: survey saves arrive as POST with a JSON body, and their handlers (~line 2795)
@@ -1096,7 +474,6 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 270 })).setMimeType(ContentService.MimeType.JSON);   // v244
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -1290,9 +667,7 @@ function doGet(e) {
         e.parameter.category || 'חומרים',
         e.parameter.desc     || '',
         parseFloat(e.parameter.amount || 0),
-        new Date().toISOString(),
-        e.parameter.link     || '',   // v259: col H
-        e.parameter.receipt  || ''    // v259: col I — the invoice photo (Drive URL)
+        new Date().toISOString()
       ]);
       // Update עלויות + רווח גולמי — only if expenses are on me (not on client)
       if ((e.parameter.expensesOn||'me') !== 'client') {
@@ -1309,7 +684,6 @@ function doGet(e) {
       var rjClient = e.parameter.client || '';
       var rjOn     = e.parameter.expensesOn || 'me';
       if (!rjJobId || !rjClient) return ContentService.createTextOutput('missing params').setMimeType(ContentService.MimeType.TEXT);
-      try { if (e.parameter.expensesOn) ybXrSetOn(rjClient, rjJobId, rjOn); } catch (_xrE) {}   // v259: remember the choice
       if (rjOn === 'client') {
         // Clear costs — expenses billed separately, full profit retained
         var cs = ss.getSheetByName(rjClient);
@@ -1384,7 +758,6 @@ function doGet(e) {
           amount:   parseFloat(expD[er][5]||0),
           createdAt:String(expD[er][6]),
           link:     String(expD[er][7] || ''),
-          receipt:  String(expD[er][8] || ''),   // v259: col I — the invoice photo
           invoicedDoc: String(expD[er][9] || ''),  // v205: col J — '' = not yet billed
           invoiced: (function(){try{var _j=String(expD[er][0]).trim();if(_v208inv[_j])return true;var _t=_v208titleByJob[_j];if(_t&&_v208invByTitle['הוצאות '+_t])return true;return false;}catch(_e){return false;}})()
         });
@@ -1425,22 +798,14 @@ function doGet(e) {
       var expSh3 = ss.getSheetByName('Expenses');
       if (!expSh3) return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
       var row3 = parseInt(e.parameter.row||0);
-      var jobId3 = '', client3 = '', trashed3 = false;
-      if (row3 > 1 && row3 <= expSh3.getLastRow()) {
-        var delRow = expSh3.getRange(row3, 1, 1, 9).getValues()[0];
-        jobId3  = String(delRow[0]||'').trim();
-        client3 = String(delRow[1]||'').trim();
-        if (e.parameter.guard === '1' && String(e.parameter.jobId || '').trim() !== jobId3)   // v264
-          return ContentService.createTextOutput(JSON.stringify({ok:false,error:'the expense row belongs to another job — reload and try again'})).setMimeType(ContentService.MimeType.JSON);
+      var jobId3 = '', client3 = '';
+      if (row3 > 1) {
+        var delRow = expSh3.getRange(row3, 1, 1, 2).getValues()[0];
+        jobId3  = String(delRow[0]||'');
+        client3 = String(delRow[1]||'');
         expSh3.deleteRow(row3);
-        trashed3 = ybXrTrashOurs(delRow[8]);   // v264: its invoice photo → Drive trash
       }
-      if (jobId3) {
-        var on3 = e.parameter.expensesOn || ybXrOnMap()[client3 + '|' + jobId3] || 'me';   // v264: costs only when the expenses are on me
-        if (on3 !== 'client') _updateJobCosts(ss, jobId3, client3);
-        _syncExpenseRollup(ss, jobId3, client3, '');   // v204: keep the client rollup line in sync
-      }
-      return ContentService.createTextOutput(JSON.stringify({ok:true, trashed:trashed3})).setMimeType(ContentService.MimeType.JSON);
+      if (jobId3) { _updateJobCosts(ss, jobId3, client3); _syncExpenseRollup(ss, jobId3, client3, ''); }  // v204: keep the client rollup line in sync
       return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
     } catch(ee3){ return ContentService.createTextOutput(JSON.stringify({ok:false,error:ee3.message})).setMimeType(ContentService.MimeType.JSON); }
   }
@@ -1628,7 +993,7 @@ function doGet(e) {
         var desc   = String(data[r][cols.desc]   || '').trim();
         if (!jobId || jobId === 'undefined') continue;
         if (status !== 'ממתין להצעה' && status !== 'ניתנה הצעה') continue;
-       result.push({ id: jobId, desc: desc, client: name, status: status, dateStart: cols.dateStart !== -1 && data[r][cols.dateStart] ? (data[r][cols.dateStart] instanceof Date ? Utilities.formatDate(data[r][cols.dateStart], 'Asia/Jerusalem', 'dd/MM/yyyy') : String(data[r][cols.dateStart])) : '', notes: cols.notes !== -1 ? String(data[r][cols.notes] || '') : '', qty: cols.qty !== -1 ? String(data[r][cols.qty] || '') : '', price: cols.price !== -1 ? String(data[r][cols.price] || '') : '', quote: cols.invoiceQuote !== -1 ? String(data[r][cols.invoiceQuote] || '').trim() : '' });   // v269: quote
+       result.push({ id: jobId, desc: desc, client: name, status: status, dateStart: cols.dateStart !== -1 && data[r][cols.dateStart] ? (data[r][cols.dateStart] instanceof Date ? Utilities.formatDate(data[r][cols.dateStart], 'Asia/Jerusalem', 'dd/MM/yyyy') : String(data[r][cols.dateStart])) : '', notes: cols.notes !== -1 ? String(data[r][cols.notes] || '') : '', qty: cols.qty !== -1 ? String(data[r][cols.qty] || '') : '', price: cols.price !== -1 ? String(data[r][cols.price] || '') : '' });
       }
     });
     return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
@@ -1907,14 +1272,11 @@ if (action === 'getYoman') {
     var data = sheet.getDataRange().getValues(); var cols = findColumns(data);
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
-        var _oldSt = String(data[r][cols.status] || '');   // v244
         sheet.getRange(r + 1, cols.status + 1).setValue(status);
         if (status === 'בוצע' && cols.dateEnd !== -1)
           sheet.getRange(r + 1, cols.dateEnd + 1).setValue(ybDateVal(Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy')));
-        var _ro = null;   // v244: reopened → clear end date / 'להוציא חש' / the not-invoiced expenses line
-        try { var _roI = ybReopenClear(sheet, cols, r, _oldSt, status); if (_roI) { _ro = ybReopenExpenses(ss, client, jobId); _ro.invoice = _roI; } } catch (_eRo) {}
         try { _subSync(ss, client, jobId); } catch (_eSub) {}   // v238
-        return ybReopenReply(e, _ro);
+        return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
       }
     }
     return ContentService.createTextOutput('Not found').setMimeType(ContentService.MimeType.TEXT);
@@ -2010,10 +1372,6 @@ if (action === 'getYoman') {
       var _sjCost = parseFloat(String(e.parameter.cost || '').replace(/[^0-9.\-]/g, '')) || 0;
       var _sjPaid = String(e.parameter.paid || '') === '1';
       var _sjPD   = _sjPaid ? String(e.parameter.paidDate || '') || Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy') : '';
-      if (String(e.parameter.keepPaid || '') === '1') {       // v249: paid is changed only from Suby Payments — keep what the sheet already says
-        if (_sjRow) { var _sjOP = _sjSh.getRange(_sjRow, 5, 1, 2).getValues()[0]; _sjPaid = !!_sjOP[0] && String(_sjOP[0]) !== 'false'; _sjPD = _sjPaid ? _subFmtDate(_sjOP[1]) : ''; }
-        else { _sjPaid = false; _sjPD = ''; }
-      }
       var _sjVals = [_sjId, _sjCl, String(e.parameter.name || '').trim(), _sjCost, _sjPaid ? 'true' : '', _sjPD, String(e.parameter.note || ''), 0, new Date().toISOString()];
       if (_sjRow) {
         var _sjOld = _sjSh.getRange(_sjRow, 8).getValue();       // keep `counted` — the sync below moves it
@@ -2030,23 +1388,15 @@ if (action === 'getYoman') {
   // v239 SUBY PAYMENTS — done jobs whose subcontractor is not paid yet (+ whether the client already paid)
   if (action === 'listSubPayments') {
     try {
-      var _lpSh = _subSheet(ss, false), _lpOut = [], _lpMaps = {}, _lAll = String(e.parameter.all || '') === '1', _lpPaid = [], _lpNow = new Date().getTime();
+      var _lpSh = _subSheet(ss, false), _lpOut = [], _lpMaps = {};
       if (_lpSh) {
         var _lpD = _lpSh.getDataRange().getValues();
         for (var _lp = 1; _lp < _lpD.length; _lp++) {
           var _lId = String(_lpD[_lp][0] || '').trim(), _lCl = String(_lpD[_lp][1] || '').trim();
           if (!_lId || !_lCl) continue;
           var _lPaid = !!_lpD[_lp][4] && String(_lpD[_lp][4]) !== 'false';
+          if (_lPaid) continue;
           var _lCost = parseFloat(_lpD[_lp][3]) || 0;
-          if (_lPaid) {
-            // v249: recently paid (last 30 days by the paid date OR by when it was marked) — for the undo list
-            if (_lAll && _lCost) {
-              var _lpdS = _subFmtDate(_lpD[_lp][5]), _lpm = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(_lpdS), _lpT = _lpm ? new Date(+_lpm[3], +_lpm[2] - 1, +_lpm[1]).getTime() : 0;
-              var _lpU = Date.parse(String(_lpD[_lp][8] || '')) || 0, _lpRecent = Math.max(_lpT, _lpU);
-              if (!_lpRecent || _lpNow - _lpRecent <= 30 * 86400000) _lpPaid.push({ jobId: _lId, client: _lCl, name: String(_lpD[_lp][2] || ''), cost: _lCost, paidDate: _lpdS, _t: _lpRecent });
-            }
-            continue;
-          }
           if (!_lCost) continue;
           if (!_lpMaps[_lCl]) {
             var _lcs = ss.getSheetByName(_lCl), _lm = {};
@@ -2057,43 +1407,19 @@ if (action === 'getYoman') {
                   var _lj = String(_ldat[_lr][_lcols.jobId] || '').trim(); if (!_lj) continue;
                   _lm[_lj] = { status: _lcols.status !== -1 ? String(_ldat[_lr][_lcols.status] || '').trim() : '',
                                desc: _lcols.desc !== -1 ? String(_ldat[_lr][_lcols.desc] || '') : '',
-                               income: _lcols.income !== -1 ? (parseFloat(_ldat[_lr][_lcols.income]) || 0) : 0,
-                               ended: _lcols.dateEnd !== -1 ? _subFmtDate(_ldat[_lr][_lcols.dateEnd]) : '' };   // v250
+                               income: _lcols.income !== -1 ? (parseFloat(_ldat[_lr][_lcols.income]) || 0) : 0 };
                 }
               }
             }
             _lpMaps[_lCl] = _lm;
           }
           var _lJob = _lpMaps[_lCl][_lId];
-          if (!_lJob) continue;
-          var _lDone = _lJob.status === 'בוצע';   // v248: all=1 also lists jobs still in execution, so "paid in advance" can be marked before the work is done
-          if (!_lDone && !(_lAll && ['בתהליך ביצוע', 'ממתין לביצוע', 'להוציא חש'].indexOf(_lJob.status) !== -1)) continue;
+          if (!_lJob || _lJob.status !== 'בוצע') continue;
           _lpOut.push({ jobId: _lId, client: _lCl, name: String(_lpD[_lp][2] || ''), cost: _lCost, desc: _lJob.desc, income: _lJob.income,
-                        clientPaid: _subFmtDate(_lpD[_lp][9]), done: _lDone, status: _lJob.status, ended: _lJob.ended || '' });
+                        clientPaid: _subFmtDate(_lpD[_lp][9]) });
         }
       }
-      var _lpPOut = [];
-      if (_lAll) {   // v249: describe the paid ones from their job row (same per-client cache), newest first
-        _lpPaid.sort(function(a, b) { return b._t - a._t; });
-        _lpPaid.forEach(function(x) {
-          if (!_lpMaps[x.client]) {
-            var _pcs = ss.getSheetByName(x.client), _pm = {};
-            if (_pcs) {
-              var _pdat = _pcs.getDataRange().getValues(), _pcols = findColumns(_pdat);
-              if (_pcols.headerRow !== -1 && _pcols.jobId !== -1) {
-                for (var _pr = _pcols.headerRow + 1; _pr < _pdat.length; _pr++) {
-                  var _pj = String(_pdat[_pr][_pcols.jobId] || '').trim(); if (!_pj) continue;
-                  _pm[_pj] = { status: _pcols.status !== -1 ? String(_pdat[_pr][_pcols.status] || '').trim() : '', desc: _pcols.desc !== -1 ? String(_pdat[_pr][_pcols.desc] || '') : '', income: 0 };
-                }
-              }
-            }
-            _lpMaps[x.client] = _pm;
-          }
-          var _pJ = _lpMaps[x.client][x.jobId]; if (!_pJ) return;
-          _lpPOut.push({ jobId: x.jobId, client: x.client, name: x.name, cost: x.cost, desc: _pJ.desc, paidDate: x.paidDate, done: _pJ.status === 'בוצע', status: _pJ.status });
-        });
-      }
-      return ContentService.createTextOutput(JSON.stringify({ rows: _lpOut, paid: _lpPOut })).setMimeType(ContentService.MimeType.JSON);
+      return ContentService.createTextOutput(JSON.stringify({ rows: _lpOut })).setMimeType(ContentService.MimeType.JSON);
     } catch (elp) { return ContentService.createTextOutput(JSON.stringify({ rows: [], error: String(elp) })).setMimeType(ContentService.MimeType.JSON); }
   }
   // v239 SUBY PAYMENTS — the client paid (receipt created / ticked by hand); on=0 clears it
@@ -2158,7 +1484,6 @@ if (action === 'getYoman') {
     var numMap  = { price:'price', qty:'qty', costs:'costs', hours:'hours', hoursActual:'hoursActual' };
     for (var r = cols.headerRow + 1; r < data.length; r++) {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
-        var _oldStF = cols.status !== -1 ? String(data[r][cols.status] || '') : '';   // v244
         for (var k in textMap) {
           if (typeof P[k] !== 'undefined' && cols[textMap[k]] !== -1) sheet.getRange(r+1, cols[textMap[k]]+1).setValue((k === 'dateStart' || k === 'dateEnd') ? ybDateVal(P[k]) : P[k]);
         }
@@ -2169,22 +1494,15 @@ if (action === 'getYoman') {
       try { ybWriteDerived(sheet, cols, r); } catch (eD2) {}
           }
         }
-        var _ro2 = null;   // v244
-        if (typeof P.status !== 'undefined') { try { var _roI2 = ybReopenClear(sheet, cols, r, _oldStF, P.status); if (_roI2) { _ro2 = ybReopenExpenses(ss, client, jobId); _ro2.invoice = _roI2; } } catch (_eRo2) {} }
         try { _subSync(ss, client, jobId); } catch (_eSub2) {}   // v238: status may have just changed
 
 
-        return ybReopenReply(e, _ro2);
+        return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
       }
     }
     return ContentService.createTextOutput('Not found').setMimeType(ContentService.MimeType.TEXT);
   }
 
-
-  // v242: move one job to another client sheet (see ybMoveJob)
-  if (action === 'moveJob') {
-    return ybJson(ybMoveJob(ss, String(e.parameter.jobId || '').trim(), String(e.parameter.client || '').trim(), String(e.parameter.newClient || '').trim()));
-  }
 
   if (action === 'deleteJob') {
     var jobId = e.parameter.jobId; var client = e.parameter.client;
@@ -2200,50 +1518,6 @@ if (action === 'getYoman') {
     return ContentService.createTextOutput('Not found').setMimeType(ContentService.MimeType.TEXT);
   }
 
-
-  // v251 INVOICE ADJUST — see header. Price / description / note on one job row, after the Caspit document exists.
-  if (action === 'invoiceAdjust') {
-    var _iaLock = LockService.getScriptLock();
-    try {
-      _iaLock.waitLock(20000);
-      var _iaId = String(e.parameter.jobId || '').trim(), _iaCl = String(e.parameter.client || '').trim();
-      var _iaTot = parseFloat(String(e.parameter.total || '').replace(/[^0-9.\-]/g, ''));
-      var _iaDesc = typeof e.parameter.desc === 'undefined' ? null : String(e.parameter.desc);
-      var _iaNote = String(e.parameter.note || '').trim();
-      var _iaSh = ss.getSheetByName(_iaCl);
-      if (!_iaId || !_iaSh) return ybJson({ ok: false, error: 'job or sheet not found' });
-      if (!(_iaTot > 0)) return ybJson({ ok: false, error: 'bad total' });
-      var _iaDat = _iaSh.getDataRange().getValues(), _iaC = findColumns(_iaDat);
-      if (_iaC.headerRow === -1) return ybJson({ ok: false, error: 'no header' });
-      for (var _iaR = _iaC.headerRow + 1; _iaR < _iaDat.length; _iaR++) {
-        if (String(_iaDat[_iaR][_iaC.jobId] || '').trim() !== _iaId) continue;
-        var _iaRow = _iaR + 1, _iaV = _iaDat[_iaR];
-        var _iaQty = _iaC.qty !== -1 ? (parseFloat(_iaV[_iaC.qty]) || 1) : 1;
-        var _iaOldPr = _iaC.price !== -1 ? (parseFloat(_iaV[_iaC.price]) || 0) : 0;
-        var _iaOldInc = _iaC.income !== -1 ? (parseFloat(String(_iaV[_iaC.income]).replace(/[^0-9.\-]/g, '')) || 0) : 0;
-        var _iaOld = _iaOldInc || (_iaOldPr * _iaQty);
-        var _iaOldDesc = _iaC.desc !== -1 ? String(_iaV[_iaC.desc] || '') : '';
-        var _iaUnit = Math.round(_iaTot / _iaQty * 1e6) / 1e6;
-        if (_iaC.price !== -1) _iaSh.getRange(_iaRow, _iaC.price + 1).setValue(_iaUnit);
-        if (_iaC.income !== -1) {
-          var _iaIncCell = _iaSh.getRange(_iaRow, _iaC.income + 1);
-          if (String(_iaIncCell.getFormula() || '') === '' && (_iaC.price === -1 || String(_iaV[_iaC.income]) !== '')) _iaIncCell.setValue(_iaTot);
-        }
-        try { ybWriteDerived(_iaSh, _iaC, _iaRow); } catch (_iaD) {}
-        if (_iaDesc !== null && _iaDesc.trim() && _iaC.desc !== -1) _iaSh.getRange(_iaRow, _iaC.desc + 1).setValue(_iaDesc.trim());
-        if (_iaNote && _iaC.notes !== -1) {
-          var _iaNc = _iaSh.getRange(_iaRow, _iaC.notes + 1), _iaLines = String(_iaNc.getValue() || '').split('\n');
-          var _iaSub = _iaLines.filter(function (l) { return l.indexOf('🤝') === 0; });
-          var _iaKeep = _iaLines.filter(function (l) { return l.indexOf('🤝') !== 0; });
-          while (_iaKeep.length && !String(_iaKeep[_iaKeep.length - 1]).trim()) _iaKeep.pop();
-          _iaNc.setValue(_iaKeep.concat([_iaNote]).concat(_iaSub).join('\n'));
-        }
-        return ybJson({ ok: true, oldTotal: _iaOld, newTotal: _iaTot, oldDesc: _iaOldDesc, desc: _iaDesc !== null && _iaDesc.trim() ? _iaDesc.trim() : _iaOldDesc, qty: _iaQty, price: _iaC.price !== -1 ? _iaUnit : null });
-      }
-      return ybJson({ ok: false, error: 'job not found' });
-    } catch (_iaE) { return ybJson({ ok: false, error: String(_iaE) }); }
-    finally { try { _iaLock.releaseLock(); } catch (_iaL) {} }
-  }
 
   if (action === 'addNote') {
     var jobId = e.parameter.jobId; var client = e.parameter.client; var note = e.parameter.note;
@@ -2287,7 +1561,7 @@ if (action === 'getYoman') {
   // than a regular tradesman BECAUSE he is more skilled — that is priced UP, never used to
   // justify a discount for "fewer hours worked". Approved by Yaniv 24/07/2026.
   var PRICING_PHILOSOPHY_PROMPT =
-    'You are pricing labor for a ONE-MAN technical operation (Yaniv Berg, י.ב.אחזקות) — not a construction company. ' +
+    'You are pricing labor for a ONE-MAN technical operation (Yaniv Berg, י.ב אחזקות) — not a construction company. ' +
     'There is no crew, no employees, no subcontracted labor markup: every hour billed is Yaniv\'s own hour. ' +
     'BASE RATE: Yaniv\'s target is ₪500/hour, before tax, for LABOR ONLY. This is the anchor, not a starting point to negotiate down from. ' +
     'MATERIALS: excluded from the labor price by default — billed to the client separately — unless explicitly told otherwise for this job. ' +
@@ -2630,7 +1904,7 @@ if (action === 'getGrossProfitSummary') {
     var gpScope = String(e.parameter.scope || 'toinvoice').toLowerCase();
     if (gpScope !== 'done') gpScope = 'toinvoice';
     var result = { total: 0, clients: {}, period: gpPeriod, scope: gpScope, undatedMode: gpUndated, undated: 0, undatedJobs: 0,
-                   expenses: 0, clientsExpenses: {}, jobs: {},
+                   expenses: 0, clientsExpenses: {},
                    from: gpFrom ? Utilities.formatDate(gpFrom, 'Asia/Jerusalem', 'yyyy-MM-dd') : '' };
     ss.getSheets().forEach(function(sheet) {
       var name = sheet.getName();
@@ -2661,24 +1935,12 @@ if (action === 'getGrossProfitSummary') {
         // result.total is deliberately left including it, exactly as before).
         var _gpNotes = cols.notes !== -1 ? String(data[r][cols.notes] || '') : '';
         var _gpDesc  = cols.desc  !== -1 ? String(data[r][cols.desc]  || '') : '';
-        // v243: the job behind this subtotal (zero-profit rows are left out, like zero-profit clients)
-        if (Math.round(gp) !== 0) {
-          var _gpJd = _gpRowDate(data[r], cols);
-          if (!result.jobs[name]) result.jobs[name] = [];
-          result.jobs[name].push({ id: jobId, desc: _gpDesc.slice(0, 90), gp: Math.round(gp),
-            d: _gpJd ? Utilities.formatDate(_gpJd, 'Asia/Jerusalem', 'dd/MM/yyyy') : '',
-            x: (_gpNotes.indexOf('SRC:') === 0 || _gpDesc.indexOf('הוצאות') === 0) ? 1 : 0, _t: _gpJd ? _gpJd.getTime() : 0 });
-        }
         if (_gpNotes.indexOf('SRC:') === 0 || _gpDesc.indexOf('הוצאות') === 0) {
           result.expenses += gp;
           if (!result.clientsExpenses[name]) result.clientsExpenses[name] = 0;
           result.clientsExpenses[name] += gp;
         }
       }
-    });
-    Object.keys(result.jobs).forEach(function(k) {   // v243: newest first, undated last; drop the sort key
-      result.jobs[k].sort(function(a, b) { return (b._t - a._t) || (a.id < b.id ? 1 : -1); });
-      result.jobs[k].forEach(function(j) { delete j._t; });
     });
     result.total = Math.round(result.total);
     result.undated = Math.round(result.undated);
@@ -2785,95 +2047,6 @@ if (action === 'getGrossProfitSummary') {
     return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
   }
 
-
-  // v252 NOW WORKING ON — see header (v253: + jobs)
-  if (action === 'saveNowState') {
-    var _nsP = {}; Object.keys(body || {}).forEach(function (k) { _nsP[k] = body[k]; }); Object.keys(e.parameter || {}).forEach(function (k) { _nsP[k] = e.parameter[k]; });
-    var _nsS = String(_nsP.s || '') === 'running' ? 'running' : 'none';
-    var _ns = { s: _nsS, ts: new Date().getTime() };
-    if (_nsS === 'running') {
-      _ns.jobId = String(_nsP.jobId || '').slice(0, 40);
-      _ns.client = String(_nsP.client || '').slice(0, 80);
-      _ns.title = String(_nsP.title || '').slice(0, 200);
-      _ns.since = parseInt(_nsP.since, 10) || _ns.ts;
-    }
-    var _nsJ = _nsP.jobs; if (typeof _nsJ === 'string') { try { _nsJ = JSON.parse(_nsJ); } catch (_nsE) { _nsJ = null; } }
-    if (Array.isArray(_nsJ)) _ns.jobs = _nsJ.slice(0, 20).map(function (j) { return { k: String(j.k || '').slice(0, 40), jobId: String(j.jobId || '').slice(0, 40), client: String(j.client || '').slice(0, 80), title: String(j.title || '').slice(0, 120), done: !!j.done, run: !!j.run }; });
-    var _nsPre = _nsP.pre; if (typeof _nsPre === 'string') { try { _nsPre = JSON.parse(_nsPre); } catch (_nsE2) { _nsPre = null; } }   // v265
-    if (_nsPre && typeof _nsPre === 'object') _ns.pre = { on: !!_nsPre.on, since: parseInt(_nsPre.since, 10) || 0, ms: Math.max(0, parseInt(_nsPre.ms, 10) || 0), label: String(_nsPre.label || '').slice(0, 80) };
-    var _nsR = _nsP.ready; if (typeof _nsR === 'string') { try { _nsR = JSON.parse(_nsR); } catch (_nsE3) { _nsR = null; } }   // v266
-    if (Array.isArray(_nsR) && _nsR.length) { _ns.ready = _nsR.slice(0, 12).map(function (j) { return { k: String(j.k || '').slice(0, 40), jobId: String(j.jobId || '').slice(0, 40), client: String(j.client || '').slice(0, 80), title: String(j.title || '').slice(0, 120) }; }); _ns.readyFrom = String(_nsP.readyFrom || '') === 'plan' ? 'plan' : 'list'; }
-    var _nsN = _nsP.notes; if (typeof _nsN === 'string') { try { _nsN = JSON.parse(_nsN); } catch (_nsE4) { _nsN = null; } }   // v267
-    if (Array.isArray(_nsN) && _nsN.length) { _ns.notes = _nsN.slice(0, 8).map(function (x) { return { k: String(x.k || '').slice(0, 10), id: String(x.id || '').slice(0, 28), t: String(x.t || '').slice(0, 120), old: !!x.old }; }); _ns.notesN = Math.max(_ns.notes.length, parseInt(_nsP.notesN, 10) || 0); }
-    PropertiesService.getScriptProperties().setProperty('YB_NOW_STATE', JSON.stringify(_ns));
-    return ybJson({ ok: true });
-  }
-  // v253 — a switch / pause from the widget: queued for the app, shown at once in YB_NOW_STATE
-  if (action === 'nowCommand') {
-    var _ncL = LockService.getScriptLock();
-    try {
-      _ncL.waitLock(10000);
-      var _ncProps = PropertiesService.getScriptProperties(), _ncNow = new Date().getTime();
-      var _ncRaw = String(e.parameter.cmd || ''), _ncCmd = (_ncRaw === 'pause' || _ncRaw === 'prestart' || _ncRaw === 'prestop' || _ncRaw === 'startday' || _ncRaw === 'notedone') ? _ncRaw : 'switch', _ncK = String(e.parameter.k || '').slice(0, 40);   // v265: prestart / prestop
-      var _ncSt = { s: 'none' }; try { _ncSt = JSON.parse(_ncProps.getProperty('YB_NOW_STATE') || '{"s":"none"}'); } catch (_ncE1) {}
-      var _ncJobs = Array.isArray(_ncSt.jobs) ? _ncSt.jobs : [];
-      if (_ncCmd === 'switch') {
-        var _ncT = _ncJobs.filter(function (j) { return j.k === _ncK; })[0];
-        if (!_ncT) return ybJson({ ok: false, error: 'job not on today\'s list' });
-        if (_ncT.done) return ybJson({ ok: false, error: 'job is finished' });
-      }
-      if (_ncCmd === 'startday' && _ncSt.s === 'running') return ybJson({ ok: false, error: 'the work day is already running' });   // v266
-      if (_ncCmd === 'notedone' && _ncK.indexOf('|') < 1) return ybJson({ ok: false, error: 'which note?' });   // v267
-      var _ncQ = []; try { _ncQ = JSON.parse(_ncProps.getProperty('YB_NOW_CMDS') || '[]'); } catch (_ncE2) { _ncQ = []; }
-      var _ncId = (_ncQ.length ? _ncQ[_ncQ.length - 1].id : (parseInt(_ncProps.getProperty('YB_NOW_CMD_LAST') || '0', 10) || 0)) + 1;
-      _ncQ.push({ id: _ncId, cmd: _ncCmd, k: _ncK, at: _ncNow });
-      if (_ncQ.length > 30) _ncQ = _ncQ.slice(_ncQ.length - 30);
-      _ncProps.setProperty('YB_NOW_CMDS', JSON.stringify(_ncQ));
-      _ncProps.setProperty('YB_NOW_CMD_LAST', String(_ncId));
-      var _ncPre = _ncSt.pre || null, _ncNotes0 = _ncSt.notes, _ncNotesN0 = _ncSt.notesN;   // v268
-      if (_ncCmd === 'notedone') {   // v267: the note leaves the widget's list at once; the app ticks it when opened
-        var _ncNs = Array.isArray(_ncSt.notes) ? _ncSt.notes : [], _ncBefore = _ncNs.length;
-        _ncSt.notes = _ncNs.filter(function (x) { return (x.k + '|' + x.id) !== _ncK; });
-        if (_ncSt.notes.length < _ncBefore) _ncSt.notesN = Math.max(0, (parseInt(_ncSt.notesN, 10) || _ncBefore) - 1);
-        _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none';
-      } else if (_ncCmd === 'startday') { _ncSt.dayPending = true; _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none'; }   // v266: the app starts it when opened
-      else if (_ncCmd === 'prestart' || _ncCmd === 'prestop') {   // v265: the pre-project timer only; the day's jobs stay as they are
-        var _ncP = _ncPre || { on: false, since: 0, ms: 0, label: '' };
-        if (_ncCmd === 'prestart' && !_ncP.on) _ncP = { on: true, since: _ncNow, ms: _ncP.ms || 0, label: _ncP.label || '' };
-        if (_ncCmd === 'prestop' && _ncP.on) _ncP = { on: false, since: 0, ms: (_ncP.ms || 0) + Math.max(0, _ncNow - (_ncP.since || _ncNow)), label: _ncP.label || '' };
-        _ncSt.pre = _ncP; _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none';
-      } else {
-        _ncJobs.forEach(function (j) { j.run = _ncCmd === 'switch' && j.k === _ncK; });
-        if (_ncCmd === 'switch') { var _ncJ = _ncJobs.filter(function (j) { return j.k === _ncK; })[0]; _ncSt = { s: 'running', jobId: _ncJ.jobId, client: _ncJ.client, title: _ncJ.title, since: _ncNow, ts: _ncNow, jobs: _ncJobs, pending: true }; }
-        else _ncSt = { s: 'none', ts: _ncNow, jobs: _ncJobs, pending: true };
-        if (_ncPre) _ncSt.pre = _ncPre;
-        if (Array.isArray(_ncNotes0)) { _ncSt.notes = _ncNotes0; _ncSt.notesN = _ncNotesN0; }   // v268: the day's notes stay
-      }
-      _ncProps.setProperty('YB_NOW_STATE', JSON.stringify(_ncSt));
-      return ybJson(_ncSt);
-    } catch (_ncE) { return ybJson({ ok: false, error: String(_ncE) }); }
-    finally { try { _ncL.releaseLock(); } catch (_ncE3) {} }
-  }
-  if (action === 'getNowCommands') {
-    var _gcQ = []; try { _gcQ = JSON.parse(PropertiesService.getScriptProperties().getProperty('YB_NOW_CMDS') || '[]'); } catch (_gcE) {}
-    return ybJson({ ok: true, cmds: _gcQ });
-  }
-  if (action === 'ackNowCommands') {
-    var _akL = LockService.getScriptLock();
-    try {
-      _akL.waitLock(10000);
-      var _akUp = parseInt(e.parameter.upto, 10) || 0, _akP = PropertiesService.getScriptProperties(), _akQ = [];
-      try { _akQ = JSON.parse(_akP.getProperty('YB_NOW_CMDS') || '[]'); } catch (_akE) {}
-      _akQ = _akQ.filter(function (c) { return c.id > _akUp; });
-      _akP.setProperty('YB_NOW_CMDS', JSON.stringify(_akQ));
-      return ybJson({ ok: true, left: _akQ.length });
-    } finally { try { _akL.releaseLock(); } catch (_akE2) {} }
-  }
-  if (action === 'getNowState') {
-    var _ngRaw = PropertiesService.getScriptProperties().getProperty('YB_NOW_STATE') || '';
-    var _ng = { s: 'none' }; try { if (_ngRaw) _ng = JSON.parse(_ngRaw); } catch (_ngE) {}
-    return ybJson(_ng);
-  }
 
   if (action === 'getProjectsList') {
     var props = PropertiesService.getScriptProperties();
@@ -3151,37 +2324,6 @@ if (action === 'scanPOEmails') {
     }
   }
 
-
-  if (action === 'getExpOn' || action === 'setExpOn' || action === 'uploadExpenseReceipt' || action === 'getReceiptFile' || action === 'receiptAI' || action === 'getDataFolders' || action === 'deleteExpenseReceipts' || action === 'editExpense') {   // v259 / v260 / v261 / v264
-    var _xrB = {}; try { _xrB = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (_xrE2) {}
-    return YBXRROUTE(action, e.parameter, _xrB);
-  }
-  if (action === 'listSketches' || action === 'sketchIndex' || action === 'getSketch' || action === 'addSketch' || action === 'deleteSketch') {   // v258
-    var _skB = {}; try { _skB = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (_skE) {}
-    return YBSKROUTE(action, e.parameter, _skB);
-  }
-  if (action === 'getJobSup' || action === 'setJobSup' || action === 'listSup' || action === 'listSubDirectory') {   // v262 👷
-    var _suB = {}; try { _suB = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (_suE) {}
-    return YBSUPROUTE(action, e.parameter, _suB);
-  }
-  if (action === 'subFormGet' || action === 'subFormSubmit' || action === 'subCardNew' || action === 'subCardList' || action === 'subCardPhoto' || action === 'subCardSent') {   // v270 📲
-    var _scB = {}; try { _scB = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (_scE) {}
-    return YBSCROUTE(action, e.parameter, _scB);
-  }
-  if (action === 'getLiveDay' || action === 'setLiveDay') {   // v263
-    var _ldB = {}; try { _ldB = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (_ldE) {}
-    return YBLDROUTE(action, e.parameter, _ldB);
-  }
-  // v255 PO-TO-ME: the PDF of a PO that is not addressed to Yaniv, for the app's WhatsApp share (read-only)
-  if (action === 'getPOPdf') {
-    try {
-      var _gm = GmailApp.getMessageById(String(e.parameter.msg || ''));
-      var _ga = _gm ? _gm.getAttachments()[parseInt(e.parameter.att, 10)] : null;
-      var _gn = _ga ? String(_ga.getName() || '') : '';
-      if (!_ga || !/\.pdf$/i.test(_gn) || !(/הדפסת/.test(_gn) || /P(?:OG|OR)\d+/i.test(_gn))) return ybJson({ ok: false, error: 'PDF not found' });
-      return ybJson({ ok: true, name: _gn, b64: Utilities.base64Encode(_ga.getBytes()) });
-    } catch (_gpE) { return ybJson({ ok: false, error: String(_gpE.message || _gpE) }); }
-  }
 
   if (action === 'labelPOEmails') {
     try {
@@ -3541,7 +2683,7 @@ if (action === 'scanPOEmails') {
     var akCtx = String(e.parameter.ctx || '').slice(0, 300);
     var akHist = String(e.parameter.history || '').slice(0, 2000);
     var akRules =
-      'You are the in-app business assistant for י.ב.אחזקות, a one-man field-maintenance business in Israel (owner: Yaniv Berg). ' +
+      'You are the in-app business assistant for י.ב אחזקות, a one-man field-maintenance business in Israel (owner: Yaniv Berg). ' +
       'You are given the COMPLETE job history and expense data below — every job of every client. Answer from it. ' +
       'RULES: ' +
       '(1) NEVER invent a number. Every figure must come from the data below or from the aggregates provided. If the data does not contain the answer, say exactly: אין לי את הנתון הזה. ' +
@@ -4241,7 +3383,7 @@ if (action === 'scanPOEmails') {
 
 
     var prompt =
-      'You are a field maintenance project planner for an Israeli contractor (י.ב.אחזקות). ' +
+      'You are a field maintenance project planner for an Israeli contractor (י.ב אחזקות). ' +
       'A new quotation has ' + lines.length + ' separate line items for client "' + (client||'unknown') + '" (category: ' + (cat||'general') + '). ' +
       'Line items:\n' + numbered + '\n\n' +
       (_subMode ? ('IMPORTANT — this work will be EXECUTED BY A SUBCONTRACTOR' + (_subName ? ' (' + _subName + ')' : '') + ' while the contractor (the user) only supervises and coordinates. ' +
@@ -4431,132 +3573,6 @@ if (action === 'scanPOEmails') {
     return ContentService.createTextOutput(JSON.stringify({ text:text2, parsed:parsed })).setMimeType(ContentService.MimeType.JSON);
   }
 
-
-  // ── v245: JOB TIPS (💫 on a job card) — stages · learned from similar jobs · materials & tools · efficiency ──
-  if (action === 'getJobTips') {
-    var apiKeyJ = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
-    if (!apiKeyJ) return ybJson({ error: 'GEMINI_API_KEY not set' });
-    var P = e.parameter;
-    var jDesc = String(P.desc || '').slice(0, 160), jCat = String(P.cat || ''), jClient = String(P.client || ''), jId = String(P.jobId || '').trim();
-    var jNotes = String(P.notes || '').slice(0, 500);
-    var jAct = parseFloat(P.actualHrs || 0) || 0, jEst = parseFloat(P.estHrs || 0) || 0, jInc = parseFloat(P.income || 0) || 0;
-    var jArr = function (k) { try { var a = JSON.parse(P[k] || '[]'); return Array.isArray(a) ? a.map(function (x) { return String(x).slice(0, 120); }) : []; } catch (eA) { return []; } };
-    var jDone = jArr('done').slice(0, 12), jCatTools = jArr('catTools').slice(0, 25), jAdded = jArr('addedTools').slice(0, 15);
-    var sim = { jobs: [], briefings: [], lessons: [], surveys: [] };
-    try { sim = ybJtSimilar(ss, jDesc, jCat, jClient, jId); } catch (eS) {}
-    var jStg = [], jOwnStg = [];   // v246: stages of similar jobs (real history) + the stages already on this job
-    try { jStg = ybStgSimilar(ss, jDesc, jCat, jClient, jId, 3); jOwnStg = ybStgOwn(ss, jId); } catch (eG) {}
-    var kbText = (jDesc + ' ' + jNotes + ' ' + sim.briefings.map(function (b) { return b.materials; }).join(' ')).toLowerCase(), kbHits = [];
-    Object.keys(YB_MATERIALS_KB).forEach(function (k) { if (kbText.indexOf(k) !== -1 && kbHits.length < 2) kbHits.push(YB_MATERIALS_KB[k].slice(0, 320)); });
-    var pct = jEst > 0 ? Math.round(jAct / jEst * 100) : 0;
-    var anySim = sim.jobs.length + sim.briefings.length + sim.lessons.length + sim.surveys.length + jStg.length;
-    var promptJ =
-      'You are a field maintenance work coach for Yaniv Berg (one-man maintenance business in Israel). Give practical tips for ONE job he is working on now.\n' +
-      'JOB: "' + jDesc + '". Category: ' + (jCat || 'unknown') + '. Client: ' + jClient + '.\n' +
-      'Hours so far (all days): ' + jAct + 'h' + (jEst ? ' of ' + jEst + 'h estimated (' + pct + '%)' : ' (no estimate)') + '.' + (jInc ? ' Income: ₪' + jInc + '.' : '') + '\n' +
-      (jNotes ? 'His notes on this job so far: "' + jNotes + '"\n' : '') +
-      (jCatTools.length ? 'Tools he usually uses for this category: ' + jCatTools.join(', ') + '\n' : '') +
-      (jAdded.length ? 'Tools he added himself for this job (include them): ' + jAdded.join(', ') + '\n' : '') +
-      'SIMILAR EARLIER JOBS (finished; act = actual hours, est = estimated): ' + JSON.stringify(sim.jobs) + '\n' +
-      'BRIEFINGS of similar jobs (planned strategy/tools/materials; thisJob=true is the briefing of THIS job): ' + JSON.stringify(sim.briefings) + '\n' +
-      'LESSONS LEARNED from similar finished jobs: ' + JSON.stringify(sim.lessons) + '\n' +
-      'END-OF-JOB SURVEYS of similar jobs (issues, tools used): ' + JSON.stringify(sim.surveys) + '\n' +
-      (jStg.length ? 'REAL WORKING STAGES he did on similar jobs (done=true means he ticked it as really done; this is the best source for "stages.steps"): ' + JSON.stringify(jStg) + '\n' : '') +
-      (jOwnStg.length ? 'STAGES ALREADY ON THIS JOB (keep them, in order, and do not repeat them; done=true are finished): ' + JSON.stringify(jOwnStg.map(function (x) { return { t: x.t, done: x.done }; })) + '\n' : '') +
-      (kbHits.length ? 'MATERIAL REFERENCE: ' + kbHits.join(' | ') + '\n' : '') +
-      (jDone.length ? 'ALREADY DONE / ALREADY KNOWN — do not repeat these: ' + jDone.join(' ; ') + '\n' : '') +
-      'RULES: Everything in Hebrew. Be specific to this job, no generic advice. ' +
-      '"learned" must come ONLY from the similar jobs / briefings / lessons / surveys above and must name the job id(s) it is based on in "from"; ' +
-      (anySim ? '' : 'there are NO similar records, so set learned.body to say that no similar earlier job was found and give the best general lesson for this kind of work, with from = []. ') +
-      'If REAL WORKING STAGES are given, base "stages.steps" on them (what he really did) and adapt to this job. In "stages", "current" is the 1-based stage he is most likely at, judged from his notes and hours vs estimate (0 if unknown). ' +
-      'In "tools", list what the job needs: k="tool" for tools/equipment, k="material" for materials/consumables; n = short Hebrew name, p = what it is for here (2-6 words).\n' +
-      'Return ONLY valid JSON, no markdown:\n' +
-      '{"stages":{"steps":["3-6 short numbered working stages for this job, in order"],"current":0,"body":"1-2 lines: what to do next / what to watch at the current stage"},' +
-      '"learned":{"title":"short title","body":"2-3 lines","from":["job ids"]},' +
-      '"tools":{"items":[{"n":"","p":"","k":"tool"}],"body":"1-2 lines on using the key material or tool correctly"},' +
-      '"efficiency":{"title":"short title","body":"2-3 lines: one concrete way to save time on this job"}}';
-    var respJ = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKeyJ, {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 30,
-      payload: JSON.stringify({ contents: [{ parts: [{ text: promptJ }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 3000, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
-    });
-    var rawJ = respJ.getContentText(), resJ; try { resJ = JSON.parse(rawJ); } catch (eP) { return ybJson({ error: 'Gemini: ' + rawJ.slice(0, 200) }); }
-    if (resJ.error) return ybJson({ error: 'Gemini: ' + (resJ.error.message || JSON.stringify(resJ.error)) });
-    var candJ = (resJ.candidates || [])[0], textJ = '';
-    try { textJ = candJ && candJ.content && candJ.content.parts && candJ.content.parts[0] ? (candJ.content.parts[0].text || '') : ''; } catch (eT) {}
-    if (!textJ) return ybJson({ error: 'No answer' + (candJ && candJ.finishReason ? ' (' + candJ.finishReason + ')' : '') });
-    var cleanJ = textJ.replace(/```json|```/g, '').trim(), a0 = cleanJ.indexOf('{'), a1 = cleanJ.lastIndexOf('}');
-    if (a0 !== -1 && a1 !== -1) cleanJ = cleanJ.slice(a0, a1 + 1);
-    var parsedJ = null; try { parsedJ = JSON.parse(cleanJ); } catch (eJ) { parsedJ = null; }
-    if (!parsedJ) return ybJson({ error: 'Could not read the answer', text: textJ.slice(0, 400) });
-    // keep only ids that really exist in the sources
-    var known = {};
-    ['jobs', 'briefings', 'lessons', 'surveys'].forEach(function (k) { sim[k].forEach(function (x) { if (x.id) known[x.id] = x.desc || ''; }); });
-    jStg.forEach(function (x) { if (x.id) known[x.id] = x.desc || ''; });   // v246
-    if (parsedJ.learned) parsedJ.learned.from = (parsedJ.learned.from || []).filter(function (id) { return known[String(id).trim()] !== undefined; });
-    return ybJson({ ok: true, parsed: parsedJ, sources: { jobs: sim.jobs.map(function (x) { return { id: x.id, client: x.client, desc: x.desc, act: x.act, est: x.est }; }), counts: { jobs: sim.jobs.length, briefings: sim.briefings.length, lessons: sim.lessons.length, surveys: sim.surveys.length }, known: known } });
-  }
-
-  // ── v246: Job Stages ──
-  if (action === 'saveJobStages') {
-    var stgBody = null;
-    try { stgBody = JSON.parse((e.postData && e.postData.contents) || e.parameter.data || '{}'); } catch (eSB) { return ybJson({ ok: false, error: 'Invalid JSON' }); }
-    return ybJson(ybStgSave(ss, stgBody));
-  }
-
-  if (action === 'getJobStages') {
-    var gsId = String(e.parameter.jobId || '').trim();
-    var gsOwn = []; try { gsOwn = ybStgOwn(ss, gsId); } catch (eGO) {}
-    var gsSim = null;
-    if (e.parameter.similar === '1') {
-      try { var gsL = ybStgSimilar(ss, String(e.parameter.desc || ''), String(e.parameter.cat || ''), String(e.parameter.client || ''), gsId, 1);
-        if (gsL.length) gsSim = { id: gsL[0].id, client: gsL[0].client, desc: gsL[0].desc, stages: gsL[0].stages.filter(function (x) { return x.done; }).map(function (x) { return { t: x.t }; }) };
-      } catch (eGS) {}
-    }
-    return ybJson({ ok: true, own: gsOwn, similar: gsSim });
-  }
-
-  if (action === 'suggestJobStages') {
-    var sgKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
-    var sgP = e.parameter, sgDesc = String(sgP.desc || '').slice(0, 200), sgCat = String(sgP.cat || ''), sgClient = String(sgP.client || ''), sgId = String(sgP.jobId || '').trim();
-    var sgHave = []; try { var sgA = JSON.parse(sgP.have || '[]'); if (Array.isArray(sgA)) sgHave = sgA.map(function (x) { return String(x).slice(0, 140); }).slice(0, 20); } catch (eH) {}
-    var sgNotes = String(sgP.notes || '').slice(0, 400);
-    var sgReal = []; try { sgReal = ybStgSimilar(ss, sgDesc, sgCat, sgClient, sgId, 3); } catch (eR) {}
-    var sgBrief = []; try { sgBrief = ybJtSimilar(ss, sgDesc, sgCat, sgClient, sgId).briefings; } catch (eB) {}
-    if (!sgKey) {   // no AI: the best real history, minus what is already there
-      var sgFlat = []; sgReal.forEach(function (j) { j.stages.forEach(function (x) { if (x.done && sgHave.indexOf(x.t) === -1 && sgFlat.indexOf(x.t) === -1) sgFlat.push(x.t); }); });
-      return ybJson({ ok: true, stages: sgFlat.slice(0, 6), basedOn: sgReal.map(function (j) { return j.id; }), ai: false });
-    }
-    var sgPrompt =
-      'You are a field maintenance work coach for Yaniv Berg (one-man maintenance business in Israel). Propose the WORKING STAGES of ONE job, in the order he would do them.\n' +
-      'JOB: "' + sgDesc + '". Category: ' + (sgCat || 'unknown') + '. Client: ' + sgClient + '.\n' +
-      (sgNotes ? 'His notes on this job: "' + sgNotes + '"\n' : '') +
-      (sgHave.length ? 'STAGES ALREADY ON THE CARD (do NOT repeat or reword them): ' + JSON.stringify(sgHave) + '\n' : '') +
-      (sgReal.length ? 'REAL STAGES he did on similar jobs (done=true = he ticked it as really done; use these as the main source): ' + JSON.stringify(sgReal) + '\n' : 'There is no real stage history for similar jobs yet.\n') +
-      (sgBrief.length ? 'Planned strategy of similar briefings: ' + JSON.stringify(sgBrief.map(function (b) { return { desc: b.desc, strategy: b.strategy }; })) + '\n' : '') +
-      'RULES: Hebrew only. 3 to 6 SHORT stages (up to 8 words each), concrete for THIS job, no generic filler like "הכנה". Only stages that are NOT already on the card. ' +
-      'Return ONLY valid JSON, no markdown: {"stages":["..."]}';
-    var sgResp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + sgKey, {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 30,
-      payload: JSON.stringify({ contents: [{ parts: [{ text: sgPrompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 800, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
-    });
-    var sgRaw = sgResp.getContentText(), sgRes; try { sgRes = JSON.parse(sgRaw); } catch (eP) { return ybJson({ ok: false, error: 'Gemini: ' + sgRaw.slice(0, 200) }); }
-    if (sgRes.error) return ybJson({ ok: false, error: 'Gemini: ' + (sgRes.error.message || 'error') });
-    var sgTxt = ''; try { sgTxt = sgRes.candidates[0].content.parts[0].text || ''; } catch (eT) {}
-    var sgClean = sgTxt.replace(/```json|```/g, '').trim(), sg0 = sgClean.indexOf('{'), sg1 = sgClean.lastIndexOf('}');
-    if (sg0 !== -1 && sg1 !== -1) sgClean = sgClean.slice(sg0, sg1 + 1);
-    var sgOut = null; try { sgOut = JSON.parse(sgClean); } catch (eJ) { sgOut = null; }
-    if (!sgOut || !Array.isArray(sgOut.stages)) return ybJson({ ok: false, error: 'Could not read the answer' });
-    var sgSt = sgOut.stages.map(function (x) { return String(x).replace(/\s+/g, ' ').trim().slice(0, 140); }).filter(function (x) { return x && sgHave.indexOf(x) === -1; }).slice(0, 6);
-    return ybJson({ ok: true, stages: sgSt, basedOn: sgReal.map(function (j) { return j.id; }), ai: true });
-  }
-
-  // ── v247: Day Planner ──
-  if (action === 'planDay' || action === 'saveDayPlan') {
-    var pdB = null;
-    try { pdB = JSON.parse((e.postData && e.postData.contents) || e.parameter.data || '{}'); } catch (ePD) { return ybJson({ ok: false, error: 'Invalid JSON' }); }
-    return ybJson(action === 'planDay' ? ybPdPlan(ss, pdB) : ybPdSave(ss, pdB));
-  }
-  if (action === 'getDayPlans') { return ybJson(ybPdGet(ss, e.parameter || {})); }
 
   // ── v241: Profile / Security actions. Every one needs a valid signed session token (see ybRequireAuth). ──
   if (action === 'getProfile') {
@@ -4992,8 +4008,8 @@ if (action === 'scanPOEmails') {
 
 
       var total = allDocs.reduce(function(s,d){ return s + (parseFloat(d.Total||d.TotalPayment||0)||0); }, 0);
-      var subject = (clientFilter ? (clientFilter + ' | ') : '') + 'מסמכי ' + month + ' | י.ב.אחזקות (' + attachments.length + ' מסמכים)';
-      var bodyText = 'מצורפים מסמכי חודש ' + month + ' | י.ב.אחזקות\n' +
+      var subject = (clientFilter ? (clientFilter + ' | ') : '') + 'מסמכי ' + month + ' | י.ב אחזקות (' + attachments.length + ' מסמכים)';
+      var bodyText = 'מצורפים מסמכי חודש ' + month + ' | י.ב אחזקות\n' +
         'כל מסמך כקובץ PDF נפרד.\n' +
         attachments.length + ' מסמכים | סה"כ: ₪' + total.toLocaleString() + '\n\n' +
         allDocs.map(function(d){ return (d._typeName||'') + ' ' + (d.Number||'') + ' — ' + (d.CustomerBusinessName||d.Customer||'') + ' — ₪' + (d.Total||d.TotalPayment||0); }).join('\n') +
@@ -5069,7 +4085,7 @@ if (action === 'scanPOEmails') {
       });
       bodyText += '══════════════════════\n';
       bodyText += 'סה"כ הוצאות חודש ' + displayMonth + ': ₪' + parseFloat(meTotal).toLocaleString() + '\n\n';
-      bodyText += 'בברכה,\nי.ב.אחזקות';
+      bodyText += 'בברכה,\nי.ב אחזקות';
  
       // HTML body
       var htmlBody = '<div dir="rtl" style="font-family:Arial,sans-serif;max-width:600px;">' +
@@ -5099,11 +4115,11 @@ if (action === 'scanPOEmails') {
       htmlBody += '<div style="background:#fff3e0;border-radius:8px;padding:12px 16px;margin-top:16px;display:flex;justify-content:space-between;">' +
         '<strong>סה"כ הוצאות חודש ' + displayMonth + ':</strong>' +
         '<strong style="color:#c62828;">₪' + parseFloat(meTotal).toLocaleString() + '</strong></div>' +
-        '<p style="color:#aaa;font-size:11px;margin-top:20px;">נשלח מ-YB Tracker | י.ב.אחזקות</p></div>';
+        '<p style="color:#aaa;font-size:11px;margin-top:20px;">נשלח מ-YB Tracker | י.ב אחזקות</p></div>';
  
-      var subject = 'דוח הוצאות ' + displayMonth + ' | ' + meClient + ' | י.ב.אחזקות';
+      var subject = 'דוח הוצאות ' + displayMonth + ' | ' + meClient + ' | י.ב אחזקות';
       GmailApp.sendEmail(meEmail, subject, bodyText, {
-        name: 'י.ב.אחזקות',
+        name: 'י.ב אחזקות',
         htmlBody: htmlBody,
         replyTo: 'yanivberg@icloud.com'
       });
@@ -5201,7 +4217,7 @@ function _buildTransactionLogPdf(allDocs, displayFrom, displayTo, fromDate, toDa
       '<h1>כרטסת תנועות</h1>'+
       '<div class="subtitle">התנועות מקובצות לפי סוג התנועה (כלומר, סוג ה"מסמך". ראה פירוט סוגי מסמכים בסוף הדו"ח) ואז לפי סיווג התנועה (=ה"סוג" של ההוצאה או ההכנסה).</div>'+
       '<div class="subtitle">'+filterStr+'</div>'+
-      '<div class="meta"><span>י.ב.אחזקות 060139755</span><span>'+today+'</span></div>'+
+      '<div class="meta"><span>י.ב אחזקות 060139755</span><span>'+today+'</span></div>'+
       '<table width="100%"><colgroup>'+
           '<col width="4%"><col width="9%"><col width="8%"><col width="20%">'+
           '<col width="15%"><col width="11%"><col width="9%"><col width="8%">'+
@@ -5279,7 +4295,7 @@ function _buildMonthlyListPdf(allDocs, month) {
         '.meta{font-size:9pt;color:#777;margin-bottom:14px;}' +
       '</style></head><body>' +
       '<h1>דוח מסמכים — ' + month + '</h1>' +
-      '<div class="meta">י.ב.אחזקות | הופק: ' + Utilities.formatDate(new Date(),'Asia/Jerusalem','dd/MM/yyyy HH:mm') + '</div>';
+      '<div class="meta">י.ב אחזקות | הופק: ' + Utilities.formatDate(new Date(),'Asia/Jerusalem','dd/MM/yyyy HH:mm') + '</div>';
 
 
     order.forEach(function(typeName) {
@@ -5485,7 +4501,7 @@ function _buildMonthlyListPdf(allDocs, month) {
     var html =
       '<div dir="rtl" style="font-family:Arial,sans-serif;max-width:900px;margin:0 auto;">' +
       '<h2 style="color:#0d47a1;border-bottom:2px solid #0d47a1;padding-bottom:8px;">📊 יומן תנועות — ' + displayFrom + ' עד ' + displayTo + '</h2>' +
-      '<p style="color:#666;font-size:13px;">' + allDocs.length + ' תנועות | י.ב.אחזקות</p>' +
+      '<p style="color:#666;font-size:13px;">' + allDocs.length + ' תנועות | י.ב אחזקות</p>' +
       '<table style="width:100%;border-collapse:collapse;margin-top:16px;">' +
         '<thead><tr style="background:#0d47a1;color:#fff;">' +
           '<th style="padding:9px 10px;text-align:right;font-size:12px;">תאריך</th>' +
@@ -5512,12 +4528,12 @@ function _buildMonthlyListPdf(allDocs, month) {
 
 
     // Build כרטסת תנועות PDF (Caspit-style report) and email it
-    var subject2 = 'כרטסת תנועות ' + displayFrom + ' – ' + displayTo + ' | י.ב.אחזקות';
+    var subject2 = 'כרטסת תנועות ' + displayFrom + ' – ' + displayTo + ' | י.ב אחזקות';
     var pdfBlob2 = _buildTransactionLogPdf(allDocs, displayFrom, displayTo, fromDate, toDate, typeNames);
-    var mailOpts2 = { name: 'י.ב.אחזקות — כרטסת תנועות' };
+    var mailOpts2 = { name: 'י.ב אחזקות — כרטסת תנועות' };
     if (pdfBlob2) mailOpts2.attachments = [pdfBlob2];
     var bodyText2 = 'מצורפת כרטסת תנועות ' + displayFrom + ' – ' + displayTo +
-      ' | ' + allDocs.length + ' תנועות | י.ב.אחזקות';
+      ' | ' + allDocs.length + ' תנועות | י.ב אחזקות';
     GmailApp.sendEmail(toEmail, subject2, bodyText2, mailOpts2);
     return ContentService.createTextOutput(JSON.stringify({
       ok: true, mailSent: true, count: allDocs.length, toEmail: toEmail,
@@ -5871,7 +4887,7 @@ function getCaspitToken() {
 // (worker getDocPdf → base64 PDF → GmailApp attachment). Caspit's own EmailDocument API 500s
 // on every call, so we never touch it. Returns {ok, error?}. trxTypeId fixed to 16 (quote).
 // A 2s pause lets Caspit regenerate the PDF after the client's line-Details cleanup PUT.
-function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg, opts) {   // v256: opts.fromIcloud
+function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg) {
   var wb = 'https://yb-caspit-proxy.sunroof-dictate-39.workers.dev';
   var toAddr = to || 'yanivberg@icloud.com';
   Utilities.sleep(2000); // let Caspit regenerate the PDF after the cleanup PUT
@@ -5890,22 +4906,13 @@ function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg, opts) {   //
   if (!got.pdf) return { ok:false, error: 'PDF fetch failed: ' + (got.error||'unknown') };
   try {
     var bytes = Utilities.base64Decode(got.pdf);
-    var fname = 'YB-Quote-' + (String(docNum||'').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'doc') + '.pdf';   // v257: ASCII only (a slash/Hebrew name broke the attachment on iPhone)
+    var fname = 'הצעת מחיר ' + (docNum||'') + '.pdf';
     var subject  = (subjArg && String(subjArg).trim()) ? String(subjArg)
-                 : ('הצעת מחיר ' + (docNum ? (docNum + ' ') : '') + '| י.ב.אחזקות');
+                 : ('הצעת מחיר ' + (docNum ? (docNum + ' ') : '') + '| י.ב אחזקות');
     var bodyText = (bodyArg && String(bodyArg).trim()) ? String(bodyArg)
-                 : ('מצורפת הצעת מחיר ' + (docNum||'') + ' | י.ב.אחזקות');
-    var mailOpts = { attachments: [Utilities.newBlob(bytes, 'application/pdf', fname)] };
-    if (opts && opts.sketchIds && opts.sketchIds.length) { try { mailOpts.attachments = mailOpts.attachments.concat(ybSkBlobs(opts.sketchIds)); } catch(_skA) {} }   // v258
-    var fromUsed = 'gmail';
-    if (opts && opts.fromIcloud) {   // v256: send as the iCloud address when Gmail has it as a "Send mail as" alias
-      try {
-        var als = GmailApp.getAliases() || [];
-        for (var ai = 0; ai < als.length; ai++) { if (String(als[ai]).toLowerCase() === 'yanivberg@icloud.com') { mailOpts.from = als[ai]; fromUsed = 'icloud'; break; } }
-      } catch(_alE) {}
-    }
-    GmailApp.sendEmail(toAddr, subject, bodyText, mailOpts);
-    return { ok:true, from: fromUsed };
+                 : ('מצורפת הצעת מחיר ' + (docNum||'') + ' | י.ב אחזקות');
+    GmailApp.sendEmail(toAddr, subject, bodyText, { attachments: [Utilities.newBlob(bytes, 'application/pdf', fname)] });
+    return { ok:true };
   } catch(e) { return { ok:false, error: 'send: ' + (e.message||e) }; }
 }
 
@@ -6035,499 +5042,6 @@ var YB_PROFILE_FIELDS = {
   selfEmployed: 'b', workers: 'i', dailyHours: 'n', goalNow: 'n', goalNext: 'n', goalNextFrom: 'd'
 };
 function ybJson(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-
-// ── v258 SKETCHES ─────────────────────────────────────────────────────────────────────────────
-var YB_SK_SHEET = 'Sketches';
-var YB_SK_HEAD = ['ID', 'JobID', 'Client', 'Label', 'FileID', 'Name', 'Mime', 'Created', 'Deleted', 'Thumb', 'Kind'];   // v262: + Kind ('' sketch · 'subq' approved sub quotation)
-function ybSkSheet(ss) {
-  var sh = ss.getSheetByName(YB_SK_SHEET);
-  if (!sh) { sh = ss.insertSheet(YB_SK_SHEET); sh.getRange(1, 1, 1, YB_SK_HEAD.length).setValues([YB_SK_HEAD]).setFontWeight('bold'); sh.setFrozenRows(1); }
-  else if (String(sh.getRange(1, 11).getValue()) === '') sh.getRange(1, 11).setValue('Kind').setFontWeight('bold');   // v262: v258 sheets had 10 columns
-  return sh;
-}
-function ybSkRows(ss) {   // [{r, id, jobId, client, label, fileId, name, mime, created, deleted, thumb}]
-  var sh = ybSkSheet(ss), n = sh.getLastRow();
-  if (n < 2) return [];
-  return sh.getRange(2, 1, n - 1, YB_SK_HEAD.length).getValues().map(function(v, i) {
-    return { r: i + 2, id: String(v[0]), jobId: String(v[1]).trim(), client: String(v[2]).trim(), label: String(v[3]), fileId: String(v[4]),
-             name: String(v[5]), mime: String(v[6]), created: v[7] instanceof Date ? Utilities.formatDate(v[7], 'Asia/Jerusalem', 'dd/MM/yyyy') : String(v[7]),
-             deleted: !!String(v[8]).trim(), thumb: String(v[9] || ''), kind: String(v[10] || '').trim() };
-  });
-}
-function ybSkFolder(parent, name) { var it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
-function ybSkRoot() {
-  var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('YB_SKETCH_ROOT');
-  if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
-  var root = ybSkFolder(DriveApp.getRootFolder(), 'YB Tracker — Sketches');
-  pr.setProperty('YB_SKETCH_ROOT', root.getId());
-  return root;
-}
-function ybSkSafe(x) { return String(x || '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'; }
-function ybSkExt(mime) { return mime === 'application/pdf' ? 'pdf' : mime === 'image/png' ? 'png' : 'jpg'; }
-function ybSkPub(x) { return { id: x.id, jobId: x.jobId, client: x.client, label: x.label, name: x.name, mime: x.mime, created: x.created, thumb: x.thumb, kind: x.kind || '' }; }
-function ybSkQuoteJobs(ss, quote) {   // the jobs of a quote: "Caspit Documents" (Doc Number → Jobs) + the client sheets' הצעת מחיר column
-  var q = String(quote || '').trim(), qb = q.replace(/^.*\//, ''), out = [], seen = {};
-  var add = function(client, jid) { jid = String(jid || '').trim(); client = String(client || '').trim(); if (!jid || !client) return; var k = client + '|' + jid; if (!seen[k]) { seen[k] = 1; out.push({ client: client, jobId: jid }); } };
-  var same = function(v) { v = String(v || '').trim(); return v && (v === q || v.replace(/^.*\//, '') === qb); };
-  if (!qb) return out;
-  var log = ss.getSheetByName('Caspit Documents');
-  if (log && log.getLastRow() > 1) {
-    log.getRange(2, 1, log.getLastRow() - 1, 7).getValues().forEach(function(v) { if (same(v[2])) String(v[6] || '').split(',').forEach(function(j) { add(v[4], j); }); });
-  }
-  var clients = {}; ybSkRows(ss).forEach(function(x) { if (!x.deleted && !x.kind) clients[x.client] = 1; });   // only sheets that have sketches
-  Object.keys(clients).forEach(function(c) {
-    var sh = ss.getSheetByName(c); if (!sh) return;
-    var data = sh.getDataRange().getValues(), cols = findColumns(data);
-    if (cols.headerRow === -1 || cols.jobId === -1 || cols.invoiceQuote === -1) return;
-    for (var r = cols.headerRow + 1; r < data.length; r++) if (same(data[r][cols.invoiceQuote])) add(c, data[r][cols.jobId]);
-  });
-  return out;
-}
-function ybSkBlobs(ids) {   // sketch ids → Drive blobs with ASCII names (for the quote email)
-  if (!ids || !ids.length) return [];
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID), rows = ybSkRows(ss), out = [], n = 0;
-  ids.forEach(function(id) {
-    var x = rows.filter(function(y) { return y.id === String(id) && !y.deleted; })[0]; if (!x) return;
-    try { n++; out.push(DriveApp.getFileById(x.fileId).getBlob().setName('YB-Sketch-' + ybSkSafe(x.jobId) + '-' + n + '.' + ybSkExt(x.mime))); } catch (e) {}
-  });
-  return out;
-}
-// ── v259 EXPENSE INVOICE PHOTOS ───────────────────────────────────────────────────────────────
-function ybXrOnMap() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('YB_EXPON') || '{}') || {}; } catch (e) { return {}; } }
-function ybXrSetOn(client, jobId, on) {
-  var k = String(client || '').trim() + '|' + String(jobId || '').trim(); if (k === '|') return;
-  var m = ybXrOnMap(); if (on === 'client' || on === 'me') m[k] = on; else delete m[k];
-  PropertiesService.getScriptProperties().setProperty('YB_EXPON', JSON.stringify(m));
-}
-function ybXrRoot() {   // v260: the main invoices folder (created when missing)
-  var pr = PropertiesService.getScriptProperties(), rid = pr.getProperty('YB_RECEIPT_ROOT'), root = null;
-  if (rid) { try { root = DriveApp.getFolderById(rid); if (root.isTrashed()) root = null; } catch (e1) { root = null; } }
-  if (!root) { root = ybSkFolder(DriveApp.getRootFolder(), 'YB Tracker — Receipts'); pr.setProperty('YB_RECEIPT_ROOT', root.getId()); }
-  return root;
-}
-function ybXrPath(f) {   // "My Drive / … / name"
-  var names = [f.getName()], cur = f, rootId = '';
-  try { rootId = DriveApp.getRootFolder().getId(); } catch (e0) {}
-  for (var n = 0; n < 8; n++) {
-    var it = cur.getParents(); if (!it.hasNext()) break;
-    cur = it.next(); if (cur.getId() === rootId) { names.unshift('My Drive'); break; }
-    names.unshift(cur.getName());
-  }
-  return names.join(' / ');
-}
-function ybXrFolderInfo(f) { return { id: f.getId(), url: 'https://drive.google.com/drive/folders/' + f.getId(), path: ybXrPath(f) }; }
-function ybXrDriveId(u) { var m = String(u || '').match(/\/d\/([A-Za-z0-9_-]{20,})|[?&]id=([A-Za-z0-9_-]{20,})/); return m ? (m[1] || m[2]) : ''; }
-function ybXrTrashOurs(u) {   // v264: trash a receipt file only when it lives under "YB Tracker — Receipts"
-  var fid = ybXrDriveId(u); if (!fid) return false;
-  try {
-    var rootId = ybXrRoot().getId(), f = DriveApp.getFileById(fid), cur = f;
-    for (var k = 0; k < 5; k++) { var it = cur.getParents(); if (!it.hasNext()) return false; cur = it.next(); if (cur.getId() === rootId) { f.setTrashed(true); return true; } }
-  } catch (e) {}
-  return false;
-}
-function YBXRROUTE(action, p, body) {
-  p = p || {}; body = body || {};
-  var g = function(k) { return (body[k] !== undefined && body[k] !== null && body[k] !== '') ? body[k] : (p[k] || ''); };
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  try {
-    if (action === 'editExpense') {   // v264
-      var has = function(k) { return (body[k] !== undefined && body[k] !== null) || p[k] !== undefined; };
-      var h = function(k) { return (body[k] !== undefined && body[k] !== null) ? body[k] : p[k]; };
-      var esh = ss.getSheetByName('Expenses'); if (!esh) return ybJson({ ok: false, error: 'No Expenses sheet' });
-      var er = parseInt(h('row'), 10) || 0, ejob = String(h('jobId') || '').trim();
-      if (er < 2 || er > esh.getLastRow()) return ybJson({ ok: false, error: 'expense row not found — reload and try again' });
-      var eamt = has('amount') ? parseFloat(h('amount')) : NaN;
-      if (has('amount') && !(eamt > 0)) return ybJson({ ok: false, error: 'bad amount' });
-      var elock = LockService.getScriptLock(); elock.waitLock(20000);
-      var ev, etr = false;
-      try {
-        ev = esh.getRange(er, 1, 1, 9).getValues()[0];
-        if (!ejob || String(ev[0]).trim() !== ejob) return ybJson({ ok: false, error: 'the expense row belongs to another job — reload and try again' });
-        esh.getRange(er, 4, 1, 3).setValues([[has('category') && String(h('category')) ? String(h('category')) : ev[3], has('desc') ? String(h('desc')) : ev[4], has('amount') ? eamt : ev[5]]]);
-        if (String(h('setReceipt') || '') === '1') {
-          var nrc = String(h('receipt') || '').trim();
-          if (nrc !== String(ev[8] || '').trim()) { esh.getRange(er, 9, 1, 1).setValues([[nrc]]); etr = ybXrTrashOurs(ev[8]); }
-        }
-      } finally { elock.releaseLock(); }
-      var ecl = String(ev[1] || '').trim(), eon = String(h('expensesOn') || '') || ybXrOnMap()[ecl + '|' + ejob] || 'me';
-      if (eon !== 'client') _updateJobCosts(ss, ejob, ecl);
-      _syncExpenseRollup(ss, ejob, ecl, '');
-      return ybJson({ ok: true, trashed: etr });
-    }
-    if (action === 'deleteExpenseReceipts') {   // v261
-      var items = body.items || []; if (typeof items === 'string') { try { items = JSON.parse(items); } catch (eI) { items = []; } }
-      var dsh = ss.getSheetByName('Expenses'); if (!dsh) return ybJson({ ok: false, error: 'No Expenses sheet' });
-      var rootId = ybXrRoot().getId(), trashed = 0, cleared = 0, skipped = [];
-      var inTree = function(f) { var cur = f; for (var k = 0; k < 5; k++) { var it = cur.getParents(); if (!it.hasNext()) return false; cur = it.next(); if (cur.getId() === rootId) return true; } return false; };
-      var lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try {
-        items.forEach(function(it) {
-          var r = parseInt(it && it.row, 10) || 0;
-          if (r < 2 || r > dsh.getLastRow()) { skipped.push(r + ':row'); return; }
-          var v = dsh.getRange(r, 1, 1, 9).getValues()[0];
-          if (String(v[0]).trim() !== String(it.jobId || '').trim() || String(v[8]).trim() !== String(it.receipt || '').trim()) { skipped.push(r + ':changed'); return; }
-          var fid = ybXrDriveId(v[8]);
-          if (fid) { try { var f = DriveApp.getFileById(fid); if (inTree(f)) { f.setTrashed(true); trashed++; } else skipped.push(r + ':kept-outside'); } catch (eF) { skipped.push(r + ':nofile'); } }
-          dsh.getRange(r, 9).setValue(''); cleared++;
-        });
-      } finally { lock.releaseLock(); }
-      return ybJson({ ok: true, trashed: trashed, cleared: cleared, skipped: skipped });
-    }
-    if (action === 'getDataFolders') {   // v260
-      var shh = SpreadsheetApp.openById(SPREADSHEET_ID);
-      return ybJson({ ok: true, receipts: ybXrFolderInfo(ybXrRoot()), sketches: ybXrFolderInfo(ybSkRoot()), sheet: { id: shh.getId(), url: shh.getUrl(), name: shh.getName() } });
-    }
-    if (action === 'getExpOn') { return ybJson({ ok: true, on: ybXrOnMap()[String(g('client')).trim() + '|' + String(g('jobId')).trim()] || '' }); }
-    if (action === 'setExpOn') { ybXrSetOn(g('client'), g('jobId'), String(g('on'))); return ybJson({ ok: true }); }
-    if (action === 'uploadExpenseReceipt') {
-      var jobId = String(g('jobId')).trim(), client = String(g('client')).trim(), mime = String(g('mime') || 'image/jpeg'), b64 = String(g('b64') || '');
-      if (!jobId || !client) return ybJson({ ok: false, error: 'jobId and client required' });
-      if (!b64) return ybJson({ ok: false, error: 'no file' });
-      if (!/^(image\/(jpeg|png)|application\/pdf)$/.test(mime)) return ybJson({ ok: false, error: 'only images or PDF' });
-      var bytes = Utilities.base64Decode(b64);
-      if (bytes.length > 10 * 1024 * 1024) return ybJson({ ok: false, error: 'file too large (10MB max)' });
-      var row = parseInt(g('row'), 10) || 0, expSh = ss.getSheetByName('Expenses');
-      if (row) {
-        if (!expSh || row < 2 || row > expSh.getLastRow()) return ybJson({ ok: false, error: 'expense row not found' });
-        if (String(expSh.getRange(row, 1).getValue()).trim() !== jobId) return ybJson({ ok: false, error: 'the expense row belongs to another job — reload and try again' });
-      }
-      var folder = ybSkFolder(ybSkFolder(ybXrRoot(), client), jobId);
-      var fname = ybSkSafe(jobId) + '-' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyyMMdd-HHmmss') + '.' + ybSkExt(mime);
-      var file = folder.createFile(Utilities.newBlob(bytes, mime, fname));
-      var url = 'https://drive.google.com/file/d/' + file.getId() + '/view';
-      if (row) expSh.getRange(row, 9).setValue(url);
-      return ybJson({ ok: true, url: url, fileId: file.getId(), name: fname });
-    }
-    if (action === 'getReceiptFile') {
-      var rr = parseInt(g('row'), 10) || 0, sh = ss.getSheetByName('Expenses');
-      if (!sh || rr < 2 || rr > sh.getLastRow()) return ybJson({ ok: false, error: 'expense row not found' });
-      var v = sh.getRange(rr, 1, 1, 9).getValues()[0];
-      if (g('jobId') && String(v[0]).trim() !== String(g('jobId')).trim()) return ybJson({ ok: false, error: 'the expense row belongs to another job — reload' });
-      var fid = ybXrDriveId(v[8]); if (!fid) return ybJson({ ok: false, error: 'no Drive file on this expense' });
-      var bl = DriveApp.getFileById(fid).getBlob();
-      return ybJson({ ok: true, name: bl.getName(), mime: bl.getContentType(), b64: Utilities.base64Encode(bl.getBytes()) });
-    }
-    if (action === 'receiptAI') {
-      var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
-      if (!key) return ybJson({ ok: false, error: 'GEMINI_API_KEY not set' });
-      var im = String(g('mime') || 'image/jpeg'), id = String(g('b64') || '');
-      if (!id) return ybJson({ ok: false, error: 'no file' });
-      var prompt = 'This is a photo or PDF of an Israeli supplier invoice or receipt (Hebrew). Read it and return ONLY JSON: ' +
-        '{"total": number (the final amount paid in ₪, including VAT), "subtotal": number or null (the amount before VAT, if printed), ' +
-        '"supplier": "the supplier business name as printed, in Hebrew if Hebrew", "items": "what was bought, Hebrew, at most 6 words", "date": "dd/mm/yyyy or empty"}. ' +
-        'Use numbers without currency signs or commas. If a value cannot be read, use null or "".';
-      var resp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key, {
-        method: 'post', contentType: 'application/json', muteHttpExceptions: true, deadline: 45,
-        payload: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: im, data: id } }, { text: prompt }] }],
-                                  generationConfig: { temperature: 0.1, maxOutputTokens: 800, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
-      });
-      var raw = resp.getContentText(), rj = null; try { rj = JSON.parse(raw); } catch (eP) { return ybJson({ ok: false, error: 'Gemini: ' + raw.slice(0, 120) }); }
-      if (rj.error) return ybJson({ ok: false, error: 'Gemini: ' + String(rj.error.message || 'error').slice(0, 120) });
-      var txt = ''; try { txt = rj.candidates[0].content.parts[0].text || ''; } catch (eT) {}
-      var cl = txt.replace(/```json|```/g, '').trim(), a0 = cl.indexOf('{'), a1 = cl.lastIndexOf('}'); if (a0 !== -1 && a1 !== -1) cl = cl.slice(a0, a1 + 1);
-      var pj = null; try { pj = JSON.parse(cl); } catch (eJ) {}
-      if (!pj) return ybJson({ ok: false, error: 'could not read the invoice' });
-      var num = function(x) { var n = parseFloat(String(x == null ? '' : x).replace(/[^0-9.\-]/g, '')); return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null; };
-      return ybJson({ ok: true, total: num(pj.total), subtotal: num(pj.subtotal), supplier: String(pj.supplier || '').slice(0, 80), items: String(pj.items || '').slice(0, 80), date: String(pj.date || '').slice(0, 12) });
-    }
-  } catch (err) { return ybJson({ ok: false, error: String(err && err.message || err) }); }
-  return ybJson({ ok: false, error: 'unknown action' });
-}
-function YBSKROUTE(action, p, body) {
-  p = p || {}; body = body || {};
-  var g = function(k) { return (body[k] !== undefined && body[k] !== null && body[k] !== '') ? body[k] : (p[k] || ''); };
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  try {
-    if (action === 'addSketch') {
-      var jobId = String(g('jobId')).trim(), client = String(g('client')).trim(), b64 = String(g('b64') || '');
-      var mime = String(g('mime') || 'image/jpeg');
-      if (!jobId || !client) return ybJson({ ok: false, error: 'jobId and client required' });
-      if (!b64) return ybJson({ ok: false, error: 'no file' });
-      if (!/^(image\/(jpeg|png)|application\/pdf)$/.test(mime)) return ybJson({ ok: false, error: 'only images or PDF' });
-      var bytes = Utilities.base64Decode(b64);
-      if (bytes.length > 10 * 1024 * 1024) return ybJson({ ok: false, error: 'file too large (10MB max)' });
-      var lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try {
-        var id = 'SK' + new Date().getTime() + Math.floor(Math.random() * 1000);
-        var folder = ybSkFolder(ybSkFolder(ybSkRoot(), client), jobId);
-        var label = String(g('label') || '').slice(0, 80);
-        var fname = ybSkSafe(jobId) + '-' + (label ? label.replace(/[\\\/:*?"<>|]+/g, ' ').slice(0, 40) + '-' : '') + id + '.' + ybSkExt(mime);
-        var file = folder.createFile(Utilities.newBlob(bytes, mime, fname));
-        var thumb = String(g('thumb') || ''); if (thumb.length > 45000 || thumb.indexOf('data:image/') !== 0) thumb = '';
-        var created = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy');
-        var kind = String(g('kind') || '') === 'subq' ? 'subq' : '';   // v262
-        ybSkSheet(ss).appendRow([id, jobId, client, label, file.getId(), fname, mime, created, '', thumb, kind]);
-        return ybJson({ ok: true, sketch: { id: id, jobId: jobId, client: client, label: label, name: fname, mime: mime, created: created, thumb: thumb, kind: kind } });
-      } finally { lock.releaseLock(); }
-    }
-    if (action === 'deleteSketch') {
-      var did = String(g('id')), x = ybSkRows(ss).filter(function(y) { return y.id === did && !y.deleted; })[0];
-      if (!x) return ybJson({ ok: false, error: 'sketch not found' });
-      ybSkSheet(ss).getRange(x.r, 9).setValue(Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'));
-      try { DriveApp.getFileById(x.fileId).setTrashed(true); } catch (e) {}   // Drive trash: restorable for 30 days
-      return ybJson({ ok: true });
-    }
-    if (action === 'listSketches') {
-      var wantK = String(g('kind') || '') === 'subq' ? 'subq' : '';   // v262: sketches and approved sub quotations are listed apart
-      var rows = ybSkRows(ss).filter(function(y) { return !y.deleted && y.kind === wantK; }), q = String(g('quote') || '').trim();
-      if (q) {
-        var jobs = ybSkQuoteJobs(ss, q), keys = {}; jobs.forEach(function(j) { keys[j.client + '|' + j.jobId] = 1; });
-        return ybJson({ ok: true, jobs: jobs, sketches: rows.filter(function(y) { return keys[y.client + '|' + y.jobId]; }).map(ybSkPub) });
-      }
-      var lj = String(g('jobId')).trim(), lc = String(g('client')).trim();
-      if (!lj) return ybJson({ ok: false, error: 'jobId required' });
-      return ybJson({ ok: true, sketches: rows.filter(function(y) { return y.jobId === lj && (!lc || y.client === lc); }).map(ybSkPub) });
-    }
-    if (action === 'sketchIndex') {
-      var idx = {}; ybSkRows(ss).forEach(function(y) { if (!y.deleted && !y.kind) { var k = y.client + '|' + y.jobId; idx[k] = (idx[k] || 0) + 1; } });
-      return ybJson({ ok: true, idx: idx });
-    }
-    if (action === 'getSketch') {
-      var gid = String(g('id')), z = ybSkRows(ss).filter(function(y) { return y.id === gid && !y.deleted; })[0];
-      if (!z) return ybJson({ ok: false, error: 'sketch not found' });
-      var bl = DriveApp.getFileById(z.fileId).getBlob();
-      return ybJson({ ok: true, id: z.id, name: z.name, mime: z.mime, label: z.label, b64: Utilities.base64Encode(bl.getBytes()) });
-    }
-  } catch (err) { return ybJson({ ok: false, error: String(err && err.message || err) }); }
-  return ybJson({ ok: false, error: 'unknown sketch action' });
-}
-// ── v262 SUPERVISION JOBS (👷 — Yaniv supervises a subcontractor and gets a commission of his approved quotation) ─────────────
-// Sheet "Supervision": JobID | Client | SubName | Contact | Phone | SubDesc | SubTotal | Pct | Commission | Updated.
-// The subcontractor is paid by the client directly → nothing here touches עלויות / Suby Payments. The approved quotation files are
-// sketches with Kind = 'subq' in the job's own Drive folder ("YB Tracker — Sketches/<client>/<jobId>").
-var YB_SUP_SHEET = 'Supervision';
-var YB_SUP_HEAD = ['JobID', 'Client', 'SubName', 'Contact', 'Phone', 'SubDesc', 'SubTotal', 'Pct', 'Commission', 'Updated'];
-function ybSupSheet(ss, create) {
-  var sh = ss.getSheetByName(YB_SUP_SHEET);
-  if (!sh && create) { sh = ss.insertSheet(YB_SUP_SHEET); sh.getRange(1, 1, 1, YB_SUP_HEAD.length).setValues([YB_SUP_HEAD]).setFontWeight('bold'); sh.setFrozenRows(1); }
-  return sh;
-}
-function ybSupNum(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
-function ybSupRows(ss) {
-  var sh = ybSupSheet(ss, false); if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, YB_SUP_HEAD.length).getValues().map(function(v, i) {
-    return { r: i + 2, jobId: String(v[0]).trim(), client: String(v[1]).trim(), name: String(v[2] || ''), contact: String(v[3] || ''), phone: String(v[4] || ''),
-             desc: String(v[5] || ''), total: ybSupNum(v[6]), pct: v[7] === '' || v[7] == null ? 10 : ybSupNum(v[7]), comm: ybSupNum(v[8]),
-             updated: v[9] instanceof Date ? Utilities.formatDate(v[9], 'Asia/Jerusalem', 'dd/MM/yyyy') : String(v[9] || '') };
-  }).filter(function(x) { return x.jobId && x.client; });
-}
-function ybSupFiles(ss) {   // client|jobId → number of approved-quotation files
-  var m = {}; ybSkRows(ss).forEach(function(y) { if (!y.deleted && y.kind === 'subq') { var k = y.client + '|' + y.jobId; m[k] = (m[k] || 0) + 1; } });
-  return m;
-}
-function ybSupPub(x, files) { return { jobId: x.jobId, client: x.client, name: x.name, contact: x.contact, phone: x.phone, desc: x.desc, total: x.total, pct: x.pct, comm: x.comm, updated: x.updated, files: files || 0 }; }
-function YBSUPROUTE(action, p, body) {
-  p = p || {}; body = body || {};
-  var g = function(k) { return (body[k] !== undefined && body[k] !== null) ? body[k] : (p[k] !== undefined ? p[k] : ''); };
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  try {
-    if (action === 'getJobSup') {
-      var jid = String(g('jobId')).trim(), cl = String(g('client')).trim();
-      var x = ybSupRows(ss).filter(function(y) { return y.jobId === jid && y.client === cl; })[0];
-      if (!x) return ybJson({ ok: true, has: false });
-      return ybJson({ ok: true, has: true, sup: ybSupPub(x, ybSupFiles(ss)[cl + '|' + jid]) });
-    }
-    if (action === 'listSup') {
-      var f = ybSupFiles(ss);
-      return ybJson({ ok: true, rows: ybSupRows(ss).map(function(y) { return ybSupPub(y, f[y.client + '|' + y.jobId]); }) });
-    }
-    if (action === 'listSubDirectory') {   // 👷 supervision subs (full details) + 🤝 subcontractors of normal jobs (name, cost, paid)
-      var f2 = ybSupFiles(ss), subs = [];
-      try {
-        var ssh = _subSheet(ss, false);
-        if (ssh && ssh.getLastRow() > 1) ssh.getRange(2, 1, ssh.getLastRow() - 1, 10).getValues().forEach(function(v) {
-          var nm = String(v[2] || '').trim(); if (!nm) return;
-          subs.push({ jobId: String(v[0]).trim(), client: String(v[1]).trim(), name: nm, cost: parseFloat(v[3]) || 0, paid: !!v[4] && String(v[4]) !== 'false' });
-        });
-      } catch (eS) {}
-      return ybJson({ ok: true, sup: ybSupRows(ss).map(function(y) { return ybSupPub(y, f2[y.client + '|' + y.jobId]); }), subs: subs });
-    }
-    if (action === 'setJobSup') {   // on=0 removes the job's row; otherwise upsert. Only the fields that are sent change (flag-only rows from the PO import)
-      var sj = String(g('jobId')).trim(), sc = String(g('client')).trim();
-      if (!sj || !sc) return ybJson({ ok: false, error: 'jobId and client required' });
-      var lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try {
-        var on = String(g('on') === '' ? '1' : g('on')) !== '0';
-        var cur = ybSupRows(ss).filter(function(y) { return y.jobId === sj && y.client === sc; })[0];
-        if (!on) { if (cur) ybSupSheet(ss, false).deleteRow(cur.r); return ybJson({ ok: true, removed: !!cur }); }
-        var sh = ybSupSheet(ss, true);
-        var has = function(k) { return (body[k] !== undefined && body[k] !== null) || p[k] !== undefined; };
-        var o = cur || { name: '', contact: '', phone: '', desc: '', total: 0, pct: 10 };
-        var txt = function(k, n) { return has(k) ? String(g(k)).replace(/\s+/g, ' ').trim().slice(0, n) : null; };
-        var name = txt('name', 120), contact = txt('contact', 80), phone = txt('phone', 40), desc = txt('desc', 300);
-        var total = has('total') ? ybSupNum(g('total')) : o.total, pct = has('pct') && String(g('pct')).trim() !== '' ? ybSupNum(g('pct')) : o.pct;
-        if (!(pct >= 0 && pct <= 100)) pct = 10;
-        var row = [sj, sc, name !== null ? name : o.name, contact !== null ? contact : o.contact, phone !== null ? phone : o.phone, desc !== null ? desc : o.desc,
-                   total || '', pct, total ? Math.round(total * pct) / 100 : '', new Date()];
-        if (cur) sh.getRange(cur.r, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
-        var nx = ybSupRows(ss).filter(function(y) { return y.jobId === sj && y.client === sc; })[0];
-        return ybJson({ ok: true, sup: ybSupPub(nx, ybSupFiles(ss)[sc + '|' + sj]) });
-      } finally { lock.releaseLock(); }
-    }
-  } catch (err) { return ybJson({ ok: false, error: String(err && err.message || err) }); }
-  return ybJson({ ok: false, error: 'unknown supervision action' });
-}
-// ── v270 SUPPLIER CARD LINK (📲 HTML v1124 + kablan.html) ─────────────────────────────────────────────────────────────────────
-// Yaniv sends a subcontractor (👷 kind 'sup' / 🤝 kind 'sub') a personal link; the subcontractor fills in his own business + bank details and a
-// photo of אישור ניהול חשבון. Sheet "Supplier Cards" (system sheet, one row per job + kind). The photo goes to the private Drive folder
-// "YB Tracker — Supplier Cards/<client>".
-// PUBLIC actions (the link's token is the key): subFormGet, subFormSubmit. They never return bank details, the client or the job.
-// OWNER actions: subCardNew, subCardList, subCardPhoto, subCardSent. They need the signed login token (body.session), because they return bank details.
-var YB_SC_SHEET = 'Supplier Cards', YB_SC_DAYS = 30;
-var YB_SC_HEAD = ['JobID', 'Client', 'Token', 'Kind', 'Status', 'Created', 'Expires', 'Submitted', 'Sent', 'Name', 'BizId', 'Contact', 'Phone', 'Address', 'Email', 'Bank', 'Branch', 'Account', 'Holder', 'FileId', 'FileMime'];
-var YB_SC_FIELDS = { name: 120, bizId: 20, contact: 80, phone: 30, address: 160, email: 120, bank: 60, branch: 10, account: 30, holder: 120 };
-function ybScSheet(ss, create) {
-  var sh = ss.getSheetByName(YB_SC_SHEET);
-  if (!sh && create) { sh = ss.insertSheet(YB_SC_SHEET); sh.getRange(1, 1, 1, YB_SC_HEAD.length).setValues([YB_SC_HEAD]).setFontWeight('bold'); sh.setFrozenRows(1); }
-  return sh;
-}
-function ybScRows(ss) {
-  var sh = ybScSheet(ss, false); if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, YB_SC_HEAD.length).getValues().map(function (v, i) {
-    var s = function (n) { return String(v[n] == null ? '' : v[n]).trim(); };
-    return { r: i + 2, jobId: s(0), client: s(1), token: s(2), kind: s(3) === 'sub' ? 'sub' : 'sup', status: s(4), created: +v[5] || 0, expires: +v[6] || 0, submitted: +v[7] || 0, sent: +v[8] || 0,
-             name: s(9), bizId: s(10), contact: s(11), phone: s(12), address: s(13), email: s(14), bank: s(15), branch: s(16), account: s(17), holder: s(18), fileId: s(19), mime: s(20) };
-  }).filter(function (x) { return x.jobId && x.client; });
-}
-function ybScWrite(ss, x) {   // every cell as plain text: leading zeros stay and nothing a stranger types can become a formula
-  var sh = ybScSheet(ss, true), row = [x.jobId, x.client, x.token, x.kind, x.status, x.created, x.expires, x.submitted || '', x.sent || '', x.name || '', x.bizId || '', x.contact || '', x.phone || '',
-    x.address || '', x.email || '', x.bank || '', x.branch || '', x.account || '', x.holder || '', x.fileId || '', x.mime || ''].map(function (v) { return String(v); });
-  var r = x.r || sh.getLastRow() + 1;
-  sh.getRange(r, 1, 1, row.length).setNumberFormat('@').setValues([row]);
-}
-function ybScClean(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s=@]+/, '').trim().slice(0, n); }
-function ybScPhone(v) {   // → 05X-XXXXXXX / 0X-XXXXXXX, or ''
-  var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('972') === 0) d = '0' + d.slice(3).replace(/^0/, '');
-  if (/^0[57]\d{8}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3);
-  if (/^0[23489]\d{7}$/.test(d)) return d.slice(0, 2) + '-' + d.slice(2);
-  return '';
-}
-function ybScPub(x) {
-  var o = { jobId: x.jobId, client: x.client, kind: x.kind, status: x.status === 'open' && x.expires < new Date().getTime() ? 'expired' : x.status, created: x.created, expires: x.expires, submitted: x.submitted, sent: x.sent, has: !!x.submitted, photo: !!x.fileId };
-  if (x.status === 'open') o.token = x.token;
-  Object.keys(YB_SC_FIELDS).forEach(function (k) { o[k] = x[k] || ''; });
-  return o;
-}
-function YBSCROUTE(action, p, body) {
-  p = p || {}; body = body || {};
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID), now = new Date().getTime(), lock;
-  try {
-    // ── public: the subcontractor's page ──
-    if (action === 'subFormGet' || action === 'subFormSubmit') {
-      var t = String(body.t || p.t || '');
-      if (!/^[a-f0-9]{32}$/.test(t)) return ybJson({ ok: false, state: 'none' });
-      var find = function () { return ybScRows(ss).filter(function (y) { return y.token === t; })[0]; };
-      var stateOf = function (y) { return !y ? 'none' : y.status === 'done' ? 'done' : y.expires < now ? 'expired' : 'open'; };
-      if (action === 'subFormGet') {
-        var g1 = find(), st1 = stateOf(g1);
-        return ybJson(st1 === 'open' ? { ok: true, state: 'open', name: g1.name, contact: g1.contact, phone: g1.phone } : { ok: true, state: st1 });
-      }
-      var f = body.f || {}, o = {}, bad = [];
-      Object.keys(YB_SC_FIELDS).forEach(function (k) { o[k] = ybScClean(f[k], YB_SC_FIELDS[k]); if (!o[k]) bad.push(k); });
-      o.phone = ybScPhone(o.phone); if (!o.phone && bad.indexOf('phone') === -1) bad.push('phone');
-      ['bizId', 'branch', 'account'].forEach(function (k) { var d = o[k].replace(/[\s\-\/]/g, ''); if (o[k] && !(k === 'bizId' ? /^\d{8,9}$/ : k === 'branch' ? /^\d{1,4}$/ : /^\d{4,13}$/).test(d)) bad.push(k); else o[k] = d; });
-      if (o.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) bad.push('email');
-      if (bad.length) return ybJson({ ok: false, state: 'open', bad: bad });
-      var mime = String(body.mime || ''), b64 = String(body.b64 || '');
-      if (!/^image\/(jpeg|png)$/.test(mime) || !b64) return ybJson({ ok: false, state: 'open', bad: ['photo'] });
-      if (b64.length > 9 * 1024 * 1024) return ybJson({ ok: false, state: 'open', error: 'photo too large' });
-      var bytes = Utilities.base64Decode(b64), b0 = bytes[0] & 255, b1 = bytes[1] & 255;
-      if (!((b0 === 0xFF && b1 === 0xD8) || (b0 === 0x89 && b1 === 0x50))) return ybJson({ ok: false, state: 'open', bad: ['photo'] });
-      var x;
-      lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try {
-        x = find(); var st2 = stateOf(x);
-        if (st2 !== 'open') return ybJson({ ok: false, state: st2 });
-        var folder = ybSkFolder(ybSkFolder(DriveApp.getRootFolder(), 'YB Tracker — Supplier Cards'), x.client);
-        var file = folder.createFile(Utilities.newBlob(bytes, mime, 'Bank-Account-' + ybSkSafe(x.jobId) + '-' + now + (mime === 'image/png' ? '.png' : '.jpg')));
-        if (x.fileId) { try { DriveApp.getFileById(x.fileId).setTrashed(true); } catch (eT) {} }   // a newer photo replaces the old one
-        Object.keys(o).forEach(function (k) { x[k] = o[k]; });
-        x.fileId = file.getId(); x.mime = mime; x.status = 'done'; x.submitted = now; x.sent = '';
-        ybScWrite(ss, x);
-        if (x.kind === 'sub') {   // 🤝 only an empty name is filled: the name is what Suby Payments groups by
-          var sh = _subSheet(ss, false), sr = sh ? _subFind(sh, x.jobId, x.client) : 0;
-          if (sr && !String(sh.getRange(sr, 3).getValue() || '').trim()) sh.getRange(sr, 3).setValue(x.name);
-        }
-      } finally { lock.releaseLock(); }
-      if (x.kind === 'sup' && ybSupRows(ss).some(function (y) { return y.jobId === x.jobId && y.client === x.client; }))
-        YBSUPROUTE('setJobSup', {}, { client: x.client, jobId: x.jobId, name: x.name, contact: x.contact, phone: x.phone });
-      return ybJson({ ok: true, state: 'done' });
-    }
-    // ── owner ──
-    if (!ybRequireAuth({ parameter: { token: String(body.session || '') } })) return ybJson({ ok: false, error: 'AUTH' });
-    if (action === 'subCardList') return ybJson({ ok: true, rows: ybScRows(ss).map(ybScPub) });
-    var jid = String(body.jobId || '').trim(), cl = String(body.client || '').trim(), kind = String(body.kind || '') === 'sub' ? 'sub' : 'sup';
-    if (!jid || !cl) return ybJson({ ok: false, error: 'jobId and client required' });
-    var mine = function () { return ybScRows(ss).filter(function (y) { return y.jobId === jid && y.client === cl && y.kind === kind; })[0]; };
-    if (action === 'subCardPhoto') {
-      var ph = mine(); if (!ph || !ph.fileId) return ybJson({ ok: false, error: 'no photo' });
-      return ybJson({ ok: true, mime: ph.mime || 'image/jpeg', b64: Utilities.base64Encode(DriveApp.getFileById(ph.fileId).getBlob().getBytes()) });
-    }
-    if (action === 'subCardSent') {
-      lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try { var sn = mine(); if (!sn || !sn.submitted) return ybJson({ ok: false, error: 'no card' }); sn.sent = now; ybScWrite(ss, sn); return ybJson({ ok: true, card: ybScPub(sn) }); } finally { lock.releaseLock(); }
-    }
-    if (action === 'subCardNew') {   // the open link of this job is reused; a filled / expired one gets a new token (the old link stops working)
-      var nm = ybScClean(body.name, 120), ct = ybScClean(body.contact, 80), pn = ybScPhone(body.phone);
-      if (kind === 'sup') {   // the 👷 row must exist, so the answer has where to go
-        var up = { client: cl, jobId: jid }; if (nm) up.name = nm; if (ct) up.contact = ct; if (pn) up.phone = pn;
-        YBSUPROUTE('setJobSup', {}, up);
-      }
-      lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try {
-        var c = mine() || { jobId: jid, client: cl, kind: kind, status: '' };
-        if (c.status !== 'open' || c.expires < now) { c.token = Utilities.getUuid().replace(/-/g, '').toLowerCase(); c.created = now; }
-        c.status = 'open'; c.expires = now + YB_SC_DAYS * 86400000;
-        if (nm) c.name = nm; if (ct) c.contact = ct; if (pn) c.phone = pn;
-        ybScWrite(ss, c);
-        return ybJson({ ok: true, card: ybScPub(mine()) });
-      } finally { lock.releaseLock(); }
-    }
-  } catch (err) { return ybJson({ ok: false, error: String(err && err.message || err) }); }
-  return ybJson({ ok: false, error: 'unknown supplier-card action' });
-}
-// ── v263 LIVE DAY — the running work day shared by all devices (HTML v1110) ──────────────────────────────────────────────
-// One JSON {rev, ts, saved, dev, st} in sheet "Live Day" A1 (+ a 6-hour CacheService copy for fast reads). st = the app's work
-// day: today's projects + timers, day start, setup time, day ended, pre-project timer. setLiveDay is accepted only when baseRev is
-// the current rev (or force); otherwise it answers conflict + the current day, and the app decides (newer change wins).
-var YB_LD_SHEET = 'Live Day', YB_LD_CACHE = 'YB_LIVE_DAY_V263';
-function ybLdRead(ss) {
-  var c = CacheService.getScriptCache();
-  try { var h = c.get(YB_LD_CACHE); if (h) return JSON.parse(h); } catch (e) {}
-  var sh = ss.getSheetByName(YB_LD_SHEET), o = { rev: 0 };
-  if (sh) { try { var v = String(sh.getRange(1, 1).getValue() || ''); if (v) o = JSON.parse(v); } catch (e2) { o = { rev: 0 }; } }
-  try { c.put(YB_LD_CACHE, JSON.stringify(o), 21600); } catch (e3) {}
-  return o;
-}
-function ybLdWrite(ss, o) {
-  var sh = ss.getSheetByName(YB_LD_SHEET) || ss.insertSheet(YB_LD_SHEET);
-  var s = JSON.stringify(o);
-  sh.getRange(1, 1).setValue(s);
-  try { CacheService.getScriptCache().put(YB_LD_CACHE, s, 21600); } catch (e) {}
-}
-function YBLDROUTE(action, p, body) {
-  p = p || {}; body = body || {};
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  try {
-    if (action === 'getLiveDay') {
-      var o = ybLdRead(ss);
-      return ybJson({ ok: true, rev: +o.rev || 0, ts: +o.ts || 0, saved: +o.saved || 0, dev: o.dev || '', st: o.st || null });
-    }
-    if (action === 'setLiveDay') {
-      var st = body.st; if (!st || typeof st !== 'object') return ybJson({ ok: false, error: 'no state' });
-      var size = JSON.stringify(st).length; if (size > 45000) return ybJson({ ok: false, error: 'state too large (' + size + ')' });
-      var lock = LockService.getScriptLock(); lock.waitLock(20000);
-      try {
-        var cur = ybLdRead(ss), rev = +cur.rev || 0;
-        if (!body.force && +body.baseRev !== rev) return ybJson({ ok: false, conflict: true, rev: rev, ts: +cur.ts || 0, dev: cur.dev || '', st: cur.st || null });
-        var now = new Date().getTime(), n = { rev: rev + 1, ts: Math.min(+body.ts || now, now), saved: now, dev: String(body.dev || '').slice(0, 40), st: st };
-        ybLdWrite(ss, n);
-        return ybJson({ ok: true, rev: n.rev, ts: n.ts });
-      } finally { lock.releaseLock(); }
-    }
-  } catch (err) { return ybJson({ ok: false, error: String(err && err.message || err) }); }
-  return ybJson({ ok: false, error: 'unknown live-day action' });
-}
 function ybHashHex(str) {
   var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8), s = '', i;
   for (i = 0; i < d.length; i++) s += ('0' + ((d[i] & 255).toString(16))).slice(-2);
@@ -7417,170 +5931,6 @@ function repairDuplicateJobIds(applyIt) {
 }
 function repairDuplicateJobIdsAPPLY() { return repairDuplicateJobIds(true); }
 
-// ── v242: MOVE ONE JOB TO ANOTHER CLIENT ─────────────────────────────────────────────────────────
-// Order matters: (1) create the new row through the normal addJob path (new id in the target client's series, native formulas),
-// (2) copy everything else across, (3) re-point the linked sheets, (4) only then remove the original row. If step 1 or 2 fails
-// the half-made copy is rolled back and the original is left exactly as it was.
-function ybMvIsPlaceholderRow(data, cols, r) {
-  var ri = String(data[r][cols.jobId] || '').trim();
-  var rd = cols.desc      !== -1 ? String(data[r][cols.desc]      || '').trim() : 'x';
-  var rs = cols.dateStart !== -1 ? String(data[r][cols.dateStart] || '').trim() : '';
-  var rp = cols.po        !== -1 ? String(data[r][cols.po]        || '').trim() : '';
-  return !!ri && !rd && !rs && !rp;
-}
-function ybMvHasPlaceholders(data, cols, exceptRow) {
-  for (var r = cols.headerRow + 1; r < data.length; r++) {
-    if (r === exceptRow) continue;
-    if (ybMvIsPlaceholderRow(data, cols, r)) return true;
-  }
-  return false;
-}
-// Empties a job row but keeps its Job_ID and every formula cell (that is what a pre-numbered row looks like).
-function ybMvClearRow(sheet, cols, rowNum) {
-  var width = sheet.getLastColumn();
-  var forms = sheet.getRange(rowNum, 1, 1, width).getFormulas()[0];
-  for (var c = 0; c < width; c++) {
-    if (c === cols.jobId) continue;
-    if (String(forms[c] || '') !== '') continue;
-    sheet.getRange(rowNum, c + 1).clearContent();
-  }
-}
-function ybMvDropRow(sheet, cols, rowNum, keepNumber) {
-  if (keepNumber) ybMvClearRow(sheet, cols, rowNum); else sheet.deleteRow(rowNum);
-}
-function ybMvRewrite(ss, sheetName, idCol, clientCol, oldId, oldClient, newId, newClient) {
-  var sh = ss.getSheetByName(sheetName); if (!sh) return 0;
-  var vals = sh.getDataRange().getValues(), n = 0;
-  for (var r = 1; r < vals.length; r++) {
-    if (String(vals[r][idCol] || '').trim() !== oldId) continue;
-    var cc = String(vals[r][clientCol] || '').trim();
-    if (cc && cc !== oldClient) continue;
-    sh.getRange(r + 1, idCol + 1).setValue(newId);
-    sh.getRange(r + 1, clientCol + 1).setValue(newClient);
-    n++;
-  }
-  return n;
-}
-function ybMvRewriteDocLog(ss, oldId, oldClient, newId, newClient) {
-  var sh = ss.getSheetByName('Caspit Documents'); if (!sh) return 0;
-  var vals = sh.getDataRange().getValues(), n = 0;
-  var tokRe = new RegExp('(^|[^A-Za-z0-9])' + oldId.replace(/[^A-Za-z0-9]/g, '') + '(?![0-9])', 'g');
-  for (var r = 1; r < vals.length; r++) {
-    var ids = String(vals[r][6] || '');
-    if (!ids || !tokRe.test(ids)) { tokRe.lastIndex = 0; continue; }
-    tokRe.lastIndex = 0;
-    var next = ids.replace(tokRe, function (m, pre) { return pre + newId; });
-    sh.getRange(r + 1, 7).setValue(next);
-    var only = ids.split(/[^A-Za-z0-9]+/).filter(function (x) { return x; });
-    if (only.length === 1 && String(vals[r][4] || '').trim() === oldClient) sh.getRange(r + 1, 5).setValue(newClient);
-    n++;
-  }
-  return n;
-}
-function ybMvAddMovedNote(oldNotes, line) {
-  var lines = String(oldNotes || '').split('\n');
-  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
-  var at = lines.length;
-  if (at && lines[at - 1].indexOf('🤝') === 0) at--;      // keep the subcontractor line last (_subWriteNote expects that)
-  lines.splice(at, 0, line);
-  return lines.join('\n');
-}
-function ybMoveJob(ss, jobId, fromName, toName) {
-  var warnings = [];
-  if (!jobId || !fromName || !toName) return { ok: false, error: 'missing jobId / client / newClient' };
-  if (fromName === toName) return { ok: false, error: 'The job is already under this client' };
-  if (isSystemSheet(fromName) || isSystemSheet(toName)) return { ok: false, error: 'Not a client sheet' };
-  var src = ss.getSheetByName(fromName), dst = ss.getSheetByName(toName);
-  if (!src) return { ok: false, error: 'Sheet not found: ' + fromName };
-  if (!dst) return { ok: false, error: 'Sheet not found: ' + toName };
-  var sd = src.getDataRange().getValues(), sc = findColumns(sd);
-  if (sc.headerRow === -1) return { ok: false, error: 'Header not found in ' + fromName };
-  var dd = dst.getDataRange().getValues(), dc = findColumns(dd);
-  if (dc.headerRow === -1) return { ok: false, error: 'Header not found in ' + toName };
-  var sr = -1;
-  for (var r = sc.headerRow + 1; r < sd.length; r++) if (String(sd[r][sc.jobId] || '').trim() === jobId) { sr = r; break; }
-  if (sr === -1) return { ok: false, error: 'Job not found: ' + jobId };
-  var sv = sd[sr];
-  var sForms = src.getRange(sr + 1, 1, 1, sv.length).getFormulas()[0];
-  function val(k) { return sc[k] !== -1 && sc[k] != null ? sv[sc[k]] : ''; }
-  var quoteNum = String(val('invoiceQuote') || '').trim();
-  var dstHadPh = ybMvHasPlaceholders(dd, dc, -1);
-
-  // 1 — the new row (new id in the target client's own series, native formulas, formats)
-  var reply = '';
-  try {
-    reply = String(doGet({ parameter: { action: 'addJob', client: toName,
-      desc: String(val('desc') || ''), st: String(val('status') || 'ממתין לביצוע'), ca: String(val('category') || ''),
-      pr: String(val('price') || ''), qt: String(val('qty') || ''), eh: String(val('hours') || ''),
-      po: String(val('po') || ''), iq: quoteNum } }).getContent() || '').trim();
-  } catch (eAdd) { return { ok: false, error: 'Could not create the new row: ' + eAdd }; }
-  if (!reply || /\s/.test(reply) || reply.length > 40 || !/\d/.test(reply)) return { ok: false, error: 'Could not create the new row: ' + reply.slice(0, 80) };
-  var newId = reply;
-
-  var dd2 = dst.getDataRange().getValues(), dr = -1;
-  for (var r2 = dc.headerRow + 1; r2 < dd2.length; r2++) if (String(dd2[r2][dc.jobId] || '').trim() === newId) { dr = r2; break; }
-  if (dr === -1) return { ok: false, error: 'The new row was not found after creation (' + newId + ')' };
-
-  // 2 — everything else
-  try {
-    var dForms = dst.getRange(dr + 1, 1, 1, dd2[dr].length).getFormulas()[0];
-    var skip = {}; ['jobId', 'income', 'grossProfit', 'profitPerHour'].forEach(function (k) { if (sc[k] !== -1) skip['s' + sc[k]] = 1; });
-    var done = {};   // destination columns already handled
-    ['hoursActual', 'costs', 'invoice', 'dateStart', 'dateEnd', 'progress', 'location'].forEach(function (k) {
-      if (sc[k] === -1 || dc[k] === -1) return;
-      done[dc[k]] = 1; skip['s' + sc[k]] = 1;
-      if (String(sForms[sc[k]] || '') !== '' || String(dForms[dc[k]] || '') !== '') return;
-      var v = sv[sc[k]], cell = dst.getRange(dr + 1, dc[k] + 1);
-      if (v === '' || v === null || typeof v === 'undefined') { if (k === 'dateStart' || k === 'dateEnd') cell.clearContent(); return; }
-      cell.setValue(v);
-    });
-    ['desc', 'status', 'category', 'price', 'qty', 'hours', 'po', 'invoiceQuote', 'notes'].forEach(function (k) { if (sc[k] !== -1) skip['s' + sc[k]] = 1; if (dc[k] !== -1) done[dc[k]] = 1; });
-    // any other column that has the same heading in both sheets (non-formula, non-empty values only)
-    var sh1 = sd[sc.headerRow], dh1 = dd[dc.headerRow];
-    for (var c = 0; c < sh1.length; c++) {
-      var lab = String(sh1[c] || '').trim();
-      if (!lab || skip['s' + c] || String(sForms[c] || '') !== '') continue;
-      var cv = sv[c]; if (cv === '' || cv === null || typeof cv === 'undefined') continue;
-      for (var c2 = 0; c2 < dh1.length; c2++) {
-        if (String(dh1[c2] || '').trim() !== lab || done[c2] || c2 === dc.jobId) continue;
-        if (String(dForms[c2] || '') !== '') break;
-        var dcell = dst.getRange(dr + 1, c2 + 1);
-        if (dcell.getValue() === '' || dcell.getValue() === null) dcell.setValue(cv);
-        break;
-      }
-    }
-    if (dc.notes !== -1) {
-      var note = 'הועבר מ-' + fromName + ' ' + jobId;
-      dst.getRange(dr + 1, dc.notes + 1).setValue(ybMvAddMovedNote(String(val('notes') || ''), note));
-    }
-  } catch (eCopy) {
-    try { ybMvDropRow(dst, dc, dr + 1, dstHadPh); } catch (eRb) {}
-    return { ok: false, error: 'Copy failed, nothing was moved: ' + eCopy };
-  }
-
-  // 3 — linked sheets (a failure here is reported but does not undo the move)
-  var moved = {};
-  [['Tags', 0, 1], ['Expenses', 0, 1], ['Job Surveys', 1, 2], ['Pre-Project Surveys', 1, 2], ['Lessons Learned', 1, 2], ['Weekly Plan', 2, 3], ['Subcontractors', 0, 1], ['Supervision', 0, 1], ['Supplier Cards', 0, 1]].forEach(function (L) {   // v262: + Supervision
-    try { var n = ybMvRewrite(ss, L[0], L[1], L[2], jobId, fromName, newId, toName); if (n) moved[L[0]] = n; }
-    catch (eL) { warnings.push(L[0] + ': ' + eL); }
-  });
-  try { var nd = ybMvRewriteDocLog(ss, jobId, fromName, newId, toName); if (nd) moved['Caspit Documents'] = nd; } catch (eDL) { warnings.push('Caspit Documents: ' + eDL); }
-
-  // 4 — remove the original (cleared if the sheet is pre-numbered, otherwise the row is deleted)
-  var removed = '';
-  try {
-    var sd3 = src.getDataRange().getValues(), sr3 = -1;
-    for (var r3 = sc.headerRow + 1; r3 < sd3.length; r3++) if (String(sd3[r3][sc.jobId] || '').trim() === jobId) { sr3 = r3; break; }
-    if (sr3 === -1) { removed = 'gone'; }
-    else {
-      var keep = ybMvHasPlaceholders(sd3, sc, sr3);
-      ybMvDropRow(src, sc, sr3 + 1, keep);
-      removed = keep ? 'cleared' : 'deleted';
-    }
-  } catch (eRm) { warnings.push('The original row could not be removed: ' + eRm); removed = 'failed'; }
-  return { ok: true, oldId: jobId, newId: newId, from: fromName, to: toName, quote: quoteNum, removed: removed, moved: moved, warnings: warnings };
-}
-
 function findColumns(data) {
   var result = {
     headerRow: -1, jobId: -1, status: -1, desc: -1,
@@ -7631,21 +5981,6 @@ function doPost(e) {
   var body = {};
   try { body = JSON.parse(e.postData && e.postData.contents || '{}'); action = action || body.action || ''; } catch(ex) {}
 
-
-  if (action === 'addSketch' || action === 'deleteSketch' || action === 'listSketches' || action === 'sketchIndex' || action === 'getSketch') return YBSKROUTE(action, e.parameter, body);   // v258
-  if (action === 'getJobSup' || action === 'setJobSup' || action === 'listSup' || action === 'listSubDirectory') return YBSUPROUTE(action, e.parameter, body);   // v262 👷
-  if (action === 'subFormGet' || action === 'subFormSubmit' || action === 'subCardNew' || action === 'subCardList' || action === 'subCardPhoto' || action === 'subCardSent') return YBSCROUTE(action, e.parameter, body);   // v270 📲
-  if (action === 'getLiveDay' || action === 'setLiveDay') return YBLDROUTE(action, e.parameter, body);   // v263
-  if (action === 'uploadExpenseReceipt' || action === 'receiptAI' || action === 'getReceiptFile' || action === 'getExpOn' || action === 'setExpOn' || action === 'getDataFolders' || action === 'deleteExpenseReceipts' || action === 'editExpense') return YBXRROUTE(action, e.parameter, body);   // v259 / v260 / v261 / v264
-  // v246: Job Stages are POSTed as text/plain JSON; the handler lives in doGet (keeps e.postData).
-  if (action === 'saveJobStages' || action === 'planDay' || action === 'saveDayPlan') {   // v247: + planDay, saveDayPlan
-    return doGet({ parameter: { action: action }, postData: e && e.postData });
-  }
-  // v253: the day's job list (app) and switch / pause (widget) arrive as POST
-  if (action === 'saveNowState' || action === 'nowCommand') {
-    var _nwP = { action: action }; if (e && e.parameter) Object.keys(e.parameter).forEach(function (k) { _nwP[k] = e.parameter[k]; });
-    return doGet({ parameter: _nwP, postData: e && e.postData });
-  }
 
   // Route AI actions (sent as POST with JSON body) through a synthetic e object to doGet
   var AI_ACTIONS = ['getProjectTips','getAISessionTips','getAIBriefing','getAIAnalysis','getAIDeepAnalysis','analyzeJobForPreSurvey','getWorkPatternAnalysis','sendTransactionLog'];
@@ -7729,13 +6064,10 @@ function doPost(e) {
       var docId4  = caspitDoc.DocumentId || '';
       var docNum4 = caspitDoc.Number     || '';
       var mailSent4 = false;
-      var noMail4 = (body.noMail === true || body.noMail === 1 || body.noMail === '1' || body.noMail === 'true');   // v242: change the quotation, do not e-mail it
-      if (!noMail4) {
       try {
         var eqRes4 = emailQuotePdfViaGmail(docId4, docNum4, 'yanivberg@icloud.com');
         mailSent4 = !!(eqRes4 && eqRes4.ok);
       } catch(_emailErr) {}
-      }
       return ContentService.createTextOutput(JSON.stringify({ok:true,mailSent:mailSent4})).setMimeType(ContentService.MimeType.JSON);
     } catch(euq){ return ContentService.createTextOutput(JSON.stringify({ok:false,error:euq.message})).setMimeType(ContentService.MimeType.JSON); }
   }
@@ -7750,13 +6082,9 @@ function doPost(e) {
     var subjEQ   = (e.parameter && e.parameter.subject) || body.subject || '';   // v207: optional custom subject
     var bodyEQ   = (e.parameter && e.parameter.body)    || body.body    || '';   // v207: optional custom body
     if (!docIdEQ && !docNumEQ) return ContentService.createTextOutput(JSON.stringify({ok:false,error:'docId or docNum required'})).setMimeType(ContentService.MimeType.JSON);
-    var tcEQ = (e.parameter && e.parameter.toClient) || body.toClient || '';   // v256: send to the client (from iCloud when possible)
-    var toClientEQ = (tcEQ === 1 || tcEQ === true || tcEQ === '1' || tcEQ === 'true');
-    if (toClientEQ && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String((e.parameter && e.parameter.to) || body.to || '').trim())) return ContentService.createTextOutput(JSON.stringify({ok:false,error:'client email address required'})).setMimeType(ContentService.MimeType.JSON);
     try {
-      var skEQ = body.sketchIds || (e.parameter && e.parameter.sketchIds ? String(e.parameter.sketchIds).split(',') : []);   // v258
-      var eqRes = emailQuotePdfViaGmail(docIdEQ, docNumEQ, String(toEQ).trim(), subjEQ, bodyEQ, toClientEQ ? { fromIcloud: true, sketchIds: skEQ } : null);
-      return ContentService.createTextOutput(JSON.stringify({ok: eqRes.ok, mailSent: eqRes.ok, from: eqRes.from||undefined, error: eqRes.error||undefined})).setMimeType(ContentService.MimeType.JSON);
+      var eqRes = emailQuotePdfViaGmail(docIdEQ, docNumEQ, toEQ, subjEQ, bodyEQ);
+      return ContentService.createTextOutput(JSON.stringify({ok: eqRes.ok, mailSent: eqRes.ok, error: eqRes.error||undefined})).setMimeType(ContentService.MimeType.JSON);
     } catch(errEQ){ return ContentService.createTextOutput(JSON.stringify({ok:false,error:errEQ.message})).setMimeType(ContentService.MimeType.JSON); }
   }
 
@@ -8198,7 +6526,7 @@ function POHOURLYCHECK(force) {
   var pos = order.map(function (k) { var p = by[k]; p.total = Math.round(p.total * 100) / 100; p.isNew = !oldPOs[k]; return p; });
   var alert = {
     ts: now.toISOString(), lastCheck: now.toISOString(),
-    known: cur.slice(),   // v255: all unprocessed threads (incl. other suppliers' POs, which the scan leaves out of threadIds) — no re-scan every hour
+    known: (res.threadIds || cur).slice().sort(),
     pos: pos,
     sig: order.slice().sort().join('|')
   };
