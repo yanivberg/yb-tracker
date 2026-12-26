@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1137</title>
+<title>י.ב.אחזקות — v1140</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -462,6 +462,7 @@ input[id^="progSlider-"]::-moz-range-track {
 html,body{overscroll-behavior-y:none;}   /* v1096: no pull-to-refresh bounce where the browser supports it */
 /* v1106: WhatsApp-style plain beige behind the main screen and the working page (cards stay solid) */
 #screen-setup, #screen-day { background:#efeae2 !important; }
+#screen-day { padding:0 16px; }   /* v1140: the same side margins as the main page */
 body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae2; }
 </style>
 
@@ -601,7 +602,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1137
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1140
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -612,6 +613,17 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1140 · 26/12/2026 · דורש Apps Script v277 (v1140 כולל את v1037–v1139)
+• דף העבודה: פס הכפתורים זהה לדף הראשי, עם שעה ותאריך קטנים מעל הטיימר, ושוליים בצדדים לכל הדף.
+
+v1139 · 26/12/2026 · דורש Apps Script v277 (v1139 כולל את v1037–v1138)
+• 📷 כפתור חדש בפס העליון, בדף הראשי ובדף העבודה: צילום חשבונית להוצאה כללית, בחירה מהתמונות / קבצים, או פתיחת הוצאות כלליות. אחרי השמירה חוזרים לדף שבו היית.
+
+v1138 · 26/12/2026 · דורש Apps Script v277 (v1138 כולל את v1037–v1137)
+• 🧾 הוצאות כלליות: צילום חשבונית במצלמה, או תמונה / PDF מהמכשיר. ה-AI ממלא סכום, מע״מ, תיאור, תאריך וקטגוריה — בודקים ושומרים.
+• לכל הוצאה שמורה: 📷 צירוף חשבונית, או 🧾 לצפייה, שליחה ב-WhatsApp, החלפה ומחיקה של הצילום.
+• 📄 PDF אחד של כל החשבוניות בתקופה שמוצגת. בתצוגה החודשית אפשר לעבור גם לחודשים קודמים.
+
 v1137 · 25/12/2026 · דורש Apps Script v276 (v1137 כולל את v1037–v1136)
 • ⏱ תכנון יום: גם עבודה שבוחרים עכשיו יודעת כמה שעות כבר עבדת עליה. אפשר לתזמן רק את מה שנשאר מההערכה, והרשימה מציגה "עבדת X ש׳".
 • ההערכה נוצלה? הבלוק אומר את זה ושואל כמה שעות עוד צריך. ההערכה בעבודה לא משתנה.
@@ -2427,19 +2439,20 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1137</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1140</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin:0 16px;direction:ltr;">   <!-- v1085 · v1092: all four 50 tall, icons square 50×50: ⏱ instant timer next to Today's Projects -->
-        <button onclick="openSetupDrawer()" aria-label="Projects" title="Projects" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1;min-width:0;margin:0;padding:0 12px;height:50px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;direction:ltr;" aria-label="Today's Projects">   <!-- v1091: "+ Projects" -->
+      <div style="display:flex;align-items:center;gap:8px;margin:0;direction:ltr;">   <!-- v1085 · v1092: all four 50 tall, icons square 50×50: ⏱ instant timer next to Today's Projects -->
+        <button onclick="openSetupDrawer()" aria-label="Projects" title="Projects" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1 0 36px;min-width:36px;margin:0;padding:0;height:50px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;direction:ltr;" aria-label="Today's Projects">   <!-- v1091: "+ Projects" -->
         <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;">+</span>
       </button>
-        <button id="otIcon" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
-        <button id="pdWeekIcon" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
-        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
-        <button id="ynIcon" onclick="_ynIconToggle()" aria-label="יומן הערות" title="יומן הערות" aria-pressed="false" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>   <!-- v1107: ✏️ opens / hides the 📓 יומן list -->
+        <button id="otIcon" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
+        <button id="pdWeekIcon" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
+        <button id="ptQuickIcon" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
+        <button id="ynIcon" onclick="_ynIconToggle()" aria-label="יומן הערות" title="יומן הערות" aria-pressed="false" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>   <!-- v1107: ✏️ opens / hides the 📓 יומן list -->
+        <button id="giIcon" onclick="_giMenu()" aria-label="צילום חשבונית להוצאה כללית" title="הוצאה כללית" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7z"/><circle cx="12" cy="13" r="3.6"/></svg></span></button>   <!-- v1139: 📷 invoice picture → general expense -->
       </div>
     </div>
     <div id="dayNoteBannerSetup" style="display:none;margin:0 8px 12px;"></div>
@@ -2470,22 +2483,25 @@ SHEET SYNC
 
   <!-- SCREEN 2: DAY -->
   <div class="screen" id="screen-day">
-    <div id="dayPin" style="position:sticky;top:0;z-index:40;background:#efeae2;padding:8px 0 2px;">   <!-- v1099: the time bar + buttons stay pinned while the projects scroll -->
+    <div id="dayPin" style="position:sticky;top:0;z-index:40;background:#efeae2;margin:0 -16px 12px;padding:6px 24px 10px;border-bottom:1px solid #ddd3c4;">   <!-- v1099: the time bar + buttons stay pinned while the projects scroll -->
+    <div id="dayClockRow" style="display:flex;justify-content:space-between;align-items:center;direction:rtl;padding:0 4px;margin-bottom:5px;font-size:13px;font-weight:800;color:#555;line-height:1.3;font-variant-numeric:tabular-nums;">   <!-- v1140: small time + date, in the same corners as on the main page -->
+      <span id="dayClock">--:--</span><span id="dayDate" dir="ltr"></span>
+    </div>
     <div id="dayTopBar" style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #111;border-radius:12px;padding:9px 14px;margin-bottom:0;direction:rtl;">   <!-- v1098: Total Day Time + Now on one slim line -->
       <span style="font-size:10px;letter-spacing:1.5px;color:#888;flex-shrink:0;">NOW</span>
       <span class="status-value" id="statusValue" style="flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="status-dot"></span>Setup</span>
       <span style="width:1px;align-self:stretch;background:#e0e0e0;flex-shrink:0;"></span>
       <span id="dayTime" aria-label="Total Day Time" style="flex-shrink:0;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.5px;direction:ltr;">00:00:00</span>
     </div>
-  <div id="dayBtnRow" style="display:flex;align-items:center;gap:8px;margin:10px 0 12px;direction:ltr;">   <!-- v1097: the same 4-button panel as the main page (+ Projects · Open Tasks · week · ⏱) -->   <!-- v1085 · v1092: all four 50 tall, icons square 50×50: ⏱ instant timer next to Today's Projects -->
-      <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1;min-width:0;margin:0;padding:0 12px;height:50px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;direction:ltr;" aria-label="Today's Projects">   <!-- v1091: "+ Projects" -->
+  <div id="dayBtnRow" style="display:flex;align-items:center;gap:8px;margin:8px 0 0;direction:ltr;">   <!-- v1097: the same 4-button panel as the main page (+ Projects · Open Tasks · week · ⏱) -->   <!-- v1085 · v1092: all four 50 tall, icons square 50×50: ⏱ instant timer next to Today's Projects -->
+      <button onclick="openSetupDrawer()" ontouchstart="this.style.transform='scale(0.97)'" ontouchend="this.style.transform='scale(1)'" style="flex:1 0 36px;min-width:36px;margin:0;padding:0;height:50px;background:#f0c020;color:#111;border:none;border-radius:12px;font-family:'Heebo',sans-serif;cursor:pointer;transition:transform 0.15s;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;direction:ltr;" aria-label="Projects" title="Projects">   <!-- v1139: only "+", like the main page (6 buttons) -->
       <span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#111;line-height:1;pointer-events:none;flex-shrink:0;">+</span>
-      <span style="font-size:18px;font-weight:900;color:#111;letter-spacing:0;pointer-events:none;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Projects</span>
     </button>
-      <button id="otIconDay" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
-      <button id="pdWeekIconDay" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
-      <button id="ptQuickIconDay" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDotDay" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
-      <button id="ynIconDay" onclick="_ynIconToggle()" aria-label="יומן הערות" title="יומן הערות" aria-pressed="false" style="flex:0 0 50px;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>   <!-- v1118: ✏️ on the working page too -->
+      <button id="otIconDay" onclick="fetchOpenJobs()" aria-label="Pick from Open Tasks" title="Pick from Open Tasks" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12l2 2 4-4"/></svg></span></button>   <!-- v1091: Pick from Open Tasks -->
+      <button id="pdWeekIconDay" onclick="_pdWeekWatch()" aria-label="תכנית שבועית" title="תכנית שבועית" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span></button>   <!-- v1089: weekly plan (watch only) -->
+      <button id="ptQuickIconDay" onclick="openPreTimerPicker()" aria-label="Pre-Project Timer" title="Pre-Project Timer" style="position:relative;flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span id="ptQuickDotDay" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#00695c;animation:blink 1.2s infinite;box-shadow:0 0 0 2px #f0c020;"></span></button>
+      <button id="ynIconDay" onclick="_ynIconToggle()" aria-label="יומן הערות" title="יומן הערות" aria-pressed="false" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>   <!-- v1118: ✏️ on the working page too -->
+      <button id="giIconDay" onclick="_giMenu()" aria-label="צילום חשבונית להוצאה כללית" title="הוצאה כללית" style="flex:0 1 50px;min-width:0;height:50px;border:none;background:#f0c020;color:#111;border-radius:12px;cursor:pointer;box-shadow:0 4px 14px rgba(240,192,32,0.45);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;"><span style="width:28px;height:28px;background:rgba(0,0,0,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7z"/><circle cx="12" cy="13" r="3.6"/></svg></span></button>   <!-- v1139: 📷 invoice picture → general expense -->
     </div>
     </div>
     <div id="poAlertBanner" style="display:none;margin:8px 12px 12px;"></div>
@@ -2576,9 +2592,10 @@ SHEET SYNC
     </div>
     <div id="geTodayBar" style="padding:14px 20px 6px;flex-shrink:0;"></div>
     <div id="gePeriodBar" style="display:flex;gap:5px;padding:6px 16px 0;flex-shrink:0;"></div>
+    <div id="geMonthNav" style="display:none;gap:8px;align-items:center;padding:8px 16px 0;flex-shrink:0;"></div>
     <div id="geStale" style="display:none;padding:4px 20px 0;font-size:10px;color:#aaa;">מתעדכן…</div>
     <div id="geContent" style="overflow-y:auto;flex:1;padding:14px 20px;"></div>
-    <div style="padding:12px 16px;border-top:1px solid #eee;flex-shrink:0;display:flex;gap:8px;">
+    <div id="geFoot" style="padding:12px 16px;border-top:1px solid #eee;flex-shrink:0;display:flex;gap:8px;">
       <button id="geAddBtn" onclick="_geAddForm()" disabled style="flex:1;padding:13px;background:#ad1457;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;opacity:0.5;">＋ הוצאה</button>
       <button onclick="_geCopy()" style="padding:13px 16px;background:#1a1a2e;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">📋 העתק</button>
     </div>
@@ -3533,7 +3550,10 @@ let dayEnded = localStorage.getItem('yb_dayEnded') === 'true';
 let mainInterval = null;
 
 // ── Clock ─────────────────────────────────────────────
-function updateClock() { var d = new Date(); var h = String(d.getHours()).padStart(2,'0'); var m = String(d.getMinutes()).padStart(2,'0'); var el = document.getElementById('clock'); if (el) el.textContent = h + ':' + m; }
+function updateClock() { var d = new Date(); var h = String(d.getHours()).padStart(2,'0'); var m = String(d.getMinutes()).padStart(2,'0'); var el = document.getElementById('clock'); if (el) el.textContent = h + ':' + m;
+  var c2 = document.getElementById('dayClock'), d2 = document.getElementById('dayDate');   // v1140: the working page's small line
+  if (c2) c2.textContent = h + ':' + m;
+  if (d2) d2.textContent = d.getDate() + '.' + (d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2) + ' ' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]; }
 updateClock();
 setInterval(updateClock, 1000);
 
@@ -8332,10 +8352,11 @@ function renderProjectBtns() {
         return chips;
       })() +
       '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
-        '<div style="font-size:32px;font-weight:900;color:#000;line-height:1.1;flex:1;">' + displayName + (p.done ? ' ✓' : '') + '</div>' +
+        '<div style="font-size:32px;font-weight:900;color:#000;line-height:1.1;flex:1;min-width:0;">' + displayName + (p.done ? ' ✓' : '') + '</div>' +
+      '<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;">' +   // v1140: the 💰 label above 💫 AI, so the job name keeps its room
       (p._expensesOn === 'client' ? '<div style="margin-bottom:6px;"><span style="font-size:10px;font-weight:700;background:#ffebee;color:#c62828;padding:3px 8px;border-radius:6px;border:1px solid #ef9a9a;">💰 הוצאות → לקוח</span></div>' : (p._expensesOn === 'me' ? '<div style="margin-bottom:6px;"><span style="font-size:10px;font-weight:700;background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:6px;border:1px solid #a5d6a7;">💸 הוצאות → עלי</span></div>' : '')) +
         (!p.done ? '<button onclick="event.stopPropagation();openProjectAI('+i+')" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:5px 11px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">💫 AI</button>' : '') +
-      '</div>' +
+      '</div></div>' +
       _supDcBox(p) +   // v1109 👷
       '<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">' +
         '<div style="font-size:36px;font-weight:700;letter-spacing:2px;color:#000;" id="ptime-'+i+'">' + formatMs(todayMs) + '</div>' +
@@ -14414,16 +14435,20 @@ function _ixGo() {
 function _ixJpeg(cv) { var d = cv.toDataURL('image/jpeg', 0.88), b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return { w: cv.width, h: cv.height, bytes: u }; }
 function _ixClientName() { var t = (typeof _quoteMailTemplateFor === 'function') ? _quoteMailTemplateFor(_ix.client) : null; return (t && t.name) || _ix.client || ''; }
 function _ixPage(img, e, n) {   // v1083: one A4 page (150 dpi) per expense — details box on top, the photo below
-  var W = 1240, H = 1754, M = 60, BOX = 150, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var fd = function(d) { var s = String(d || ''); var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : s.slice(0, 10); };
+  var head = 'נספח הוצאות · ' + _ixClientName() + (_ix.nums.length ? ' · חשבונית ' + _ix.nums.join(', ') : '') + ' · י.ב.אחזקות';
+  var line = n + '. ' + [e.jobId, fd(e.date), e.desc || '', '₪' + (parseFloat(e.amount) || 0).toLocaleString('he-IL', { maximumFractionDigits: 2 })].filter(function(v) { return String(v).trim(); }).join(' · ');
+  return _ixSheet(img, head, line);
+}
+function _ixSheet(img, head, line, sub) {   // v1138: the A4 page itself, shared with the General Expenses PDF (sub = a third line)
+  var W = 1240, H = 1754, M = 60, BOX = sub ? 200 : 150, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   var x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   x.fillStyle = '#e3f2fd'; x.fillRect(M, M, W - 2 * M, BOX); x.fillStyle = '#0d47a1'; x.fillRect(W - M - 10, M, 10, BOX);
   try { x.direction = 'rtl'; } catch (e0) {}
   x.textAlign = 'right';
-  var fd = function(d) { var s = String(d || ''); var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : s.slice(0, 10); };
-  var head = 'נספח הוצאות · ' + _ixClientName() + (_ix.nums.length ? ' · חשבונית ' + _ix.nums.join(', ') : '') + ' · י.ב.אחזקות';
-  var line = n + '. ' + [e.jobId, fd(e.date), e.desc || '', '₪' + (parseFloat(e.amount) || 0).toLocaleString('he-IL', { maximumFractionDigits: 2 })].filter(function(v) { return String(v).trim(); }).join(' · ');
   x.fillStyle = '#546e7a'; x.font = '28px Heebo, Arial, sans-serif'; x.fillText(head, W - M - 30, M + 50, W - 2 * M - 60);
   x.fillStyle = '#0d47a1'; x.font = 'bold 40px Heebo, Arial, sans-serif'; x.fillText(line, W - M - 30, M + 112, W - 2 * M - 60);
+  if (sub) { x.fillStyle = '#37474f'; x.font = '30px Heebo, Arial, sans-serif'; x.fillText(sub, W - M - 30, M + 165, W - 2 * M - 60); }
   var top = M + BOX + 30, aw = W - 2 * M, ah = H - top - M, iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight, s = Math.min(aw / iw, ah / ih, 3);
   var dw = iw * s, dh = ih * s; x.drawImage(img, M + (aw - dw) / 2, top, dw, dh);
   return _ixJpeg(cv);
@@ -15585,7 +15610,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 276;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 277;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -19962,9 +19987,10 @@ if ('serviceWorker' in navigator) {
    Additive block. It defines only _ge* symbols, adds one drawer item and one
    overlay, and talks exclusively to the six actions in general-expenses.gs.
    It calls NOTHING that exists elsewhere in this file, so it cannot alter any
-   existing behaviour. Kill switch: localStorage.yb_ge_enabled = 'off'.
+   existing behaviour. (v1138: the _gi* part does use the shared photo and PDF helpers.) Kill switch: localStorage.yb_ge_enabled = 'off'.
    ═══════════════════════════════════════════════════════════════════════════ */
 var _geCats = [], _geData = null, _gePeriod = 'day', _geBusy = false;
+var _geMonth = '', _geView = 'list', _geSeq = 0, _geOpenG = {};   /* v1138: shown month (''=this one) · list/form/cats · newest request · open groups */
 
 function _geEnabled() {
   try { return localStorage.getItem('yb_ge_enabled') !== 'off'; } catch (e) { return true; }
@@ -20007,7 +20033,7 @@ function _geCacheSet(per, d) {
   try { localStorage.setItem('yb_ge_cache_' + per, JSON.stringify(d)); } catch (e) {}
 }
 function _geCacheClear() {
-  try { ['day','week','month','all'].forEach(function (x) { localStorage.removeItem('yb_ge_cache_' + x); }); } catch (e) {}
+  try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('yb_ge_cache_') === 0) localStorage.removeItem(k); }); } catch (e) {}   /* v1138: also past months */
 }
 function _geStale(on) {
   var el = document.getElementById('geStale');
@@ -20022,7 +20048,7 @@ function _geOpen() {
   _geLoad();
 }
 
-function _geSetPeriod(p) { if (_gePeriod !== p) { _gePeriod = p; _geLoad(); } }
+function _geSetPeriod(p) { if (_gePeriod !== p || _geView !== 'list') { _gePeriod = p; _geMonth = ''; _geLoad(); } }
 
 function _gePeriodBar() {
   var bar = document.getElementById('gePeriodBar');
@@ -20034,17 +20060,20 @@ function _gePeriodBar() {
       (on ? '#ad1457' : '#e0e0e0') + ';background:' + (on ? '#ad1457' : '#fff') + ';color:' + (on ? '#fff' : '#666') +
       ';font-size:13px;font-weight:' + (on ? '900' : '700') + ';cursor:pointer;font-family:Heebo,sans-serif;">' + o[1] + '</button>';
   }).join('');
+  _giMonthNav();
 }
 
 function _geLoad() {
   var c = document.getElementById('geContent');
   if (!c) return;
+  var seq = ++_geSeq, key = _giKey();   /* v1138: an answer that comes late (another period, or while the form is open) never replaces the screen */
+  _geView = 'list'; _giPend = null; _giBack = false; _giChrome(false);
   _gePeriodBar();
   c.innerHTML = '<div style="text-align:center;padding:30px;color:#aaa;"><div style="font-size:26px;margin-bottom:8px;">⏳</div><div style="font-size:14px;">טוען…</div></div>';
   /* ONE request. Three parallel calls made Apps Script throttle and return an HTML
      error page, and were ~3x slower. getGeneralExpenses now carries categories and
      today's totals with it. */
-  var _cached = _geCacheGet(_gePeriod);
+  var _cached = _geCacheGet(key);
   if (_cached) {                      /* instant paint, then refresh underneath */
     _geCats = _cached.categories || [];
     _geData = _cached;
@@ -20055,18 +20084,20 @@ function _geLoad() {
   } else {
     _geSetAdd(false);
   }
-  _geGet('getGeneralExpenses', { period: _gePeriod }).then(function (res) {
+  _geGet('getGeneralExpenses', _giQuery()).then(function (res) {
+    if (seq !== _geSeq) return;
     if (!res || res.ok !== true) throw new Error((res && res.error) || 'תשובה לא תקינה');
     _geCats = res.categories || [];
     _geData = res;
-    _geCacheSet(_gePeriod, res);
+    _geCacheSet(key, res);
     _geTodayBar(res.today || null);
-    _geRender();
+    if (_geView === 'list') _geRender();
     _geSetAdd(true);
     _geStale(false);
   }).catch(function (err) {
+    if (seq !== _geSeq) return;
     _geStale(false);
-    if (_cached) return;              /* a failed refresh keeps the cached figures */
+    if (_cached || _geView !== 'list') return;              /* a failed refresh keeps the cached figures */
     _geSetAdd(false);
     c.innerHTML = '<div style="text-align:center;padding:26px;color:#c62828;font-size:13px;">שגיאה בטעינה' +
       '<div style="font-size:11px;color:#999;margin-top:6px;">' + _geEsc(err && err.message ? err.message : err) + '</div>' +
@@ -20106,15 +20137,16 @@ function _geRender() {
         '<div style="font-size:10px;color:#999;">' + g.count + ' הוצאות · ' + pct + '%</div></div>' +
         '<div style="font-size:15px;font-weight:900;color:#ad1457;white-space:nowrap;">' + _geMoney(g.amountExVat) + '</div>' +
       '</div>' +
-      '<div id="geG' + i + '" style="display:none;">' +
+      '<div id="geG' + i + '" style="display:' + (_geOpenG[g.category] ? 'block' : 'none') + ';">' +
         (g.rows || []).map(function (r) {
           return '<div style="padding:9px 13px;border-top:1px solid #f2f2f2;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-            '<div style="min-width:0;"><div style="font-size:12px;color:#333;">' + _geEsc(r.desc || '—') + '</div>' +
-            '<div style="font-size:10px;color:#aaa;">' + _geEsc(r.date) + (r.link ? ' · <a href="' + _geEsc(r.link) + '" target="_blank" style="color:#1565c0;">קבלה</a>' : '') + '</div></div>' +
+            '<div style="min-width:0;flex:1;"><div style="font-size:12px;color:#333;">' + _geEsc(r.desc || '—') + '</div>' +
+            '<div style="font-size:10px;color:#888;">' + _geEsc(_giHe(r.date)) + '</div></div>' +
             '<div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">' +
               '<div style="text-align:left;"><div style="font-size:13px;font-weight:700;">' + _geMoney(r.amountExVat) + '</div>' +
               '<div style="font-size:9px;color:#bbb;">מע״מ ' + _geMoney(r.vat) + '</div></div>' +
-              '<button onclick="_geDel(\'' + _geEsc(r.id) + '\')" style="background:none;border:none;color:#c62828;font-size:15px;cursor:pointer;">✕</button>' +
+              _giRowBtn(r) +
+              '<button onclick="_geDel(\'' + _geEsc(r.id) + '\')" aria-label="מחק את ההוצאה" style="background:none;border:none;color:#c62828;font-size:15px;cursor:pointer;min-width:28px;min-height:36px;">✕</button>' +
             '</div></div>';
         }).join('') +
       '</div></div>';
@@ -20123,13 +20155,14 @@ function _geRender() {
     '<div style="display:flex;justify-content:space-between;"><span style="color:#666;">סה״כ לפני מע״מ</span><b>' + _geMoney(d.totals.amountExVat) + '</b></div>' +
     '<div style="display:flex;justify-content:space-between;"><span style="color:#666;">מע״מ</span><span>' + _geMoney(d.totals.vat) + '</span></div>' +
     '<div style="display:flex;justify-content:space-between;font-weight:900;color:#880e4f;"><span>סה״כ ששולם</span><span>' + _geMoney(d.totals.total) + '</span></div>' +
-    '</div>';
+    '</div>' + _giPdfHtml();
   c.innerHTML = h;
 }
 
 function _geToggle(i) {
   var el = document.getElementById('geG' + i);
   if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  var g = _geData && _geData.groups && _geData.groups[i]; if (el && g) _geOpenG[g.category] = el.style.display !== 'none';
 }
 
 /* ── quick add ─────────────────────────────────────────────────────────────
@@ -20147,22 +20180,23 @@ function _geSetAdd(on) {
 function _geAddForm() {
   if (!_geCats.length) { _geLoad(); return; }
   var c = document.getElementById('geContent');
-  var today = new Date().toISOString().slice(0, 10);
+  _geView = 'form'; _giPend = null; _giTouched = {}; _giByAI = {}; _giChrome(true);
+  var today = _giIso(new Date());   /* v1138: the local date (it was UTC: yesterday, between midnight and 02:00) */
   var opts = _geCats.filter(function (x) { return x.active; })
     .map(function (x) { return '<option value="' + _geEsc(x.id) + '">' + _geEsc(x.name) + '</option>'; }).join('');
   var inp = 'width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;';
   var lbl = 'font-size:12px;font-weight:700;color:#555;margin-bottom:4px;';
-  c.innerHTML =
-    '<div style="' + lbl + '">קטגוריה</div><select id="geFCat" style="' + inp + 'margin-bottom:9px;">' + opts + '</select>' +
-    '<div style="' + lbl + '">סכום ששולם (כולל מע״מ)</div><input id="geFTotal" type="number" inputmode="decimal" step="0.01" placeholder="0.00" style="' + inp + 'margin-bottom:9px;">' +
-    '<div style="' + lbl + '">מע״מ</div><select id="geFVat" style="' + inp + 'margin-bottom:9px;"><option value="18">18%</option><option value="0">פטור / 0%</option></select>' +
-    '<div style="' + lbl + '">תיאור</div><input id="geFDesc" type="text" placeholder="תיאור…" style="' + inp + 'margin-bottom:9px;">' +
-    '<div style="' + lbl + '">תאריך</div><input id="geFDate" type="date" value="' + today + '" style="' + inp + 'margin-bottom:9px;">' +
-    '<div style="' + lbl + '">קישור לקבלה <span style="font-weight:400;color:#aaa;">(רשות)</span></div><input id="geFLink" type="text" placeholder="https://…" style="' + inp + 'margin-bottom:12px;">' +
+  var tch = ' oninput="_giTouch(this.id)" onchange="_giTouch(this.id)"';
+  c.innerHTML = '<div id="gePhoto">' + _giFormBar() + '</div>' +
+    '<div style="' + lbl + '">קטגוריה</div><select id="geFCat"' + tch + ' style="' + inp + 'margin-bottom:9px;">' + opts + '</select>' +
+    '<div style="' + lbl + '">סכום ששולם (כולל מע״מ)</div><input id="geFTotal"' + tch + ' type="number" inputmode="decimal" step="0.01" placeholder="0.00" style="' + inp + 'margin-bottom:9px;">' +
+    '<div style="' + lbl + '">מע״מ</div><select id="geFVat"' + tch + ' style="' + inp + 'margin-bottom:9px;"><option value="18">18%</option><option value="0">פטור / 0%</option></select>' +
+    '<div style="' + lbl + '">תיאור</div><input id="geFDesc"' + tch + ' type="text" placeholder="תיאור…" style="' + inp + 'margin-bottom:9px;">' +
+    '<div style="' + lbl + '">תאריך</div><input id="geFDate"' + tch + ' type="date" value="' + today + '" style="' + inp + 'margin-bottom:12px;">' +
     '<div style="background:#fff8e1;border-radius:9px;padding:8px 11px;font-size:11px;color:#8d6e00;margin-bottom:12px;">כלי או חומר שנקנה עבור פרויקט מסוים — רשום אותו כהוצאת פרויקט, לא כאן. אחרת הרווח של אותה עבודה ייראה גבוה ממה שהיה.</div>' +
-    '<div style="display:flex;gap:8px;">' +
-      '<button onclick="_geSubmit()" style="flex:1;padding:12px;background:#ad1457;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">שמור</button>' +
-      '<button onclick="_geLoad()" style="padding:12px 16px;background:#f0f0f0;color:#555;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>' +
+    '<div style="display:flex;gap:8px;position:sticky;bottom:-14px;margin:0 -20px -14px;padding:10px 20px 14px;background:#fff;border-top:1px solid #eee;border-radius:0 0 20px 20px;">' +
+      '<button id="geSaveBtn" onclick="_geSubmit()" style="flex:1;padding:12px;background:#ad1457;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">שמור</button>' +
+      '<button onclick="_giCancel()" style="padding:12px 16px;background:#f0f0f0;color:#555;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>' +
     '</div>';
 }
 
@@ -20170,20 +20204,29 @@ function _geSubmit() {
   if (_geBusy) return;
   var total = parseFloat((document.getElementById('geFTotal') || {}).value || '0');
   if (!(total > 0)) { alert('סכום חייב להיות גדול מ-0'); return; }
-  _geBusy = true;
+  var pd = _giPend, date = (document.getElementById('geFDate') || {}).value || '';
+  _geBusy = true; _giFormBusy('⏳ שומר…');
   _gePost('addGeneralExpense', {
     categoryId: (document.getElementById('geFCat') || {}).value || '',
     total: total,
     vatRate: (document.getElementById('geFVat') || {}).value || '18',
     desc: (document.getElementById('geFDesc') || {}).value || '',
-    date: (document.getElementById('geFDate') || {}).value || '',
-    link: (document.getElementById('geFLink') || {}).value || ''
+    date: date,
+    link: ''
   }).then(function (res) {
-    _geBusy = false;
-    if (!res || res.ok !== true) { alert('שגיאה: ' + ((res && res.error) || 'לא נשמר')); return; }
-    _geCacheClear();
-    _geLoad();
-  }).catch(function (e) { _geBusy = false; alert('שגיאה: ' + e); });
+    if (!res || res.ok !== true) { _geBusy = false; _giFormBusy(''); alert('שגיאה: ' + ((res && res.error) || 'לא נשמר')); return; }
+    /* v1138: the expense is saved; now its picture. If that fails, the expense stays and 📷 on the row offers the same picture again. */
+    var done = function (err) {
+      _geBusy = false; _geCacheClear();
+      if (_giBack && !err) { _giCancel(); showToast('✓ הוצאה כללית נשמרה · ' + _geMoney(total)); return; }   /* v1139: started from 📷 in the top panel → back to that page */
+      if (date) _giShowDate(date);
+      _geLoad();
+      if (err) { _giRetry[res.id] = pd; _skWhy(err).then(function (m) { alert('ההוצאה נשמרה, אבל הצילום לא: ' + m + '\n\nאפשר לצרף אותו שוב מ-📷 בשורה של ההוצאה.'); }); }
+    };
+    if (!pd) { done(); return; }
+    _giFormBusy('⏳ שומר את הצילום…');
+    _giUpload(res.id, pd, '').then(function () { done(); }, done);
+  }).catch(function (e) { _geBusy = false; _giFormBusy(''); alert('שגיאה: ' + e); });
 }
 
 /* Soft delete — the row is flagged, never removed. */
@@ -20204,6 +20247,7 @@ function _geCatEditor() {
   if (ov) ov.style.display = 'flex';
   var c = document.getElementById('geContent');
   if (!c) return;
+  _geView = 'cats'; _giPend = null; _giChrome(false);
   if (!_geCats.length) { _geGet('getGECategories', {}).then(function (r) { _geCats = (r && r.categories) || []; _geCatEditor(); }); return; }
   var inp = 'flex:1;padding:8px 10px;border:1.5px solid #ddd;border-radius:9px;font-size:14px;font-family:Heebo,sans-serif;direction:rtl;';
   var h = '<div style="font-size:12px;color:#888;margin-bottom:10px;">שינוי שם משנה תצוגה בלבד — הוצאות קודמות נשארות מקושרות ומקבלות את השם החדש.</div>';
@@ -20244,7 +20288,7 @@ function _geCatAdd() {
 function _geCopy() {
   var d = _geData;
   if (!d || !d.totals || !d.totals.count) { alert('אין מה להעתיק'); return; }
-  var label = { day: 'היום', week: 'השבוע', month: 'החודש', all: 'הכל' }[_gePeriod] || '';
+  var label = _giKey().indexOf('month_') === 0 ? _giLabel() : { day: 'היום', week: 'השבוע', month: 'החודש', all: 'הכל' }[_gePeriod] || '';
   var t = 'הוצאות כלליות — ' + label + '\n\n';
   var n = 0;
   (d.groups || []).forEach(function (g) {
@@ -20263,11 +20307,358 @@ function _geCopy() {
   } else { prompt('העתק:', t); }
 }
 
+/* ── v1138: INVOICE PICTURES ON GENERAL EXPENSES (Apps Script v277) ────────
+   New expense: "📷 צלם חשבונית" / "🖼 מהתמונות / קבצים" → the AI (receiptAI + his category list) fills amount, VAT, description, date and
+   category; a field he changed himself is never overwritten. On 💾 the expense is saved first, then the picture is attached to it by its id —
+   so a failed upload never loses the expense (📷 on the row offers the same picture again). Saved rows: 📷 add · 🧾 view, WhatsApp, replace,
+   delete. One PDF of all the invoices of the shown period. Files: Drive "YB Tracker — Receipts/General Expenses/<yyyy-MM>". */
+var _giPend = null, _giTouched = {}, _giByAI = {}, _giRetry = {}, _giView = null, _giPdf = null, _giBusyRow = {};
+function _giIso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function _giHe(iso) { var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(iso || ''); }
+function _giWeekStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() - n.getDay()); }
+function _giThisMonth() { return _giIso(new Date()).slice(0, 7); }
+function _giKey() { return _gePeriod === 'month' && _geMonth && _geMonth !== _giThisMonth() ? 'month_' + _geMonth : _gePeriod; }   // cache key of the view
+function _giQuery() {   // the server's parameters of the view
+  if (_giKey().indexOf('month_') !== 0) return { period: _gePeriod };
+  var y = +_geMonth.slice(0, 4), m = +_geMonth.slice(5, 7);
+  return { period: 'month', from: _geMonth + '-01', to: _giIso(new Date(y, m, 0)) };
+}
+function _giMonthName(ym) { return _YN_MO[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4); }
+function _giLabel() {
+  if (_gePeriod === 'day') return _giHe(_giIso(new Date()));
+  if (_gePeriod === 'week') return 'שבוע ' + _giHe(_giIso(_giWeekStart())).slice(0, 5) + ' עד ' + _giHe(_giIso(new Date()));
+  if (_gePeriod === 'month') return _giMonthName(_geMonth || _giThisMonth());
+  return 'כל התקופה';
+}
+function _giMonthNav() {   // ‹ month › — an accountant needs last month too
+  var el = document.getElementById('geMonthNav'); if (!el) return;
+  if (_gePeriod !== 'month') { el.style.display = 'none'; return; }
+  var cur = _geMonth || _giThisMonth(), last = cur >= _giThisMonth();
+  var b = 'width:44px;height:36px;border:1.5px solid #f8bbd0;border-radius:9px;background:#fff;color:#ad1457;font-size:20px;font-weight:900;line-height:1;cursor:pointer;font-family:Heebo,sans-serif;';
+  el.style.display = 'flex';
+  el.innerHTML = '<button onclick="_giMonthStep(-1)" aria-label="החודש הקודם" style="' + b + '"><span dir="ltr">›</span></button>' +
+    '<div style="flex:1;text-align:center;font-size:14px;font-weight:900;color:#880e4f;">' + _giMonthName(cur) + '</div>' +
+    '<button onclick="_giMonthStep(1)" aria-label="החודש הבא"' + (last ? ' disabled' : '') + ' style="' + b + (last ? 'opacity:0.3;' : '') + '"><span dir="ltr">‹</span></button>';
+}
+function _giMonthStep(n) {
+  var cur = _geMonth || _giThisMonth(), d = new Date(+cur.slice(0, 4), +cur.slice(5, 7) - 1 + n, 1), ym = _giIso(d).slice(0, 7);
+  if (ym > _giThisMonth()) return;
+  _geMonth = ym; _geLoad();
+}
+function _giShowDate(iso) {   // after saving: switch to a view that contains the expense, if this one does not
+  var today = _giIso(new Date()), ym = String(iso).slice(0, 7);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || _gePeriod === 'all') return;
+  if (_gePeriod === 'day' && iso === today) return;
+  if (_gePeriod === 'week' && iso >= _giIso(_giWeekStart()) && iso <= today) return;
+  if (_gePeriod === 'month' && ym === (_geMonth || _giThisMonth()) && iso <= today) return;
+  if (iso > today) { _gePeriod = 'all'; return; }
+  _gePeriod = 'month'; _geMonth = ym;
+  showToast('✓ נשמר ב-' + _giHe(iso) + ' · מציג את ' + _giMonthName(ym));
+}
+// ── files ──
+function _giInput(mode, cb) {
+  var inp = document.createElement('input'); inp.type = 'file';
+  inp.accept = mode === 'cam' ? 'image/*' : 'image/*,application/pdf';
+  if (mode === 'cam') inp.setAttribute('capture', 'environment');
+  inp.style.display = 'none';
+  inp.onchange = function() {
+    var f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
+    var isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
+    if (!isPdf && !/^image\//.test(f.type || '')) { showToast('⚠️ רק תמונה או PDF'); return; }
+    if (isPdf && f.size > 10 * 1024 * 1024) { showToast('⚠️ ה-PDF גדול מ-10MB'); return; }
+    (isPdf ? Promise.resolve([new Blob([f], { type: 'application/pdf' }), '']) : Promise.all([_skShrink(f, 1600, 0.82), _skShrink(f, 160, 0.6).then(_skB64)]))
+      .then(function(r) { cb({ blob: r[0], thumb: r[1], mime: isPdf ? 'application/pdf' : 'image/jpeg' }); })
+      .catch(function(e) { showToast('⚠️ ' + e.message); });
+  };
+  document.body.appendChild(inp); inp.click();
+}
+function _giSend(b) { return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(_skJson); }
+function _giErr(e) { return _skWhy(e).then(function(m) { alert('⚠️ ' + m); return m; }); }
+function _giUpload(id, pd, old) {   // → Promise<link>
+  return _skB64(pd.blob).then(function(d) { return _giSend({ action: 'geReceiptUpload', id: id, old: old || '', mime: pd.mime, b64: d.slice(d.indexOf(',') + 1) }); })
+    .then(function(j) { if (!j || !j.ok || !j.link) throw new Error((j && j.error) || 'הצילום לא נשמר'); _xrBlobs[j.link] = pd.blob; delete _giRetry[id]; return j.link; });
+}
+// ── v1139: 📷 in the top panel of the main and the working page → small menu → picture → the form, already being read; after 💾 back to the page ──
+var _giBack = false, _giQuickPd = null;
+function _giMenu() {
+  if (!_geEnabled()) return;
+  _giCats(true).catch(function() {});   // fresh categories while he takes the picture
+  _giSheet('<div style="font-size:16px;font-weight:900;color:#ad1457;">💸 הוצאה כללית</div>' +
+    '<button onclick="_giQuickPick(\'cam\')" style="' + _GI_B + 'background:#0d47a1;color:#fff;border:none;">📷 צלם חשבונית</button>' +
+    '<button onclick="_giQuickPick(\'lib\')" style="' + _GI_B + 'background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;">🖼 מהתמונות / קבצים</button>' +
+    '<button onclick="_giSheetClose();_geOpen()" style="' + _GI_B + 'background:#fff;color:#ad1457;border:1.5px solid #ad1457;">💸 פתח הוצאות כלליות</button>' +
+    '<button onclick="_giSheetClose()" style="' + _GI_B + 'background:#f0f0f0;color:#555;border:none;">ביטול</button>');
+}
+function _giCats(fresh) {   // → Promise: _geCats is filled (memory → last seen on this device → server)
+  if (!_geCats.length) ['day', 'week', 'month', 'all'].forEach(function(k) { var c = _geCacheGet(k); if (!_geCats.length && c && c.categories) _geCats = c.categories; });
+  if (_geCats.length && !fresh) return Promise.resolve();
+  return _geGet('getGECategories', {}).then(function(r) {
+    if (r && r.categories && r.categories.length) _geCats = r.categories;
+    if (!_geCats.length) throw new Error((r && r.error) || 'הקטגוריות לא נטענו');
+  });
+}
+function _giQuickPick(mode) { _giSheetClose(); _giInput(mode, function(pd) { _giQuickPd = pd; _giQuickForm(); }); }
+function _giQuickForm() {
+  var pd = _giQuickPd, ov = document.getElementById('geOverlay'), c = document.getElementById('geContent'); if (!pd || !ov || !c) return;
+  var seq = ++_geSeq; _geView = 'form'; _giPend = null; _giChrome(true); _geStale(false); ov.style.display = 'flex';
+  c.innerHTML = '<div style="text-align:center;padding:30px;color:#888;font-size:14px;">⏳ טוען…</div>';
+  _giCats().then(function() {
+    if (seq !== _geSeq || ov.style.display === 'none') return;
+    _giQuickPd = null; _giBack = true; _geAddForm(); _giRead(pd);
+  }).catch(function(e) {
+    if (seq !== _geSeq) return;
+    c.innerHTML = '<div style="text-align:center;padding:22px;color:#c62828;font-size:14px;">⚠️ ' + _geEsc(e.message) + '<div style="color:#777;font-size:12.5px;margin-top:6px;">הצילום לא אבד</div>' +
+      '<button onclick="_giQuickForm()" style="' + _GI_B + 'background:#ad1457;color:#fff;border:none;">נסה שוב</button></div>';
+  });
+}
+function _giCancel() { if (_giBack) { _giBack = false; _giPend = null; document.getElementById('geOverlay').style.display = 'none'; } else _geLoad(); }
+// ── the new-expense form ──
+function _giFormBar() {
+  var b = 'flex:1;min-height:46px;padding:8px 6px;border-radius:11px;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;', pd = _giPend, h = '';
+  if (pd) {
+    var a = pd.ai, st = a === 'busy' ? '<span style="color:#1565c0;">⏳ קורא את החשבונית…</span>'
+      : a && a.ok ? '<span style="color:#2e7d32;">🤖 ' + _geEsc([a.supplier, a.total ? _geMoney(a.total) : ''].filter(Boolean).join(' · ') || 'נקרא') + '</span><br>' +
+          (a.total ? '<span style="color:#777;">בדוק את השדות ושמור</span>' : '<span style="color:#c62828;">לא מצאתי סכום — מלא ידנית</span>')
+      : '<span style="color:#c62828;">⚠️ ' + _geEsc((a && a.err) || 'לא נקרא') + '</span><br><span style="color:#777;">מלא ידנית — הצילום יישמר</span>';
+    h = '<div style="display:flex;align-items:center;gap:10px;background:#f1f8ff;border:1px solid #bbdefb;border-radius:11px;padding:8px;margin-bottom:8px;">' +
+      '<button type="button" onclick="_giPeek()" aria-label="הצג את הצילום" style="width:58px;height:58px;padding:0;border:none;border-radius:9px;overflow:hidden;flex:0 0 auto;background:#eceff1;font-size:26px;cursor:pointer;">' + (pd.thumb ? '<img src="' + pd.thumb + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : '📄') + '</button>' +
+      '<div style="flex:1;min-width:0;font-size:12px;line-height:1.5;font-weight:700;">' + st + '</div>' +
+      '<button type="button" onclick="_giDrop()" aria-label="הסר את הצילום" style="width:36px;height:36px;background:none;border:none;color:#888;font-size:17px;cursor:pointer;">✕</button></div>';
+  }
+  return h + '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
+    '<button type="button" onclick="_giPick(\'cam\')" style="' + b + 'background:#0d47a1;color:#fff;border:none;">📷 ' + (pd ? 'צלם שוב' : 'צלם חשבונית') + '</button>' +
+    '<button type="button" onclick="_giPick(\'lib\')" style="' + b + 'background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;">🖼 מהתמונות / קבצים</button></div>';
+}
+function _giBar() { var el = document.getElementById('gePhoto'); if (el) el.innerHTML = _giFormBar(); }
+function _giChrome(form) {   // while the form is open: no "＋ הוצאה" (it would start over and lose the picture), no totals, no periods
+  ['geFoot', 'geTodayBar', 'gePeriodBar'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = form ? 'none' : id === 'geTodayBar' ? 'block' : 'flex'; });
+  if (form) { var m = document.getElementById('geMonthNav'); if (m) m.style.display = 'none'; }
+}
+function _giDrop() { _giPend = null; _giBar(); }
+function _giPick(mode) { _giInput(mode, function(pd) { if (_geView === 'form') _giRead(pd); }); }
+function _giRead(pd) {
+  pd.ai = 'busy'; _giPend = pd; _giBar();
+  _skB64(pd.blob).then(function(d) {
+    return _giSend({ action: 'receiptAI', mime: pd.mime, b64: d.slice(d.indexOf(',') + 1),
+      cats: _geCats.filter(function(c) { return c.active; }).map(function(c) { return { id: c.id, name: c.name }; }) });
+  }).then(function(j) {
+    if (_giPend !== pd) return;
+    if (!j || !j.ok) { pd.ai = { err: (j && j.error) || 'לא נקרא' }; _giBar(); return; }
+    pd.ai = j; _giFill(j); _giBar();
+  }).catch(function(e) { if (_giPend !== pd) return; pd.ai = { err: 'AI: ' + e.message }; _giBar(); });
+}
+function _giTouch(id) { _giTouched[id] = 1; _giMark(id, false); }
+function _giMark(id, on) { _giByAI[id] = on; var e = document.getElementById(id); if (e) { e.style.background = on ? '#e8f5e9' : ''; e.style.borderColor = on ? '#81c784' : '#ddd'; } }
+function _giSet(id, v) { var e = document.getElementById(id); if (!e || _giTouched[id]) return; e.value = v; _giMark(id, true); }
+function _giIsoOf(s) {   // "dd/mm/yyyy" from the invoice → iso; not a real date, in the future or over 2 years old → ''
+  var m = String(s || '').match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/); if (!m) return '';
+  var y = m[3].length === 2 ? 2000 + +m[3] : +m[3], d = new Date(y, +m[2] - 1, +m[1]), now = new Date();
+  if (d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[1] || d > now || now - d > 731 * 864e5) return '';
+  return _giIso(d);
+}
+function _giVat(a) {   // → {rate, vat?} from the invoice; null = leave the field. A mixed invoice gets its own option with the printed VAT.
+  if (!a.total) return null;
+  if (a.vat === 0) return { rate: '0' };
+  var v = a.vat > 0 ? a.vat : (a.subtotal && a.subtotal < a.total ? Math.round((a.total - a.subtotal) * 100) / 100 : 0);
+  if (!v || v >= a.total) return null;
+  var r = v / (a.total - v) * 100;
+  if (Math.abs(r - 18) < 0.4) return { rate: '18' };
+  return r < 18 ? { rate: String(Math.round(r * 1e5) / 1e5), vat: v } : null;   // more than 18% = misread
+}
+function _giFill(a) {
+  // a new picture: what the AI filled from the previous one is cleared first
+  if (_giByAI.geFTotal) { document.getElementById('geFTotal').value = ''; _giMark('geFTotal', false); }
+  if (_giByAI.geFDesc) { document.getElementById('geFDesc').value = ''; _giMark('geFDesc', false); }
+  if (_giByAI.geFVat) { document.getElementById('geFVat').value = '18'; _giMark('geFVat', false); }
+  if (_giByAI.geFDate) { document.getElementById('geFDate').value = _giIso(new Date()); _giMark('geFDate', false); }
+  if (_giByAI.geFCat) _giMark('geFCat', false);
+  if (a.total) _giSet('geFTotal', a.total);
+  var d = [a.supplier, a.items].filter(Boolean).join(' — '); if (d) _giSet('geFDesc', d);
+  var iso = _giIsoOf(a.date); if (iso) _giSet('geFDate', iso);
+  if (a.categoryId && _geCats.some(function(c) { return c.id === a.categoryId && c.active; })) _giSet('geFCat', a.categoryId);
+  var v = _giVat(a), sel = document.getElementById('geFVat');
+  if (v && sel && !_giTouched.geFVat) {
+    var o = document.getElementById('geFVatInv'); if (o) o.remove();
+    if (v.vat) { o = document.createElement('option'); o.id = 'geFVatInv'; o.value = v.rate; o.textContent = 'לפי החשבונית: ' + _geMoney(v.vat); sel.appendChild(o); }
+    _giSet('geFVat', v.rate);
+  }
+}
+function _giFormBusy(t) { var b = document.getElementById('geSaveBtn'); if (b) { b.disabled = !!t; b.style.opacity = t ? '0.6' : '1'; b.textContent = t || 'שמור'; } }
+// ── one saved row ──
+function _giRow(id) { var r = null; ((_geData && _geData.groups) || []).forEach(function(g) { (g.rows || []).forEach(function(x) { if (String(x.id) === String(id)) r = x; }); }); return r; }
+function _giHas(r) { return /^https?:\/\//i.test(String((r && r.link) || '')); }
+function _giDrive(r) { return _giHas(r) && /drive\.google\.com|docs\.google\.com/.test(r.link) && /[A-Za-z0-9_-]{20,}/.test(r.link); }
+function _giRowBtn(r) {
+  var id = _geEsc(r.id), b = 'flex:0 0 auto;width:36px;height:36px;border-radius:9px;font-size:16px;cursor:pointer;padding:0;';
+  if (_giBusyRow[r.id]) return '<span style="' + b + 'display:inline-flex;align-items:center;justify-content:center;">⏳</span>';
+  return _giHas(r) ? '<button onclick="_giOpen(\'' + id + '\')" aria-label="הצג את החשבונית" title="הצג את החשבונית" style="' + b + 'background:#e8f5e9;border:1px solid #a5d6a7;">🧾</button>'
+    : '<button onclick="_giAdd(\'' + id + '\')" aria-label="צרף חשבונית" title="צרף חשבונית" style="' + b + 'background:#fff;border:1px dashed #90a4ae;">📷</button>';
+}
+function _giSetLink(id, link) {
+  if (!_geData) return;
+  [].concat(_geData.rows || [], (_geData.groups || []).reduce(function(a, g) { return a.concat(g.rows || []); }, [])).forEach(function(x) { if (String(x.id) === String(id)) x.link = link; });
+  _geCacheClear(); _geCacheSet(_giKey(), _geData);
+}
+function _giRedraw() { if (_geView === 'list') _geRender(); }
+function _giSheet(html) {
+  var ov = document.getElementById('gpSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'gpSheet'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:20097;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.onclick = function(e) { if (e.target === ov) _giSheetClose(); };
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:440px;padding:16px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;">' + html + '</div>';
+}
+function _giSheetClose() { var ov = document.getElementById('gpSheet'); if (ov) ov.style.display = 'none'; }
+var _GI_B = 'width:100%;padding:14px;border-radius:12px;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;margin-top:8px;';
+function _giAdd(id) {   // 📷: camera / photos + files (also for "replace")
+  var r = _giRow(id); if (!r) return; id = _geEsc(id);
+  _giSheet('<div style="font-size:15px;font-weight:900;color:#0d47a1;">🧾 ' + (_giHas(r) ? 'החלפת החשבונית' : 'צירוף חשבונית') + '</div>' +
+    '<div style="font-size:12.5px;color:#607d8b;margin-top:2px;">' + _geEsc((r.desc || '—') + ' · ' + _geMoney(r.total)) + '</div>' +
+    (_giRetry[r.id] ? '<button onclick="_giRowUp(\'' + id + '\')" style="' + _GI_B + 'background:#2e7d32;color:#fff;border:none;">🔁 נסה שוב עם הצילום שכבר בחרת</button>' : '') +
+    '<button onclick="_giRowPick(\'' + id + '\',\'cam\')" style="' + _GI_B + 'background:#0d47a1;color:#fff;border:none;">📷 צלם חשבונית</button>' +
+    '<button onclick="_giRowPick(\'' + id + '\',\'lib\')" style="' + _GI_B + 'background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;">🖼 מהתמונות / קבצים</button>' +
+    '<button onclick="_giSheetClose()" style="' + _GI_B + 'background:#f0f0f0;color:#555;border:none;">ביטול</button>');
+}
+function _giRowPick(id, mode) { _giInput(mode, function(pd) { _giRetry[id] = pd; _giRowUp(id); }); }
+function _giRowUp(id) {
+  var pd = _giRetry[id], r = _giRow(id); _giSheetClose(); if (!pd || !r || _giBusyRow[id]) return;
+  _giClose(); _giBusyRow[id] = 1; _giRedraw();
+  _giUpload(id, pd, r.link || '').then(function(link) { delete _giBusyRow[id]; _giSetLink(id, link); _giRedraw(); showToast('✓ החשבונית צורפה'); })
+    .catch(function(e) { delete _giBusyRow[id]; _giRedraw(); _giErr(e); });
+}
+// ── viewer ──
+function _giFetch(r) {   // → Promise<Blob>
+  if (_xrBlobs[r.link]) return Promise.resolve(_xrBlobs[r.link]);
+  return fetch(SHEETS_URL + '?action=geReceiptFile&id=' + encodeURIComponent(r.id) + '&_t=' + Date.now()).then(_skJson).then(function(j) {
+    if (!j || !j.ok || !j.b64) throw new Error((j && j.error) || 'החשבונית לא נטענה');
+    var bin = atob(j.b64), u = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+    return (_xrBlobs[r.link] = new Blob([u], { type: j.mime || 'image/jpeg' }));
+  });
+}
+function _giText(r) { return ['הוצאה כללית', _giHe(r.date), r.desc, _geMoney(r.total)].filter(Boolean).join(' · '); }
+function _giOpen(id) {
+  var r = _giRow(id); if (!r || !_giHas(r)) return;
+  if (!_giDrive(r)) { window.open(r.link, '_blank'); return; }   // an old link typed by hand
+  var b = 'flex:1;padding:12px 6px;border-radius:12px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;', i = _geEsc(r.id);
+  _giShow(r, _giText(r), _giFetch(r), '<button onclick="_giWa()" style="width:100%;padding:13px;background:#25d366;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">💬 שלח ב-WhatsApp</button>' +
+    '<div style="display:flex;gap:8px;margin-top:8px;"><button onclick="_giAdd(\'' + i + '\')" style="' + b + 'background:rgba(255,255,255,0.16);color:#fff;border:none;">🔄 החלף</button>' +
+    '<button onclick="_giDelAsk()" style="' + b + 'background:rgba(198,40,40,0.35);color:#ffcdd2;border:1px solid #c62828;">🗑 מחק צילום</button></div>');
+}
+function _giPeek() { if (_giPend) _giShow({}, 'החשבונית', Promise.resolve(_giPend.blob), ''); }
+function _giShow(r, title, blobP, foot) {
+  _giView = r;
+  var ov = document.getElementById('gpViewOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'gpViewOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:#000;z-index:20095;display:flex;flex-direction:column;font-family:Heebo,sans-serif;direction:rtl;';
+  ov.innerHTML = '<div style="display:flex;align-items:center;gap:8px;padding:max(env(safe-area-inset-top,10px),10px) 12px 8px;color:#fff;">' +
+      '<div style="flex:1;min-width:0;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🧾 ' + _geEsc(title) + '</div>' +
+      '<button onclick="_giClose()" aria-label="סגור" style="background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:10px;min-width:44px;min-height:40px;font-size:15px;font-weight:800;cursor:pointer;">✕</button></div>' +
+    '<div id="gpViewBody" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;text-align:center;padding:0 8px;">⏳ טוען…</div>' +
+    '<div style="padding:10px 12px max(env(safe-area-inset-bottom,12px),12px);">' + foot + '</div>';
+  blobP.then(function(b) {
+    var body = document.getElementById('gpViewBody'); if (_giView !== r || !body) return;
+    var url = URL.createObjectURL(b);
+    body.innerHTML = /pdf/.test(b.type) ? '<iframe src="' + url + '" title="PDF" style="width:100%;height:100%;border:0;background:#fff;"></iframe>'
+      : '<img src="' + url + '" alt="חשבונית" style="max-width:100%;max-height:100%;object-fit:contain;">';
+  }).catch(function(e) {
+    _skWhy(e).then(function(m) {
+      var body = document.getElementById('gpViewBody'); if (_giView !== r || !body) return;
+      body.innerHTML = '<div>⚠️ ' + _geEsc(m) + (r.link ? '<br><a href="' + _geEsc(r.link) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:#90caf9;font-weight:800;">פתח את הקובץ ב-Google Drive</a>' : '') + '</div>';
+    });
+  });
+}
+function _giClose() { _giView = null; var ov = document.getElementById('gpViewOverlay'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+function _giShare(files, text) {   // must run inside a tap
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function() {}); } catch (e0) {}
+  if (navigator.canShare && navigator.canShare({ files: files })) { navigator.share({ files: files, text: text }).catch(function() {}); return true; }
+  files.forEach(function(f) { var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); });
+  return false;
+}
+function _giWa() {
+  var r = _giView; if (!r || !r.link) return; var b = _xrBlobs[r.link];
+  if (!b) { showToast('⏳ עוד טוען…'); return; }
+  var text = _giText(r), pdf = /pdf/.test(b.type);
+  if (!_giShare([new File([b], 'YB-Invoice-' + r.date + '-' + String(r.id).slice(-4) + (pdf ? '.pdf' : '.jpg'), { type: b.type || 'image/jpeg' })], text)) { try { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (e2) {} }
+}
+function _giDelAsk() {
+  var r = _giView; if (!r || !r.link) return;
+  _giSheet('<div style="font-size:16px;font-weight:900;color:#c62828;">🗑 למחוק את הצילום?</div>' +
+    '<div style="font-size:13px;color:#555;line-height:1.6;margin-top:6px;">ההוצאה עצמה נשארת. הצילום עובר לפח של Google Drive — אפשר לשחזר אותו משם 30 יום.</div>' +
+    '<button id="gpDelYes" onclick="_giDel(\'' + _geEsc(r.id) + '\')" style="' + _GI_B + 'background:#c62828;color:#fff;border:none;">🗑 מחק את הצילום</button>' +
+    '<button onclick="_giSheetClose()" style="' + _GI_B + 'background:#f0f0f0;color:#555;border:none;">השאר</button>');
+}
+function _giDel(id) {
+  var r = _giRow(id); if (!r) return; var b = document.getElementById('gpDelYes'); if (b) { b.disabled = true; b.textContent = '⏳ מוחק…'; }
+  _giSend({ action: 'geReceiptDelete', id: id, old: r.link }).then(function(j) {
+    if (!j || !j.ok) throw new Error((j && j.error) || 'לא נמחק');
+    delete _xrBlobs[r.link]; _giSetLink(id, ''); _giSheetClose(); _giClose(); _giRedraw(); showToast('🗑 הצילום נמחק · ההוצאה נשארה');
+  }).catch(function(e) { _giSheetClose(); _giErr(e); });
+}
+// ── one PDF of all the invoices of the shown period ──
+function _giRows() { var a = []; ((_geData && _geData.groups) || []).forEach(function(g) { (g.rows || []).forEach(function(r) { a.push(r); }); }); return a.sort(function(x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : (x.id < y.id ? -1 : 1); }); }
+function _giPdfSig() { return _giKey() + '|' + _giRows().map(function(r) { return [r.id, r.link, r.total, r.desc, r.date].join('~'); }).join('|'); }
+function _giPdfHtml() {
+  var all = _giRows(), w = all.filter(_giDrive), no = all.length - w.length;
+  var note = no ? '<div style="font-size:11.5px;color:#999;text-align:center;margin-top:5px;">' + (no === 1 ? 'הוצאה אחת בלי צילום לא תיכלל' : no + ' הוצאות בלי צילום לא ייכללו') + '</div>' : '';
+  if (!w.length) return '<div style="margin-top:12px;font-size:12px;color:#999;text-align:center;">📄 אין עדיין צילומי חשבוניות בתקופה הזו</div>';
+  if (_giPdf && !_giPdf.busy && _giPdf.sig !== _giPdfSig()) _giPdf = null;
+  var p = _giPdf, t = !p ? '📄 PDF של ' + (w.length === 1 ? 'חשבונית אחת' : 'כל ' + w.length + ' החשבוניות') + ' · ' + _giLabel() : p.busy ? p.txt : '💬 שתף את ה-PDF (' + p.pages + ' עמ׳)';
+  return '<button id="gpPdfBtn" onclick="_giPdfGo()"' + (p && p.busy ? ' disabled' : '') + ' style="width:100%;margin-top:12px;padding:13px;background:' + (p && !p.busy ? '#25d366' : '#0d47a1') + ';color:#fff;border:none;border-radius:12px;font-size:14.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">' + t + '</button>' +
+    (p && p.failed && p.failed.length ? '<div style="font-size:11.5px;color:#c62828;text-align:center;margin-top:5px;">⚠️ לא נטענו ולא נכללו: ' + _geEsc(p.failed.join(', ')) + '</div>' : '') + note;
+}
+function _giPdfTxt(t) { if (_giPdf) _giPdf.txt = t; var b = document.getElementById('gpPdfBtn'); if (b) { b.textContent = t; b.disabled = true; } }
+function _giPdfName() {
+  var d = _giIso(new Date()), s = _gePeriod === 'month' ? (_geMonth || _giThisMonth()) : _gePeriod === 'week' ? 'week-' + _giIso(_giWeekStart()) : _gePeriod === 'day' ? d : 'all-' + d;
+  return 'YB-General-Expenses-' + s + '.pdf';
+}
+function _giPages(b, head, line, sub) {   // → Promise<[jpeg pages]> — a PDF invoice: all its pages (up to 10)
+  if (!/pdf/.test(b.type)) return _ixImg(b).then(function(im) { return [_ixSheet(im, head, line, sub)]; });
+  return _ixPdfJs().then(function(lib) {
+    if (!lib) throw new Error('pdf');
+    return b.arrayBuffer().then(function(ab) { return lib.getDocument({ data: ab }).promise; }).then(function(doc) {
+      var out = [], n = Math.min(doc.numPages, 10), ch = Promise.resolve();
+      for (var k = 1; k <= n; k++) (function(k) {
+        ch = ch.then(function() { return doc.getPage(k); }).then(function(pg) {
+          var vp = pg.getViewport({ scale: 1 }), v2 = pg.getViewport({ scale: 1100 / vp.width }), cv = document.createElement('canvas');
+          cv.width = Math.round(v2.width); cv.height = Math.round(v2.height);
+          var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+          return pg.render({ canvasContext: cx, viewport: v2 }).promise.then(function() { out.push(_ixSheet(cv, head + (doc.numPages > 1 ? ' · עמ׳ ' + k + ' מתוך ' + doc.numPages : ''), line, sub)); });
+        });
+      })(k);
+      return ch.then(function() { return out; });
+    });
+  });
+}
+function _giPdfGo() {
+  if (_giPdf && _giPdf.busy) return;
+  if (_giPdf && _giPdf.sig === _giPdfSig()) {
+    if (!_giShare([new File([_giPdf.blob], _giPdf.name, { type: 'application/pdf' })], _giPdf.text)) showToast('📥 ה-PDF הורד');
+    return;
+  }
+  var l = _giRows().filter(_giDrive), label = _giLabel(), pages = [], failed = [], me = _giPdf = { busy: true, sig: _giPdfSig(), name: _giPdfName(), txt: '' };
+  me.text = 'חשבוניות הוצאות כלליות — ' + label + ' · י.ב.אחזקות';
+  var ch = Promise.resolve();
+  l.forEach(function(r, i) {
+    ch = ch.then(function() {
+      _giPdfTxt('⏳ מכין PDF… ' + (i + 1) + ' מתוך ' + l.length);
+      return _giFetch(r).then(function(b) {
+        return _giPages(b, 'הוצאות כלליות · ' + label + ' · י.ב.אחזקות', (i + 1) + '. ' + [_giHe(r.date), r.desc, _geMoney(r.total)].filter(Boolean).join(' · '),
+          String(r.category || '').split(' — ')[0] + ' · לפני מע״מ ' + _geMoney(r.amountExVat) + ' · מע״מ ' + _geMoney(r.vat));
+      }).then(function(p) { pages = pages.concat(p); }).catch(function() { failed.push((r.desc || _giHe(r.date)) + ' ' + _geMoney(r.total)); });
+    });
+  });
+  ch.then(function() {
+    if (!pages.length) throw new Error('אף חשבונית לא נטענה');
+    me.blob = _pdfFromJpegs(pages); me.pages = pages.length; me.failed = failed; me.busy = false; _giRedraw();
+    showToast('✓ ה-PDF מוכן — לחץ "שתף"');
+  }).catch(function(e) { _giPdf = null; _giRedraw(); _giErr(e); });
+}
+
 /* Flag off => remove the entry point entirely. */
 try {
   if (!_geEnabled()) {
     var _geItem = document.getElementById('geDrawerItem');
     if (_geItem) _geItem.style.display = 'none';
+    ['giIcon', 'giIconDay'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.display = 'none'; });
   }
 } catch (e) {}
 
