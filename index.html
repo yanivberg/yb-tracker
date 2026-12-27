@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1147</title>
+<title>י.ב.אחזקות — v1148</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1147
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1148
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -614,6 +614,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 
 ─────────────────
 CHANGELOG (recent)
+─────────────────
+v1148 · 27/12/2026 · בלי שינוי ב-Apps Script (v1148 כולל את v1037–v1147)
+• 🔗 הוצאה לעבודה: מיד אחרי 📷 צילום או בחירת קובץ אפשר לבחור "שייך לעבודה", לחפש עבודה פתוחה ולשמור ישר אליה. גם ב-"＋ הוצאה"
+• גם על הוצאה כללית שמורה: 🔗 בשורה מעביר אותה לעבודה עם החשבונית, ומסיר אותה מהכלליות, כדי שלא תיספר פעמיים
+• לעבודה נרשם הסכום לפני מע״מ. "על הלקוח" / "עלי" לפי ההגדרה של העבודה, ואפשר לשנות לפני השמירה
+• 💬 אחרי שמירה לעבודה עם צילום: שליחת החשבונית ב-WhatsApp
+
 ─────────────────
 v1147 · 27/12/2026 · דורש Apps Script v282 (v1147 כולל את v1037–v1146)
 • ✏️ ציור סקיצות בעט (Apple Pencil) או באצבע: דף לבן או משובץ, או ציור על תמונה. עט, קו ישר, חץ עם מידה, מלבן, טקסט, מחק, ביטול ובצע שוב, 4 צבעים ו-3 עוביים. שתי אצבעות מגדילות ומזיזות. כשעט מצייר, היד לא מפריעה
@@ -2470,7 +2477,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1147</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1148</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -20706,6 +20713,7 @@ function _geRender() {
               '<div style="text-align:left;"><div style="font-size:13px;font-weight:700;">' + _geMoney(r.amountExVat) + '</div>' +
               '<div style="font-size:9px;color:#bbb;">מע״מ ' + _geMoney(r.vat) + '</div></div>' +
               _giRowBtn(r) +
+              '<button onclick="_ajPick(\'' + _geEsc(r.id) + '\')"' + (_giBusyRow[r.id] ? ' disabled' : '') + ' aria-label="העבר לעבודה" title="העבר לעבודה" style="flex:0 0 auto;width:36px;height:36px;border-radius:9px;font-size:15px;cursor:pointer;padding:0;background:#e3f2fd;border:1px solid #90caf9;">🔗</button>' +   /* v1148 */
               '<button onclick="_geDel(\'' + _geEsc(r.id) + '\')" aria-label="מחק את ההוצאה" style="background:none;border:none;color:#c62828;font-size:15px;cursor:pointer;min-width:28px;min-height:36px;">✕</button>' +
             '</div></div>';
         }).join('') +
@@ -20740,7 +20748,7 @@ function _geSetAdd(on) {
 function _geAddForm() {
   if (!_geCats.length) { _geLoad(); return; }
   var c = document.getElementById('geContent');
-  _geView = 'form'; _giPend = null; _giTouched = {}; _giByAI = {}; _giChrome(true);
+  _geView = 'form'; _giPend = null; _aj = null; _giTouched = {}; _giByAI = {}; _giChrome(true);
   var today = _giIso(new Date());   /* v1138: the local date (it was UTC: yesterday, between midnight and 02:00) */
   var opts = _geCats.filter(function (x) { return x.active; })
     .map(function (x) { return '<option value="' + _geEsc(x.id) + '">' + _geEsc(x.name) + '</option>'; }).join('');
@@ -20748,20 +20756,23 @@ function _geAddForm() {
   var lbl = 'font-size:12px;font-weight:700;color:#555;margin-bottom:4px;';
   var tch = ' oninput="_giTouch(this.id)" onchange="_giTouch(this.id)"';
   c.innerHTML = '<div id="gePhoto">' + _giFormBar() + '</div>' +
-    '<div style="' + lbl + '">קטגוריה</div><select id="geFCat"' + tch + ' style="' + inp + 'margin-bottom:9px;">' + opts + '</select>' +
+    '<div id="geJobBox" style="margin-bottom:12px;"></div>' +   /* v1148 */
+    '<div id="geCatWrap"><div style="' + lbl + '">קטגוריה</div><select id="geFCat"' + tch + ' style="' + inp + 'margin-bottom:9px;">' + opts + '</select></div>' +
     '<div style="' + lbl + '">סכום ששולם (כולל מע״מ)</div><input id="geFTotal"' + tch + ' type="number" inputmode="decimal" step="0.01" placeholder="0.00" style="' + inp + 'margin-bottom:9px;">' +
     '<div style="' + lbl + '">מע״מ</div><select id="geFVat"' + tch + ' style="' + inp + 'margin-bottom:9px;"><option value="18">18%</option><option value="0">פטור / 0%</option></select>' +
     '<div style="' + lbl + '">תיאור</div><input id="geFDesc"' + tch + ' type="text" placeholder="תיאור…" style="' + inp + 'margin-bottom:9px;">' +
     '<div style="' + lbl + '">תאריך</div><input id="geFDate"' + tch + ' type="date" value="' + today + '" style="' + inp + 'margin-bottom:12px;">' +
-    '<div style="background:#fff8e1;border-radius:9px;padding:8px 11px;font-size:11px;color:#8d6e00;margin-bottom:12px;">כלי או חומר שנקנה עבור פרויקט מסוים — רשום אותו כהוצאת פרויקט, לא כאן. אחרת הרווח של אותה עבודה ייראה גבוה ממה שהיה.</div>' +
+    '<div id="geGenNote" style="background:#fff8e1;border-radius:9px;padding:8px 11px;font-size:11px;color:#8d6e00;margin-bottom:12px;">כלי או חומר שנקנה עבור פרויקט מסוים — לחץ למעלה על 🔗 שייך לעבודה. אחרת הרווח של אותה עבודה ייראה גבוה ממה שהיה.</div>' +
     '<div style="display:flex;gap:8px;position:sticky;bottom:-14px;margin:0 -20px -14px;padding:10px 20px 14px;background:#fff;border-top:1px solid #eee;border-radius:0 0 20px 20px;">' +
       '<button id="geSaveBtn" onclick="_geSubmit()" style="flex:1;padding:12px;background:#ad1457;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">שמור</button>' +
       '<button onclick="_giCancel()" style="padding:12px 16px;background:#f0f0f0;color:#555;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>' +
     '</div>';
+  _ajForm();
 }
 
 function _geSubmit() {
   if (_geBusy) return;
+  if (_aj && !_aj.row && _aj.job) { _ajSubmit(); return; }   /* v1148 */
   var total = parseFloat((document.getElementById('geFTotal') || {}).value || '0');
   if (!(total > 0)) { alert('סכום חייב להיות גדול מ-0'); return; }
   var pd = _giPend, date = (document.getElementById('geFDate') || {}).value || '';
@@ -21008,7 +21019,7 @@ function _giRead(pd) {
     pd.ai = j; _giFill(j); _giBar();
   }).catch(function(e) { if (_giPend !== pd) return; pd.ai = { err: 'AI: ' + e.message }; _giBar(); });
 }
-function _giTouch(id) { _giTouched[id] = 1; _giMark(id, false); }
+function _giTouch(id) { _giTouched[id] = 1; _giMark(id, false); _ajLbl(); }
 function _giMark(id, on) { _giByAI[id] = on; var e = document.getElementById(id); if (e) { e.style.background = on ? '#e8f5e9' : ''; e.style.borderColor = on ? '#81c784' : '#ddd'; } }
 function _giSet(id, v) { var e = document.getElementById(id); if (!e || _giTouched[id]) return; e.value = v; _giMark(id, true); }
 function _giIsoOf(s) {   // "dd/mm/yyyy" from the invoice → iso; not a real date, in the future or over 2 years old → ''
@@ -21043,8 +21054,193 @@ function _giFill(a) {
     if (v.vat) { o = document.createElement('option'); o.id = 'geFVatInv'; o.value = v.rate; o.textContent = 'לפי החשבונית: ' + _geMoney(v.vat); sel.appendChild(o); }
     _giSet('geFVat', v.rate);
   }
+  _ajLbl();
 }
-function _giFormBusy(t) { var b = document.getElementById('geSaveBtn'); if (b) { b.disabled = !!t; b.style.opacity = t ? '0.6' : '1'; b.textContent = t || 'שמור'; } }
+function _giFormBusy(t) { var b = document.getElementById('geSaveBtn'); if (b) { b.disabled = !!t; b.style.opacity = t ? '0.6' : '1'; b.textContent = t || _ajSaveTxt(); } }
+/* ── v1148: 🔗 AN EXPENSE → A JOB ───────────────────────────────────────────
+   In the expense form (also right after 📷) and on every saved general expense. The expense is kept in ONE place only: the job. Its amount is
+   before VAT. Who pays = the job's own setting, shown and changeable. A saved general expense is first added to the job, then removed here.
+   After saving with a picture → the WhatsApp sheet of v1112. Uses only server actions that already exist. */
+var _aj = null, _ajPk = { jobs: null, q: '', show: [], seq: 0 };
+function _ajNew(r) { return { job: null, on: '', was: null, cat: 'חומרים', row: r || null, url: '', last: null, added: false, busy: false }; }
+function _ajPick(id) {   // the job list. id = a saved general expense, '' = the open form
+  if (_aj && _aj.busy) { showToast('⏳ רגע, שומר את ההוצאה הקודמת'); return; }
+  var r = id ? _giRow(id) : null; if (id && !r) return;
+  if (id && !(_aj && _aj.row && String(_aj.row.id) === String(id))) _aj = _ajNew(r);
+  if (!id && !(_aj && !_aj.row)) _aj = _ajNew(null);
+  if (_aj.added) { _ajSheet(); return; }   // already in the job; only the removal from here is left
+  _giSheetClose(); _ajPk.q = '';
+  if (!_ajPk.jobs) { try { _ajPk.jobs = JSON.parse(localStorage.getItem('yb_ajJobs') || 'null'); } catch (e) {} }
+  var ov = document.getElementById('ajOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'ajOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20098;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
+  ov.onclick = function(e) { if (e.target === ov) _ajPickClose(); };
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:480px;height:80vh;display:flex;flex-direction:column;direction:rtl;padding:14px 16px max(env(safe-area-inset-bottom,12px),12px);box-sizing:border-box;">' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><div style="flex:1;font-size:16px;font-weight:900;color:#0d47a1;">🔗 לאיזו עבודה לשייך?</div>' +
+      '<button onclick="_ajPickClose()" aria-label="סגור" style="background:#f0f0f0;border:none;border-radius:10px;width:44px;height:44px;font-size:15px;cursor:pointer;">✕</button></div>' +
+    '<input placeholder="חיפוש: מספר, לקוח או תיאור" aria-label="חיפוש עבודה" oninput="_ajPk.q=this.value;_ajList()" style="height:44px;border:1.5px solid #b0bec5;border-radius:11px;padding:0 12px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;width:100%;flex:none;">' +
+    '<div id="ajErr" style="font-size:12.5px;color:#c62828;"></div><div id="ajList" style="flex:1;min-height:0;overflow-y:auto;margin-top:8px;"></div></div>';
+  _ajList();
+  var seq = ++_ajPk.seq;
+  fetch(SHEETS_URL + '?action=getJobs&_t=' + Date.now()).then(_skJson).then(function(l) {
+    if (!Array.isArray(l)) throw new Error((l && l.error) || 'רשימת העבודות לא נטענה');
+    _ajPk.jobs = l.map(function(j) { return { id: String(j.id || ''), client: String(j.client || ''), desc: String(j.desc || '') }; });
+    try { localStorage.setItem('yb_ajJobs', JSON.stringify(_ajPk.jobs)); } catch (e) {}
+    if (seq === _ajPk.seq) _ajList();
+  }).catch(function(e) { _skWhy(e).then(function(m) {
+    if (seq !== _ajPk.seq) return;
+    var el = document.getElementById('ajErr'); if (el) el.textContent = '⚠️ ' + m + (_ajPk.jobs ? ' · מוצגת הרשימה האחרונה' : '');
+    if (!_ajPk.jobs) { var b = document.getElementById('ajList'); if (b) b.innerHTML = ''; }
+  }); });
+}
+function _ajPickClose() { _ajPk.seq++; var ov = document.getElementById('ajOverlay'); if (ov) ov.style.display = 'none'; }
+function _ajChip(client) { var cc = null; try { cc = clientColor(client); } catch (e) {} return '<span style="font-size:11px;font-weight:900;color:#fff;background:' + ((cc && cc.solid) || '#00838f') + ';border-radius:5px;padding:1px 6px;">' + _geEsc(client) + '</span>'; }
+function _ajList() {
+  var el = document.getElementById('ajList'); if (!el) return;
+  if (!_ajPk.jobs) { el.innerHTML = '<div style="color:#90a4ae;font-size:13px;padding:10px 0;">⏳ טוען עבודות…</div>'; return; }
+  var w = String(_ajPk.q || '').split(/\s+/).map(_efLoose).filter(Boolean);
+  _ajPk.show = _ajPk.jobs.filter(function(j) { var t = _efLoose(j.id + ' ' + j.client + ' ' + j.desc); return w.every(function(x) { return t.indexOf(x) !== -1; }); });
+  el.innerHTML = _ajPk.show.map(function(j, i) {
+    return '<button onclick="_ajGo(' + i + ')" style="display:block;width:100%;text-align:right;border:1px solid #e0e6ea;background:#fff;border-radius:11px;padding:10px 11px;margin-bottom:6px;cursor:pointer;font-family:Heebo,sans-serif;">' +
+      _ajChip(j.client) + ' <span style="font-size:12px;color:#546e7a;font-weight:700;">' + _geEsc(j.id) + '</span>' +
+      '<span style="display:block;font-size:14px;color:#212121;margin-top:3px;line-height:1.35;">' + _geEsc(j.desc || '—') + '</span></button>';
+  }).join('') || '<div style="color:#90a4ae;font-size:13px;padding:10px 0;">לא נמצאה עבודה פתוחה</div>';
+}
+function _ajLocal(j) { try { return projects.filter(function(p) { return String(p.jobId) === j.id && (p.jobClient || p.client) === j.client; }); } catch (e) { return []; } }
+function _ajGo(i) {
+  var j = _ajPk.show[i], st = _aj; if (!j || !st || st.busy) return;
+  if (!st.job || st.job.id !== j.id || st.job.client !== j.client) st.url = '';   // the picture is kept in the job's own folder
+  st.job = j; st.on = 'wait'; st.was = null; _ajPickClose(); _ajDraw();
+  var lp = _ajLocal(j)[0], set = function(v) { if (_aj !== st || st.job !== j || st.on !== 'wait') return; st.was = v; st.on = v || ''; _ajDraw(); };
+  if (lp && lp._expensesOn) { set(lp._expensesOn); return; }
+  fetch(SHEETS_URL + '?action=getExpOn&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client) + '&_t=' + Date.now()).then(_skJson)
+    .then(function(r) { set(r && r.ok ? (r.on || '') : null); }).catch(function() { set(null); });
+}
+function _ajSetOn(v) { if (!_aj || _aj.busy || _aj.on === 'wait') return; _aj.on = v; _ajDraw(); }
+function _ajDrop() { if (_aj && _aj.busy) return; _aj = null; _ajDraw(); }
+function _ajDraw() { if (_aj && _aj.row) _ajSheet(); else _ajForm(); }
+function _ajAmt() {   // before VAT
+  if (_aj && _aj.row) return Math.round((+_aj.row.amountExVat || 0) * 100) / 100;
+  var t = parseFloat((document.getElementById('geFTotal') || {}).value) || 0, v = parseFloat((document.getElementById('geFVat') || {}).value) || 0;
+  return Math.round((t / (1 + v / 100) + 1e-9) * 100) / 100;
+}
+function _ajJobHtml() {   // the chosen job · who pays · materials / labour
+  var st = _aj, j = st.job;
+  var b = function(on, act, t, c, bg) { return '<button type="button" onclick="' + act + '" aria-pressed="' + on + '" style="flex:1;min-height:44px;padding:8px 6px;border-radius:10px;border:1.5px solid ' + (on ? c : '#ddd') + ';background:' + (on ? bg : '#fff') + ';color:' + (on ? c : '#666') + ';font-size:13.5px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + t + '</button>'; };
+  var eff = st.was === null ? '' : (st.was || 'me');
+  var note = st.on === 'wait' ? '⏳ בודק מה מוגדר בעבודה…' : !st.on ? 'לא מוגדר בעבודה — בחר על מי ההוצאות' : st.was === st.on ? 'לפי ההגדרה של העבודה' : eff === st.on ? 'יישמר כהגדרה של העבודה' : '⚠️ זה משנה את כל ההוצאות של העבודה';
+  return '<div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;min-width:0;">' + _ajChip(j.client) + ' <span style="font-size:12px;font-weight:700;color:#546e7a;">' + _geEsc(j.id) + '</span>' +
+      '<div style="font-size:14px;font-weight:700;color:#212121;margin-top:3px;line-height:1.35;">' + _geEsc(j.desc || '—') + '</div></div>' +
+      '<button type="button" onclick="_ajPick(\'' + (st.row ? _geEsc(st.row.id) : '') + '\')" style="min-height:44px;padding:0 12px;background:#fff;border:1px solid #90caf9;border-radius:10px;color:#0d47a1;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">החלף</button></div>' +
+    '<div style="display:flex;gap:6px;margin-top:9px;">' + b(st.on === 'client', "_ajSetOn('client')", '🏢 על הלקוח', '#c62828', '#ffebee') + b(st.on === 'me', "_ajSetOn('me')", '👤 עלי', '#2e7d32', '#e8f5e9') + '</div>' +
+    '<div style="font-size:11.5px;color:' + (st.on !== 'wait' && (!st.on || (st.was !== null && eff !== st.on)) ? '#c62828' : '#607d8b') + ';margin-top:4px;">' + note + '</div>' +
+    '<div style="display:flex;gap:6px;margin-top:8px;">' + ['חומרים', 'כוח אדם'].map(function(c) { return b(st.cat === c, "_ajCat('" + c + "')", (c === 'חומרים' ? '🔩 ' : '👷 ') + c, '#bf360c', '#fff3e0'); }).join('') + '</div>';
+}
+function _ajCat(c) { if (!_aj || _aj.busy) return; _aj.cat = c; _ajDraw(); }
+function _ajForm() {   // in the expense form: general expense | job
+  var el = document.getElementById('geJobBox'); if (!el) return;
+  var on = !!(_aj && !_aj.row && _aj.job), t = function(s, act, x, c) { return '<button type="button" onclick="' + act + '" aria-pressed="' + s + '" style="flex:1;min-height:46px;border-radius:11px;border:1.5px solid ' + (s ? c : '#ddd') + ';background:' + (s ? c : '#fff') + ';color:' + (s ? '#fff' : '#555') + ';font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + x + '</button>'; };
+  el.innerHTML = '<div style="display:flex;gap:8px;">' + t(!on, '_ajDrop()', '💸 כללית', '#ad1457') + t(on, "_ajPick('')", '🔗 שייך לעבודה', '#0d47a1') + '</div>' +
+    (on ? '<div style="background:#f1f8ff;border:1px solid #bbdefb;border-radius:12px;padding:10px;margin-top:8px;">' + _ajJobHtml() + '</div>' : '');
+  ['geCatWrap', 'geGenNote'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = on ? 'none' : 'block'; });
+  _ajLbl();
+}
+function _ajLbl() { var b = document.getElementById('geSaveBtn'); if (b && !b.disabled) b.textContent = _ajSaveTxt(); }
+function _ajSaveTxt() {
+  if (!(_aj && !_aj.row && _aj.job)) return 'שמור';
+  var a = _ajAmt(); return 'שמור לעבודה ' + _aj.job.id + (a > 0 ? ' · ' + _geMoney(a) + ' לפני מע״מ' : '');
+}
+function _ajReady() {
+  if (_aj.on === 'wait') { showToast('⏳ רגע, בודק את ההגדרה של העבודה'); return false; }
+  if (!_aj.on) { alert('בחר על מי ההוצאה: על הלקוח או עלי'); return false; }
+  if (!(_ajAmt() > 0)) { alert('סכום חייב להיות גדול מ-0'); return false; }
+  return true;
+}
+function _ajSeen(st) {   // did an earlier try reach the sheet although its answer was lost? → Promise<bool>
+  var l = st.last; if (!l) return Promise.resolve(false);
+  return fetch(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(l.job.id) + '&client=' + encodeURIComponent(l.job.client) + '&_t=' + Date.now()).then(_skJson).then(function(a) {
+    if (!Array.isArray(a)) throw new Error((a && a.error) || 'לא ניתן לבדוק אם ההוצאה נשמרה');
+    return a.some(function(x) {
+      if (l.uniq) return x.receipt === l.url;
+      return x.client === l.job.client && String(x.desc || '').trim() === l.desc && Math.abs((+x.amount || 0) - l.amt) < 0.005 && new Date(x.createdAt).getTime() >= l.t - 120000;
+    });
+  });
+}
+function _ajPut(st, x) {   // x = {desc, date, amt, pic: () → Promise<{blob, thumb, mime} | {link} | null>} → Promise<{job, amt, pd}>
+  var j = st.job, enc = encodeURIComponent, q = '&jobId=' + enc(j.id) + '&client=' + enc(j.client), pd = null;
+  return _ajSeen(st).then(function(seen) {
+    if (seen) return st.last;   // the first try did arrive — never a second line
+    var base = st.was || 'me', chain = Promise.resolve();
+    if (st.was !== st.on) {   // the setting first: if it fails, nothing was added yet
+      chain = fetch(SHEETS_URL + '?action=' + (st.was === '' && base === st.on ? 'setExpOn&on=' + st.on : 'recalcJobCosts&expensesOn=' + st.on) + q).then(function(r) { return r.text(); }).then(function(t) {
+        if (!/^\s*(OK|\{"ok":true)/.test(t)) throw new Error('הגדרת ההוצאות של העבודה לא נשמרה');
+        st.was = st.on; _ajLocal(j).forEach(function(p) { p._expensesOn = st.on; }); try { saveState(); } catch (e) {}
+      });
+    }
+    return chain.then(x.pic).then(function(p) {
+      if (!p) return '';
+      if (p.link) return p.link;
+      pd = p; if (st.url) return st.url;
+      return _xrUploadP({ jobId: j.id, client: j.client }, p).then(function(u) { st.url = u; return u; });
+    }).then(function(url) {
+      st.last = { job: j, desc: x.desc, amt: x.amt, url: url, uniq: !!st.url && url === st.url, t: Date.now(), pd: pd };
+      return fetch(SHEETS_URL + '?action=addExpense' + q + '&date=' + enc(x.date) + '&category=' + enc(st.cat) + '&desc=' + enc(x.desc) + '&amount=' + x.amt + '&receipt=' + enc(url) + '&expensesOn=' + st.on).then(_skJson)
+        .then(function(d) { if (!d || !d.ok) throw new Error((d && d.error) || 'ההוצאה לא נשמרה'); })
+        .catch(function(e) { return _ajSeen(st).catch(function() { return false; }).then(function(ok) { if (!ok) throw e; }); });
+    }).then(function() { return st.last; });
+  }).then(function(l) { try { if (_expCache) _expCache[l.job.id] = null; } catch (e) {} return l; });
+}
+function _ajDone(l) {
+  showToast('✓ נשמר בעבודה ' + l.job.id + ' · ' + _geMoney(l.amt));
+  if (_axOn()) _axLoad();
+  if (l.pd) _xrWaAsk({ jobId: l.job.id, client: l.job.client }, l.pd);
+}
+function _ajSubmit() {   // 💾 of the form, when a job is chosen
+  if (!_ajReady()) return;
+  var st = _aj, pd = _giPend, seq = _geSeq, v = function(id) { return (document.getElementById(id) || {}).value || ''; };
+  _geBusy = st.busy = true; _giFormBusy('⏳ שומר לעבודה…');
+  _ajPut(st, { desc: v('geFDesc').trim(), date: v('geFDate') || _giIso(new Date()), amt: _ajAmt(), pic: function() { return Promise.resolve(pd); } }).then(function(l) {
+    _geBusy = st.busy = false; if (_aj === st) _aj = null;
+    if (seq === _geSeq && _geView === 'form') _giCancel();
+    _ajDone(l);
+  }).catch(function(e) { _geBusy = st.busy = false; _giFormBusy(''); _giErr(e); });
+}
+// ── a saved general expense ──
+function _ajSheet() {
+  var st = _aj, r = st && st.row; if (!r || !st.job) return;
+  _giSheet('<div style="font-size:16px;font-weight:900;color:#0d47a1;">🔗 העברה לעבודה</div>' +
+    '<div style="font-size:13px;color:#607d8b;margin:2px 0 10px;">' + _geEsc((r.desc || '—') + ' · ' + _giHe(r.date)) + (_giHas(r) ? ' · 🧾' : '') + '</div>' +
+    '<div style="background:#f1f8ff;border:1px solid #bbdefb;border-radius:12px;padding:10px;">' + _ajJobHtml() + '</div>' +
+    '<div style="font-size:12.5px;color:#455a64;margin-top:9px;">בעבודה יירשם <b>' + _geMoney(_ajAmt()) + '</b> לפני מע״מ, וההוצאה תוסר מההוצאות הכלליות.</div>' +
+    '<div id="ajMsg" role="alert" style="font-size:13px;font-weight:700;color:#c62828;margin-top:6px;">' + _geEsc(st.msg || '') + '</div>' +
+    '<button id="ajMoveBtn" onclick="_ajMove()"' + (st.busy ? ' disabled' : '') + ' style="' + _GI_B + 'background:#0d47a1;color:#fff;border:none;' + (st.busy ? 'opacity:0.6;' : '') + '">' + (st.busy ? '⏳ מעביר…' : st.added ? '🔁 הסר מההוצאות הכלליות' : 'העבר לעבודה ' + _geEsc(st.job.id)) + '</button>' +
+    '<button onclick="_giSheetClose()" style="' + _GI_B + 'background:#f0f0f0;color:#555;border:none;">' + (st.busy ? 'סגור' : 'ביטול') + '</button>');
+}
+function _ajMove() {
+  var st = _aj, r = st && st.row; if (!r || st.busy || (!st.added && !_ajReady())) return;
+  st.busy = true; st.msg = ''; _giBusyRow[r.id] = 1; _ajSheet();
+  var del = function() { return _gePost('deleteGeneralExpense', { id: r.id }).then(function(j) { if (!j || j.ok !== true) throw new Error((j && j.error) || 'לא הוסרה'); }); };
+  var pic = function() {
+    if (!_giHas(r)) return Promise.resolve(null);
+    if (!_giDrive(r)) return Promise.resolve({ link: r.link });   // an old link typed by hand
+    return _giFetch(r).then(function(b) { return { blob: b, thumb: /pdf/.test(b.type) ? '' : URL.createObjectURL(b), mime: b.type || 'image/jpeg' }; })
+      .catch(function(e) { if (/לא נמצא בתיקיית החשבוניות/.test(e.message)) return { link: r.link }; throw e; });
+  };
+  (st.added ? Promise.resolve(st.last) : _ajPut(st, { desc: String(r.desc || '').trim(), date: String(r.date || '').slice(0, 10), amt: _ajAmt(), pic: pic })).then(function(l) {
+    st.added = true;
+    return del().catch(del).then(function() {
+      st.busy = false; delete _giBusyRow[r.id]; if (_aj === st) { _aj = null; _giSheetClose(); }
+      _geCacheClear(); if (_geView === 'list') _geLoad();
+      _ajDone(l);
+    });
+  }).catch(function(e) {
+    st.busy = false; delete _giBusyRow[r.id]; _giRedraw();
+    _skWhy(e).then(function(m) {
+      st.msg = '⚠️ ' + (st.added ? 'ההוצאה כבר בעבודה ' + st.job.id + ', אבל עוד מופיעה גם בכלליות ונספרת פעמיים. לחץ להסיר אותה. ' : '') + m;
+      if (_aj === st) _ajSheet(); else alert(st.msg);
+    });
+  });
+}
 // ── one saved row ──
 function _giRow(id) { var r = null; ((_geData && _geData.groups) || []).forEach(function(g) { (g.rows || []).forEach(function(x) { if (String(x.id) === String(id)) r = x; }); }); return r; }
 function _giHas(r) { return /^https?:\/\//i.test(String((r && r.link) || '')); }

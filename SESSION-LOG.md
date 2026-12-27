@@ -473,3 +473,10 @@ FACT: the button label and the copied text were hard-coded (v207, 21/07/2026) �
 FACT/BUG: copyAppScript() referenced an undefined SPREADSHEET_ID, so it threw and copied NOTHING (since v207). Now the sheet id is written in the text.
 SHIPPED (built + tested, not deployed): label "Copy Apps Script notes — v243 · 29/11/2026"; copied text lists moveJob, updateQuote noMail, getGrossProfitSummary jobs, Profile/security actions and says it is notes, not code; new status line asStatus filled by _asProbe() on opening App Information: calls moveJob with no params (changes nothing) -> JSON {ok:false,'missing …'} = v242+, anything else = older. Cannot tell v242 from v243.
 TESTS: acorn OK; headless: label, probe for new/old/offline, info icon triggers probe, copied text, 0 errors; v1030/v1029/v1028 suites still pass.
+
+## v1148 (27/12/2026) — attach an expense to a job, from the receipt form and from saved general expenses (HTML only; includes v1147)
+SHIPPED (built + tested, NOT deployed). Yaniv's choices: the expense is kept in the job only (a saved general expense moves); who pays = the job's own setting, shown and changeable; amount before VAT; WhatsApp offered after saving to a job.
+HTML v1148: _aj* block next to the _gi* part; geJobBox / geCatWrap / geGenNote in the general expense form; 🔗 on each general expense row; job list = getJobs (open jobs), last list kept in yb_ajJobs. Existing server actions only.
+ORDER: job setting (only if it changed) -> picture to the job's folder -> addExpense -> deleteGeneralExpense (moves only). After a lost answer it looks the expense up (getExpenses) before adding again, so a retry does not create a second line.
+TESTS: acorn OK; headless with the real Code.gs on mock sheets, 9 scenarios, 0 errors (client / me / unset, general still works, lost answer, offline retry, move with picture, removal fails then retried, setting changed).
+LIMITS: not tested on the real Sheet, Drive, AI or iPhone share sheet. Finished jobs are not in the list. Without a picture there is no WhatsApp offer. A moved expense's old picture file stays in the General Expenses folder.
