@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1148</title>
+<title>י.ב.אחזקות — v1149</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1148
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1149
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1149 · 27/12/2026 · דורש Apps Script v283 (v1149 כולל את v1037–v1148)
+• ⏱ עבודה על כמה ימים: השעון הגדול בכרטיס מראה את הסה״כ מכל הימים וממשיך ממנו. מתחתיו: מתוך ההערכה, כמה היום (מתוך מה שתוכנן להיום), כמה בימים קודמים, ו"יום 2 מתוך 5"
+• השעות נשמרות בגיליון בכל השהיה ובכל מעבר לעבודה אחרת, לא רק בסוף היום
+• אם השעות מהימים הקודמים לא נטענו — כתוב שהן עוד נטענות, והאפליקציה ממשיכה לנסות. לא מוצג אפס בלי הסבר
+• תוקן: שמירת הטיימר המהיר לעבודה קיימת יכלה למחוק את השעות הקודמות כשהגיליון לא ענה
+• בווידג'ט: הסה״כ מכל הימים של העבודה הפעילה
+
 v1148 · 27/12/2026 · בלי שינוי ב-Apps Script (v1148 כולל את v1037–v1147)
 • 🔗 הוצאה לעבודה: מיד אחרי 📷 צילום או בחירת קובץ אפשר לבחור "שייך לעבודה", לחפש עבודה פתוחה ולשמור ישר אליה. גם ב-"＋ הוצאה"
 • גם על הוצאה כללית שמורה: 🔗 בשורה מעביר אותה לעבודה עם החשבונית, ומסיר אותה מהכלליות, כדי שלא תיספר פעמיים
@@ -2477,7 +2484,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1148</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1149</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4125,7 +4132,7 @@ function init() {
   else if (dayStartTime) {
     var savedDate = new Date(dayStartTime).toDateString(); var todayDate = new Date().toDateString();
     if (savedDate !== todayDate) {
-      projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; p.locationSaved = false; p.jobStarted = false; } });
+      projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; p.locationSaved = false; p.jobStarted = false; if (p.jobId) p._hrDue = 1; } });   // v1149: the day was not ended → its time still goes to the sheet
       dayStartTime = null; arrangementMs = 0; localStorage.removeItem('yb_dayStart'); saveState(); showScreen('setup'); renderSetup();
     } else { showScreen('day'); startMainLoop(); renderProjectBtns(); checkURLProjectStart();
       // Restore arrangementStart from localStorage if no project was active
@@ -4549,10 +4556,9 @@ function _doAddJobAsProject(job, expensesOn) {
   saveState();
   if (SHEETS_URL) {
     var P = function() { return projects.filter(function(x) { return x.jobId === job.id && !x.done; })[0] || {}; };   // v1134: found by its Job ID. It was the place in the list, so hours and notes could land on another job when the list changed meanwhile
-    fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client))
-      .then(function(r) { return r.text(); })
-      .then(function(hoursStr) {
-        var h = _hrRead(hoursStr), p0 = P();
+    _hrGet(job.id, job.client, 1).catch(function() { return null; })   // v1149: a second try, then _hrWatch goes on
+      .then(function(h) {
+        var p0 = P(); if (h === null) { _hrFail[job.id] = 1; setTimeout(_hrWatch, 6000); if (dayStartTime) renderProjectBtns(); else renderSetup(); }
         if (h !== null && p0.jobId && !p0._prevOk) { p0.prevMs = (p0.prevMs || 0) + Math.round(h * 3600000); p0._prevOk = true; p0._sheetH = h; saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup(); }
         showToast('📝 Loading notes…');
         // Also load PO + price from job details
@@ -7515,7 +7521,7 @@ function _hrMerge(p, ex) {   // ex = the sheet's hours → fixes prevMs; returns
   var near = function(a, b) { return b != null && Math.abs(a - b) < 0.02; }, loc = _hrLocal(p), H = 3600000, today = (p.totalMs || 0) + (p.active && p.activeStart ? Date.now() - p.activeStart : 0);
   if (!_hrOk(p)) { if (!(p._prevOk === undefined && near(ex, loc))) p.prevMs = (p.prevMs || 0) + Math.round(ex * H); }
   else if (p._sheetH == null) { if (ex > loc + 0.02) p.prevMs = Math.max(p.prevMs || 0, Math.round(ex * H - today)); }
-  else if (ex > 0 && !near(ex, p._sheetH) && !near(ex, p._sheetTry)) p.prevMs = Math.max(0, (p.prevMs || 0) + Math.round((ex - p._sheetH) * H));
+  else if (ex > 0 && !near(ex, p._sheetH) && !near(ex, p._sheetTry) && !(p._hrW || []).some(function(w) { return near(ex, w); })) p.prevMs = Math.max(0, (p.prevMs || 0) + Math.round((ex - p._sheetH) * H));
   p._prevOk = true; p._sheetH = ex; return _hrLocal(p);
 }
 function _hrWrite(jobId, client, h, o) {
@@ -7524,22 +7530,60 @@ function _hrWrite(jobId, client, h, o) {
 function _hrQ() { var q = []; try { q = JSON.parse(localStorage.getItem('yb_hrQ') || '[]'); } catch (e) {} return Array.isArray(q) ? q : []; }
 function _hrQPut(q) { try { localStorage.setItem('yb_hrQ', JSON.stringify(q.slice(-30))); } catch (e) {} }
 function _hrLive(p) { return projects.filter(function(x) { return x.jobId === p.jobId; })[0] || p; }   // ending the day makes new project records
-function _hrSync(p, done) {   // → Promise<total hours | null>
-  if (!SHEETS_URL || !p.jobId) return Promise.resolve(null);
+var _hrSeq = {}, _hrTm = {}, _hrB = false, _hrFail = {};
+function _hrClosed(p) { return Math.round(((p.prevMs || 0) + (p.totalMs || 0)) / 360) / 10000; }   // v1149: without the run that is going on now
+function _hrMark(p) { var h = _hrClosed(p); p._hrW = (p._hrW || []).filter(function(w) { return w !== h; }).concat([h]).slice(-20); return h; }   // totals this app wrote (also seen by the other device): never mistaken for a correction in the sheet
+function _hrSync(p, done) {   // one after another for the same job
+  if (!SHEETS_URL || !p.jobId) return Promise.resolve(null); clearTimeout(_hrTm[p.jobId]);
+  var k = p.jobId, go = function() { return _hrSync1(p, done); }, q = (_hrSeq[k] || Promise.resolve()).then(go, go); _hrSeq[k] = q.catch(function() {}); return q;
+}
+function _hrSync1(p, done) {   // → Promise<total hours | null>
   var cl = p.jobClient || p.client, today = new Date().toLocaleDateString('he-IL'), o = { start: p.jobDateStart || today, done: done ? today : '' };
-  return _hrGet(p.jobId, cl).then(function(ex) {
-    p = _hrLive(p); var h = _hrMerge(p, ex); p._sheetTry = Math.round(h * 10000) / 10000; try { saveState(); } catch (e) {}
-    return _hrWrite(p.jobId, cl, h, o).then(function(t) { if (/^OK/.test(t)) { p = _hrLive(p); p._sheetH = p._sheetTry; try { saveState(); } catch (e) {} } return h; }, function() { return h; });
-  }, function() {   // the sheet can't be read: write only a total that is surely complete; a finished job's time waits for the next opening
-    p = _hrLive(p); if (_hrOk(p)) { var h = _hrLocal(p); p._sheetTry = Math.round(h * 10000) / 10000; return _hrWrite(p.jobId, cl, h, o).then(function() { return h; }, function() { return h; }); }
+  var send = function(p) { var h = _hrMark(p); p._sheetTry = h; try { saveState(); } catch (e) {}
+    return _hrWrite(p.jobId, cl, h, o).then(function(t) { if (/^OK/.test(t)) { p = _hrLive(p); p._sheetH = h; if (_hrClosed(p) === h) p._hrDue = 0; try { saveState(); } catch (e) {} } return h; }, function() { return h; }); };
+  return _hrGet(p.jobId, cl).then(function(ex) { p = _hrLive(p); _hrMerge(p, ex); return send(p); }, function() {   // the sheet can't be read: write only a total that is surely complete; a finished job's time waits for the next opening
+    p = _hrLive(p); if (_hrOk(p)) return send(p);
     if (done) { var q = _hrQ(); q.push({ jobId: p.jobId, client: cl, h: _hrLocal(p), start: o.start, done: o.done }); _hrQPut(q); }
     return null;
   });
+}
+function _hrSoon(p) {   // v1149: after a pause / a time correction → the sheet
+  if (!p || !p.jobId || p.done) return; p._hrDue = 1; if (_hrOk(p)) _hrMark(p); clearTimeout(_hrTm[p.jobId]);
+  _hrTm[p.jobId] = setTimeout(function() { var x = projects.filter(function(y) { return y.jobId === p.jobId && !y.done; })[0]; if (x) _hrSync(x, false); }, 900);
+}
+function _hrWatch(now) {   // v1149: earlier days that did not load, and totals that did not reach the sheet → again until it works
+  if (_hrB || !SHEETS_URL || window.__ybIsDuplicate || (document.visibilityState !== 'visible' && !now)) return Promise.resolve(); _hrB = true;
+  var find = function(id) { return projects.filter(function(x) { return x.jobId === id && !x.done; })[0]; }, ids = projects.filter(function(p) { return p.jobId && !p.done && (!_hrOk(p) || p._hrDue); }).map(function(p) { return p.jobId; });
+  return ids.reduce(function(a, id) { return a.then(function() {
+    var p = find(id); if (!p) return; if (_hrOk(p)) return p._hrDue ? _hrSync(p, false) : null;
+    return _hrGet(id, p.jobClient || p.client, 2).then(function(ex) { delete _hrFail[id]; p = find(id); if (!p || _hrOk(p)) return; _hrMerge(p, ex); saveState(); if (p._hrDue) _hrSoon(p); var ae = document.activeElement; if (!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) reRender(); }, function() { _hrFail[id] = (_hrFail[id] || 0) + 1; });
+  }); }, Promise.resolve()).then(function() { _hrB = false; }, function() { _hrB = false; });
+}
+// ── v1149: the card's clock ── big = all days; under it: the estimate, today (of what is planned for today), earlier days, day X of Y
+var _hrPc = {};
+function _hrPlan(p) {   // → {n: planned days, i: which one is today (0 = not planned today), h: hours planned today}
+  var t = Date.now(), c = _hrPc[p.jobId], r = { n: 0, i: 0, h: 0, t: t }; if (!p.jobId) return r; if (c && t - c.t < 15000) return c;
+  try { var all = _pdAll(), k = _pdDK(new Date()), d = Object.keys(all).filter(function(x) { return (all[x].jobs || []).some(function(j) { return String(j.jobId) === p.jobId; }); }).sort(); r.n = d.length; r.i = d.indexOf(k) + 1; if (r.i) r.h = +all[k].jobs.filter(function(j) { return String(j.jobId) === p.jobId; })[0].est || 0; } catch (e) {}
+  return (_hrPc[p.jobId] = r);
+}
+function _hrMiss(p) {   // earlier days not known yet
+  if (!p.jobId || p.done || _hrOk(p)) return ''; var f = _hrFail[p.jobId];
+  return '<div role="status" style="direction:rtl;text-align:right;display:flex;align-items:center;gap:8px;background:#fff8e1;border:1.5px solid #ffca28;border-radius:9px;padding:6px 10px;margin-bottom:8px;font-size:12.5px;font-weight:800;color:#6d4c00;line-height:1.4;"><span style="flex:1;">' + (f ? '⚠️ השעות מהימים הקודמים עוד לא נטענו. בינתיים מוצג רק היום.' : '⏳ טוען את השעות מהימים הקודמים…') + '</span>' +
+    (f ? '<button onclick="event.stopPropagation();_hrWatch(true);showToast(\'⏳ טוען…\')" style="flex:none;min-height:36px;padding:4px 12px;border:none;border-radius:8px;background:#ffb300;color:#3e2700;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">נסה עכשיו</button>' : '') + '</div>';
+}
+function _hrClock(p, i, todayMs, totMs) {
+  var est = +p.estHours || 0, prev = p.prevMs || 0, pl = _hrPlan(p), multi = prev >= 1000 || pl.n > 1, over = est > 0 && totMs > est * 3600000, hm = function(h) { return hoursToHHMM(h); }, dim = 'font-size:13px;font-weight:700;color:rgba(0,0,0,0.65);';
+  var sub = [multi ? (p.jobId && !p.done && !_hrOk(p) ? 'היום בלבד' : 'סה״כ מכל הימים') : '', est ? (over ? '<b style="color:#b71c1c;">⚠️ מעל ההערכה (' + hm(est) + ')</b>' : 'מתוך ' + hm(est)) : ''].filter(Boolean).join(' · ');
+  return '<div style="direction:rtl;text-align:right;margin-bottom:12px;">' + (pl.n > 1 && pl.i ? '<div style="' + dim + 'margin-bottom:2px;">📆 יום ' + pl.i + ' מתוך ' + pl.n + '</div>' : '') +
+    '<div style="display:flex;align-items:center;gap:14px;"><div style="font-size:36px;line-height:1.15;font-weight:700;letter-spacing:2px;color:' + (over ? '#b71c1c' : '#000') + ';direction:ltr;" id="ptime-' + i + '">' + formatMs(totMs) + '</div>' + (multi ? '' : _tePencilHtml(i, p)) + '</div>' +
+    (sub ? '<div style="' + dim + '">' + sub + '</div>' : '') +
+    (multi ? '<div style="background:rgba(0,0,0,0.1);border-radius:10px;padding:5px 10px 6px;margin-top:7px;font-size:14px;font-weight:800;color:#000;"><div style="display:flex;align-items:center;gap:10px;"><span>היום <span id="ptoday-' + i + '" style="direction:ltr;unicode-bidi:isolate;">' + formatMs(todayMs) + '</span>' + (pl.h ? ' מתוך ' + hm(pl.h) : '') + '</span>' + _tePencilHtml(i, p) + '</div>' + (prev >= 60000 ? '<div style="font-weight:700;color:rgba(0,0,0,0.65);">ימים קודמים ' + formatMsHHMM(prev) + '</div>' : '') + '</div>' : '') + '</div>' + _hrMiss(p);
 }
 function syncJobToSheets(project) { return _hrSync(project, false); }
 function _hrInit() {   // app open: time that waited, and jobs whose earlier days are not known yet
   if (!SHEETS_URL || window.__ybIsDuplicate) return Promise.resolve();
   var c = _hrQ().reduce(function(a, x) { return a.then(function() { return _hrGet(x.jobId, x.client).then(function(ex) { _hrQPut(_hrQ().filter(function(y) { return JSON.stringify(y) !== JSON.stringify(x); })); return _hrWrite(x.jobId, x.client, ex + x.h, x); }).catch(function() {}); }); }, Promise.resolve());
+  if (!window.__hrW) { window.__hrW = 1; setInterval(_hrWatch, 25000); ['visibilitychange', 'online'].forEach(function(ev) { (ev === 'online' ? window : document).addEventListener(ev, function() { setTimeout(_hrWatch, 2500); }); }); setTimeout(_hrWatch, 1500); }   // v1149
   return projects.filter(function(p) { return p.jobId && !p.done && p._sheetH == null; }).map(function(p) { return p.jobId; }).reduce(function(a, id) {
     return a.then(function() { var p = projects.filter(function(x) { return x.jobId === id && !x.done; })[0]; if (!p) return;
       return _hrGet(id, p.jobClient || p.client, 2).then(function(ex) { p = projects.filter(function(x) { return x.jobId === id && !x.done; })[0]; if (!p || p._sheetH != null) return; _hrMerge(p, ex); saveState(); if (dayStartTime) renderProjectBtns(); else renderSetup(); }).catch(function() {}); });
@@ -7740,12 +7784,13 @@ function _nowNotes() {   // v1119: the day's notes for the widget — today's + 
   } catch (e) { return { n: 0, list: [] }; }
 }
 function _nowState() { var st = _nowState0(), pr = _nowPre(), rd = _nowReady(), nt = _nowNotes(); if (pr) st.pre = pr; if (rd) { st.ready = rd.jobs; st.readyFrom = rd.from; } st.notes = nt.list; st.notesN = nt.n; return st; }
+function _nowMs(p) { return p.jobId && !_hrOk(p) ? undefined : Math.round((p.prevMs || 0) + (p.totalMs || 0)); }   // v1149: all days, before the run that is on now
 function _nowState0() {
   if (dayEnded || !dayStartTime) return { s: 'none', jobs: [] };
-  var jobs = projects.map(function(x, i) { return { k: _nowKey(x, i), jobId: String(x.jobId || ''), client: String(x.client || x.jobClient || ''), title: String(x.title || x.name || '').slice(0, 120), done: !!x.done, run: !!(x.active && !x.done) }; });
+  var jobs = projects.map(function(x, i) { return { k: _nowKey(x, i), jobId: String(x.jobId || ''), client: String(x.client || x.jobClient || ''), title: String(x.title || x.name || '').slice(0, 120), done: !!x.done, run: !!(x.active && !x.done), ms: _nowMs(x) }; });
   var p = projects.filter(function(x) { return x && x.active && !x.done; })[0];
   if (!p) return { s: 'none', jobs: jobs };
-  return { s: 'running', jobId: String(p.jobId || ''), client: String(p.client || p.jobClient || ''), title: String(p.title || p.name || ''), since: p.activeStart || Date.now(), jobs: jobs };
+  return { s: 'running', jobId: String(p.jobId || ''), client: String(p.client || p.jobClient || ''), title: String(p.title || p.name || ''), since: p.activeStart || Date.now(), base: _nowMs(p), jobs: jobs };
 }
 function _nowSync(force) {
   try {
@@ -7759,7 +7804,7 @@ function _nowSync(force) {
       if (st.pre) b.pre = st.pre;   // v1116
       if (st.ready) { b.ready = st.ready; b.readyFrom = st.readyFrom; }   // v1117
       b.notes = st.notes || []; b.notesN = st.notesN || 0;   // v1119
-      if (st.s === 'running') { b.jobId = st.jobId; b.client = st.client; b.title = st.title.slice(0, 200); b.since = st.since; }
+      if (st.s === 'running') { b.jobId = st.jobId; b.client = st.client; b.title = st.title.slice(0, 200); b.since = st.since; b.base = st.base; }
       fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(b) }).catch(function() { _nowSig = null; });   // a failed send is retried at the next change
     }, 800);
   } catch (e) {}
@@ -8149,7 +8194,8 @@ function tick() {
     for (var i = 0; i < projects.length; i++) {
       var p = projects[i]; var ms = p.totalMs;
       if (p.active && p.activeStart) ms += now - p.activeStart;
-      var el = document.getElementById('ptime-' + i); if (el) el.textContent = formatMs(ms); /* v1005: today only, same as the card render (was today+prev → the timer jumped while typing a note) */
+      var el = document.getElementById('ptime-' + i); if (el) el.textContent = formatMs(ms + (p.prevMs || 0)); /* v1149: all days, same as the card */
+      el = document.getElementById('ptoday-' + i); if (el) el.textContent = formatMs(ms);
     }
   } else { renderProjectBtns(); }
 }
@@ -8204,7 +8250,7 @@ function saveTimeEdit() {
     p.sessions.push({ start: p.activeStart, end: now, startStr: formatTime(p.activeStart), endStr: formatTime(now), dateStr: formatDate(now), ms: now - p.activeStart });
     p.activeStart = now;
   }
-  p.totalMs = _teDraft;
+  p.totalMs = _teDraft; _hrSoon(p);   // v1149
   if (!p.adjustments) p.adjustments = [];
   p.adjustments.push({ at: now, dateStr: formatDate(now), timeStr: formatTime(now), fromMs: before, toMs: _teDraft });
   _teProj = null; saveState(); renderProjectBtns();
@@ -8246,7 +8292,7 @@ function toggleProject(i, _at) {   // v1063: _at = the time of a switch / pause 
     var anyStillActive = projects.some(function(p, idx) { return p.active && idx !== i; });
     if (!anyStillActive) { arrangementStart = now; localStorage.setItem('yb_arrangementStart', now); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
     else { var activeNames = projects.filter(function(p) { return p.active; }).map(function(p) { return p.name; }); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>' + activeNames.join(', '); }
-    cancelNotification();
+    cancelNotification(); _hrSoon(proj);   // v1149
   } else {
     if (arrangementStart && !projects.some(function(p) { return p.active; })) { arrangementMs += now - arrangementStart; arrangementStart = null; localStorage.setItem('yb_arrangement', arrangementMs); localStorage.removeItem('yb_arrangementStart'); }
     proj.active = true; proj.activeStart = now;
@@ -8317,7 +8363,7 @@ function renderProjectBtns() {
               '<button onclick="event.stopPropagation();openProjectAI('+i+')" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:4px 9px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;flex-shrink:0;-webkit-tap-highlight-color:transparent;">💫 AI</button>' +
               '<button onclick="event.stopPropagation();toggleProject('+i+')" style="background:' + (cc.solid||'#333') + ';color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:14px;font-weight:900;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;">▶</button>' +
             '</div>' +
-            _tePanelHtml(i, p) +
+            _tePanelHtml(i, p) + _hrMiss(p) +   // v1149
             (po ? '<div style="margin-bottom:6px;"><span style="font-size:11px;color:' + (cc.solid||'#333') + ';background:rgba(0,0,0,0.08);padding:3px 8px;border-radius:6px;font-weight:700;">' + po + '</span></div>' : '') +
             (p._expensesOn === 'client' ? '<div style="margin-bottom:5px;"><span style="font-size:10px;font-weight:700;background:#ffebee;color:#c62828;padding:3px 8px;border-radius:6px;border:1px solid #ef9a9a;">💰 הוצאות → לקוח</span></div>' : (p._expensesOn === 'me' ? '<div style="margin-bottom:5px;"><span style="font-size:10px;font-weight:700;background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:6px;border:1px solid #a5d6a7;">💸 הוצאות → עלי</span></div>' : '')) +
             '<div style="border-top:1.5px solid rgba(0,0,0,0.12);padding-top:4px;">' +
@@ -8406,7 +8452,7 @@ function renderProjectBtns() {
         var chips = '<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">';
         if (p.jobIncome||p.jobPrice) chips += '<div style="background:#fff;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:700;color:#111;box-shadow:0 1px 4px rgba(0,0,0,0.1);"><span style="font-size:9px;font-weight:600;color:#888;display:block;text-transform:uppercase;letter-spacing:0.3px;">הכנסה מתוכננת</span>₪' + Number(p.jobIncome||p.jobPrice).toLocaleString() + '</div>';
         if (estHrs) chips += '<div style="background:#fff;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:700;color:#111;box-shadow:0 1px 4px rgba(0,0,0,0.1);"><span style="font-size:9px;font-weight:600;color:#888;display:block;text-transform:uppercase;letter-spacing:0.3px;">Est. Hours</span>' + hoursToHHMM(estHrs) + '</div>';
-        chips += '<div style="background:#fff;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:' + (over?'900':'700') + ';color:' + (over?'#c62828':'#111') + ';box-shadow:0 1px 4px rgba(0,0,0,0.1);' + (over?'border:3px solid #c62828;':'') + '"><span style="font-size:9px;font-weight:' + (over?'900':'600') + ';color:' + (over?'#c62828':'#888') + ';display:block;text-transform:uppercase;letter-spacing:0.3px;">Actual' + (over?' ⚠️':'') + '</span>' + formatMs(tillNowMs) + '</div>';
+        if (p.done) chips += '<div style="background:#fff;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:' + (over?'900':'700') + ';color:' + (over?'#c62828':'#111') + ';box-shadow:0 1px 4px rgba(0,0,0,0.1);' + (over?'border:3px solid #c62828;':'') + '"><span style="font-size:9px;font-weight:' + (over?'900':'600') + ';color:' + (over?'#c62828':'#888') + ';display:block;text-transform:uppercase;letter-spacing:0.3px;">Actual' + (over?' ⚠️':'') + '</span>' + formatMs(tillNowMs) + '</div>';   // v1149: while working, the big clock shows it
         chips += '</div>';
         return chips;
       })() +
@@ -8417,12 +8463,8 @@ function renderProjectBtns() {
         (!p.done ? '<button onclick="event.stopPropagation();openProjectAI('+i+')" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:5px 11px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">💫 AI</button>' : '') +
       '</div></div>' +
       _supDcBox(p) +   // v1109 👷
-      '<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">' +
-        '<div style="font-size:36px;font-weight:700;letter-spacing:2px;color:#000;" id="ptime-'+i+'">' + formatMs(todayMs) + '</div>' +
-        _tePencilHtml(i, p) +
-      '</div>' +
+      _hrClock(p, i, todayMs, tillNowMs) +   // v1149
       _tePanelHtml(i, p) +
-      (tillNowMs > todayMs ? '<div style="background:rgba(0,0,0,0.12);border-radius:8px;padding:5px 12px;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="font-size:10px;font-weight:900;color:#333;text-transform:uppercase;letter-spacing:0.5px;">Till now</span><span style="font-size:15px;font-weight:900;color:#000;">' + formatMs(tillNowMs) + '</span></div>' : '<div style="margin-bottom:12px;"></div>') +
       '<div style="margin-bottom:12px;">' +
         '<button onclick="toggleProject('+i+')" style="width:100%;padding:18px;border:none;border-radius:12px;font-size:22px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;background:' + (cc.solid||'#333') + ';color:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.25);position:relative;z-index:2;">' +
           (p.done ? '↩ Restore' : (p.active ? '⏸ Pause' : '▶ Start')) + '</button>' +
@@ -8466,7 +8508,7 @@ function renderProjectBtns() {
             (jobId && !isMin ? '<span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:6px;flex:0 0 auto;white-space:nowrap;">' + jobId + '</span>' : '') +
           (po && !isMin ? '<span class="dcpo" dir="ltr" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.2);border-radius:6px;padding:2px 8px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;">' + po + '</span>' : '') +   // the PO keeps its start and ends with …
           (isMin ? '<span class="dcname" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;min-width:0;">' + displayName + '</span>' : '') +   // minimized: client · name… · timer (job no. and PO are on the open card)
-          (isMin ? '<span style="font-size:13px;font-weight:900;color:#fff;background:rgba(0,0,0,0.25);border-radius:6px;padding:2px 8px;white-space:nowrap;flex-shrink:0;" id="ptime-'+i+'">' + formatMs(todayMs) + '</span>' : '') +
+          (isMin ? '<span style="font-size:13px;font-weight:900;color:#fff;background:rgba(0,0,0,0.25);border-radius:6px;padding:2px 8px;white-space:nowrap;flex-shrink:0;" id="ptime-'+i+'">' + formatMs(tillNowMs) + '</span>' : '') +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;margin-right:8px;">' +
           (p.active && !p.done ? '<button onclick="event.stopPropagation();toggleMinimizeCard('+i+')" style="background:rgba(255,255,255,0.25);border:none;color:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;">' + (isMin ? '▼' : '▲') + '</button>' : '') +
@@ -11712,7 +11754,7 @@ function toggleDone(i) {
   var p = projects[i]; p.done = !p.done;
   if (p.done && p.jobId) setTimeout(function() { try { _pdJobDone(p.jobId, p.title || p.name); } catch (e) {} }, 1500);   // v1070: off the later plan days
   if (p.done && p.active) { p.totalMs += Date.now() - p.activeStart; p.active = false; p.activeStart = null; arrangementStart = Date.now(); localStorage.setItem('yb_arrangementStart', arrangementStart); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
-  if (p.done) { showToast('✓ ' + p.name + ' — ' + formatMs(p.totalMs)); if (p.jobId) { syncDoneJobToSheets(p); setInvoiceStatusOnDone(p); if (p._endFormDone) _saveLessonOnComplete(p); else openProjectSurvey(i, { postDone: true }); /* v1006: was _showClosingCapture(i) — the second form */ } silentSaveProjectsShortcut(); }
+  if (p.done) { showToast('✓ ' + p.name + ' — ' + formatMs((p.prevMs || 0) + p.totalMs)); if (p.jobId) { syncDoneJobToSheets(p); setInvoiceStatusOnDone(p); if (p._endFormDone) _saveLessonOnComplete(p); else openProjectSurvey(i, { postDone: true }); /* v1006: was _showClosingCapture(i) — the second form */ } silentSaveProjectsShortcut(); }
   else { showToast('↩ ' + p.name + ' — Restored'); if (p.jobId) _reopenDayJob(p); silentSaveProjectsShortcut(); }
   saveState(); renderProjectBtns();
 }
@@ -12129,6 +12171,7 @@ function renderSetup() {
           <div style="font-size:18px;font-weight:900;color:#000;flex:1;">${p.title || p.name}${actualFmt ? `<span style="font-size:13px;font-weight:700;color:rgba(0,0,0,0.5);margin-right:6px;"> · ${actualFmt}</span>` : ''}</div>
           <button onclick="event.stopPropagation();openProjectAI(${i})" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:4px 10px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">💫 AI</button>
         </div>
+        ${_hrMiss(p)}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           ${p.jobPO ? `<span style="font-size:11px;font-weight:700;color:#000;background:rgba(0,0,0,0.15);border-radius:6px;padding:2px 8px;">${p.jobPO}</span>` : ''}
           ${(p.jobIncome||p.jobPrice) ? `<span style="font-size:11px;font-weight:700;color:#000;background:rgba(0,0,0,0.12);border-radius:6px;padding:2px 8px;">₪${Number(p.jobIncome||p.jobPrice).toLocaleString()}</span>` : ``}
@@ -15689,7 +15732,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 282;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 283;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -17148,7 +17191,7 @@ function openAISessionTips() {
   var sessionProjects = projects.map(function(p) {
     var todayMs = (p.totalMs||0) + (p.active && p.activeStart ? (now - p.activeStart) : 0);
     var historyHrs = parseFloat(p.hoursActual) || 0;
-    var totalProjectMs = todayMs + (historyHrs * 3600000);
+    var totalProjectMs = _hrOk(p) ? _hrLocal(p) * 3600000 : todayMs + (historyHrs * 3600000);   // v1149
     totalMs += totalProjectMs;
     return {
       client: p.client||'', desc: p.title||p.name||'',
@@ -17173,7 +17216,7 @@ function openAISessionTips() {
       .then(function(d) {
         var realHrs = parseFloat(d.hoursActual || d.hours || 0) || 0;
         var todayMs2 = (p.totalMs||0) + (p.active && p.activeStart ? (Date.now() - p.activeStart) : 0);
-        sp.actualHrs = Math.round((realHrs + todayMs2/3600000)*100)/100;
+        sp.actualHrs = Math.round((_hrOk(p) ? _hrLocal(p) : realHrs + todayMs2/3600000)*100)/100;   // v1149
         sp.realSheetHrs = realHrs;
         // Clean notes — strip timestamps like "(17:14 - 26.4) 2:00:00" and numbering
         sp.notes = (sp.notes||'').replace(/\(\d{1,2}:\d{2}[^)]*\)/g,'').replace(/\d+:\d{2}:\d{2}/g,'').replace(/^\s*[\d]+\.\s*/gm,'').replace(/\s+/g,' ').trim();
@@ -20328,7 +20371,8 @@ function _ptDoSave(pq) {
     fetch(SHEETS_URL + '?action=getJobHours&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client))
       .then(function(r) { return r.text(); })
       .then(function(existing) {
-        var finalHours = (parseFloat(existing) || 0) + hours;
+        var had = _hrRead(existing); if (had === null) throw new Error('הגיליון לא ענה — הזמן לא נשמר, נסה שוב');   // v1149: an error page was read as 0 and the earlier hours were overwritten
+        var finalHours = had + hours;
         return fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(jobId) +
           '&client=' + encodeURIComponent(client) +
           '&hours=' + finalHours.toFixed(4));
