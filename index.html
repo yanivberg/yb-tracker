@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1151</title>
+<title>י.ב.אחזקות — v1152</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1151
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1152
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1152 · 28/12/2026 · בלי שינוי ב-Apps Script (v1152 כולל את v1037–v1151, דורש Apps Script v283)
+• 💼 הצעת מחיר וחשבונית: התגיות, ההערות וכפתור השמירה כבר לא צפים בתחתית המסך. הם בכרטיס בסוף העמוד וגוללים איתו
+
 v1151 · 28/12/2026 · בלי שינוי ב-Apps Script (v1151 כולל את v1037–v1150, דורש Apps Script v283)
 • 💼 עמוד חדש לחשבונית / קבלה, הצעת מחיר, חשבוניות אחרונות ויומן תנועות: עמוד מלא אחד בסגול, כמו הענף Account Manager במגירה, עם ארבע לשוניות. הכותרות והכפתורים באנגלית
 • רשימת העבודות להוצאת חשבונית אומרת עכשיו מה באמת קורה: טוען / לא נטען (עם "Try again") / אין עבודות. עד היום היה כתוב "אין עבודות להוציא חש" גם בזמן הטעינה וגם כשהטעינה נכשלה. כך גם בחשבוניות הפתוחות לקבלה
@@ -2495,7 +2498,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1151</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1152</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2727,7 +2730,7 @@ SHEET SYNC
 .cp-tabs{flex:none;background:#fff;border-bottom:1px solid var(--ln)}.cp-tabs .cp-w{display:flex}
 .cp-tabs button{flex:1 1 auto;min-height:46px;padding:0 3px;border:none;border-bottom:3px solid transparent;background:none;color:#5f5366;font:800 13px Heebo,sans-serif;cursor:pointer;white-space:nowrap}
 .cp-tabs button[aria-selected=true]{color:var(--p);border-bottom-color:var(--p)}
-.cp-bd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 24px}
+.cp-bd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 24px)}
 .cp-seg{display:flex;gap:4px;padding:4px;border-radius:12px;margin-bottom:9px;background:#e4d6ea}
 .cp-seg button{flex:1;min-width:0;min-height:40px;padding:0 5px;border:none;border-radius:9px;background:none;color:#5f5366;font:800 13.5px Heebo,sans-serif;cursor:pointer}
 .cp-seg button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -2755,7 +2758,7 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
 .cp-kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #f3eef5;font-size:14px}.cp-kv span{color:var(--mu);flex:none}.cp-kv b{font-weight:700;color:var(--ink);text-align:left;overflow-wrap:anywhere}.cp-kv:last-child{border-bottom:none}
 .cp-ck{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}.cp-ck label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:#faf6fc;border:1px solid var(--ln);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}.cp-ck input{width:18px;height:18px;flex:none;accent-color:#6a1b9a}
 .cp-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}.cp-h3{font-size:15.5px;font-weight:900;color:var(--p);margin-bottom:11px}
-.cp-ft{flex:none;background:#fff;border-top:1px solid var(--ln);padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#cpHint{display:none;font-size:12.5px;color:var(--mu);line-height:1.6;margin-top:10px}#caspitOverlay[data-tab=quote] #cpHint{display:block}
 #cpSum{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;color:#4a3f50;margin-bottom:8px}#cpSum em{font-style:normal;color:#c62828}#cpSum b{white-space:nowrap}
 .cp-nr{display:flex;gap:8px;margin-bottom:9px}.cp-nb{flex:1;min-width:0;min-height:40px;border:1.5px dashed #c3b0cb;border-radius:10px;background:#fff;color:#5f5366;font:700 13px Heebo,sans-serif;cursor:pointer}.cp-nb.open{border-style:solid}.cp-nb.has{border:1.5px solid var(--p);background:var(--pl);color:var(--p);font-weight:800}
 .cp-nx{margin-bottom:9px}.cp-nx textarea{width:100%;min-height:44px;height:44px;padding:9px 11px;border:1.5px solid #d9cbdf;border-radius:10px;font:500 16px Heebo,sans-serif;line-height:1.45;resize:none;overflow-y:auto;box-sizing:border-box;display:block}.cp-nx small{display:block;font-size:11.5px;color:var(--mu);margin-bottom:4px}
@@ -2797,20 +2800,22 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
     <div id="caspitBody-quote" role="tabpanel" style="display:none;direction:rtl;"></div>
     <div id="caspitBody-invoicelist" role="tabpanel" style="display:none;direction:rtl;"></div>
     <div id="caspitBody-txlog" role="tabpanel" style="display:none;direction:rtl;"></div>
-  </div></div>
-  <div class="cp-ft" id="cpFoot" style="display:none;"><div class="cp-w">
-    <div id="caspitNotesArea">
-      <div class="cp-nr" dir="ltr">
-        <button type="button" id="caspitCommentsBtn" class="cp-nb" onclick="_cpNoteTgl('caspitComments')">＋ Note to client</button>
-        <button type="button" id="caspitDetailsBtn" class="cp-nb" onclick="_cpNoteTgl('caspitDetails')">＋ Internal note</button>
+    <!-- v1152: notes + create button = the last card of the page, it scrolls with it (was a fixed bar) -->
+    <div class="cp-card cp-pad" id="cpFoot" style="display:none;">
+      <div id="caspitNotesArea">
+        <div class="cp-nr" dir="ltr">
+          <button type="button" id="caspitCommentsBtn" class="cp-nb" onclick="_cpNoteTgl('caspitComments')">＋ Note to client</button>
+          <button type="button" id="caspitDetailsBtn" class="cp-nb" onclick="_cpNoteTgl('caspitDetails')">＋ Internal note</button>
+        </div>
+        <div id="caspitCommentsBox" class="cp-nx" style="display:none;"><small dir="ltr">👁 Printed on the document — the client sees it</small>
+          <textarea id="caspitComments" dir="auto" rows="1" placeholder="Payment terms, warranty…" aria-label="Note to client" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)"></textarea></div>
+        <div id="caspitDetailsBox" class="cp-nx" style="display:none;"><small dir="ltr">🔒 Internal — not shown to the client</small>
+          <textarea id="caspitDetails" dir="auto" rows="1" placeholder="Internal reminders…" aria-label="Internal note" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)"></textarea></div>
       </div>
-      <div id="caspitCommentsBox" class="cp-nx" style="display:none;"><small dir="ltr">👁 Printed on the document — the client sees it</small>
-        <textarea id="caspitComments" dir="auto" rows="1" placeholder="Payment terms, warranty…" aria-label="Note to client" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)"></textarea></div>
-      <div id="caspitDetailsBox" class="cp-nx" style="display:none;"><small dir="ltr">🔒 Internal — not shown to the client</small>
-        <textarea id="caspitDetails" dir="auto" rows="1" placeholder="Internal reminders…" aria-label="Internal note" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)"></textarea></div>
+      <div id="cpSum" dir="ltr" aria-live="polite"></div>
+      <button id="caspitCreateBtn" type="button" class="cp-b1" onclick="caspitCreateDispatch()">Create tax invoice</button>
+      <div id="cpHint" dir="ltr">Saved in the sheet first, then sent to Caspit. With a price the status becomes "ניתנה הצעה", with a total of 0 it stays "ממתין להצעה".</div>
     </div>
-    <div id="cpSum" dir="ltr" aria-live="polite"></div>
-    <button id="caspitCreateBtn" type="button" class="cp-b1" onclick="caspitCreateDispatch()">Create tax invoice</button>
   </div></div>
 </div>
 
@@ -13605,7 +13610,7 @@ function _cpNotePaint() {
     b.textContent = (has ? '✓ ' : open ? '－ ' : '＋ ') + x[1];
   });
 }
-// the bottom bar: only where there is something to create
+// the last card (notes + create button): only where there is something to create
 function _cpBar() {
   var ft = _cpEl('cpFoot'), b = _cpEl('caspitCreateBtn'), s = _cpEl('cpSum'); if (!ft || !b || !s) return;
   var inv = _caspitTab === 'invoice' && _caspitDocType === 1 && _cpLd.st === 'ok' && _caspitInvoiceJobs.length > 0;
@@ -16470,9 +16475,7 @@ function _renderCaspitQuoteForm() {
         '<div id="caspitTotalLabel" style="font-size:12px;font-weight:600;color:#2e7d32;">Total (excl. VAT)</div>' +
       '</div>' +
       '<div id="caspitQuoteTotal" style="font-size:22px;font-weight:900;color:#1b5e20;">₪0</div>' +
-    '</div></div>' +
-
-    '<div dir="ltr" style="font-size:12.5px;color:#75687c;line-height:1.6;padding:0 4px;">Saved in the sheet first, then sent to Caspit. With a price the status becomes "ניתנה הצעה", with a total of 0 it stays "ממתין להצעה".</div>';
+    '</div></div>';   // v1152: the explanation moved under the button (#cpHint)
 
   _aiPriceSetMat(_aiPriceMat); addCaspitQuoteRow();
   setTimeout(_updateQuoteContactInfo, 50);
