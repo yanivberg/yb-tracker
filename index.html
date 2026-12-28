@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1149</title>
+<title>י.ב.אחזקות — v1151</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -544,13 +544,13 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
         <span id="subPayBadge" style="display:none;min-width:22px;height:22px;border-radius:11px;background:#e53935;color:#fff;font-size:13px;font-weight:900;align-items:center;justify-content:center;padding:0 7px;box-sizing:border-box;"></span></div>
       <div onclick="closeSetupDrawer();openNewClientModal();" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🏢</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Create New Client</div><div style="font-size:11px;color:#888;margin-top:1px;">לקוח חדש — כספית + גיליון</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay('invoice');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="closeSetupDrawer();_cpFrom='drawer';openCaspitOverlay('invoice');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📄</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Invoice / Receipt</div><div style="font-size:11px;color:#888;margin-top:1px;">הפקת חשבונית / קבלה</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay();toggleCaspitAccordion('quote');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="closeSetupDrawer();_cpFrom='drawer';openCaspitOverlay();toggleCaspitAccordion('quote');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">💬</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Edit/New Quotation</div><div style="font-size:11px;color:#888;margin-top:1px;">הצעת מחיר — חדשה או עריכה</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay('invoicelist');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="closeSetupDrawer();_cpFrom='drawer';openCaspitOverlay('invoicelist');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📋</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">Last Invoices</div><div style="font-size:11px;color:#888;margin-top:1px;">חשבוניות אחרונות</div></div></div>
-      <div onclick="closeSetupDrawer();openCaspitOverlay('txlog');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
+      <div onclick="closeSetupDrawer();_cpFrom='drawer';openCaspitOverlay('txlog');" style="background:#f3e5f5;border:1px solid #6a1b9a99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6a1b9a;">יומן תנועות</div><div style="font-size:11px;color:#888;margin-top:1px;">תנועות ושליחה לרואה חשבון</div></div></div>
       </div>
       <!-- v1023: AI — Plan Day + AI Business Advisor, same accordion pattern (Weekly Planning removed in v1053). -->
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1149
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1151
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,17 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1151 · 28/12/2026 · בלי שינוי ב-Apps Script (v1151 כולל את v1037–v1150, דורש Apps Script v283)
+• 💼 עמוד חדש לחשבונית / קבלה, הצעת מחיר, חשבוניות אחרונות ויומן תנועות: עמוד מלא אחד בסגול, כמו הענף Account Manager במגירה, עם ארבע לשוניות. הכותרות והכפתורים באנגלית
+• רשימת העבודות להוצאת חשבונית אומרת עכשיו מה באמת קורה: טוען / לא נטען (עם "Try again") / אין עבודות. עד היום היה כתוב "אין עבודות להוציא חש" גם בזמן הטעינה וגם כשהטעינה נכשלה. כך גם בחשבוניות הפתוחות לקבלה
+• איש הקשר ב-Caspit ששמור לכל לקוח בגיליון Clients נקרא עכשיו באמת. עד היום הרשימה השמורה בטלפון ענתה במקומו, ולכן לפעמים היה צריך לבחור אותו שוב
+• כרטיס לכל לקוח, עם מספר העבודה בכל שורה. למטה: כמה עבודות נבחרו והסכום לפני מע"מ
+• הערה ללקוח והערה פנימית: שני כפתורים קטנים, התיבה נפתחת בלחיצה. לחשבונית ולהצעה יש הערות נפרדות
+• מעבר ללשונית אחרת וחזרה לא מוחק הצעה שהתחלת להקליד
+
+v1150 · 28/12/2026 · בלי שינוי ב-Apps Script (v1150 כולל את v1037–v1149, דורש Apps Script v283)
+• 🔢 גרסת האפליקציה וכפתור ℹ מופיעים גם בעמוד העבודה, בשורה הקטנה של השעה והתאריך, כמו בעמוד הראשי
+
 v1149 · 27/12/2026 · דורש Apps Script v283 (v1149 כולל את v1037–v1148)
 • ⏱ עבודה על כמה ימים: השעון הגדול בכרטיס מראה את הסה״כ מכל הימים וממשיך ממנו. מתחתיו: מתוך ההערכה, כמה היום (מתוך מה שתוכנן להיום), כמה בימים קודמים, ו"יום 2 מתוך 5"
 • השעות נשמרות בגיליון בכל השהיה ובכל מעבר לעבודה אחרת, לא רק בסוף היום
@@ -2484,7 +2495,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1149</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1151</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2531,7 +2542,8 @@ SHEET SYNC
   <div class="screen" id="screen-day">
     <div id="dayPin" style="position:sticky;top:0;z-index:40;background:#efeae2;margin:0 -16px 12px;padding:6px 24px 10px;border-bottom:1px solid #ddd3c4;">   <!-- v1099: the time bar + buttons stay pinned while the projects scroll -->
     <div id="dayClockRow" style="display:flex;justify-content:space-between;align-items:center;direction:rtl;padding:0 4px;margin-bottom:5px;font-size:13px;font-weight:800;color:#555;line-height:1.3;font-variant-numeric:tabular-nums;">   <!-- v1140: small time + date, in the same corners as on the main page -->
-      <span id="dayClock">--:--</span><span id="dayDate" dir="ltr"></span>
+      <span style="display:flex;align-items:center;gap:4px;"><button onclick="document.getElementById('appInfoOverlay').style.display='flex';_asProbe();try{_ldStatusPaint();}catch(e){}" aria-label="מידע על האפליקציה" style="background:none;border:none;color:#8a8a8a;font-size:15px;cursor:pointer;padding:8px 10px;margin:-8px -10px;line-height:1;-webkit-tap-highlight-color:transparent;">ℹ</button><span id="dayClock">--:--</span></span>
+      <span style="display:flex;align-items:center;gap:8px;"><span id="dayVersion" style="font-size:12px;font-weight:700;color:#8a8a8a;"></span><span id="dayDate" dir="ltr"></span></span>   <!-- v1150: ℹ + the app version, like the main page -->
     </div>
     <div id="dayTopBar" style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #111;border-radius:12px;padding:9px 14px;margin-bottom:0;direction:rtl;">   <!-- v1098: Total Day Time + Now on one slim line -->
       <span style="font-size:10px;letter-spacing:1.5px;color:#888;flex-shrink:0;">NOW</span>
@@ -2704,13 +2716,58 @@ SHEET SYNC
     </div>
   </div>
 </div>
-<!-- Caspit Overlay -->
-<div id="caspitOverlay" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10014;align-items:center;justify-content:center;">
+<!-- Caspit Overlay (v1151: a full page) -->
+<style>
+/* v1151: Accounting page (invoice / quotation / last invoices / transactions) */
+#caspitOverlay{--p:#6a1b9a;--pl:#f3e5f5;--ln:#e6dcea;--ink:#2a1f30;--mu:#75687c;overscroll-behavior:contain}
+.cp-w{width:100%;max-width:760px;margin:0 auto}
+.cp-hd{flex:none;background:var(--p);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px}.cp-hd .cp-w{display:flex;align-items:center;gap:8px}
+.cp-hd button{flex:none;min-width:40px;height:40px;border:none;border-radius:11px;background:rgba(255,255,255,.18);color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer;padding:0 9px}
+.cp-hd .t{flex:1;min-width:0}#cpTitle{font-size:18px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cpSub{font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-tabs{flex:none;background:#fff;border-bottom:1px solid var(--ln)}.cp-tabs .cp-w{display:flex}
+.cp-tabs button{flex:1 1 auto;min-height:46px;padding:0 3px;border:none;border-bottom:3px solid transparent;background:none;color:#5f5366;font:800 13px Heebo,sans-serif;cursor:pointer;white-space:nowrap}
+.cp-tabs button[aria-selected=true]{color:var(--p);border-bottom-color:var(--p)}
+.cp-bd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 24px}
+.cp-seg{display:flex;gap:4px;padding:4px;border-radius:12px;margin-bottom:9px;background:#e4d6ea}
+.cp-seg button{flex:1;min-width:0;min-height:40px;padding:0 5px;border:none;border-radius:9px;background:none;color:#5f5366;font:800 13.5px Heebo,sans-serif;cursor:pointer}
+.cp-seg button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.cp-card{background:#fff;border:1px solid var(--ln);border-radius:14px;margin-bottom:11px;overflow:hidden}.cp-pad{padding:13px 13px 14px}
+.cp-ch{display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:46px;border-bottom:1px solid #efe8f2}
+.cp-tag{flex:0 1 auto;min-width:0;color:#fff;font-size:12.5px;font-weight:900;border-radius:7px;padding:3px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-st{margin-right:auto;min-width:0;max-width:62%;min-height:36px;border:none;background:none;font:700 12.5px Heebo,sans-serif;color:#2e7d32;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}.cp-st.no{color:#c43e00}
+.cp-ct{padding:10px 12px;background:#faf6fc;border-bottom:1px solid #efe8f2}.cp-ci{font-size:12px;color:#5f5366;line-height:1.7;margin-top:4px}
+.cp-r{display:flex;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid #f3eef5;cursor:pointer;background:#fff}.cp-card>.cp-r:last-child{border-bottom:none}.cp-r.on{background:var(--pl)}
+.cp-cb{width:26px;height:26px;border-radius:8px;border:2px solid #b7a9be;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;background:#fff}.cp-r.on .cp-cb{background:var(--p);border-color:var(--p)}
+.cp-t{flex:1;min-width:0}.cp-t b{display:block;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}.cp-t small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.cp-p{flex:none;font-size:15px;font-weight:900;color:var(--ink);white-space:nowrap;text-align:left}.cp-p s{display:block;font-size:11.5px;font-weight:600;color:#8d8194}.cp-p u{display:block;text-decoration:none;font-size:11px;font-weight:800;direction:ltr}
+.cp-ed{flex:none;width:40px;height:40px;border-radius:10px;border:none;background:#f3eef5;font-size:15px;cursor:pointer}
+.cp-lb{display:block;font-size:12.5px;font-weight:800;color:#5f5366;margin:0 0 5px}
+.cp-in{display:block;width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1.5px solid #d9cbdf;border-radius:10px;background:#fff;color:var(--ink);font:500 16px Heebo,sans-serif;box-sizing:border-box}
+input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearance:none}
+#caspitOverlay input:focus,#caspitOverlay select:focus,#caspitOverlay textarea:focus{outline:none;border-color:var(--p)!important}
+#caspitOverlay .cp-bd input:not([type=checkbox]),#caspitOverlay .cp-bd select,#caspitOverlay .cp-bd textarea{font-size:16px!important}   /* iPhone does not zoom in on a field of 16px */
+.cp-b1,.cp-b2,.cp-lk{direction:ltr}
+.cp-b1{width:100%;min-height:50px;padding:0 12px;border:none;border-radius:13px;background:var(--p);color:#fff;font:900 16px Heebo,sans-serif;cursor:pointer}.cp-b1.off{opacity:.45}.cp-b1:disabled{opacity:.7}
+.cp-b2{min-height:46px;padding:0 14px;border:1.5px solid #cdb8d6;border-radius:12px;background:#fff;color:var(--p);font:800 14px Heebo,sans-serif;cursor:pointer}
+.cp-lk{margin-top:15px;min-height:44px;padding:0 20px;border-radius:12px;border:1.5px solid var(--p);background:#fff;color:var(--p);font:800 14px Heebo,sans-serif;cursor:pointer}
+.cp-em{text-align:center;padding:46px 18px}.cp-em i{font-style:normal;font-size:42px;display:block}.cp-em b{display:block;font-size:17.5px;font-weight:900;color:var(--ink);margin:10px 0 5px}.cp-em p{font-size:14px;color:var(--mu);line-height:1.55}
+.cp-bg{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;padding:1px 8px;border-radius:6px;background:#2e7d32}.cp-bg.no{background:#c62828}
+.cp-kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #f3eef5;font-size:14px}.cp-kv span{color:var(--mu);flex:none}.cp-kv b{font-weight:700;color:var(--ink);text-align:left;overflow-wrap:anywhere}.cp-kv:last-child{border-bottom:none}
+.cp-ck{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}.cp-ck label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:#faf6fc;border:1px solid var(--ln);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}.cp-ck input{width:18px;height:18px;flex:none;accent-color:#6a1b9a}
+.cp-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}.cp-h3{font-size:15.5px;font-weight:900;color:var(--p);margin-bottom:11px}
+.cp-ft{flex:none;background:#fff;border-top:1px solid var(--ln);padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#cpSum{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;color:#4a3f50;margin-bottom:8px}#cpSum em{font-style:normal;color:#c62828}#cpSum b{white-space:nowrap}
+.cp-nr{display:flex;gap:8px;margin-bottom:9px}.cp-nb{flex:1;min-width:0;min-height:40px;border:1.5px dashed #c3b0cb;border-radius:10px;background:#fff;color:#5f5366;font:700 13px Heebo,sans-serif;cursor:pointer}.cp-nb.open{border-style:solid}.cp-nb.has{border:1.5px solid var(--p);background:var(--pl);color:var(--p);font-weight:800}
+.cp-nx{margin-bottom:9px}.cp-nx textarea{width:100%;min-height:44px;height:44px;padding:9px 11px;border:1.5px solid #d9cbdf;border-radius:10px;font:500 16px Heebo,sans-serif;line-height:1.45;resize:none;overflow-y:auto;box-sizing:border-box;display:block}.cp-nx small{display:block;font-size:11.5px;color:var(--mu);margin-bottom:4px}
+#caspitOverlay:not([data-tab=quote]) #cqTagsBox{display:none}
+@media (max-width:350px){.cp-tabs button{font-size:12px}.cp-seg button{font-size:12.5px}}
+</style>
+<div id="caspitOverlay" role="dialog" aria-modal="true" aria-labelledby="cpTitle" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#f6f1f8;z-index:10014;flex-direction:column;font-family:Heebo,sans-serif;">
 
   <!-- Log Panel -->
   <div id="caspitLogPanel" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:10020;align-items:center;justify-content:center;padding:20px;">
     <div style="background:#0f1923;border-radius:14px;overflow:hidden;border:1px solid #2a3a4a;width:100%;max-width:480px;">
-      <div style="background:#0d47a1;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="background:#6a1b9a;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
         <span style="color:#fff;font-size:14px;font-weight:700;">📋 Caspit Test Result</span>
         <div style="display:flex;gap:8px;align-items:center;">
           <span id="caspitLogStatus" style="background:#1b5e20;color:#a5d6a7;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;"></span>
@@ -2720,77 +2777,41 @@ SHEET SYNC
       <div id="caspitLogSummary" style="padding:14px 16px;border-bottom:1px solid #1a2a3a;"></div>
       <button onclick="var b=document.getElementById('caspitLogJson');var open=b.style.display!=='none';b.style.display=open?'none':'block';this.textContent=open?'▶ Show full JSON':'▼ Hide full JSON';" style="width:100%;padding:10px;background:none;border:none;color:#78909c;font-size:12px;cursor:pointer;font-family:Heebo,sans-serif;border-top:1px solid #1a2a3a;">▶ Show full JSON</button>
       <div id="caspitLogJson" style="display:none;background:#060e14;padding:14px;font-size:10px;color:#80cbc4;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow-y:auto;"></div>
-      <button onclick="var t=document.getElementById('caspitLogJson').textContent;navigator.clipboard.writeText(t).then(function(){var b=document.getElementById('caspitCopyBtn');b.textContent='✓ Copied!';b.style.background='#1b5e20';setTimeout(function(){b.textContent='📋 Copy Full Result';b.style.background='#0d47a1';},2000);});" id="caspitCopyBtn" style="width:calc(100% - 32px);margin:12px 16px;padding:12px;background:#0d47a1;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📋 Copy Full Result</button>
+      <button onclick="var t=document.getElementById('caspitLogJson').textContent;navigator.clipboard.writeText(t).then(function(){var b=document.getElementById('caspitCopyBtn');b.textContent='✓ Copied!';b.style.background='#1b5e20';setTimeout(function(){b.textContent='📋 Copy Full Result';b.style.background='#6a1b9a';},2000);});" id="caspitCopyBtn" style="width:calc(100% - 32px);margin:12px 16px;padding:12px;background:#6a1b9a;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">📋 Copy Full Result</button>
     </div>
   </div>
-  <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:92vh;display:flex;flex-direction:column;font-family:Heebo,sans-serif;">
-    <div style="padding:16px 20px 0;border-bottom:1px solid #eee;flex-shrink:0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:900;font-size:17px;color:#0d47a1;">💼 Caspit <span style="font-size:11px;font-weight:400;color:#aaa;">v300</span></div>
-        <div style="display:flex;gap:8px;align-items:center;">
-<button onclick="testCaspitProxy()" style="background:#f5f5f5;border:1px solid #ddd;border-radius:6px;padding:8px 12px;font-size:12px;cursor:pointer;color:#666;min-width:44px;min-height:44px;">🔌</button>
-          <button onclick="this.closest('#caspitOverlay').style.display='none';localStorage.removeItem('ybd_caspit_state');" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
-        </div>
+  <div class="cp-hd" dir="ltr"><div class="cp-w">
+    <button type="button" onclick="_cpBack()" aria-label="Back">‹</button>
+    <div class="t"><div id="cpTitle">💼 Accounting</div><div id="cpSub"></div></div>
+    <button type="button" onclick="openNewClientModal()" aria-label="Create new client">🏢＋</button>
+    <button type="button" onclick="_cpClose()" aria-label="Close">✕</button>
+  </div></div>
+  <div class="cp-tabs" dir="ltr"><div class="cp-w" role="tablist">
+      <button id="acc-hdr-invoice" type="button" role="tab" aria-selected="false" aria-controls="caspitBody-invoice" onclick="toggleCaspitAccordion('invoice')">Invoice</button>
+      <button id="acc-hdr-quote" type="button" role="tab" aria-selected="false" aria-controls="caspitBody-quote" onclick="toggleCaspitAccordion('quote')">Quotation</button>
+      <button id="acc-hdr-invoicelist" type="button" role="tab" aria-selected="false" aria-controls="caspitBody-invoicelist" onclick="toggleCaspitAccordion('invoicelist')">Last invoices</button>
+      <button id="acc-hdr-txlog" type="button" role="tab" aria-selected="false" aria-controls="caspitBody-txlog" onclick="toggleCaspitAccordion('txlog')">Transactions</button>
+  </div></div>
+  <div class="cp-bd" id="cpScroll"><div class="cp-w">
+    <div id="caspitBody-invoice" role="tabpanel" style="display:none;direction:rtl;"></div>
+    <div id="caspitBody-quote" role="tabpanel" style="display:none;direction:rtl;"></div>
+    <div id="caspitBody-invoicelist" role="tabpanel" style="display:none;direction:rtl;"></div>
+    <div id="caspitBody-txlog" role="tabpanel" style="display:none;direction:rtl;"></div>
+  </div></div>
+  <div class="cp-ft" id="cpFoot" style="display:none;"><div class="cp-w">
+    <div id="caspitNotesArea">
+      <div class="cp-nr" dir="ltr">
+        <button type="button" id="caspitCommentsBtn" class="cp-nb" onclick="_cpNoteTgl('caspitComments')">＋ Note to client</button>
+        <button type="button" id="caspitDetailsBtn" class="cp-nb" onclick="_cpNoteTgl('caspitDetails')">＋ Internal note</button>
       </div>
+      <div id="caspitCommentsBox" class="cp-nx" style="display:none;"><small dir="ltr">👁 Printed on the document — the client sees it</small>
+        <textarea id="caspitComments" dir="auto" rows="1" placeholder="Payment terms, warranty…" aria-label="Note to client" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)"></textarea></div>
+      <div id="caspitDetailsBox" class="cp-nx" style="display:none;"><small dir="ltr">🔒 Internal — not shown to the client</small>
+        <textarea id="caspitDetails" dir="auto" rows="1" placeholder="Internal reminders…" aria-label="Internal note" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)"></textarea></div>
     </div>
-    <div style="overflow-y:auto;flex:1;">
-      <!-- New Client -->
-      <div style="border-bottom:1px solid #f0f0f0;">
-        <button onclick="openNewClientModal()" style="width:100%;padding:14px 20px;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
-          <span style="font-size:14px;font-weight:900;color:inherit;">🏢 Create New Client</span>
-          <span style="font-size:13px;color:#aaa;">▼</span>
-        </button>
-      </div>
-      <!-- Invoice / Receipt accordion -->
-      <div style="border-bottom:1px solid #f0f0f0;">
-        <button id="acc-hdr-invoice" onclick="toggleCaspitAccordion('invoice')" style="width:100%;padding:14px 20px;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
-          <span style="font-size:14px;font-weight:900;color:inherit;">📄 Invoice / Receipt</span>
-          <span id="acc-arrow-invoice" style="font-size:13px;color:#aaa;">▼</span>
-        </button>
-        <div id="caspitBody-invoice" style="display:none;padding:0 20px 16px;direction:rtl;"></div>
-      </div>
-      <!-- New Quotation accordion -->
-      <div style="border-bottom:1px solid #f0f0f0;">
-        <button id="acc-hdr-quote" onclick="toggleCaspitAccordion('quote')" style="width:100%;padding:14px 20px;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
-          <span style="font-size:14px;font-weight:900;color:inherit;">💬 Edit/New Quotation</span>
-          <span id="acc-arrow-quote" style="font-size:13px;color:#aaa;">▼</span>
-        </button>
-        <div id="caspitBody-quote" style="display:none;padding:0 20px 16px;direction:rtl;"></div>
-      </div>
-      <!-- Invoice Info accordion -->
-      <div style="border-bottom:1px solid #f0f0f0;">
-        <button id="acc-hdr-invoicelist" onclick="toggleCaspitAccordion('invoicelist')" style="width:100%;padding:14px 20px;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
-          <span style="font-size:14px;font-weight:900;color:inherit;">📋 Last Invoices</span>
-          <span id="acc-arrow-invoicelist" style="font-size:13px;color:#aaa;">▼</span>
-        </button>
-        <div id="caspitBody-invoicelist" style="display:none;padding:0 20px 16px;direction:rtl;"></div>
-      </div>
-      <!-- יומן תנועות accordion -->
-      <div style="border-bottom:1px solid #f0f0f0;">
-        <button id="acc-hdr-txlog" onclick="toggleCaspitAccordion('txlog')" style="width:100%;padding:14px 20px;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;">
-          <span style="font-size:14px;font-weight:900;color:inherit;">📊 יומן תנועות</span>
-          <span id="acc-arrow-txlog" style="font-size:13px;color:#aaa;">▼</span>
-        </button>
-        <div id="caspitBody-txlog" style="display:none;padding:0 20px 16px;direction:rtl;"></div>
-      </div>
-
-    </div>
-    <div style="padding:8px 16px 0;border-top:1px solid #eee;flex-shrink:0;">
-      <div id="caspitNotesArea" style="margin-bottom:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <label style="font-size:11px;font-weight:700;color:#555;margin-bottom:0;">Notes <span style="color:#2e7d32;font-size:10px;font-weight:400;">👁 visible to client</span></label>
-          <span style="font-size:10px;color:#aaa;">הערות שכן מוצגות ללקוח</span>
-        </div>
-        <textarea id="caspitComments" rows="1" placeholder="Payment terms, warranty…" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)" style="width:100%;padding:6px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;box-sizing:border-box;resize:none;height:32px;min-height:0;overflow-y:auto;line-height:1.5;margin-bottom:6px;"></textarea>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <label style="font-size:11px;font-weight:700;color:#555;margin-bottom:0;">Internal notes <span style="color:#888;font-size:10px;font-weight:400;">🔒 not shown to client</span></label>
-          <span style="font-size:10px;color:#aaa;">פרטים שלא מוצגים ללקוח</span>
-        </div>
-        <textarea id="caspitDetails" rows="1" placeholder="Internal reminders…" onfocus="_cqDetFit(this)" oninput="_cqDetFit(this)" onblur="_cqDetFit(this)" style="width:100%;padding:6px 10px;border:1.5px solid #eee;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;box-sizing:border-box;resize:none;height:32px;min-height:0;overflow-y:auto;line-height:1.5;background:#fafafa;margin-bottom:6px;"></textarea>
-      </div>
-      <button id="caspitCreateBtn" onclick="caspitCreateDispatch()" style="width:100%;padding:14px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">💼 Create Document</button>
-    </div>
-  </div>
+    <div id="cpSum" dir="ltr" aria-live="polite"></div>
+    <button id="caspitCreateBtn" type="button" class="cp-b1" onclick="caspitCreateDispatch()">Create tax invoice</button>
+  </div></div>
 </div>
 
 <!-- Pre-Project Timer Picker -->
@@ -3597,6 +3618,7 @@ let mainInterval = null;
 
 // ── Clock ─────────────────────────────────────────────
 function updateClock() { var d = new Date(); var h = String(d.getHours()).padStart(2,'0'); var m = String(d.getMinutes()).padStart(2,'0'); var el = document.getElementById('clock'); if (el) el.textContent = h + ':' + m;
+  var v2 = document.getElementById('dayVersion'), vm = v2 && !v2.textContent && document.title.match(/v(\d+)/); if (vm) v2.textContent = 'v' + vm[1];   // v1150
   var c2 = document.getElementById('dayClock'), d2 = document.getElementById('dayDate');   // v1140: the working page's small line
   if (c2) c2.textContent = h + ':' + m;
   if (d2) d2.textContent = d.getDate() + '.' + (d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2) + ' ' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]; }
@@ -3820,8 +3842,8 @@ function _cqCaptureSnapshot() {
       ts: Date.now(),
       sheetClient: sheetClient,
       caspitContact: (document.getElementById('caspitQuoteContactSelect')||{}).value || '',
-      comments: (document.getElementById('caspitComments')||{}).value || '',
-      details:  (document.getElementById('caspitDetails')||{}).value  || '',
+      comments: _cpNoteOf('quote')[0],
+      details:  _cpNoteOf('quote')[1]   /* v1151 */,
       rows: rows
     };
     if (!rows.some(function(r){ return r.desc || r.price || r.qty; }) && !snap.comments && !snap.details) return;
@@ -4373,7 +4395,7 @@ setTimeout(function(){
     var s = '';
     try { s = String(u); } catch(e){ return _f.apply(this, arguments); }
     if (s.indexOf('createClient') >= 0) { _clientsBust(); return _f.apply(this, arguments); }
-    if (s.indexOf('getClients') < 0) return _f.apply(this, arguments);
+    if (s.indexOf('getClients') < 0 || s.indexOf('full=1') >= 0) return _f.apply(this, arguments);   // v1151: the full list (saved Caspit contact of each client) is not the list of names kept here
     var live = _f.apply(this, arguments).then(function(r){
       try { r.clone().text().then(_clientsStore).catch(function(){}); } catch(e){}
       return r;
@@ -5383,6 +5405,7 @@ function cqTagAdd(i){
 // v1008: the internal-reminders box stays small. Empty = one line. With text = two lines (scrolls). While typing = grows to fit, up to ~10 lines.
 function _cqDetFit(el){
   if(!el) return;
+  try { _cpNotePaint(); } catch(e) {}   // v1151: the note's button shows that there is text
   var focused = document.activeElement === el, empty = !String(el.value||'').trim();
   el.style.height = '0px';
   var full = el.scrollHeight + 3;
@@ -5399,11 +5422,11 @@ function cqTagsRender(){
   if(!n){ box.innerHTML=''; return; }
   // v1008: ONE line for the whole quotation — a chip per quotation line, side by side (wraps only when there are many).
   // The chip shows the line number and its tags; tapping it opens the drawer for that line (line text is shown there).
-  var html='<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;direction:rtl;">';
-  html+='<span style="font-size:12px;font-weight:800;color:#37474f;white-space:nowrap;margin-left:2px;">🏷 תגיות</span>';
+  var html='<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;direction:ltr;">';
+  html+='<span style="font-size:12px;font-weight:800;color:#37474f;white-space:nowrap;margin-left:2px;">🏷 Tags</span>';
   for(var i=0;i<n;i++){
     var sel=_cqTags[i]||[], has=sel.length>0;
-    var label=has ? sel.slice(0,2).join(' · ') : 'הוסף', more=sel.length>2 ? sel.length-2 : 0;
+    var label=has ? sel.slice(0,2).join(' · ') : 'Add', more=sel.length>2 ? sel.length-2 : 0;
     html+='<span onclick="cqTagDrawerOpen('+i+')" title="'+_cqEsc(_cqLineText(i))+'" style="display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 10px;border-radius:15px;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid '+(has?'#1565c0;background:#1565c0;color:#fff':'#b0bec5;background:#fff;color:#546e7a')+';">';
     if(n>1) html+='<span style="font-size:10px;font-weight:900;border-radius:9px;padding:0 6px;'+(has?'background:rgba(255,255,255,0.25);':'background:#eceff1;')+'">'+(i+1)+'</span>';
     html+='<span style="overflow:hidden;text-overflow:ellipsis;">'+_cqEsc(label)+'</span>';
@@ -13520,60 +13543,124 @@ function _saveCaspitState() {
   else localStorage.removeItem('ybd_caspit_state');
 }
 
+// ── v1151: the Accounting page — one full page (purple, like its drawer branch), four tabs, English titles and buttons ──
+var _cpLd = { st: '', seq: 0, at: 0 };            // '' never loaded · loading · ok · err
+var _cpFrom = '', _cpBackFn = null, _cpNote = {}, _cpNoteTab = '';
+var _CP_T = { invoice: ['📄 Invoice / Receipt', 'Jobs marked "להוציא חש"'], quote: ['💬 Quotation', 'New, or edit an existing one'], invoicelist: ['📋 Last invoices', 'The last 10 of every client'], txlog: ['📊 Transactions', 'Reports by email, for the accountant'] };
+function _cpEl(id) { return document.getElementById(id); }
+function _cpE(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function _cpJ(t) { return _cpE(String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }   // inside onclick="f('…')"
+function _cpK(c) { return encodeURIComponent(String(c || '')).replace(/[^A-Za-z0-9]/g, '_'); }   // own id for every client, Hebrew names too
+function _cpMsg(icon, title, text, btn) {   // loading / failed / empty — one look
+  return '<div class="cp-em" dir="ltr"><i>' + icon + '</i><b>' + title + '</b>' + (text ? '<p>' + text + '</p>' : '') + (btn || '') + '</div>';
+}
+function _cpBtn(label, js) { return '<button type="button" class="cp-lk" onclick="' + js + '">' + label + '</button>'; }
+function _cpGet(url, ms) {   // JSON, never waits for ever
+  return new Promise(function(ok, no) {
+    var t = setTimeout(function() { no(new Error('no answer')); }, ms || 60000);
+    fetch(url).then(function(r) { return r.json(); }).then(function(d) { clearTimeout(t); ok(d); }, function(e) { clearTimeout(t); no(e); });
+  });
+}
+function _cpHead(sub) {
+  var t = _CP_T[_caspitTab] || ['💼 Accounting', ''], a = _cpEl('cpTitle'), b = _cpEl('cpSub'); if (!a || !b) return;
+  if (!sub && _caspitTab === 'invoice') {
+    var n = _caspitInvoiceJobs.length, c = {}; _caspitInvoiceJobs.forEach(function(j) { c[j.client] = 1; }); c = Object.keys(c).length;
+    sub = _caspitDocType === 2 ? 'Choose the invoice that was paid' : _cpLd.st === 'ok' ? (n ? n + (n > 1 ? ' jobs' : ' job') + ' to invoice · ' + c + (c > 1 ? ' clients' : ' client') : 'Nothing to invoice') : _cpLd.st === 'err' ? 'Not loaded' : 'Loading…';
+  }
+  a.textContent = t[0]; b.textContent = sub || t[1];
+}
+function _cpBack() {   // inside a detail: one step back · else: back to the drawer it was opened from
+  if (_cpBackFn) { var f = _cpBackFn; _cpBackFn = null; f(); return; }
+  var d = _cpFrom === 'drawer'; _cpClose(); if (d) openSetupDrawer();
+}
+function _cpClose() {
+  _cpEl('caspitOverlay').style.display = 'none'; _cpFrom = ''; _cpBackFn = null; _cpLd.st = '';
+  try { localStorage.removeItem('ybd_caspit_state'); } catch (e) {}
+}
+function _cpQuoteBusy() {   // something typed or open in the quotation tab? then coming back to the tab keeps it
+  var b = _cpEl('caspitBody-quote'); if (!b || !b.innerHTML) return false;
+  if (_quoteMode !== 'new') return true;
+  return Array.prototype.some.call(b.querySelectorAll('.cq-desc'), function(x) { return String(x.value || '').trim(); });
+}
+// notes: the two boxes are shared by the invoice and the quotation, so each tab keeps its own text
+function _cpNoteSwap(tab) {
+  if (tab !== 'invoice' && tab !== 'quote') return;
+  var c = _cpEl('caspitComments'), d = _cpEl('caspitDetails'); if (!c || !d) return;
+  if (_cpNoteTab && _cpNoteTab !== tab) {
+    _cpNote[_cpNoteTab] = [c.value, d.value]; var n = _cpNote[tab] || ['', '']; c.value = n[0]; d.value = n[1];
+    ['caspitComments', 'caspitDetails'].forEach(function(id) { _cpEl(id + 'Box').style.display = 'none'; });
+  }
+  _cpNoteTab = tab; _cpNotePaint();
+}
+function _cpNoteOf(tab) { return !_cpNoteTab || _cpNoteTab === tab ? [(_cpEl('caspitComments') || {}).value || '', (_cpEl('caspitDetails') || {}).value || ''] : (_cpNote[tab] || ['', '']); }
+function _cpNoteTgl(id) {
+  var b = _cpEl(id + 'Box'), t = _cpEl(id); if (!b || !t) return; var open = b.style.display === 'none';
+  b.style.display = open ? '' : 'none'; _cpNotePaint(); if (open) { t.focus(); _cqDetFit(t); }
+}
+function _cpNotePaint() {
+  [['caspitComments', 'Note to client'], ['caspitDetails', 'Internal note']].forEach(function(x) {
+    var t = _cpEl(x[0]), b = _cpEl(x[0] + 'Btn'), o = _cpEl(x[0] + 'Box'); if (!t || !b || !o) return;
+    var has = !!String(t.value || '').trim(), open = o.style.display !== 'none';
+    b.className = 'cp-nb' + (has ? ' has' : '') + (open ? ' open' : ''); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = (has ? '✓ ' : open ? '－ ' : '＋ ') + x[1];
+  });
+}
+// the bottom bar: only where there is something to create
+function _cpBar() {
+  var ft = _cpEl('cpFoot'), b = _cpEl('caspitCreateBtn'), s = _cpEl('cpSum'); if (!ft || !b || !s) return;
+  var inv = _caspitTab === 'invoice' && _caspitDocType === 1 && _cpLd.st === 'ok' && _caspitInvoiceJobs.length > 0;
+  var q = _caspitTab === 'quote' && _quoteMode === 'new' && !!_cpEl('caspitQuoteRows');
+  ft.style.display = inv || q ? '' : 'none';
+  if (q) { s.style.display = 'none'; b.classList.remove('off'); if (!b.disabled) b.textContent = 'Save & send to Caspit'; return; }
+  if (!inv) return;
+  var jobs = Object.keys(_caspitSelected).map(function(k) { return _caspitSelected[k]; }), tot = 0, miss = 0, cl = {};
+  jobs.forEach(function(j) {
+    var p = _cpEl('cprice' + j._idx), v = parseFloat(j.income) || (p ? parseFloat(p.value) || 0 : 0);
+    if (v > 0) tot += v * (parseFloat(j.qty) || 1); else miss++; cl[j.client] = 1;
+  });
+  var n = jobs.length, docs = _caspitGroupMode === 'job' ? n : Object.keys(cl).length;
+  s.style.display = '';
+  s.innerHTML = '<span>' + (n ? n + (n > 1 ? ' jobs' : ' job') + ' selected' : 'No job selected') + (miss ? ' · <em>' + miss + ' without a price</em>' : '') + '</span><b>' + (n ? _cjMoney(tot) + ' + VAT' : '') + '</b>';
+  b.classList.toggle('off', !n);
+  if (!b.disabled) b.textContent = docs > 1 ? 'Create ' + docs + ' tax invoices' : 'Create tax invoice';
+}
+function _cpCt(k) { var e = _cpEl('cct_' + k); if (e) e.style.display = e.style.display === 'none' ? '' : 'none'; }   // the client's Caspit contact
+function _cpCtName(client) {
+  var id = _caspitMatchMap[client] || '', c = id && _caspitContacts.filter(function(x) { return (x.Id || x.ContactId || '') === id; })[0];
+  return id ? '✓ ' + _cpE(c && c.Name && c.Name !== client ? c.Name : 'Caspit') : '⚠️ Choose the Caspit contact';
+}
+// ── end v1151 helpers ──
+
 function getCaspitBody() {
   return _caspitTab ? document.getElementById('caspitBody-' + _caspitTab) : null;
 }
 
-function _caspitAccordionVisuals(activeTab) {
+function _caspitAccordionVisuals(activeTab) {   // v1151: tabs of one page (the names stayed from the accordion)
   ['invoice','quote','invoicelist','txlog','lessons'].forEach(function(t) {
-    var body  = document.getElementById('caspitBody-' + t);
-    var arrow = document.getElementById('acc-arrow-' + t);
-    var hdr   = document.getElementById('acc-hdr-' + t);
-    var open  = t === activeTab;
-    if (body)  body.style.display  = open ? 'block' : 'none';
-    if (arrow) arrow.textContent   = open ? '▲' : '▼';
-    if (hdr)   { hdr.style.background = open ? '#e8eaf6' : ''; hdr.style.color = open ? '#0d47a1' : ''; }
+    var body = document.getElementById('caspitBody-' + t), hdr = document.getElementById('acc-hdr-' + t), open = t === activeTab;
+    if (body) body.style.display = open ? 'block' : 'none';
+    if (hdr)  hdr.setAttribute('aria-selected', open ? 'true' : 'false');
   });
-  var notesArea = document.getElementById('caspitNotesArea');
-  var createBtn = document.getElementById('caspitCreateBtn');
-  var show = !!activeTab && activeTab !== 'invoicelist' && activeTab !== 'txlog' && activeTab !== 'lessons';
-  if (notesArea) notesArea.style.display = show ? '' : 'none';
-  if (createBtn) {
-    createBtn.style.display  = show ? '' : 'none';
-    if (show) createBtn.textContent = activeTab === 'quote' ? '💼 Save & Send to Caspit' : '💼 Create Document';
-  }
+  var ov = document.getElementById('caspitOverlay'); if (ov && ov.getAttribute('data-tab') !== activeTab) { ov.setAttribute('data-tab', activeTab || ''); var sc = document.getElementById('cpScroll'); if (sc) sc.scrollTop = 0; }
+  _cpBackFn = null; _cpNoteSwap(activeTab); _cpHead(); _cpBar();
 }
 
-function toggleCaspitAccordion(tab) {
+function toggleCaspitAccordion(tab) {   // v1151: a tap on a tab
   if (tab === 'quote') {
-    if (_caspitTab === 'quote') {
-      _caspitTab = '';
-      _caspitAccordionVisuals('');
-      _saveCaspitState();
-    } else {
-      _caspitTab = 'quote';
-      _caspitAccordionVisuals('quote');
-      _saveCaspitState();
-      openQuotationWithSurvey();
-    }
+    var keep = _cpQuoteBusy(), same = _caspitTab === 'quote';
+    if (same && keep) return;
+    _caspitTab = 'quote'; _caspitAccordionVisuals('quote'); _saveCaspitState();
+    if (!keep) openQuotationWithSurvey();   // nothing typed yet: start with the briefing, as before
     return;
   }
-  if (_caspitTab === tab) {
-    _caspitTab = '';
-    _caspitAccordionVisuals('');
-    _saveCaspitState();
-  } else {
-    _caspitTab = tab;
-    _caspitAccordionVisuals(tab);
-    _saveCaspitState();
-    if (tab === 'txlog') { _renderTransactionLogForm(); return; }
-    if (tab === 'lessons') { _renderLessonsTab(); return; }
-    _renderCaspitBody();
-  }
+  if (_caspitTab === tab && !_cpBackFn) return;
+  switchCaspitTab(tab);
 }
 
 function openCaspitOverlay(tab) {
   _caspitSelected = {}; _caspitDocType = 1; _caspitEdits = {};   // v1060
+  _cpNote = {}; _cpNoteTab = ''; ['caspitComments','caspitDetails'].forEach(function(id) { document.getElementById(id + 'Box').style.display = 'none'; });   // v1151
+  _quoteMode = 'new'; document.getElementById('caspitBody-quote').innerHTML = '';
   var c = document.getElementById('caspitComments'); if(c) { c.value=''; _cqDetFit(c); }   // v1008
   var d = document.getElementById('caspitDetails');  if(d) { d.value=''; _cqDetFit(d); }   // v1008
   document.getElementById('caspitOverlay').style.display = 'flex';
@@ -13592,46 +13679,37 @@ function switchCaspitTab(tab) {
 }
 
 function _caspitLoadData() {
-  var body = getCaspitBody();
-  if (body) body.innerHTML = '<div style="padding:32px;text-align:center;color:#aaa;">⏳ Loading Caspit contacts…</div>';
-  var sheetDone = false, contactsDone = false, clientsDone = false, rendered = false;
-  // v970: this fires seconds later, whenever the slowest of the 3 fetches finally lands (can be
-  // long — v967 documented 7-35s on a cold Apps Script wake-up). It used to call
-  // _renderCaspitBody() unconditionally, which WIPES AND REBUILDS whatever tab is on screen —
-  // including mid-typed quote lines, or a form _restoreCqSnapshotIfAny() just finished restoring.
-  // The quote tab already loads what it needs on its own (_renderCaspitQuoteTab has its own
-  // Caspit-contacts fetch) and doesn't depend on this 3-way load finishing, so it's safe — and
-  // necessary — to just skip the rebuild there. _buildMatchMap() still runs either way (harmless,
-  // no DOM writes) so client auto-matching stays fresh for when the user actually picks a client.
+  var seq = ++_cpLd.seq, sheetDone = false, sheetOk = false, contactsDone = false, clientsDone = false, rendered = false;
+  _cpLd.st = 'loading';
+  if (_caspitTab === 'invoice' && _caspitDocType === 1) _renderCaspitInvoiceTab();
+  // v970: this fires seconds later, when the slowest of the 3 fetches lands (7-35s on a cold Apps Script).
+  // v1151: only the list of jobs to invoice is drawn again — it is the only part that waits for these three. A form being
+  // filled in another tab (quotation, receipt, transactions) is never rebuilt under his fingers.
   function tryRender() {
-    if (sheetDone && contactsDone && clientsDone && !rendered) {
-      rendered = true;
-      _buildMatchMap();
-      if (_caspitTab !== 'quote') _renderCaspitBody();
-    }
+    if (seq !== _cpLd.seq || !sheetDone || !contactsDone || !clientsDone || rendered) return;
+    rendered = true;
+    _cpLd.st = sheetOk ? 'ok' : 'err';
+    _buildMatchMap();
+    if (_caspitTab === 'invoice' && _caspitDocType === 1) _renderCaspitInvoiceTab();
   }
 
-  // Load sheet jobs (getInvoiceReadyJobs with fallback to getInvoices)
-  fetch(SHEETS_URL + '?action=getInvoiceReadyJobs&_t=' + Date.now())
-    .then(function(r){ return r.json(); })
-    .then(function(data) {
-      invoicesData = (data || []).map(function(j) {
-        return { id: j.jobId||j.id||'', client: j.client||'', desc: j.description||j.desc||'',
-                 grossProfit: parseFloat(j.grossProfit)||0,
-                 income: (function(){ var inc=parseFloat(j.income)||0; var pr=parseFloat(j.price)||0; var qty=parseFloat(j.qty)||1; return inc||(pr*qty)||0; })(),
-                 po: j.poNumber||j.po||'', hours: j.hours||0 };
-      });
-      _caspitInvoiceJobs = invoicesData; sheetDone = true; tryRender();
-    })
-    .catch(function() {
-      fetch(SHEETS_URL + '?action=getInvoices').then(function(r){ return r.json(); }).then(function(d) {
-        invoicesData = d || []; _caspitInvoiceJobs = invoicesData; sheetDone = true; tryRender();
-      }).catch(function() { sheetDone = true; tryRender(); });
+  // Load sheet jobs (getInvoiceReadyJobs with fallback to getInvoices). v1151: an answer that is not a list = a failure, not "no jobs"
+  var toJobs = function(data) {
+    if (!Array.isArray(data)) throw new Error('not a list');
+    return data.map(function(j) {
+      return { id: j.jobId||j.id||'', client: j.client||'', desc: j.description||j.desc||'',
+               grossProfit: parseFloat(j.grossProfit)||0,
+               income: (function(){ var inc=parseFloat(j.income)||0; var pr=parseFloat(j.price)||0; var qty=parseFloat(j.qty)||1; return inc||(pr*qty)||0; })(),
+               po: j.poNumber||j.po||'', hours: j.hours||0 };
     });
+  };
+  _cpGet(SHEETS_URL + '?action=getInvoiceReadyJobs&_t=' + Date.now()).then(toJobs)
+    .catch(function() { return _cpGet(SHEETS_URL + '?action=getInvoices&_t=' + Date.now()).then(toJobs); })
+    .then(function(list) { if (seq !== _cpLd.seq) return; invoicesData = list; _caspitInvoiceJobs = list; sheetOk = true; sheetDone = true; tryRender(); })
+    .catch(function() { if (seq !== _cpLd.seq) return; _caspitInvoiceJobs = []; sheetDone = true; tryRender(); });
 
   // Load Clients sheet data (for caspitId lookup)
-  fetch(SHEETS_URL + '?action=getClients&full=1')
-    .then(function(r){ return r.json(); })
+  _cpGet(SHEETS_URL + '?action=getClients&full=1')
     .then(function(data) {
       _sheetClientsData = Array.isArray(data) ? data.filter(function(d){ return d && typeof d === 'object'; }) : [];
       clientsDone = true; tryRender();
@@ -13651,7 +13729,7 @@ function _caspitLoadData() {
             .then(function(d2){
               var p2 = _parseContactsResp(d2);
               _caspitContacts = p2.ok ? p2.list : [];
-              showToast(p2.ok ? ('✓ ' + _caspitContacts.length + ' contacts loaded') : ('⚠️ Contacts error: ' + p2.error), p2.ok ? 3000 : 5000);
+              if (!p2.ok) showToast('⚠️ Contacts error: ' + p2.error, 5000);
               contactsDone = true; tryRender();
             })
             .catch(function(e2){ _caspitContacts = []; showToast('⚠️ Contacts error: ' + e2.message, 5000); contactsDone = true; tryRender(); });
@@ -13659,7 +13737,6 @@ function _caspitLoadData() {
         return;
       }
       _caspitContacts = parsed.list;
-      showToast('✓ ' + _caspitContacts.length + ' contacts loaded', 3000);
       contactsDone = true; tryRender();
     })
     .catch(function(err) {
@@ -13691,6 +13768,13 @@ function _buildMatchMap() {
     if (c.name && c.caspitId) {
       _caspitMatchMap[c.name] = c.caspitId;
     }
+  });
+
+  // v1151: the sheet tab and the Clients row may be spelled a little differently (PAL-YAM / Pal yam) — same rule as in the quotation
+  _caspitInvoiceJobs.forEach(function(job) {
+    if (_caspitMatchMap[job.client] || !_cspNorm(job.client)) return;
+    var r = _sheetClientsData.filter(function(c) { return c.caspitId && _cspNorm(c.name) === _cspNorm(job.client); })[0];
+    if (r) _caspitMatchMap[job.client] = r.caspitId;
   });
 
   // Fallback: auto-match from Caspit contacts list for any unmatched clients
@@ -13725,57 +13809,39 @@ function caspitCreateDispatch() {
 
 // ── Invoice List tab (להוציא חש) ──────────────────────
 function _renderCaspitInvoiceListTab() {
-  var body = getCaspitBody(); if (!body) return;
-  body.innerHTML = '<div style="padding:40px;text-align:center;color:#aaa;font-size:15px;">⏳ טוען חשבוניות אחרונות…</div>';
+  var body = document.getElementById('caspitBody-invoicelist'); if (!body) return;
+  _cpBackFn = null;
+  body.innerHTML = _cpMsg('⏳', 'Loading the last invoices…');
+  var fail = function(msg) { body.innerHTML = _cpMsg('⚠️', 'The invoices did not load', msg, _cpBtn('Try again', '_renderCaspitInvoiceListTab()')); };
   _caspitFetch(CASPIT_PROXY_URL + '?action=listInvoices')
     .then(function(r){ return r.json(); })
     .then(function(list){
-      if (!Array.isArray(list)) {
-        var msg = (list && (list.error || list.Message)) ? String(list.error || list.Message) : 'תשובה לא תקינה';
-        body.innerHTML = '<div style="padding:28px;text-align:center;color:#e53935;font-size:13px;">⚠️ ' + msg + '<div style="font-size:11px;color:#888;margin-top:8px;">אם כתוב Unknown action — צריך לפרסם את ה-Worker (v17)</div></div>';
-        return;
-      }
-      if (!list.length) { body.innerHTML = '<div style="padding:32px;text-align:center;color:#aaa;">אין חשבוניות</div>'; return; }
-      // group by client (already newest-first from worker), cap 10 per client
-      var groups = {}, order = [];
-      list.forEach(function(inv){
-        var c = inv.CustomerBusinessName || '—';
-        if (!groups[c]) { groups[c] = []; order.push(c); }
-        if (groups[c].length < 10) groups[c].push(inv);
-      });
-      var html = '<input id="lastInvSearch" type="text" placeholder="חיפוש לקוח / מספר…" oninput="_filterLastInvoices(this.value)" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;margin-bottom:12px;">' +
-        '<div id="lastInvList">' + _lastInvoicesHtml(order, groups) + '</div>';
-      body.innerHTML = html;
+      if (!Array.isArray(list)) { fail(_cpE((list && (list.error || list.Message)) || 'Caspit gave no list')); return; }
       _lastInvoicesCache = list;
+      if (!_cpBackFn) _cpInvList();
     })
-    .catch(function(){ body.innerHTML = '<div style="padding:32px;text-align:center;color:#e53935;">שגיאה בטעינת חשבוניות מכספית</div>'; });
+    .catch(function(){ fail('No connection to Caspit'); });
+}
+function _cpInvList(q) {   // v1151: draws the loaded list; also the way back from one invoice
+  var body = document.getElementById('caspitBody-invoicelist'); if (!body) return;
+  _cpBackFn = null; _cpHead();
+  if (!_lastInvoicesCache.length) { body.innerHTML = _cpMsg('📋', 'No invoices yet'); return; }
+  body.innerHTML = '<input id="lastInvSearch" class="cp-in" type="search" dir="auto" placeholder="Search client or number…" aria-label="Search" oninput="_filterLastInvoices(this.value)" style="margin-bottom:11px;"><div id="lastInvList"></div>';
+  document.getElementById('lastInvSearch').value = q || ''; _filterLastInvoices(q || '');
 }
 
 var _lastInvoicesCache = [];
 
 function _lastInvoicesHtml(order, groups) {
-  var html = '';
-  order.forEach(function(client){
+  return order.map(function(client) {
     var cc = clientColor(client);
-    html += '<div style="font-size:12px;font-weight:900;color:#fff;padding:6px 12px;border-radius:8px;margin:10px 0 6px;background:' + (cc.solid||'#555') + ';">' + client + '</div>';
-    groups[client].forEach(function(inv){
+    return '<div class="cp-card"><div class="cp-ch"><span class="cp-tag" style="background:' + (cc.solid||'#555') + ';">' + _cpE(client) + '</span></div>' + groups[client].map(function(inv) {
       var dateStr = inv.Date ? new Date(inv.Date).toLocaleDateString('he-IL') : '';
-      var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total;
-      var paid = !(open > 0.5);
-      var badge = paid
-        ? '<span style="font-size:9px;font-weight:900;background:#2e7d32;color:#fff;padding:2px 7px;border-radius:5px;">שולמה</span>'
-        : '<span style="font-size:9px;font-weight:900;background:#c62828;color:#fff;padding:2px 7px;border-radius:5px;">פתוחה ₪' + Math.round(open).toLocaleString() + '</span>';
-      html += '<div onclick="_showInvoiceInfo(\'' + String(inv.Number||'').replace(/'/g,"\\'") + '\')" style="border:0.5px solid #e0e0e0;border-radius:10px;padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;cursor:pointer;">' +
-        '<div style="flex:1;min-width:0;">' +
-          '<div style="font-size:12px;font-weight:700;color:#555;">' + (inv.Number||'') + (dateStr?' · '+dateStr:'') + '</div>' +
-          (inv.Description ? '<div style="font-size:13px;font-weight:600;color:#111;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inv.Description + '</div>' : '') +
-          '<div style="font-size:11px;margin-top:3px;">' + badge + ' <span style="color:#bbb;">› לפרטים</span></div>' +
-        '</div>' +
-        '<div style="font-size:15px;font-weight:800;color:#111;flex-shrink:0;">₪' + Math.round(inv.Total||0).toLocaleString() + '</div>' +
-      '</div>';
-    });
-  });
-  return html;
+      var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total, paid = !(open > 0.5);
+      return '<div class="cp-r" onclick="_showInvoiceInfo(\'' + _cpJ(inv.Number) + '\')"><div class="cp-t"><b>' + _cpE(inv.Description || inv.Number) + '</b><small><bdi>' + _cpE(inv.Number) + '</bdi>' + (dateStr ? ' · <bdi>' + dateStr + '</bdi>' : '') + '</small></div>' +
+        '<div class="cp-p">₪' + Math.round(inv.Total||0).toLocaleString() + '<br><span class="cp-bg' + (paid ? '' : ' no') + '" dir="ltr">' + (paid ? 'Paid' : 'Open' + (Math.round(open) !== Math.round(inv.Total||0) ? ' ₪' + Math.round(open).toLocaleString() : '')) + '</span></div></div>';
+    }).join('') + '</div>';
+  }).join('');
 }
 
 function _filterLastInvoices(q) {
@@ -13789,36 +13855,23 @@ function _filterLastInvoices(q) {
     if (groups[c].length < 10) groups[c].push(inv);
   });
   var el = document.getElementById('lastInvList');
-  if (el) el.innerHTML = order.length ? _lastInvoicesHtml(order, groups) : '<div style="padding:24px;text-align:center;color:#aaa;">אין תוצאות</div>';
+  if (el) el.innerHTML = order.length ? _lastInvoicesHtml(order, groups) : _cpMsg('🔍', 'Nothing found');
 }
 
 function _showInvoiceInfo(number) {
   var inv = _lastInvoicesCache.filter(function(x){ return String(x.Number||'') === String(number); })[0];
   if (!inv) return;
-  var body = getCaspitBody(); if (!body) return;
+  var body = document.getElementById('caspitBody-invoicelist'); if (!body) return;
+  var q = (document.getElementById('lastInvSearch') || {}).value || '';
+  _cpBackFn = function() { _cpInvList(q); };
+  _cpHead('Invoice ' + (inv.Number || ''));
   var dateStr = inv.Date ? new Date(inv.Date).toLocaleDateString('he-IL') : '';
-  var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total;
-  var paid = !(open > 0.5);
-  function row(label, val) {
-    if (val === '' || val === null || val === undefined) return '';
-    return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f5f5f5;">' +
-      '<span style="font-size:13px;color:#888;flex-shrink:0;">' + label + '</span>' +
-      '<span style="font-size:13px;font-weight:600;color:#111;text-align:left;margin-right:12px;">' + val + '</span></div>';
-  }
-  body.innerHTML =
-    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">' +
-      '<button onclick="_renderCaspitInvoiceListTab()" style="background:#f0f0f0;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">← חזור</button>' +
-      '<span style="font-size:14px;font-weight:900;color:#111;">חשבונית ' + (inv.Number||'') + '</span>' +
-    '</div>' +
-    '<div style="direction:rtl;text-align:right;">' +
-      row('לקוח', inv.CustomerBusinessName) +
-      row('תאריך', dateStr) +
-      row('תיאור', inv.Description) +
-      row('סכום כולל', '₪' + Math.round(inv.Total||0).toLocaleString()) +
-      row('סטטוס', paid ? 'שולמה ✓' : 'פתוחה') +
-      (!paid ? row('יתרה פתוחה', '₪' + Math.round(open).toLocaleString()) : '') +
-    '</div>' +
-    '<div id="invFullDetail" style="margin-top:10px;font-size:12px;color:#aaa;direction:rtl;text-align:right;">⏳ טוען פירוט מלא…</div>';
+  var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total, paid = !(open > 0.5), cc = clientColor(inv.CustomerBusinessName || '—');
+  function row(label, val) { return val === '' || val == null ? '' : '<div class="cp-kv" dir="ltr"><span>' + label + '</span><b dir="auto">' + val + '</b></div>'; }
+  body.innerHTML = '<div class="cp-card"><div class="cp-ch"><span class="cp-tag" style="background:' + (cc.solid||'#555') + ';">' + _cpE(inv.CustomerBusinessName || '—') + '</span><span class="cp-bg' + (paid ? '' : ' no') + '" style="margin-right:auto;">' + (paid ? 'Paid' : 'Open') + '</span></div><div style="padding:4px 13px 8px;">' +
+      row('Number', _cpE(inv.Number)) + row('Date', dateStr) + row('Description', _cpE(inv.Description)) + row('Total', '₪' + Math.round(inv.Total||0).toLocaleString()) + (!paid ? row('Still open', '₪' + Math.round(open).toLocaleString()) : '') +
+    '</div></div><div id="invFullDetail" dir="ltr" style="font-size:13px;color:#75687c;text-align:center;">⏳ Loading the lines…</div>' +
+    '<div style="text-align:center;">' + _cpBtn('‹ All invoices', '_cpBack()') + '</div>';
   // Enrich with line items + comments from the full Caspit document
   _caspitFetch(CASPIT_PROXY_URL + '?action=getDocument&number=' + encodeURIComponent(inv.Number||'') + '&trxTypeId=1')
     .then(function(r){ return r.json(); })
@@ -13827,19 +13880,14 @@ function _showInvoiceInfo(number) {
       var doc = res && res.rawResponse ? res.rawResponse : null;
       if (!doc) { elx.innerHTML = ''; return; }
       var lines = doc.DocumentLines || [];
-      var linesHtml = lines.length ? '<div style="font-size:12px;font-weight:700;color:#888;margin:10px 0 4px;">פירוט שורות</div>' + lines.map(function(l){
-        var name = l.ProductName || l.Details || '';
-        var qty = (l.Qty != null) ? l.Qty : 1;
-        var up = (l.UnitPrice != null) ? l.UnitPrice : 0;
-        return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f8f8f8;font-size:12px;">' +
-          '<span style="flex:1;color:#111;">' + name + '</span>' +
-          '<span style="color:#555;margin-right:8px;white-space:nowrap;">' + qty + ' × ₪' + Number(up).toLocaleString() + '</span></div>';
-      }).join('') : '';
-      var comments = doc.Comments ? '<div style="font-size:12px;font-weight:700;color:#888;margin:10px 0 4px;">הערות</div><div style="font-size:13px;color:#333;">' + doc.Comments + '</div>' : '';
-      var details = (doc.Details && doc.Details !== inv.Description) ? '<div style="font-size:12px;font-weight:700;color:#888;margin:10px 0 4px;">פרטים</div><div style="font-size:13px;color:#333;">' + doc.Details + '</div>' : '';
-      elx.innerHTML = linesHtml + details + comments;
+      var box = function(t, h) { return '<div class="cp-card cp-pad" style="text-align:right;"><div class="cp-lb" dir="ltr" style="text-align:left;">' + t + '</div>' + h + '</div>'; };
+      elx.innerHTML = (lines.length ? box('Lines', lines.map(function(l) {
+          return '<div class="cp-kv" dir="rtl"><b style="text-align:right;flex:1;">' + _cpE(l.ProductName || l.Details || '') + '</b><span dir="ltr">' + (l.Qty != null ? l.Qty : 1) + ' × ₪' + Number(l.UnitPrice != null ? l.UnitPrice : 0).toLocaleString() + '</span></div>';
+        }).join('')) : '') +
+        (doc.Details && doc.Details !== inv.Description && String(doc.Details).trim() ? box('Internal note', '<div dir="auto" style="font-size:14px;color:#2a1f30;white-space:pre-wrap;">' + _cpE(doc.Details) + '</div>') : '') +
+        (doc.Comments ? box('Note to client', '<div dir="auto" style="font-size:14px;color:#2a1f30;white-space:pre-wrap;">' + _cpE(doc.Comments) + '</div>') : '');
     })
-    .catch(function(){ var elx = document.getElementById('invFullDetail'); if (elx) elx.innerHTML = ''; });
+    .catch(function(){ var elx = document.getElementById('invFullDetail'); if (elx) elx.innerHTML = 'The lines did not load'; });
 }
 
 function markInvoiceIssued(jobId, client) {
@@ -13905,37 +13953,36 @@ var _openInvoices = [];
 var _selectedInvoiceIdx = -1;
 
 function _docTypeButtonsHtml() {
-  return '<div style="display:flex;gap:8px;margin-bottom:14px;">' +
-    '<button onclick="_caspitSetDocType(1)" style="flex:1;padding:9px;border-radius:10px;border:2px solid ' + (_caspitDocType===1?'#0d47a1':'#ddd') + ';background:' + (_caspitDocType===1?'#e8f0fe':'#fff') + ';font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitDocType===1?'#0d47a1':'#555') + ';">חשבונית מס</button>' +
-    '<button onclick="_caspitSetDocType(2)" style="flex:1;padding:9px;border-radius:10px;border:2px solid ' + (_caspitDocType===2?'#0d47a1':'#ddd') + ';background:' + (_caspitDocType===2?'#e8f0fe':'#fff') + ';font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitDocType===2?'#0d47a1':'#555') + ';">קבלה</button>' +
-  '</div>';
+  var b = function(t, l) { return '<button type="button" onclick="_caspitSetDocType(' + t + ')" aria-pressed="' + (_caspitDocType === t) + '"' + (_caspitDocType === t ? ' class="on"' : '') + '>' + l + '</button>'; };
+  return '<div class="cp-seg" dir="ltr">' + b(1, 'Tax invoice') + b(2, 'Receipt') + '</div>';
 }
 
 function _renderReceiptPicker(body) {
-  var createBtn = document.getElementById('caspitCreateBtn');
-  if (createBtn) createBtn.style.display = 'none'; // receipts have their own create button
-  _selectedInvoiceIdx = -1;
+  _selectedInvoiceIdx = -1;   // receipts have their own create button; _cpBar hides the bottom bar here
   body.innerHTML = _docTypeButtonsHtml() +
-    '<div style="font-size:13px;color:#555;margin-bottom:10px;font-weight:700;">בחר חשבונית פתוחה ליצירת קבלה</div>' +
-    '<input id="receiptSearch" type="text" placeholder="חיפוש לקוח / מספר..." oninput="_filterOpenInvoices(this.value)" style="width:100%;padding:10px;border:1.5px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;margin-bottom:10px;">' +
-    '<div id="openInvList"><div style="text-align:center;padding:28px;color:#aaa;"><div style="font-size:24px;">⏳</div>טוען חשבוניות פתוחות...</div></div>';
+    '<input id="receiptSearch" class="cp-in" type="search" dir="auto" placeholder="Search client, number or amount…" aria-label="Search" oninput="_filterOpenInvoices(this.value)" style="margin-bottom:11px;">' +
+    '<div id="openInvList"></div>';
   _fetchOpenInvoices();
 }
 
 function _fetchOpenInvoices() {
   var el = document.getElementById('openInvList');
-  if (el) el.innerHTML = '<div style="text-align:center;padding:28px;color:#aaa;"><div style="font-size:24px;">⏳</div>טוען חשבוניות פתוחות...</div>';
+  _cpBackFn = null; _cpRcShow(true);
+  if (el) el.innerHTML = _cpMsg('⏳', 'Loading open invoices…');
   _caspitFetch(CASPIT_PROXY_URL + '?action=listOpenInvoices')
     .then(function(r){ return r.json(); })
     .then(function(list){
-      _openInvoices = Array.isArray(list) ? list : [];
+      if (!Array.isArray(list)) throw new Error((list && (list.error || list.Message)) || 'Caspit gave no list');   // v1151: an error is not "no open invoices"
+      _openInvoices = list;
       _renderOpenInvoiceList(_openInvoices);
     })
-    .catch(function(){
-      var e = document.getElementById('openInvList');
-      if (e) e.innerHTML = '<div style="text-align:center;padding:20px;color:#c62828;">שגיאה בטעינת חשבוניות. <span onclick="_fetchOpenInvoices()" style="color:#0d47a1;text-decoration:underline;cursor:pointer;">נסה שוב</span></div>';
+    .catch(function(e){
+      var x = document.getElementById('openInvList');
+      if (x) x.innerHTML = _cpMsg('⚠️', 'The open invoices did not load', _cpE(e && e.message), _cpBtn('Try again', '_fetchOpenInvoices()'));
     });
 }
+function _cpRcShow(on) { var q = document.getElementById('receiptSearch'); if (q) q.style.display = on ? '' : 'none'; }
+function _cpRcList() { _cpBackFn = null; _cpRcShow(true); _filterOpenInvoices((document.getElementById('receiptSearch') || {}).value || ''); _cpHead(); }   // back from one invoice to the list
 
 function _filterOpenInvoices(q) {
   q = (q||'').toLowerCase().trim();
@@ -13948,24 +13995,13 @@ function _filterOpenInvoices(q) {
 
 function _renderOpenInvoiceList(list) {
   var el = document.getElementById('openInvList'); if (!el) return;
-  if (!list.length) { el.innerHTML = '<div style="text-align:center;padding:24px;color:#aaa;">אין חשבוניות פתוחות</div>'; return; }
-  el.innerHTML = list.map(function(inv){
-    var realIdx = _openInvoices.indexOf(inv);
+  if (!list.length) { el.innerHTML = _openInvoices.length ? _cpMsg('🔍', 'Nothing found') : _cpMsg('✅', 'No open invoices', 'Every invoice is paid.'); return; }
+  el.innerHTML = '<div class="cp-card">' + list.map(function(inv){
     var dateStr = inv.Date ? new Date(inv.Date).toLocaleDateString('he-IL') : '';
     var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total;
-    return '<div onclick="_selectInvoiceForReceipt(' + realIdx + ')" style="border:1.5px solid #e0e0e0;border-radius:11px;padding:11px 13px;margin-bottom:8px;cursor:pointer;background:#fff;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;">' +
-        '<div style="flex:1;">' +
-          '<div style="font-size:14px;font-weight:800;color:#111;">' + (inv.CustomerBusinessName||'—') + '</div>' +
-          '<div style="font-size:11px;color:#888;margin-top:2px;">' + (inv.Number||'') + (dateStr?' · '+dateStr:'') + '</div>' +
-        '</div>' +
-        '<div style="text-align:left;">' +
-          '<div style="font-size:15px;font-weight:900;color:#c62828;">₪' + Math.round(open).toLocaleString() + '</div>' +
-          '<div style="font-size:10px;color:#aaa;">פתוח לתשלום</div>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
+    return '<div class="cp-r" onclick="_selectInvoiceForReceipt(' + _openInvoices.indexOf(inv) + ')"><div class="cp-t"><b>' + _cpE(inv.CustomerBusinessName||'—') + '</b><small><bdi>' + _cpE(inv.Number) + '</bdi>' + (dateStr ? ' · <bdi>' + dateStr + '</bdi>' : '') + '</small></div>' +
+      '<div class="cp-p" style="color:#c62828;">₪' + Math.round(open).toLocaleString() + '<u style="color:#75687c;">open</u></div></div>';
+  }).join('') + '</div>';
 }
 
 function _selectInvoiceForReceipt(idx) {
@@ -13975,28 +14011,24 @@ function _selectInvoiceForReceipt(idx) {
   var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total;
   var dateStr = inv.Date ? new Date(inv.Date).toLocaleDateString('he-IL') : '';
   var todayIso = new Date().toISOString().slice(0,10);
-  el.innerHTML = '<div style="border:2px solid #0d47a1;border-radius:13px;padding:15px;background:#f7faff;">' +
-    '<div style="font-size:15px;font-weight:900;color:#111;margin-bottom:3px;">' + (inv.CustomerBusinessName||'—') + '</div>' +
-    '<div style="font-size:11px;color:#888;margin-bottom:14px;">חשבונית ' + (inv.Number||'') + (dateStr?' · '+dateStr:'') + '</div>' +
-    '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:4px;">💵 סכום הקבלה (₪)</label>' +
-    '<input id="receiptAmt" type="number" value="' + Math.round(open) + '" style="width:100%;padding:11px;border:1.5px solid #0d47a1;border-radius:9px;font-size:16px;font-weight:700;text-align:center;font-family:Heebo,sans-serif;box-sizing:border-box;margin-bottom:12px;">' +
-    '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:4px;">📅 תאריך תשלום</label>' +
-    '<input id="receiptDate" type="date" value="' + todayIso + '" style="width:100%;padding:10px;border:1.5px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;margin-bottom:8px;">' +
-    '<div style="font-size:11px;color:#888;margin-bottom:14px;">אמצעי תשלום: העברה בנקאית</div>' +
-    '<div style="display:flex;gap:8px;">' +
-      '<button onclick="_renderOpenInvoiceList(_openInvoices)" style="flex:1;padding:12px;background:#f0f0f0;color:#444;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">חזור</button>' +
-      '<button id="receiptCreateBtn" onclick="_createReceiptForInvoice()" style="flex:2;padding:12px;background:#0d47a1;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">🧾 צור קבלה</button>' +
-    '</div>' +
-  '</div>';
+  _cpBackFn = _cpRcList; _cpRcShow(false); _cpHead('Receipt for invoice ' + (inv.Number || ''));
+  el.innerHTML = '<div class="cp-card cp-pad"><div class="cp-t" style="margin-bottom:13px;"><b style="font-size:16px;">' + _cpE(inv.CustomerBusinessName||'—') + '</b><small dir="ltr" style="text-align:right;">Invoice ' + _cpE(inv.Number) + (dateStr ? ' · ' + dateStr : '') + '</small></div>' +
+    '<label class="cp-lb" for="receiptAmt" dir="ltr">Amount received (₪)</label>' +
+    '<input id="receiptAmt" class="cp-in" type="number" inputmode="decimal" value="' + Math.round(open) + '" style="font-weight:800;text-align:center;margin-bottom:12px;">' +
+    '<label class="cp-lb" for="receiptDate" dir="ltr">Payment date</label>' +
+    '<input id="receiptDate" class="cp-in" type="date" value="' + todayIso + '" style="margin-bottom:9px;">' +
+    '<div dir="ltr" style="font-size:12.5px;color:#75687c;margin-bottom:14px;">Paid by bank transfer</div>' +
+    '<div dir="ltr" style="display:flex;gap:8px;"><button type="button" class="cp-b2" onclick="_cpRcList()" style="flex:1;">Back</button>' +
+      '<button type="button" id="receiptCreateBtn" class="cp-b1" onclick="_createReceiptForInvoice()" style="flex:2;">Create receipt</button></div></div>';
 }
 
 function _createReceiptForInvoice() {
   var inv = _openInvoices[_selectedInvoiceIdx]; if (!inv) return;
   var amt = parseFloat((document.getElementById('receiptAmt')||{}).value) || 0;
   var pdate = (document.getElementById('receiptDate')||{}).value || new Date().toISOString().slice(0,10);
-  if (!amt || amt <= 0) { showToast('הכנס סכום תקין'); return; }
+  if (!amt || amt <= 0) { showToast('Enter a valid amount'); return; }
   var btn = document.getElementById('receiptCreateBtn');
-  if (btn) { btn.textContent = '⏳ יוצר...'; btn.disabled = true; }
+  if (btn) { btn.textContent = '⏳ Creating…'; btn.disabled = true; }
   var payload = {
     TrxTypeId: 2,
     DocumentId: 'YB-R-' + Date.now(),
@@ -14027,57 +14059,57 @@ function _createReceiptForInvoice() {
   .then(function(r){ return r.json(); })
   .then(function(result){
     if (result && (result.number || result.DocumentNumber || result.documentId || result.Id) && result.status !== 'error') {
-      showToast('✓ קבלה נוצרה: ' + (result.number || ''));
+      showToast('✓ Receipt created: ' + (result.number || ''));
       _fetchOpenInvoices(); // refresh — the paid invoice should drop off
       try { _spAfterReceipt(inv, pdate, amt); } catch (_eSp) {}   // v1018: which subcontractor jobs did this invoice cover?
     } else {
-      if (btn) { btn.textContent = '🧾 צור קבלה'; btn.disabled = false; }
+      if (btn) { btn.textContent = 'Create receipt'; btn.disabled = false; }
       var rr = result.rawResponse || {};
       var detail = rr.ExceptionMessage || rr.Message || rr.error ||
                    (rr.ModelState ? JSON.stringify(rr.ModelState) : '') ||
                    (typeof rr === 'string' ? rr : '') ||
-                   result.error || 'שגיאה ביצירת קבלה';
+                   result.error || 'The receipt was not created';
       try { console.log('Receipt create failed — full result:', JSON.stringify(result)); } catch(e) {}
       showToast('⚠️ ' + String(detail).slice(0, 300), 9000);
     }
   })
   .catch(function(){
-    if (btn) { btn.textContent = '🧾 צור קבלה'; btn.disabled = false; }
-    showToast('שגיאת רשת ביצירת קבלה');
+    if (btn) { btn.textContent = 'Create receipt'; btn.disabled = false; }
+    showToast('⚠️ No connection — check in Caspit whether the receipt was created', 9000);
   });
 }
 
 function _renderCaspitInvoiceTab() {
-  var body = getCaspitBody(); if (!body) return;
-  var createBtn = document.getElementById('caspitCreateBtn');
-  if (createBtn) { createBtn.textContent = '💼 Create Document'; createBtn.style.display = ''; }
-  if (_caspitDocType === 2) { _renderReceiptPicker(body); return; }
-  if (!_caspitInvoiceJobs.length) { body.innerHTML = '<div style="padding:32px;text-align:center;color:#aaa;">אין עבודות להוציא חש</div>'; return; }
+  var body = document.getElementById('caspitBody-invoice'); if (!body) return;
+  _cpBackFn = null;
+  if (_caspitDocType === 2) { _renderReceiptPicker(body); _cpHead(); _cpBar(); return; }
+  if (!_cpLd.st) { _caspitLoadData(); return; }   // opened from a note: the jobs were not asked for yet (it draws this tab itself)
+  if (_cpLd.st !== 'ok' || !_caspitInvoiceJobs.length) {   // v1151: loading ≠ failed ≠ none
+    body.innerHTML = _docTypeButtonsHtml() + (_cpLd.st === 'loading' ? _cpMsg('⏳', 'Loading the jobs…', 'The first time can take up to half a minute.')
+      : _cpLd.st === 'err' ? _cpMsg('⚠️', 'The jobs did not load', 'There may be jobs waiting for an invoice.', _cpBtn('Try again', '_caspitLoadData()'))
+      : _cpMsg('✅', 'Everything is invoiced', 'A job whose invoice column says "להוציא חש" shows up here.', _cpBtn('Last invoices', "toggleCaspitAccordion(\'invoicelist\')")));
+    _cpHead(); _cpBar(); return;
+  }
 
   _caspitJobList = _caspitInvoiceJobs.map(function(j) {
     return { id: j.id, client: j.client, gp: parseFloat(j.grossProfit)||0, income: parseFloat(j.income)||parseFloat(j.price)||parseFloat(j.grossProfit)||0, price: parseFloat(j.price)||0, qty: parseFloat(j.qty)||1, desc: j.desc||'', po: j.poNumber||j.po||'', dateEnd: j.dateEnd||'' };
   }).map(_cjApplyEdit);   // v1060
 
-  var html = '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
-    '<button onclick="_caspitSetDocType(1)" style="flex:1;padding:9px;border-radius:10px;border:2px solid ' + (_caspitDocType===1?'#0d47a1':'#ddd') + ';background:' + (_caspitDocType===1?'#e8f0fe':'#fff') + ';font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitDocType===1?'#0d47a1':'#555') + ';">חשבונית מס</button>' +
-    '<button onclick="_caspitSetDocType(2)" style="flex:1;padding:9px;border-radius:10px;border:2px solid ' + (_caspitDocType===2?'#0d47a1':'#ddd') + ';background:' + (_caspitDocType===2?'#e8f0fe':'#fff') + ';font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitDocType===2?'#0d47a1':'#555') + ';">קבלה</button>' +
-  '</div>' +
-  '<div style="display:flex;gap:8px;margin-bottom:14px;">' +
-    '<button onclick="_caspitSetGroupMode(\'client\')" id="cgrp-client" style="flex:1;padding:7px;border-radius:8px;border:2px solid ' + (_caspitGroupMode!=='job'?'#2e7d32':'#ddd') + ';background:' + (_caspitGroupMode!=='job'?'#e8f5e9':'#fff') + ';font-size:12px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitGroupMode!=='job'?'#2e7d32':'#555') + ';">מסמך לכל לקוח</button>' +
-    '<button onclick="_caspitSetGroupMode(\'job\')" id="cgrp-job" style="flex:1;padding:7px;border-radius:8px;border:2px solid ' + (_caspitGroupMode==='job'?'#2e7d32':'#ddd') + ';background:' + (_caspitGroupMode==='job'?'#e8f5e9':'#fff') + ';font-size:12px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;color:' + (_caspitGroupMode==='job'?'#2e7d32':'#555') + ';">מסמך לכל עבודה</button>' +
-  '</div>';
+  var gm = function(m, l) { var on = (_caspitGroupMode === 'job') === (m === 'job'); return '<button type="button" id="cgrp-' + m + '" onclick="_caspitSetGroupMode(\'' + m + '\')" aria-pressed="' + on + '"' + (on ? ' class="on"' : '') + '>' + l + '</button>'; };
+  var html = _docTypeButtonsHtml() + '<div class="cp-seg" dir="ltr">' + gm('client', 'One per client') + gm('job', 'One per job') + '</div>';
 
   var groups = {}, order = [];
   _caspitJobList.forEach(function(job, i) {
     job._idx = i;
+    if (_caspitSelected[job.id]) _caspitSelected[job.id] = job;   // v1151: the selection follows the list on the screen (row number, price)
     if (!groups[job.client]) { groups[job.client] = []; order.push(job.client); }
     groups[job.client].push(job);
   });
+  var sortedC = _caspitContacts.slice().sort(function(a,b){return (a.Name||'').localeCompare(b.Name||'');});
 
   order.forEach(function(client) {
     var matched = !!_caspitMatchMap[client];
-    var cc = clientColor(client);
-    var sortedC = _caspitContacts.slice().sort(function(a,b){return (a.Name||'').localeCompare(b.Name||'');});
+    var cc = clientColor(client), k = _cpK(client);
 
     // Try auto-match
     var autoMatch = _matchCaspitContact(client, _caspitContacts);
@@ -14086,38 +14118,28 @@ function _renderCaspitInvoiceTab() {
       matched = true;
     }
 
-    // Get display name from matched Caspit contact
-    var matchedContact = _caspitContacts.filter(function(c){ return (c.Id||c.ContactId||'') === (_caspitMatchMap[client]||''); })[0];
-    var displayName = matchedContact ? (matchedContact.Name || client) : client;
-
     var contactOpts = '<option value="">— Select Caspit contact —</option>';
     sortedC.forEach(function(c) {
       var cId = c.Id||c.ContactId||'';
       var sel = cId === (_caspitMatchMap[client]||'') ? ' selected' : '';
-      contactOpts += '<option value="' + cId.replace(/"/g,'&quot;') + '"' + sel + '>' + (c.Name||cId) + '</option>';
+      contactOpts += '<option value="' + _cpE(cId) + '"' + sel + '>' + _cpE(c.Name||cId) + '</option>';
     });
 
-    html += '<div style="margin-bottom:4px;">' +
-      '<div style="padding:6px 10px;font-size:11px;font-weight:900;color:#fff;background:' + cc.grad + ';display:flex;justify-content:space-between;align-items:center;">' +
-        '<span>' + displayName + '</span>' +
-        '<span style="font-size:10px;opacity:0.8;">' + (matched ? '✓ Caspit' : '⚠️ No match') + '</span>' +
-      '</div>' +
-      '<div style="padding:6px 10px;background:#f8f9fa;border-bottom:1px solid #eee;">' +
-        '<select onchange="_caspitSetManualContact(\'' + client.replace(/'/g,"\\'") + '\',this.value)" style="width:100%;padding:7px 10px;border:1.5px solid ' + (matched?'#2e7d32':'#e65100') + ';border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;background:#fff;">' +
-          contactOpts +
-        '</select>' +
-      '</div>' +
-      '<div id="cinfo_' + client.replace(/[^a-zA-Z0-9]/g,'_') + '" style="padding:4px 10px 6px;background:#f0f4ff;border-bottom:1px solid #eee;font-size:11px;color:#444;direction:rtl;min-height:14px;line-height:1.7;">' +
-        _caspitContactInfoHtml(_caspitMatchMap[client]||'') +
-      '</div>';
+    html += '<div class="cp-card"><div class="cp-ch"><span class="cp-tag" style="background:' + (cc.solid||'#555') + ';">' + _cpE(client) + '</span>' +
+        '<button type="button" id="cst_' + k + '" class="cp-st' + (matched ? '' : ' no') + '" onclick="_cpCt(\'' + k + '\')" aria-label="Caspit contact of this client"><bdi>' + _cpCtName(client) + '</bdi> ▾</button></div>' +
+      '<div id="cct_' + k + '" class="cp-ct"' + (matched ? ' style="display:none;"' : '') + '><label class="cp-lb" dir="ltr">Caspit contact</label>' +
+        '<select class="cp-in" onchange="_caspitSetManualContact(\'' + _cpJ(client) + '\',this.value)">' + contactOpts + '</select>' +
+        (sortedC.length ? '' : '<div class="cp-ci" dir="ltr" style="color:#c62828;">The contacts did not load. <span onclick="_caspitLoadData()" style="text-decoration:underline;font-weight:800;cursor:pointer;">Try again</span></div>') +
+        '<div id="cinfo_' + k + '" class="cp-ci">' + _caspitContactInfoHtml(_caspitMatchMap[client]||'') + '</div></div>';
     groups[client].forEach(function(job) {
       var sel = !!_caspitSelected[job.id];
-      html += '<div id="cjr' + job._idx + '" onclick="_caspitTap(' + job._idx + ')" style="padding:12px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:12px;cursor:pointer;background:' + (sel?'#e8f0fe':'#fff') + ';">' + _cjRowInner(job, sel) + '</div>' +
+      html += '<div id="cjr' + job._idx + '" class="cp-r' + (sel ? ' on' : '') + '" role="checkbox" aria-checked="' + sel + '" onclick="_caspitTap(' + job._idx + ')">' + _cjRowInner(job, sel) + '</div>' +
         '<div id="cedit' + job._idx + '" style="display:none;"></div>';   // v1060: edit panel (outside the tappable row)
     });
     html += '</div>';
   });
   body.innerHTML = html;
+  _cpHead(); _cpBar();
 }
 
 // ── v1060: edit a job's total / description for THIS invoice (Caspit gets only the final line; the sheet is updated after the document exists) ──
@@ -14130,29 +14152,24 @@ function _cjApplyEdit(job) {
 function _cjMoney(n) { return '₪' + (Math.round((+n || 0) * 100) / 100).toLocaleString('he-IL'); }
 function _cjPct(orig, now) { if (!(orig > 0)) return ''; var p = Math.round((now - orig) / orig * 1000) / 10; return (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p) + '%'; }
 function _cjRowInner(job, sel) {
-  var esc = function(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
-  var ed = job._ed, jobInc = job.income || 0, priceTag;
+  var ed = job._ed, inc = job.income || 0, price;
   if (ed) {
-    priceTag = (ed.origIncome > 0 && ed.origIncome !== ed.income ? '<span style="color:#999;text-decoration:line-through;">' + _cjMoney(ed.origIncome) + '</span>' : '') +
-      '<span style="color:#2e7d32;font-weight:900;">' + _cjMoney(ed.income) + '</span>' +
-      (ed.origIncome > 0 && ed.origIncome !== ed.income ? '<span style="color:' + (ed.income < ed.origIncome ? '#c62828' : '#e65100') + ';font-weight:700;direction:ltr;unicode-bidi:isolate;">(' + _cjPct(ed.origIncome, ed.income) + ')</span>' : '') +
-      '<span style="background:#ede7f6;color:#5e35b1;border-radius:6px;padding:0 6px;font-size:10.5px;font-weight:800;">✏️ נערך</span>';
-  } else if (jobInc > 0) {
-    priceTag = '<span style="color:#2e7d32;font-weight:700;">₪' + Math.round(jobInc).toLocaleString() + '</span>';
-  } else {
-    priceTag = '<input id="cprice' + job._idx + '" type="number" onclick="event.stopPropagation()" placeholder="₪ הזן מחיר" style="width:90px;padding:3px 6px;border:1.5px solid #e53935;border-radius:6px;font-size:12px;font-family:Heebo,sans-serif;color:#111;background:#fff5f5;">';
-  }
-  return '<div id="cdot' + job._idx + '" style="width:24px;height:24px;border-radius:50%;border:2px solid ' + (sel?'#0d47a1':'#ccc') + ';background:' + (sel?'#0d47a1':'#fff') + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:#fff;font-weight:700;">' + (sel?'✓':'') + '</div>' +
-    '<div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:700;color:#111;">' + esc(job.desc||job.id) + '</div>' +
-    '<div style="font-size:12px;color:#888;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + (job.po?'<span>מ.רכש: '+esc(job.po)+'</span>':'') + priceTag + '</div></div>' +
-    '<button onclick="event.stopPropagation();_cjEditOpen(' + job._idx + ')" aria-label="ערוך מחיר ותיאור" style="flex-shrink:0;width:36px;height:36px;border:1.5px solid #d1c4e9;background:#fff;border-radius:10px;font-size:16px;cursor:pointer;">✏️</button>';
+    var ch = ed.origIncome > 0 && ed.origIncome !== ed.income;
+    price = (ch ? '<s>' + _cjMoney(ed.origIncome) + '</s>' : '') + _cjMoney(ed.income) + (ch ? '<u style="color:' + (ed.income < ed.origIncome ? '#c62828' : '#c43e00') + ';">' + _cjPct(ed.origIncome, ed.income) + '</u>' : '');
+  } else if (inc > 0) price = _cjMoney(inc);
+  else price = '<input id="cprice' + job._idx + '" class="cp-in" type="number" inputmode="decimal" onclick="event.stopPropagation()" oninput="_cpBar()" dir="ltr" placeholder="₪ price" aria-label="Price" style="width:92px;border-color:#e53935;background:#fff5f5;">';
+  return '<div id="cdot' + job._idx + '" class="cp-cb">' + (sel?'✓':'') + '</div>' +
+    '<div class="cp-t"><b>' + _cpE(job.desc||job.id) + '</b><small><bdi>' + _cpE(job.id) + '</bdi>' + (job.po ? ' · <bdi>PO ' + _cpE(job.po) + '</bdi>' : '') + (ed ? ' · <span style="color:#6a1b9a;font-weight:800;">edited</span>' : '') + '</small></div>' +
+    '<div class="cp-p">' + price + '</div>' +
+    '<button type="button" class="cp-ed" onclick="event.stopPropagation();_cjEditOpen(' + job._idx + ')" aria-label="Edit price and description">✏️</button>';
 }
 function _cjRedrawRow(idx) {
   var job = _caspitJobList[idx]; if (!job) return;
   var row = document.getElementById('cjr' + idx); if (!row) return;
   var sel = !!_caspitSelected[job.id];
-  row.style.background = sel ? '#e8f0fe' : '#fff';
+  row.className = 'cp-r' + (sel ? ' on' : ''); row.setAttribute('aria-checked', sel ? 'true' : 'false');
   row.innerHTML = _cjRowInner(job, sel);
+  _cpBar();
 }
 function _cjEditOpen(idx) {
   var job = _caspitJobList[idx]; if (!job) return;
@@ -14162,19 +14179,19 @@ function _cjEditOpen(idx) {
   var ed = job._ed, origInc = ed ? ed.origIncome : (job.income || 0), origDesc = ed ? ed.origDesc : (job.desc || '');
   var typed = document.getElementById('cprice' + idx), curInc = job.income || (typed ? (parseFloat(typed.value) || 0) : 0);
   var escA = function(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
-  var inp = 'width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #d1c4e9;border-radius:9px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;';
-  pan.innerHTML = '<div style="padding:10px 12px 12px;background:#f7f3fc;border-bottom:1px solid #e0d7f0;direction:rtl;font-family:Heebo,sans-serif;">' +
-    '<div style="font-size:11.5px;font-weight:800;color:#5e35b1;margin-bottom:4px;">תיאור בחשבונית</div>' +
+  var inp = 'width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #d9cbdf;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;background:#fff;';
+  pan.innerHTML = '<div style="padding:10px 12px 12px;background:#faf6fc;border-bottom:1px solid #e6dcea;direction:rtl;font-family:Heebo,sans-serif;">' +
+    '<div style="font-size:11.5px;font-weight:800;color:#6a1b9a;margin-bottom:4px;" dir="ltr">Description on the invoice</div>' +
     '<textarea id="cedDesc' + idx + '" rows="2" style="' + inp + 'resize:vertical;">' + escA(job._ed ? (job.desc || '') : (_supInvText(job) || job.desc || '')) + '</textarea>' +   // v1109
-    '<div style="font-size:11.5px;font-weight:800;color:#5e35b1;margin:8px 0 4px;">סה״כ לפני מע״מ (₪)' + (origInc > 0 ? ' · מקור: ' + _cjMoney(origInc) : '') + '</div>' +
+    '<div style="font-size:11.5px;font-weight:800;color:#6a1b9a;margin:8px 0 4px;" dir="ltr">Total before VAT (₪)' + (origInc > 0 ? ' · was ' + _cjMoney(origInc) : '') + '</div>' +
     '<input id="cedTot' + idx + '" type="number" inputmode="decimal" min="0" step="any" value="' + (curInc > 0 ? (Math.round(curInc * 100) / 100) : '') + '" oninput="_cjEditInfo(' + idx + ')" style="' + inp + 'direction:ltr;text-align:right;">' +
-    '<div id="cedInfo' + idx + '" style="font-size:12px;font-weight:800;min-height:16px;margin-top:5px;"></div>' +
-    '<div style="display:flex;gap:8px;margin-top:9px;">' +
-      '<button onclick="_cjEditSave(' + idx + ')" style="flex:1;padding:10px;border:none;border-radius:10px;background:#5e35b1;color:#fff;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">שמור</button>' +
-      (ed ? '<button onclick="_cjEditReset(' + idx + ')" style="padding:10px 12px;border:1.5px solid #bbb;border-radius:10px;background:#fff;color:#555;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">↺ חזרה למקור</button>' : '') +
-      '<button onclick="_cjEditOpen(' + idx + ')" style="padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;background:#fff;color:#777;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">ביטול</button>' +
+    '<div id="cedInfo' + idx + '" style="font-size:12.5px;font-weight:800;min-height:16px;margin-top:5px;" dir="ltr"></div>' +
+    '<div dir="ltr" style="display:flex;gap:8px;margin-top:9px;">' +
+      '<button onclick="_cjEditSave(' + idx + ')" style="flex:1;padding:12px 10px;border:none;border-radius:10px;background:#6a1b9a;color:#fff;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">Save</button>' +
+      (ed ? '<button onclick="_cjEditReset(' + idx + ')" style="padding:12px;border:1.5px solid #bbb;border-radius:10px;background:#fff;color:#555;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">↺ Original</button>' : '') +
+      '<button onclick="_cjEditOpen(' + idx + ')" style="padding:12px;border:1.5px solid #ddd;border-radius:10px;background:#fff;color:#777;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">Cancel</button>' +
     '</div>' +
-    '<div style="font-size:10.5px;color:#888;margin-top:7px;line-height:1.5;">ב-Caspit תופיע רק השורה הסופית (תיאור + מחיר). המחיר, התיאור והערה יעודכנו בשורת העבודה בגיליון רק אחרי שהמסמך נוצר.</div>' +
+    '<div dir="ltr" style="font-size:12px;color:#75687c;margin-top:8px;line-height:1.5;">The invoice shows only this description and price. The job in the sheet is updated after the document is created.</div>' +
   '</div>';
   pan.style.display = 'block';
   pan.dataset.orig = String(origInc || 0);
@@ -14184,17 +14201,17 @@ function _cjEditInfo(idx) {
   var pan = document.getElementById('cedit' + idx), el = document.getElementById('cedInfo' + idx), t = document.getElementById('cedTot' + idx);
   if (!pan || !el || !t) return;
   var orig = parseFloat(pan.dataset.orig) || 0, now = parseFloat(t.value) || 0;
-  if (!(now > 0)) { el.style.color = '#c62828'; el.textContent = now ? 'הסכום חייב להיות גדול מ-0' : ''; return; }
-  if (!(orig > 0) || Math.abs(now - orig) < 0.005) { el.style.color = '#777'; el.textContent = orig > 0 ? 'ללא שינוי במחיר' : ''; return; }
+  if (!(now > 0)) { el.style.color = '#c62828'; el.textContent = now ? 'Must be more than 0' : ''; return; }
+  if (!(orig > 0) || Math.abs(now - orig) < 0.005) { el.style.color = '#777'; el.textContent = orig > 0 ? 'Same price' : ''; return; }
   var d = orig - now;
   el.style.color = d > 0 ? '#c62828' : '#e65100';
-  el.innerHTML = (d > 0 ? 'הנחה ' : 'תוספת ') + _cjMoney(Math.abs(d)) + ' <span style="direction:ltr;unicode-bidi:isolate;">(' + _cjPct(orig, now) + ')</span>';
+  el.innerHTML = (d > 0 ? 'Discount ' : 'Extra ') + _cjMoney(Math.abs(d)) + ' <span style="direction:ltr;unicode-bidi:isolate;">(' + _cjPct(orig, now) + ')</span>';
 }
 function _cjEditSave(idx) {
   var job = _caspitJobList[idx]; if (!job) return;
   var tEl = document.getElementById('cedTot' + idx), dEl = document.getElementById('cedDesc' + idx);
   var now = Math.round((parseFloat(tEl && tEl.value) || 0) * 100) / 100;
-  if (!(now > 0)) { showToast('⚠️ הזן סה״כ גדול מ-0'); if (tEl) tEl.focus(); return; }
+  if (!(now > 0)) { showToast('⚠️ Enter a total above 0'); if (tEl) tEl.focus(); return; }
   var ed = job._ed, origInc = ed ? ed.origIncome : (job.income || 0), origDesc = ed ? ed.origDesc : (job.desc || '');
   var desc = String(dEl && dEl.value || '').trim() || origDesc;
   var key = _cjKey(job);
@@ -14203,7 +14220,7 @@ function _cjEditSave(idx) {
   _caspitSelected[job.id] = job;   // an edited job is meant for this invoice
   var pan = document.getElementById('cedit' + idx); if (pan) { pan.style.display = 'none'; pan.innerHTML = ''; }
   _cjRedrawRow(idx);
-  showToast(job._ed ? '✏️ ' + job.id + ': ' + _cjMoney(now) : '✓ ללא שינוי');
+  showToast(job._ed ? '✏️ ' + job.id + ': ' + _cjMoney(now) : '✓ No change');
 }
 function _cjEditReset(idx) {
   var job = _caspitJobList[idx]; if (!job || !job._ed) return;
@@ -14212,7 +14229,7 @@ function _cjEditReset(idx) {
   job.income = ed.origIncome; job.desc = ed.origDesc; job.qty = 1; delete job._ed;
   var pan = document.getElementById('cedit' + idx); if (pan) { pan.style.display = 'none'; pan.innerHTML = ''; }
   _cjRedrawRow(idx);
-  showToast('↺ ' + job.id + ' חזר למקור');
+  showToast('↺ ' + job.id + ' is back to the original');
 }
 function _cjDocNum(result) { return (result && (result.DocNo || result.docNo || result.DocumentNumber || result.documentNumber || result.number || result.Number || result.DocNumber)) || ''; }
 function _cjNoteFor(job, docNum) {
@@ -14248,8 +14265,9 @@ function _cjApplyAdjust(jobs, result) {
 function _caspitSetManualContact(clientName, contactId) {
   if (contactId) _caspitMatchMap[clientName] = contactId;
   else delete _caspitMatchMap[clientName];
-  var infoEl = document.getElementById('cinfo_' + clientName.replace(/[^a-zA-Z0-9]/g,'_'));
+  var infoEl = document.getElementById('cinfo_' + _cpK(clientName));
   if (infoEl) infoEl.innerHTML = _caspitContactInfoHtml(contactId || '');
+  var st = document.getElementById('cst_' + _cpK(clientName)); if (st) { st.className = 'cp-st' + (contactId ? '' : ' no'); st.innerHTML = '<bdi>' + _cpCtName(clientName) + '</bdi> ▾'; }   // v1151
   _persistCaspitPair(clientName, contactId);   // v941: remember it for every future document
 }
 
@@ -14273,14 +14291,15 @@ function _caspitTap(idx) {
   var sel = !!_caspitSelected[job.id];
   var row = document.getElementById('cjr'  + idx);
   var dot = document.getElementById('cdot' + idx);
-  if (row) row.style.background = sel ? '#e8f0fe' : '#fff';
-  if (dot) { dot.style.borderColor = sel?'#0d47a1':'#ccc'; dot.style.background=sel?'#0d47a1':'#fff'; dot.textContent=sel?'✓':''; }
+  if (row) { row.className = 'cp-r' + (sel ? ' on' : ''); row.setAttribute('aria-checked', sel ? 'true' : 'false'); }
+  if (dot) dot.textContent = sel ? '✓' : '';
+  _cpBar();
 }
 
 
 function createCaspitInvoice() {
   var selectedJobs = Object.values(_caspitSelected);
-  if (!selectedJobs.length) { showToast('בחר לפחות עבודה אחת'); return; }
+  if (!selectedJobs.length) { showToast('Select at least one job'); return; }
   selectedJobs.forEach(_cjApplyEdit);   // v1060: an object picked before a re-render still gets its edit
 
   // Apply any manually-entered prices (for jobs with income=0)
@@ -14296,12 +14315,12 @@ function createCaspitInvoice() {
   // Validate: warn if any selected job still has no price
   var zeroPriceJobs = selectedJobs.filter(function(j){ return !j.income; });
   if (zeroPriceJobs.length) {
-    showToast('⚠️ הזן מחיר ל: ' + zeroPriceJobs.map(function(j){ return j.id; }).join(', '));
+    showToast('⚠️ Enter a price for: ' + zeroPriceJobs.map(function(j){ return j.id; }).join(', '));
     return;
   }
 
   var btn = document.getElementById('caspitCreateBtn');
-  btn.textContent = '⏳ יוצר…'; btn.disabled = true;
+  btn.textContent = '⏳ Creating…'; btn.disabled = true;
   var created = 0, errors = [];
   window._lastInvoiceJobs = []; window._lastInvoiceNums = [];   // v1082: for the expenses appendix PDF
 
@@ -14326,8 +14345,8 @@ function createCaspitInvoice() {
 
   function processNext(i) {
     if (i >= groups.length) {
-      btn.textContent = '💼 Create Document'; btn.disabled = false;
-      if (created > 0) { showToast('✓ ' + created + ' מסמכים נוצרו'); document.getElementById('caspitOverlay').style.display = 'none'; }
+      btn.disabled = false; _cpBar();
+      if (created > 0) { showToast('✓ ' + created + (created > 1 ? ' documents created' : ' document created')); _cpClose(); }
       if (errors.length) showToast('⚠️ ' + errors.join(', '));
       return;
     }
@@ -14340,8 +14359,8 @@ function createCaspitInvoice() {
       var sheetClient = _sheetClientsData.filter(function(c){ return c.name === g.clientName; })[0];
       customerName = (sheetClient && sheetClient.contact) ? sheetClient.contact : g.clientName;
     }
-    var docComments = (document.getElementById('caspitComments')||{}).value||'';
-    var docDetails  = (document.getElementById('caspitDetails')||{}).value||'';
+    var docComments = _cpNoteOf('invoice')[0];
+    var docDetails  = _cpNoteOf('invoice')[1];
     var payload = {
       TrxTypeId: _caspitDocType, DocumentId: 'YB-' + Date.now() + '-' + i,
       DocumentSource: 2, DocumentNumberBranch: 1, TrxCodeNumber: _caspitDocType === 1 ? 3 : undefined, ChargeVAT: true, ContactId: contactId,
@@ -14809,15 +14828,15 @@ function _refreshAllocation(docId, btn) {
 
 function _caspitAskManualContact(clientName, payload, callback) {
   var body = getCaspitBody();
-  var opts = '<option value="">— בחר לקוח מכספית —</option>';
+  var opts = '<option value="">— Select Caspit contact —</option>';
   _caspitContacts.forEach(function(c) {
     opts += '<option value="' + (c.Id||c.ContactId||'') + '">' + (c.Name||'') + '</option>';
   });
-  body.innerHTML = '<div style="padding:20px;">' +
-    '<div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#c62828;">⚠️ הלקוח "' + clientName + '" לא נמצא בכספית</div>' +
-    '<div style="font-size:13px;color:#555;margin-bottom:12px;">Select contact manually from Caspit:</div>' +
+  body.innerHTML = '<div class="cp-card cp-pad" dir="ltr">' +
+    '<div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#c62828;">⚠️ <bdi>' + _cpE(clientName) + '</bdi> was not found in Caspit</div>' +
+    '<div style="font-size:13px;color:#555;margin-bottom:12px;">Choose the contact:</div>' +
     '<select id="manualContactPicker" style="width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;margin-bottom:14px;">' + opts + '</select>' +
-    '<button onclick="_caspitPickManual()" style="width:100%;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">✓ המשך</button>' +
+    '<button onclick="_caspitPickManual()" style="width:100%;padding:13px;background:#6a1b9a;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">Continue</button>' +
   '</div>';
   window._caspitManualCallback = callback;
 }
@@ -14846,12 +14865,10 @@ function _caspitPickManual() {
 
 // ── Quote tab ─────────────────────────────────────────
 function _renderCaspitQuoteTab() {
-  var body = getCaspitBody(); if (!body) return;
-  var createBtn = document.getElementById('caspitCreateBtn');
-  if (createBtn) createBtn.textContent = '💼 Save & Send to Caspit';
+  var body = document.getElementById('caspitBody-quote'); if (!body) return;
 
   if (!_caspitContacts.length) {
-    body.innerHTML = '<div style="padding:32px;text-align:center;color:#aaa;">⏳ Loading Caspit contacts…</div>';
+    body.innerHTML = _cpMsg('⏳', 'Loading the Caspit contacts…'); _cpBar();
     _caspitFetch(CASPIT_PROXY_URL + '?action=getContacts')
       .then(function(r){ return r.json(); })
       .then(function(data) { var p = _parseContactsResp(data); _caspitContacts = p.ok ? p.list : []; if(!p.ok) showToast('⚠️ Contacts error: ' + p.error, 5000); _renderCaspitQuoteForm(); })
@@ -14915,10 +14932,8 @@ function _matchCaspitContact(sheetName, contacts) {
 var _aiPriceMat = 1, _aiPriceWorkers = 2;
 function _aiPriceSetMat(v) {
   _aiPriceMat = v;
-  var y = document.getElementById('aiMatYes'), n = document.getElementById('aiMatNo');
-  if (!y || !n) return;
-  if (v) { y.style.cssText='padding:4px 14px;border-radius:20px;border:1px solid #1565c0;background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;'; n.style.cssText='padding:4px 14px;border-radius:20px;border:1px solid #ccc;background:#f5f5f5;color:#888;font-size:12px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;'; }
-  else { n.style.cssText='padding:4px 14px;border-radius:20px;border:1px solid #1565c0;background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;'; y.style.cssText='padding:4px 14px;border-radius:20px;border:1px solid #ccc;background:#f5f5f5;color:#888;font-size:12px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;'; }
+  var y = document.getElementById('aiMatYes'), n = document.getElementById('aiMatNo'); if (!y || !n) return;
+  y.className = v ? 'on' : ''; n.className = v ? '' : 'on'; y.setAttribute('aria-pressed', !!v); n.setAttribute('aria-pressed', !v);
 }
 // Fire-and-forget: refresh מחירון כללי (fast mode — no AI, preserves groups, slots new lines)
 function _pbFastRefresh() {
@@ -14939,10 +14954,10 @@ function _getAIPriceRows() {
     lines.push(dEl ? (dEl.value || '').trim() : '');
     hoursArr.push(hEl ? (parseFloat(hEl.value) || 0) : 0);
   }
-  if (!lines.some(function(l){ return l; })) { if (msg) msg.innerHTML = '<div style="color:#c62828;font-size:12px;direction:rtl;">⚠️ הכנס תיאור לפחות לשורה אחת</div>'; return; }
+  if (!lines.some(function(l){ return l; })) { if (msg) msg.innerHTML = '<div style="color:#c62828;font-size:12.5px;direction:ltr;">⚠️ Write a description in at least one row</div>'; return; }
   var client = (document.getElementById('caspitQuoteSheetClient') || {}).value || '';
-  if (msg) msg.innerHTML = '<div style="font-size:12px;color:#888;direction:rtl;">⏳ מנתח כל שורה בנפרד... (10-30 שניות)</div>';
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ מנתח...'; }
+  if (msg) msg.innerHTML = '<div style="font-size:12px;color:#75687c;direction:ltr;">⏳ Checking every row… (10–30 seconds)</div>';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking…'; }
   fetch(SHEETS_URL + '?action=getAIPriceRows' +
     '&lines=' + encodeURIComponent(JSON.stringify(lines)) +
     '&hours=' + encodeURIComponent(JSON.stringify(hoursArr)) +
@@ -14951,13 +14966,13 @@ function _getAIPriceRows() {
     '&materials=' + _aiPriceMat +
     '&_t=' + Date.now()
   ).then(function(r){ return r.json(); }).then(function(d) {
-    if (btn) { btn.disabled = false; btn.textContent = '💡 הצע מחיר לכל השורות'; }
-    if (d.error) { if (msg) msg.innerHTML = '<div style="color:#c62828;font-size:12px;direction:rtl;">⚠️ ' + d.error + '</div>'; return; }
+    if (btn) { btn.disabled = false; btn.textContent = '💡 Suggest a price for every row'; }
+    if (d.error) { if (msg) msg.innerHTML = '<div style="color:#c62828;font-size:12.5px;direction:ltr;">⚠️ ' + d.error + '</div>'; return; }
     if (msg) msg.innerHTML = '';
     var out = d.rows || [];
     var rows2 = container.children;
     for (var k = 0; k < rows2.length; k++) { _renderRowSuggestion(rows2[k], out[k], lines[k]); }
-  }).catch(function(e) { if (btn) { btn.disabled = false; btn.textContent = '💡 הצע מחיר לכל השורות'; } if (msg) msg.innerHTML = '<div style="color:#c62828;font-size:12px;direction:rtl;">⚠️ ' + e.message + '</div>'; });
+  }).catch(function(e) { if (btn) { btn.disabled = false; btn.textContent = '💡 Suggest a price for every row'; } if (msg) msg.innerHTML = '<div style="color:#c62828;font-size:12.5px;direction:ltr;">⚠️ ' + e.message + '</div>'; });
 }
 function _renderRowSuggestion(rowDiv, sugg, desc) {
   if (!rowDiv) return;
@@ -14966,17 +14981,17 @@ function _renderRowSuggestion(rowDiv, sugg, desc) {
   if (!desc) { slot.innerHTML = ''; return; }
   var min = sugg ? Math.round(sugg.min || 0) : 0;
   var max = sugg ? Math.round(sugg.max || 0) : 0;
-  if (!(min > 0 || max > 0)) { slot.innerHTML = '<div style="font-size:10px;color:#aaa;direction:rtl;margin-top:8px;">אין הערכת AI לשורה זו</div>'; return; }
+  if (!(min > 0 || max > 0)) { slot.innerHTML = '<div style="font-size:12px;color:#75687c;direction:ltr;margin-top:8px;">No AI price for this row</div>'; return; }
   slot.innerHTML =
-    '<div style="border:1.5px solid #bbdefb;background:#f5faff;border-radius:9px;padding:8px 10px;margin-top:8px;direction:rtl;">' +
-      '<div style="font-size:10px;color:#1565c0;font-weight:700;margin-bottom:5px;">💡 המלצת AI — הקש מחיר כדי למלא</div>' +
+    '<div style="border:1.5px solid #e1bee7;background:#faf6fc;border-radius:9px;padding:8px 10px;margin-top:8px;direction:rtl;">' +
+      '<div style="font-size:12px;color:#8e24aa;font-weight:700;margin-bottom:5px;direction:ltr;">💡 AI suggestion — tap a price to use it</div>' +
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
-        '<button type="button" class="cq-sg-min" style="font-size:14px;font-weight:900;color:#0d47a1;background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:4px 11px;cursor:pointer;font-family:Heebo,sans-serif;">₪' + min.toLocaleString() + '<span style="font-size:8px;font-weight:700;color:#1976d2;display:block;">לא פחות מ-</span></button>' +
+        '<button type="button" class="cq-sg-min" style="font-size:14px;font-weight:900;color:#6a1b9a;background:#f3e5f5;border:1px solid #ce93d8;border-radius:8px;padding:4px 11px;cursor:pointer;font-family:Heebo,sans-serif;">₪' + min.toLocaleString() + '<span style="font-size:10.5px;font-weight:700;color:#8e24aa;display:block;">at least</span></button>' +
         '<span style="color:#90a4ae;font-weight:900;">–</span>' +
-        '<button type="button" class="cq-sg-max" style="font-size:14px;font-weight:900;color:#0d47a1;background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:4px 11px;cursor:pointer;font-family:Heebo,sans-serif;">₪' + max.toLocaleString() + '<span style="font-size:8px;font-weight:700;color:#1976d2;display:block;">תקרה</span></button>' +
+        '<button type="button" class="cq-sg-max" style="font-size:14px;font-weight:900;color:#6a1b9a;background:#f3e5f5;border:1px solid #ce93d8;border-radius:8px;padding:4px 11px;cursor:pointer;font-family:Heebo,sans-serif;">₪' + max.toLocaleString() + '<span style="font-size:10.5px;font-weight:700;color:#8e24aa;display:block;">at most</span></button>' +
       '</div>' +
-      (sugg && sugg.reasoning ? '<div style="font-size:10px;color:#555;margin-top:6px;line-height:1.5;">' + sugg.reasoning + '</div>' : '') +
-      '<div class="cq-sg-applied" style="font-size:10px;color:#2e7d32;font-weight:700;margin-top:5px;display:none;">✓ הוחל על השורה</div>' +
+      (sugg && sugg.reasoning ? '<div style="font-size:12px;color:#555;margin-top:6px;line-height:1.5;">' + sugg.reasoning + '</div>' : '') +
+      '<div class="cq-sg-applied" style="font-size:12px;color:#2e7d32;font-weight:700;margin-top:5px;display:none;">✓ Used in this row</div>' +
     '</div>';
   var applied = slot.querySelector('.cq-sg-applied');
   slot.querySelector('.cq-sg-min').addEventListener('click', function(){ _applyRowPrice(rowDiv, min, applied); });
@@ -15004,12 +15019,13 @@ function _loadRecentQuotes() {
   var listEl = document.getElementById('editQuoteList');
   if (!listEl) return;
   if (_recentQuotes) { _renderQuoteList(_recentQuotes); return; }
-  listEl.innerHTML = '<div style="font-size:12px;color:var(--color-text-secondary);padding:8px 0;">⏳ טוען הצעות אחרונות...</div>';
+  listEl.innerHTML = _cpMsg('⏳', 'Loading the last quotations…');
   fetch(SHEETS_URL + '?action=searchQuotes&_t=' + Date.now())
   .then(function(r){return r.json();}).then(function(docs){
-    _recentQuotes = Array.isArray(docs) ? docs : [];
+    if (!Array.isArray(docs)) throw new Error((docs && docs.error) || 'Caspit gave no list');   // v1151
+    _recentQuotes = docs;
     _renderQuoteList(_recentQuotes);
-  }).catch(function(e){ if(listEl) listEl.innerHTML='<div style="font-size:12px;color:var(--color-text-danger);">⚠️ '+e.message+'</div>'; });
+  }).catch(function(e){ var le = document.getElementById('editQuoteList'); if (le) le.innerHTML = _cpMsg('⚠️', 'The quotations did not load', _cpE(e.message), _cpBtn('Try again', '_loadRecentQuotes()')); });
 }
 
 // ── Pending-quote mode (spreadsheet: status "ממתין להצעה") ──────────────
@@ -15017,28 +15033,30 @@ function _loadPendingQuoteClients() {
   var sel = document.getElementById('pendingQuoteClient'); if (!sel) return;
   fetch(SHEETS_URL + '?action=getClients').then(function(r){return r.json();}).then(function(tabs){
     var sorted = (tabs||[]).slice().sort(function(a,b){ return a.localeCompare(b); });
-    sel.innerHTML = '<option value="">— בחר לקוח —</option>';
+    sel.innerHTML = '<option value="">— Select client —</option>';
     sorted.forEach(function(c){ sel.innerHTML += '<option value="' + c.replace(/"/g,'&quot;') + '">' + c + '</option>'; });
-  }).catch(function(){ sel.innerHTML = '<option value="">⚠️ שגיאה בטעינת לקוחות</option>'; });
+  }).catch(function(){ sel.innerHTML = '<option value="">⚠️ The clients did not load</option>'; });
 }
 function _loadPendingForQuote(client) {
   _pendingQuotePicks = {}; _pendingQuoteJobsCache = {};
   var list = document.getElementById('pendingQuoteList'), bar = document.getElementById('pendingQuoteAddBar');
   if (bar) bar.innerHTML = '';
   if (!list) return;
-  if (!client) { list.innerHTML = '<div style="font-size:12px;color:#90a4ae;padding:8px 0;">בחר לקוח כדי לראות עבודות בסטטוס "ממתין להצעה".</div>'; return; }
-  list.innerHTML = '<div style="font-size:12px;color:#90a4ae;padding:8px 0;">⏳ טוען עבודות…</div>';
+  if (!client) { list.innerHTML = _cpMsg('📋', 'Choose a client'); return; }
+  list.innerHTML = _cpMsg('⏳', 'Loading the jobs…');
   fetch(SHEETS_URL + '?action=getPendingQuote&_t=' + Date.now()).then(function(r){return r.json();}).then(function(jobs){
-    var all = Array.isArray(jobs) ? jobs : [];
+    if (!Array.isArray(jobs)) throw new Error((jobs && jobs.error) || 'not a list');   // v1151
+    if ((document.getElementById('pendingQuoteClient') || {}).value !== client) return;
+    var all = jobs;
     var mine = all.filter(function(j){ return (j.client||'') === client && (j.status||'') === 'ממתין להצעה'; });
     mine.forEach(function(j){ _pendingQuoteJobsCache[j.id] = j; });
     _renderPendingPickList();
-  }).catch(function(e){ list.innerHTML = '<div style="font-size:12px;color:#c62828;">⚠️ ' + e.message + '</div>'; });
+  }).catch(function(e){ list.innerHTML = _cpMsg('⚠️', 'The jobs did not load', _cpE(e.message), _cpBtn('Try again', "_loadPendingForQuote(document.getElementById(\'pendingQuoteClient\').value)")); });
 }
 function _renderPendingPickList() {
   var list = document.getElementById('pendingQuoteList'); if (!list) return;
   var jobs = Object.keys(_pendingQuoteJobsCache).map(function(k){ return _pendingQuoteJobsCache[k]; });
-  if (!jobs.length) { list.innerHTML = '<div style="font-size:12px;color:#90a4ae;padding:8px 0;">אין עבודות בסטטוס "ממתין להצעה" ללקוח זה.</div>'; var b=document.getElementById('pendingQuoteAddBar'); if(b)b.innerHTML=''; return; }
+  if (!jobs.length) { list.innerHTML = _cpMsg('✅', 'No jobs are waiting for a quotation', 'for this client.'); var b=document.getElementById('pendingQuoteAddBar'); if(b)b.innerHTML=''; return; }
   list.innerHTML = jobs.map(function(j){
     var picked = !!_pendingQuotePicks[j.id];
     var dt = j.dateStart ? String(j.dateStart).slice(0,10).split('-').reverse().join('/') : '';
@@ -15047,11 +15065,11 @@ function _renderPendingPickList() {
     var nkey = 'pend' + _keySafe(j.id);
     return '<div style="margin-bottom:7px;">' +
       '<div style="display:flex;align-items:center;gap:8px;">' +
-        '<div data-pickrow="' + _keySafe(j.id) + '" onclick="_togglePendingPick(\'' + safeId + '\')" style="flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid ' + (picked?'#2e7d32':'#e3e8ee') + ';border-radius:10px;cursor:pointer;background:' + (picked?'#e8f5e9':'#fff') + ';">' +
-          '<div class="pickbox" style="width:20px;height:20px;border:2px solid ' + (picked?'#2e7d32':'#bbb') + ';border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:' + (picked?'#2e7d32':'transparent') + ';">' + (picked?'✓':'') + '</div>' +
-          '<div style="flex:1;"><div style="font-size:10px;color:#90a4ae;">' + (j.id||'') + '</div><div style="font-size:13.5px;font-weight:700;color:#222;">' + (j.desc||'(ללא תיאור)') + '</div>' + (dt?'<span style="font-size:10.5px;color:#e65100;background:#fff3e0;border-radius:6px;padding:1px 7px;display:inline-block;margin-top:3px;">' + dt + '</span>':'') + '</div>' +
+        '<div data-pickrow="' + _keySafe(j.id) + '" onclick="_togglePendingPick(\'' + safeId + '\')" style="flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid ' + (picked?'#6a1b9a':'#e6dcea') + ';border-radius:10px;cursor:pointer;background:' + (picked?'#f3e5f5':'#fff') + ';">' +
+          '<div class="pickbox" style="width:20px;height:20px;border:2px solid ' + (picked?'#6a1b9a':'#b7a9be') + ';border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:' + (picked?'#6a1b9a':'transparent') + ';">' + (picked?'✓':'') + '</div>' +
+          '<div style="flex:1;"><div style="font-size:12px;color:#75687c;">' + (j.id||'') + '</div><div style="font-size:14.5px;font-weight:700;color:#2a1f30;">' + (j.desc||'(no description)') + '</div>' + (dt?'<span style="font-size:10.5px;color:#e65100;background:#fff3e0;border-radius:6px;padding:1px 7px;display:inline-block;margin-top:3px;">' + dt + '</span>':'') + '</div>' +
         '</div>' +
-        '<button onclick="_toggleJobNotes(\'' + nkey + '\',\'' + safeId + '\',\'' + safeClient + '\',false)" style="background:#fff3e0;border:none;color:#e65100;border-radius:9px;padding:9px 11px;font-size:15px;cursor:pointer;font-family:Heebo,sans-serif;flex-shrink:0;">📝</button>' +
+        '<button onclick="_toggleJobNotes(\'' + nkey + '\',\'' + safeId + '\',\'' + safeClient + '\',false)" style="background:#fff3e0;border:none;color:#e65100;border-radius:9px;padding:9px 11px;font-size:15px;cursor:pointer;font-family:Heebo,sans-serif;flex-shrink:0;min-width:42px;min-height:42px;" aria-label="Notes">📝</button>' +
       '</div>' +
       _jobNotesPanelHtml(nkey, false) +
     '</div>';
@@ -15061,7 +15079,7 @@ function _renderPendingPickList() {
 function _renderPendingAddBar() {
   var bar = document.getElementById('pendingQuoteAddBar'); if (!bar) return;
   var n = Object.keys(_pendingQuotePicks).length;
-  bar.innerHTML = n ? '<button onclick="_addPendingToQuote()" style="width:100%;background:#2e7d32;color:#fff;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:900;margin-top:4px;cursor:pointer;font-family:Heebo,sans-serif;">➕ הוסף ' + n + ' עבודות להצעה</button>' : '';
+  bar.innerHTML = n ? '<button type="button" class="cp-b1" onclick="_addPendingToQuote()" style="margin-top:4px;">Add ' + n + (n > 1 ? ' jobs' : ' job') + ' to the quotation</button>' : '';
 }
 function _togglePendingPick(id) {
   if (_pendingQuotePicks[id]) delete _pendingQuotePicks[id];
@@ -15069,10 +15087,10 @@ function _togglePendingPick(id) {
   var picked = !!_pendingQuotePicks[id];
   var row = document.querySelector('[data-pickrow="' + _keySafe(id) + '"]');
   if (row) {
-    row.style.borderColor = picked ? '#2e7d32' : '#e3e8ee';
-    row.style.background  = picked ? '#e8f5e9' : '#fff';
+    row.style.borderColor = picked ? '#6a1b9a' : '#e6dcea';
+    row.style.background  = picked ? '#f3e5f5' : '#fff';
     var box = row.querySelector('.pickbox');
-    if (box) { box.style.borderColor = picked?'#2e7d32':'#bbb'; box.style.background = picked?'#2e7d32':'transparent'; box.textContent = picked?'✓':''; }
+    if (box) { box.style.borderColor = picked?'#6a1b9a':'#b7a9be'; box.style.background = picked?'#6a1b9a':'transparent'; box.textContent = picked?'✓':''; }
   }
   _renderPendingAddBar();
 }
@@ -15090,11 +15108,11 @@ function _keySafe(s){ return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
 function _escNote(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function _jobNotesPanelHtml(key, dark) {
   return '<div id="notesPanel_' + key + '" style="display:none;background:' + (dark?'#004d40':'#fff') + ';border:1px solid ' + (dark?'#00695c':'#ffe0b2') + ';border-radius:10px;padding:11px 13px;margin:6px 0 2px;">' +
-    '<div style="font-size:11px;font-weight:800;color:' + (dark?'#ffcc80':'#e65100') + ';margin-bottom:6px;">📝 הערות</div>' +
+    '<div style="font-size:11px;font-weight:800;color:' + (dark?'#ffcc80':'#e65100') + ';margin-bottom:6px;">📝 ' + (dark ? 'הערות' : 'Notes') + '</div>' +
     '<div id="notesList_' + key + '" style="font-size:12px;">⏳…</div>' +
     '<div style="display:flex;gap:6px;margin-top:7px;">' +
-      '<input id="notesInput_' + key + '" placeholder="הוסף הערה…" onkeydown="if(event.key===\'Enter\')_addJobNote(\'' + key + '\')" style="flex:1;padding:9px 11px;border:1.5px solid #ffcc80;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;">' +
-      '<button onclick="_addJobNote(\'' + key + '\')" style="background:#e65100;color:#fff;border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;white-space:nowrap;">➕ הוסף</button>' +
+      '<input id="notesInput_' + key + '" placeholder="' + (dark ? 'הוסף הערה…' : 'Add a note…') + '" onkeydown="if(event.key===\'Enter\')_addJobNote(\'' + key + '\')" style="flex:1;padding:9px 11px;border:1.5px solid #ffcc80;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;">' +
+      '<button onclick="_addJobNote(\'' + key + '\')" style="background:#e65100;color:#fff;border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;white-space:nowrap;">' + (dark ? '➕ הוסף' : 'Add') + '</button>' +
     '</div>' +
   '</div>';
 }
@@ -15112,7 +15130,7 @@ function _loadJobNotes(key) {
     .then(function(r){ return r.text(); })
     .then(function(txt){
       txt = (txt||'').trim();
-      if (!txt || txt === 'none') { listEl.innerHTML = '<div style="font-size:11.5px;color:#aaa;font-style:italic;">אין הערות עדיין.</div>'; return; }
+      if (!txt || txt === 'none') { listEl.innerHTML = '<div style="font-size:11.5px;color:#aaa;font-style:italic;">' + (ctx.dark ? 'אין הערות עדיין.' : 'No notes yet.') + '</div>'; return; }
       var lines = txt.split('\n').filter(function(l){ return l.trim(); });
       listEl.innerHTML = lines.map(function(l){
         return '<div style="font-size:12px;background:' + (ctx.dark?'rgba(255,255,255,.1)':'#fafafa') + ';color:' + (ctx.dark?'#e0f2f1':'#37474f') + ';border-radius:7px;padding:6px 9px;margin-bottom:5px;border-right:3px solid #ffb74d;line-height:1.5;">' + _escNote(l) + '</div>';
@@ -15153,6 +15171,7 @@ function _quoteFromNote(idx) {
   _quoteMode = 'new';
   _editQuoteDoc = null;
   _pendingQuoteIds = [];
+  if (document.getElementById('caspitOverlay').style.display === 'none') { _cpFrom = ''; _cpNote = {}; _cpNoteTab = ''; ['caspitComments','caspitDetails'].forEach(function(id) { var t = document.getElementById(id); t.value = ''; document.getElementById(id + 'Box').style.display = 'none'; }); document.getElementById('caspitBody-quote').innerHTML = ''; }   // v1151: the notes of an earlier document never join a new one
   document.getElementById('caspitOverlay').style.display = 'flex';
   _caspitTab = 'quote';
   _caspitAccordionVisuals('quote');
@@ -15312,30 +15331,23 @@ function _renderQuoteList(docs, filter) {
   var filtered = f ? docs.filter(function(d){
     return [d.Number||'', d.CustomerBusinessName||'', d.Details||'', (d.DocumentLines||[]).map(function(l){return l.ProductName||'';}).join(' ')].join(' ').toLowerCase().indexOf(f) !== -1;
   }) : docs;
-  if (!filtered.length) { listEl.innerHTML = '<div style="font-size:12px;color:var(--color-text-secondary);padding:8px 0;">לא נמצאו הצעות</div>'; return; }
-  listEl.innerHTML = filtered.map(function(d) {
+  if (!filtered.length) { listEl.innerHTML = _cpMsg('🔍', 'No quotations found'); return; }
+  listEl.innerHTML = '<div class="cp-card">' + filtered.map(function(d) {
     var dt = d.Date ? d.Date.slice(0,10).split('-').reverse().join('/') : '';
-    var tot = Math.round(d.Total||0).toLocaleString();
     var lines = (d.DocumentLines||[]).map(function(l){return l.ProductName||l.Details||'';}).filter(Boolean).join(', ');
-    var sel = _editQuoteDoc && _editQuoteDoc.DocumentId && _editQuoteDoc.DocumentId === d.DocumentId;
-    return '<div onclick="event.stopPropagation();_selectQuoteByNumber(\''+d.Number+'\')" style="padding:10px 12px;border:'+(sel?'2px solid var(--color-border-info)':'0.5px solid var(--color-border-tertiary)')+';border-radius:var(--border-radius-md);margin-bottom:6px;cursor:pointer;background:'+(sel?'var(--color-background-info)':'var(--color-background-primary)')+';">'+
-      '<div style="display:flex;justify-content:space-between;align-items:center;">'+
-        '<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">'+d.Number+'</span>'+
-        '<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">₪'+tot+'</span>'+
-      '</div>'+
-      '<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">'+(d.CustomerBusinessName||'')+(lines?' · '+lines.slice(0,30):'')+(dt?' · '+dt:'')+'</div>'+
-      (function(){ var si = _qsSentInfo(d.Number);   /* v1075 */
-        return '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;">' +
-          (si ? '<span style="font-size:10.5px;color:#2e7d32;font-weight:700;">✅ נשלחה ללקוח ' + (si.via === 'wa' ? '(WhatsApp) ' : '') + _qsDate(si.at) + '</span>' : '') +
-          '<button onclick="event.stopPropagation();_qsFromDoc(\''+d.Number+'\')" style="margin-right:auto;padding:4px 10px;background:#fff;border:1.5px solid #0d47a1;color:#0d47a1;border-radius:8px;font-size:11px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + (si ? '📤 שלח שוב ללקוח' : '📤 שלח ללקוח') + '</button></div>'; })()+
-    '</div>';
-  }).join('');
+    var sel = _editQuoteDoc && _editQuoteDoc.DocumentId && _editQuoteDoc.DocumentId === d.DocumentId, si = _qsSentInfo(d.Number);   /* v1075 */
+    return '<div class="cp-r' + (sel ? ' on' : '') + '" style="flex-wrap:wrap;" onclick="event.stopPropagation();_selectQuoteByNumber(\'' + _cpJ(d.Number) + '\')">' +
+      '<div class="cp-t"><b>' + _cpE(d.CustomerBusinessName || d.Number) + '</b><small>' + _cpE(lines.slice(0, 60)) + '</small><small><bdi>' + _cpE(d.Number) + '</bdi>' + (dt ? ' · <bdi>' + dt + '</bdi>' : '') + '</small></div>' +
+      '<div class="cp-p">₪' + Math.round(d.Total||0).toLocaleString() + '</div>' +
+      '<div dir="ltr" style="flex:1 0 100%;display:flex;align-items:center;gap:8px;">' + (si ? '<span style="font-size:12px;color:#2e7d32;font-weight:700;">✅ Sent ' + (si.via === 'wa' ? '(WhatsApp) ' : '') + _qsDate(si.at) + '</span>' : '') +
+        '<button type="button" class="cp-b2" onclick="event.stopPropagation();_qsFromDoc(\'' + _cpJ(d.Number) + '\')" style="margin-left:auto;min-height:38px;font-size:13px;">' + (si ? 'Send again' : 'Send to client') + '</button></div></div>';
+  }).join('') + '</div>';
 }
 
 function _selectQuoteByNumber(num) {
   // Find by Number in full list — no secondary fetch needed
   var d = (_recentQuotes||[]).filter(function(x){ return x.Number === num; })[0];
-  if (!d) { showToast('הצעה לא נמצאה: '+num); return; }
+  if (!d) { showToast('Quotation not found: '+num); return; }
   _editQuoteDoc = d;
   _renderQuoteList(_recentQuotes||[], (document.getElementById('editQuoteSearch')||{}).value||'');
   _renderEditForm(d);
@@ -15349,27 +15361,24 @@ function _renderEditForm(d) {
   var area = document.getElementById('editQuoteFormArea'); if (!area) return;
   var dLines = (d.DocumentLines && d.DocumentLines.length) ? d.DocumentLines : [{Number:1, ProductName:d.Details||d.Comments||'', Qty:1, UnitPrice:d.TotalBeforeVAT||d.Total||0, ExtendedPrice:d.TotalBeforeVAT||d.Total||0}];
   var lineRows = dLines.map(function(l,i){
-    return '<div class="eq-row" style="display:grid;grid-template-columns:1fr 48px 76px;gap:5px;margin-bottom:5px;">' +
-      '<input class="eq-name" value="'+(l.ProductName||l.Details||'').replace(/"/g,'&quot;')+'" placeholder="תיאור..." style="padding:8px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;direction:rtl;">' +
-      '<input class="eq-qty" type="number" value="'+(l.Qty||1)+'" style="padding:8px 6px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;">' +
-      '<input class="eq-price" type="number" value="'+(l.UnitPrice||l.ExtendedPrice||0)+'" style="padding:8px 6px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;">' +
+    return '<div class="eq-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">' +
+      '<input class="eq-name cp-in" dir="auto" style="grid-column:1/-1;" value="' + _cpE(l.ProductName||l.Details||'') + '" placeholder="Description" aria-label="Description">' +
+      '<input class="eq-qty cp-in" type="number" inputmode="decimal" value="' + (l.Qty||1) + '" aria-label="Qty" style="padding:9px 6px;">' +
+      '<input class="eq-price cp-in" type="number" inputmode="decimal" value="' + (l.UnitPrice||l.ExtendedPrice||0) + '" aria-label="Price" style="padding:9px 8px;">' +
     '</div>';
   }).join('');
   var dateVal = d.Date ? d.Date.slice(0,10) : '';
-  area.innerHTML =
-    '<div style="background:var(--color-background-info);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--color-text-info);">✏️ <strong>'+d.Number+'</strong> · '+(d.CustomerBusinessName||'')+'</div>' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
-      '<div><div style="font-size:10px;color:#888;margin-bottom:3px;">לקוח</div><input id="eqContact" value="'+(d.CustomerBusinessName||d.CustomerId||'')+'" style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;box-sizing:border-box;"><input type="hidden" id="eqContactId" value="'+(d.CustomerId||'')+'"></div>' +
-      '<div><div style="font-size:10px;color:#888;margin-bottom:3px;">תאריך</div><input id="eqDate" type="date" value="'+dateVal+'" style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;box-sizing:border-box;"></div>' +
-    '</div>' +
-    '<div style="font-size:10px;color:#888;margin-bottom:5px;">שורות (תיאור · כמות · מחיר)</div>' +
+  area.innerHTML = '<div class="cp-card cp-pad"><div class="cp-h3" dir="ltr">Edit quotation ' + _cpE(d.Number) + '</div>' +
+    '<div class="cp-2"><div><label class="cp-lb" dir="ltr">Client</label><input id="eqContact" class="cp-in" dir="auto" value="' + _cpE(d.CustomerBusinessName||d.CustomerId||'') + '"><input type="hidden" id="eqContactId" value="' + _cpE(d.CustomerId||'') + '"></div>' +
+      '<div><label class="cp-lb" dir="ltr">Date</label><input id="eqDate" class="cp-in" type="date" value="' + dateVal + '"></div></div>' +
+    '<label class="cp-lb" dir="ltr">Rows — description, quantity, price (₪)</label>' +
     lineRows +
-    '<button onclick="var c=document.querySelector(\'.eq-row:last-child\');if(c){var n=c.cloneNode(true);n.querySelectorAll(\'input\').forEach(function(i){i.value=\'\'});c.parentNode.insertBefore(n,c.nextSibling);}" style="width:100%;padding:7px;background:none;border:1.5px dashed #0d47a1;border-radius:8px;color:#0d47a1;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:8px;">+ שורה</button>' +
-    '<div style="margin-bottom:7px;"><div style="font-size:10px;color:#888;margin-bottom:3px;">פרטים</div><input id="eqDetails" value="'+(d.Details||'').replace(/"/g,'&quot;')+'" style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;"></div>' +
-    '<div style="margin-bottom:10px;"><div style="font-size:10px;color:#888;margin-bottom:3px;">הערות</div><input id="eqComments" value="'+(d.Comments||'').replace(/"/g,'&quot;')+'" style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;direction:rtl;box-sizing:border-box;"></div>' +
-    '<button id="editSaveBtn" onclick="_saveEditedQuote()" style="width:100%;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">💾 שמור ושלח PDF</button>' +
-    '<div style="font-size:10px;color:#888;text-align:center;margin-top:4px;">עדכון כספית + גיליון → PDF ל-yanivberg@icloud.com</div>' +
-    '<button onclick="_qsFromDoc(\''+d.Number+'\')" style="width:100%;margin-top:10px;padding:11px;background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">📤 שלח ללקוח (ההצעה השמורה)</button>';   // v1075
+    '<button type="button" class="cp-b2" onclick="var q=document.querySelectorAll(\'.eq-row\'),c=q[q.length-1];if(c){var n=c.cloneNode(true);n.querySelectorAll(\'input\').forEach(function(i){i.value=\'\'});c.parentNode.insertBefore(n,c.nextSibling);}" style="width:100%;border-style:dashed;margin-bottom:12px;">＋ Add row</button>' +
+    '<label class="cp-lb" dir="ltr">Internal note</label><input id="eqDetails" class="cp-in" dir="auto" value="' + _cpE(d.Details||'') + '" style="margin-bottom:10px;">' +
+    '<label class="cp-lb" dir="ltr">Note to client</label><input id="eqComments" class="cp-in" dir="auto" value="' + _cpE(d.Comments||'') + '" style="margin-bottom:13px;">' +
+    '<button type="button" id="editSaveBtn" class="cp-b1" onclick="_saveEditedQuote()">Save and send PDF</button>' +
+    '<div dir="ltr" style="font-size:12px;color:#75687c;text-align:center;margin:6px 0 11px;">Updates Caspit and the sheet · PDF to yanivberg@icloud.com</div>' +
+    '<button type="button" class="cp-b2" onclick="_qsFromDoc(\'' + _cpJ(d.Number) + '\')" style="width:100%;">Send to client (the saved quotation)</button></div>';   // v1075
 }
 
 // v920: Caspit auto-fills each DocumentLine's Details from ProductName on CREATE
@@ -15479,7 +15488,7 @@ function _composeAndEmailQuote(docId, docNum, client, jobTitle) {
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20060;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
   ov.innerHTML =
     '<div style="background:#fff;border-radius:18px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;direction:rtl;">' +
-      '<div style="background:#0d47a1;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">' +
+      '<div style="background:#6a1b9a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">' +
         '<div style="font-size:16px;font-weight:900;">📧 שליחת הצעה במייל</div>' +
         '<div style="font-size:12px;opacity:0.85;">מס׳ ' + _qmEsc(docNum) + '</div>' +
       '</div>' +
@@ -15501,7 +15510,7 @@ function _composeAndEmailQuote(docId, docNum, client, jobTitle) {
           '<textarea id="qmBody" oninput="_qmBodyDirty=true" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;line-height:1.6;resize:vertical;"></textarea></div>' +
         '<div style="font-size:11px;color:#999;margin-bottom:12px;line-height:1.6;">📎 מצורפת הצעת המחיר (PDF) · נשלח קודם אליך לבדיקה: yanivberg@icloud.com<br>אחרי הבדיקה: <b>📤 שלח ללקוח</b> בכרטיס במסך הראשי — בלי העברה (Forward).</div>' +
         '<div style="display:flex;gap:8px;">' +
-          '<button onclick="_sendQuoteMail()" style="flex:1;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✉️ שלח</button>' +
+          '<button onclick="_sendQuoteMail()" style="flex:1;padding:13px;background:#6a1b9a;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✉️ שלח</button>' +
           '<button onclick="_skipQuoteMail()" style="padding:13px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">דלג</button>' +
         '</div>' +
       '</div>' +
@@ -15646,7 +15655,7 @@ function _qsOpen(x) {
   var inp = 'width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;';
   ov.innerHTML =
     '<div style="background:#fff;border-radius:18px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;direction:rtl;">' +
-      '<div style="background:#0d47a1;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">' +
+      '<div style="background:#6a1b9a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">' +
         '<div style="font-size:16px;font-weight:900;">📤 שליחת הצעה ללקוח</div>' +
         '<div style="font-size:12px;opacity:0.85;direction:ltr;unicode-bidi:isolate;">' + _qmEsc(x.docNum) + '</div></div>' +
       '<div style="padding:16px 18px;">' +
@@ -15660,7 +15669,7 @@ function _qsOpen(x) {
         '<div id="qsSkBox"></div>' +   // v1078
         '<div style="font-size:11px;color:#999;margin-bottom:12px;">📎 הצעת המחיר (PDF) מצורפת · נשלח מ-yanivberg@icloud.com אם הוא מוגדר ב-Gmail כ"שלח דואר בתור", אחרת מ-Gmail.</div>' +
         '<div style="display:flex;gap:8px;">' +
-          '<button id="qsSendBtn" onclick="_qsSend()" style="flex:1;padding:13px;background:#0d47a1;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></button>' +
+          '<button id="qsSendBtn" onclick="_qsSend()" style="flex:1;padding:13px;background:#6a1b9a;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></button>' +
           '<button onclick="_qsClose()" style="padding:13px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:8px;margin:12px 0 8px;color:#aaa;font-size:11px;"><span style="flex:1;height:1px;background:#e0e0e0;"></span>או<span style="flex:1;height:1px;background:#e0e0e0;"></span></div>' +   // v1077
@@ -16270,8 +16279,8 @@ function _dqPut(l) { try { if (l.length) localStorage.setItem('yb_qSk', JSON.str
 function _dqLines() { return _dwEl('qsLinesList') ? _getQsLines() : ((_preSurveyPendingJob && _preSurveyPendingJob._lines) || []); }
 function _dqRender() {
   var l = _skLists['note#Q'] = _dqGet(); ['dqPre', 'dqQuote'].forEach(function(id) { var el = _dwEl(id); if (!el) return; var q = id === 'dqQuote'; if (q && !l.length) { el.innerHTML = ''; return; } el.setAttribute('data-sk', 'note#Q');
-    el.innerHTML = '<div style="background:#f5f9fc;border:1px solid #dbe7ef;border-radius:12px;padding:10px 12px;margin:0 0 10px;direction:rtl;font-family:Heebo,sans-serif;"><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;font-size:13px;font-weight:900;color:#0d47a1;">📐 סקיצות להצעה' + (l.length ? ' (' + l.length + ')' : '') + '</div>' + (q ? '' : '<button type="button" onclick="_dwOpen({quote:1})" style="min-height:40px;padding:0 16px;border:none;border-radius:10px;background:#0d47a1;color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✏️ צייר</button>') + '</div>' +
-      (l.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px;">' + l.map(function(x, i) { return '<div style="position:relative;flex:none;">' + _skThumbHtml(x, "_skOpen('" + id + "'," + i + ")") + '<button type="button" onclick="_dqDrop(' + i + ')" aria-label="הסר מההצעה" style="position:absolute;top:-2px;left:-2px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#546e7a;color:#fff;font-size:11px;font-weight:900;padding:0;cursor:pointer;">✕</button></div>'; }).join('') + '</div><div style="font-size:11px;color:#78909c;margin-top:4px;">כשההצעה תישמר, הסקיצות יצורפו לעבודה. עד אז הן ביומן.</div>' : '') + '</div>'; });
+    el.innerHTML = '<div style="background:#f5f9fc;border:1px solid #dbe7ef;border-radius:12px;padding:10px 12px;margin:0 0 10px;direction:rtl;font-family:Heebo,sans-serif;"><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;font-size:13px;font-weight:900;color:#6a1b9a;">📐 ' + (q ? 'Sketches of this quotation' : 'סקיצות להצעה') + (l.length ? ' (' + l.length + ')' : '') + '</div>' + (q ? '' : '<button type="button" onclick="_dwOpen({quote:1})" style="min-height:40px;padding:0 16px;border:none;border-radius:10px;background:#6a1b9a;color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✏️ צייר</button>') + '</div>' +
+      (l.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px;">' + l.map(function(x, i) { return '<div style="position:relative;flex:none;">' + _skThumbHtml(x, "_skOpen('" + id + "'," + i + ")") + '<button type="button" onclick="_dqDrop(' + i + ')" aria-label="הסר מההצעה" style="position:absolute;top:-2px;left:-2px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#546e7a;color:#fff;font-size:11px;font-weight:900;padding:0;cursor:pointer;">✕</button></div>'; }).join('') + '</div><div style="font-size:11px;color:#78909c;margin-top:4px;">' + (q ? 'They join the job when the quotation is saved. Until then they are in the notes.' : 'כשההצעה תישמר, הסקיצות יצורפו לעבודה. עד אז הן ביומן.') + '</div>' : '') + '</div>'; });
 }
 function _dqDrop(i) { var l = _dqGet(); l.splice(i, 1); _dqPut(l); showToast('הוסר מההצעה — הסקיצה נשארת ביומן'); }
 function _dqAttach(jobIds, descs, client) {   // the quotation was saved in the sheet
@@ -16295,10 +16304,10 @@ function _qsSkRender() {
   var box = document.getElementById('qsSkBox'); if (!box) return;
   if (!_qsSk.list.length) { box.innerHTML = ''; return; }
   box.innerHTML = '<div style="background:#f5f9fc;border:1px solid #dbe7ef;border-radius:12px;padding:8px 10px;margin-bottom:12px;">' +
-    '<div style="font-size:12px;font-weight:800;color:#0d47a1;margin-bottom:6px;">📐 לצרף סקיצות?</div>' +
+    '<div style="font-size:12px;font-weight:800;color:#6a1b9a;margin-bottom:6px;">📐 לצרף סקיצות?</div>' +
     _qsSk.list.map(function(x, i) {
       return '<label style="display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;font-size:13px;">' +
-        '<input type="checkbox" ' + (_qsSk.sel[x.id] ? 'checked ' : '') + 'onchange="_qsSkTick(' + i + ',this.checked)" style="width:20px;height:20px;accent-color:#0d47a1;">' +
+        '<input type="checkbox" ' + (_qsSk.sel[x.id] ? 'checked ' : '') + 'onchange="_qsSkTick(' + i + ',this.checked)" style="width:20px;height:20px;accent-color:#6a1b9a;">' +
         '<span style="width:40px;height:40px;border-radius:8px;overflow:hidden;border:1px solid #d6dde0;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#eceff1;">' +
           (x.thumb ? '<img src="' + _geEsc(x.thumb) + '" alt="" style="width:100%;height:100%;object-fit:cover;">' : (x.mime === 'application/pdf' ? '📄' : '🖼️')) + '</span>' +
         '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _geEsc(x.label || 'סקיצה') + ' <span style="color:#90a4ae;font-size:11px;">' + _geEsc(x.jobId) + '</span></span></label>';
@@ -16346,9 +16355,9 @@ function _qsSend() {
 }
 
 function _saveEditedQuote() {
-  if (!_editQuoteDoc) { showToast('בחר הצעה תחילה'); return; }
+  if (!_editQuoteDoc) { showToast('Choose a quotation first'); return; }
   var btn = document.getElementById('editSaveBtn');
-  if (btn) { btn.disabled=true; btn.textContent='⏳ שומר...'; }
+  if (btn) { btn.disabled=true; btn.textContent='⏳ Saving…'; }
   var newLines = [];
   document.querySelectorAll('.eq-row').forEach(function(row, i) {
     var name = (row.querySelector('.eq-name')||{}).value||'';
@@ -16386,48 +16395,31 @@ function _saveEditedQuote() {
       client: (document.getElementById('caspitQuoteSheetClient')||{}).value||'',
       desc: firstLine.ProductName||'', price: totalAmt})
   }).then(function(r){return r.json();}).then(function(d){
-    if (btn) { btn.disabled=false; btn.textContent='💾 שמור ושלח PDF'; }
+    if (btn) { btn.disabled=false; btn.textContent='Save and send PDF'; }
     if (d.ok) {
-      showToast(d.mailSent ? '✓ עודכן ונשלח PDF' : '✓ עודכן בכספית');
+      showToast(d.mailSent ? '✓ Updated, PDF sent' : '✓ Updated in Caspit');
       if (d.mailSent) { try { var _qsE = _qsEntryFromDoc(Object.assign({}, _editQuoteDoc, updDoc)); if (_qsE) { _qsE = Object.assign({}, _qsE); _qsAdd(_qsE); } } catch (_eQs) {} }   // v1075
       _editQuoteDoc = null; _recentQuotes = null; _quoteMode = 'new';
       _renderCaspitQuoteTab();
-    } else showToast('⚠️ '+(d.error||'שגיאה'));
-  }).catch(function(e){ if(btn){btn.disabled=false;btn.textContent='💾 שמור ושלח PDF';} showToast('⚠️ '+e.message); });
+    } else showToast('⚠️ '+(d.error||'error'));
+  }).catch(function(e){ if(btn){btn.disabled=false;btn.textContent='Save and send PDF';} showToast('⚠️ '+e.message); });
 }
 
 function _renderCaspitQuoteForm() {
-  var body = getCaspitBody();
+  var body = document.getElementById('caspitBody-quote');
   cqTagsReset();   // v1007: rows are rebuilt below — tags of an abandoned quotation must not land on the new one
 
-  // ── Mode toggle (grouped by source: Caspit vs spreadsheet) ─────────────
-  var _mBtn = function(m, label){
-    var on = _quoteMode === m;
-    var isSheet = (m === 'pending');
-    var col = isSheet ? (on?'#2e7d32':'#888') : (on?'#0d47a1':'#888');
-    var bg  = isSheet ? (on?'#e8f5e9':'#fff')  : (on?'#e3f2fd':'#fff');
-    var bd  = isSheet ? (on?'#2e7d32':'#ddd')  : (on?'#0d47a1':'#ddd');
-    return '<button onclick="_setQuoteMode(\'' + m + '\')" style="flex:1;padding:8px 6px;border-radius:8px;border:1.5px solid ' + bd + ';background:' + bg + ';color:' + col + ';font-size:11.5px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;">' + label + '</button>';
-  };
-  var toggleHtml = '<div style="display:flex;gap:10px;margin-bottom:12px;align-items:stretch;">' +
-    '<div style="flex:2;border:1px dashed #cfd8dc;border-radius:11px;padding:7px;position:relative;">' +
-      '<span style="position:absolute;top:-8px;right:10px;background:#fff;font-size:9px;font-weight:900;color:#6a1b9a;padding:0 6px;">● Caspit</span>' +
-      '<div style="display:flex;gap:6px;">' + _mBtn('new','+ חדש') + _mBtn('edit','✏️ ערוך קיים') + '</div>' +
-    '</div>' +
-    '<div style="flex:1;border:1px dashed #cfd8dc;border-radius:11px;padding:7px;position:relative;">' +
-      '<span style="position:absolute;top:-8px;right:10px;background:#fff;font-size:9px;font-weight:900;color:#2e7d32;padding:0 6px;">● גיליון</span>' +
-      '<div style="display:flex;gap:6px;">' + _mBtn('pending','📋 ממתין להצעה') + '</div>' +
-    '</div>' +
-  '</div>';
+  // ── Mode toggle ─────────────
+  var _mBtn = function(m, label) { return '<button type="button" onclick="_setQuoteMode(\'' + m + '\')" aria-pressed="' + (_quoteMode === m) + '"' + (_quoteMode === m ? ' class="on"' : '') + '>' + label + '</button>'; };
+  var toggleHtml = '<div class="cp-seg" dir="ltr">' + _mBtn('new', 'New') + _mBtn('edit', 'Edit existing') + _mBtn('pending', 'Waiting jobs') + '</div>';
+  setTimeout(_cpBar, 0);   // v1151: the bottom bar belongs to a new quotation only
 
   // ── Pending mode — pick "ממתין להצעה" sheet jobs for a client ──────────
   if (_quoteMode === 'pending') {
     body.innerHTML = toggleHtml +
-      '<div style="margin-bottom:10px;">' +
-        '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:5px;">לקוח (גיליון)</label>' +
-        '<select id="pendingQuoteClient" onchange="_loadPendingForQuote(this.value)" style="width:100%;padding:11px;border:1.5px solid #2e7d32;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;box-sizing:border-box;"><option value="">⏳ טוען…</option></select>' +
-      '</div>' +
-      '<div id="pendingQuoteList"><div style="font-size:12px;color:#90a4ae;padding:8px 0;">בחר לקוח כדי לראות עבודות בסטטוס "ממתין להצעה".</div></div>' +
+      '<div class="cp-card cp-pad"><label class="cp-lb" dir="ltr" for="pendingQuoteClient">Client (sheet)</label>' +
+        '<select id="pendingQuoteClient" class="cp-in" onchange="_loadPendingForQuote(this.value)"><option value="">⏳ Loading…</option></select></div>' +
+      '<div id="pendingQuoteList">' + _cpMsg('📋', 'Choose a client', 'Its jobs with the status "ממתין להצעה" show up here.') + '</div>' +
       '<div id="pendingQuoteAddBar"></div>';
     _loadPendingQuoteClients();
     return;
@@ -16436,10 +16428,7 @@ function _renderCaspitQuoteForm() {
   // ── Edit mode — list + search ──────────────────────────────────────────
   if (_quoteMode === 'edit') {
     body.innerHTML = toggleHtml +
-      '<div style="display:flex;gap:6px;margin-bottom:8px;">' +
-        '<input id="editQuoteSearch" type="text" placeholder="חיפוש לפי לקוח / מסמך..." oninput="_renderQuoteList(_recentQuotes||[],this.value)" style="flex:1;padding:9px 11px;border:1.5px solid #ddd;border-radius:10px;font-size:13px;font-family:Heebo,sans-serif;direction:rtl;">' +
-        '<button onclick="document.getElementById(\'editQuoteSearch\').value=\'\';_renderQuoteList(_recentQuotes||[],\'\')" style="padding:9px 12px;background:none;border:0.5px solid #ddd;border-radius:10px;font-size:13px;cursor:pointer;color:#888;">✕</button>' +
-      '</div>' +
+      '<input id="editQuoteSearch" class="cp-in" type="search" dir="auto" placeholder="Search client, number or description…" aria-label="Search" oninput="_renderQuoteList(_recentQuotes||[],this.value)" style="margin-bottom:11px;">' +
       '<div id="editQuoteList"></div>' +
       '<div id="editQuoteFormArea"></div>';
     _loadRecentQuotes();
@@ -16457,48 +16446,35 @@ function _renderCaspitQuoteForm() {
   // Load all clients from Clients sheet via getClients&full=1
   var clientOpts = '<option value="">⏳ Loading…</option>';
   body.innerHTML = quoteToggle2 +
-    '<div style="margin-bottom:10px;">' +
-      '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:5px;">Sheet Client</label>' +
-      '<select id="caspitQuoteSheetClient" style="width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;box-sizing:border-box;" onchange="_autoMatchCaspitClient()">' + clientOpts + '</select>' +
+    '<div class="cp-card cp-pad"><div style="margin-bottom:10px;">' +
+      '<label class="cp-lb" dir="ltr">Sheet client</label>' +
+      '<select id="caspitQuoteSheetClient" style="width:100%;padding:11px;border:1.5px solid #d9cbdf;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;background:#fff;box-sizing:border-box;" onchange="_autoMatchCaspitClient()">' + clientOpts + '</select>' +
     '</div>' +
     '<div id="caspitMatchResult" style="margin-bottom:10px;display:none;"></div>' +
-    '<div style="margin-bottom:10px;">' +
-      '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:5px;">Caspit Contact <span style="font-size:10px;color:#aaa;font-weight:400;">(override if needed)</span></label>' +
-      '<select id="caspitQuoteContact" onchange="_onQuoteContactPicked()" style="width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;background:#fff;">' + opts + '</select>' +
-      '<div style="font-size:11px;color:#aaa;margin-top:3px;">' + _caspitContacts.length + ' contacts</div>' +
+    '<div>' +
+      '<label class="cp-lb" dir="ltr">Caspit contact <span style="font-weight:500;">(change if needed)</span></label>' +
+      '<select id="caspitQuoteContact" onchange="_onQuoteContactPicked()" style="width:100%;padding:11px;border:1.5px solid #d9cbdf;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;background:#fff;">' + opts + '</select>' +
       '<div id="caspitQuoteContactInfo" style="padding:4px 0 2px;font-size:11px;color:#444;direction:rtl;min-height:14px;line-height:1.7;"></div>' +
-    '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-      '<label style="font-size:12px;font-weight:700;color:#555;margin-bottom:0;">Line Items</label>' +
-      '<span id="caspitRowCount" style="font-size:11px;color:#aaa;">1 row</span>' +
+    '</div></div>' +
+    '<div class="cp-card cp-pad"><div dir="ltr" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">' +
+      '<span class="cp-h3" style="margin:0;">Line items</span>' +
+      '<span id="caspitRowCount" style="font-size:12.5px;font-weight:700;color:#75687c;">1 row</span>' +
     '</div>' +
     '<div id="caspitQuoteRows"></div><div id="dqQuote"></div>' +   // v1147
-    '<button onclick="addCaspitQuoteRow()" type="button" style="width:100%;padding:10px;background:none;border:2px dashed #0d47a1;border-radius:10px;color:#0d47a1;font-size:13px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;margin-bottom:8px;">+ Add Row</button>' +
-    '<button onclick="_getAIPriceRows()" id="aiRowsBtn" type="button" style="width:100%;padding:11px;background:#1565c0;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:6px;">💡 הצע מחיר לכל השורות</button>' +
+    '<button onclick="addCaspitQuoteRow()" type="button" class="cp-b2" style="width:100%;border-style:dashed;margin-bottom:9px;">＋ Add row</button>' +
+    '<button onclick="_getAIPriceRows()" id="aiRowsBtn" type="button" class="cp-b2" style="width:100%;border-color:#6a1b9a;background:#f3e5f5;margin-bottom:6px;">💡 Suggest a price for every row</button>' +
+    '<div id="aiPriceSuggestBox" class="cp-seg" dir="ltr" style="margin-bottom:6px;"><button id="aiMatYes" type="button" onclick="_aiPriceSetMat(1)">With materials</button><button id="aiMatNo" type="button" onclick="_aiPriceSetMat(0)">Labour only</button></div>' +
     '<div id="aiRowsMsg" style="margin-bottom:12px;"></div>' +
-    '<div id="caspitQuoteTotalBox" style="border-radius:10px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#e8f5e9;">' +
+    '<div id="caspitQuoteTotalBox" dir="ltr" style="border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:#e8f5e9;">' +
       '<div>' +
         '<div id="caspitTotalLabel" style="font-size:12px;font-weight:600;color:#2e7d32;">Total (excl. VAT)</div>' +
       '</div>' +
       '<div id="caspitQuoteTotal" style="font-size:22px;font-weight:900;color:#1b5e20;">₪0</div>' +
-    '</div>' +
+    '</div></div>' +
 
-    '<div id="aiPriceSuggestBox" style="border:2px solid #1565c0;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;">' +
-      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
-        '<span style="font-size:16px;">💡</span>' +
-        '<span style="font-size:13px;font-weight:700;color:#1565c0;">הצעת מחיר AI לשורות — הגדרות</span>' +
-      '</div>' +
-      '<div style="margin-bottom:8px;">' +
-        '<div style="font-size:11px;color:#555;margin-bottom:5px;">האם המחיר כולל חומרים?</div>' +
-        '<div style="display:flex;gap:6px;">' +
-          '<button id="aiMatYes" onclick="_aiPriceSetMat(1)" style="padding:4px 14px;border-radius:20px;border:1px solid #1565c0;background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">כן</button>' +
-          '<button id="aiMatNo"  onclick="_aiPriceSetMat(0)" style="padding:4px 14px;border-radius:20px;border:1px solid #ccc;background:#f5f5f5;color:#888;font-size:12px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">עבודה בלבד</button>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div style="background:#e8f0fe;border-radius:8px;padding:10px 12px;font-size:12px;color:#0d47a1;margin-bottom:2px;">1. Saves job to sheet (Waiting for Quote)<br>2. Sends all line items to Caspit<br>3. Total &gt; 0 → status: Quote Given &nbsp;|&nbsp; Total = 0 → status: Waiting for Quote</div>';
+    '<div dir="ltr" style="font-size:12.5px;color:#75687c;line-height:1.6;padding:0 4px;">Saved in the sheet first, then sent to Caspit. With a price the status becomes "ניתנה הצעה", with a total of 0 it stays "ממתין להצעה".</div>';
 
-  addCaspitQuoteRow();
+  _aiPriceSetMat(_aiPriceMat); addCaspitQuoteRow();
   setTimeout(_updateQuoteContactInfo, 50);
 
   // Apply prefill from briefing — runs after DOM settles, tolerant of slow contact load
@@ -16708,21 +16684,21 @@ function addCaspitQuoteRow() {
   if (!container) return;
   var idx = container.children.length + 1;
   var div = document.createElement('div');
-  div.style.cssText = 'background:#f8f9fa;border-radius:10px;padding:10px 12px;margin-bottom:8px;border:1px solid #eee;position:relative;';
+  div.style.cssText = 'background:#faf6fc;border-radius:12px;padding:10px 11px;margin-bottom:9px;border:1px solid #e6dcea;direction:rtl;position:relative;';
   div.innerHTML =
-    '<div style="font-size:10px;font-weight:700;color:#aaa;margin-bottom:5px;">Row ' + idx + '</div>' +
-    '<button onclick="delCaspitQuoteRow(this)" type="button" style="position:absolute;top:8px;right:8px;background:none;border:none;color:#ccc;font-size:15px;cursor:pointer;padding:2px 5px;">✕</button>' +
-    '<div style="display:grid;grid-template-columns:1fr 60px 80px;gap:6px;margin-bottom:6px;">' +
-      '<div><div style="font-size:10px;color:#888;margin-bottom:3px;">Description</div><input type="text" class="cq-desc" placeholder="…" oninput="calcCaspitTotal();_debounceCqGuess(this)" style="width:100%;padding:8px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
-      '<div><div style="font-size:10px;color:#888;margin-bottom:3px;">Qty</div><input type="number" class="cq-qty" value="1" oninput="calcCaspitTotal()" style="width:100%;padding:8px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
-      '<div><div style="font-size:10px;color:#888;margin-bottom:3px;">Price (₪)</div><input type="number" class="cq-price" value="0" oninput="calcCaspitTotal()" style="width:100%;padding:8px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
+    '<div style="font-size:12px;font-weight:800;color:#75687c;margin-bottom:6px;">Row ' + idx + '</div>' +
+    '<button onclick="delCaspitQuoteRow(this)" type="button" aria-label="Remove row" style="position:absolute;top:0;left:0;width:40px;height:36px;background:none;border:none;color:#75687c;font-size:15px;cursor:pointer;">✕</button>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:6px;">' +
+      '<div style="grid-column:1/-1;"><div dir="ltr" style="text-align:right;font-size:12px;color:#5f5366;margin-bottom:3px;">Description</div><input type="text" dir="auto" class="cq-desc" placeholder="…" oninput="calcCaspitTotal();_debounceCqGuess(this)" style="width:100%;padding:8px;border:1.5px solid #d9cbdf;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
+      '<div><div style="font-size:12px;color:#5f5366;margin-bottom:3px;">Qty</div><input type="number" class="cq-qty" value="1" oninput="calcCaspitTotal()" style="width:100%;padding:8px;border:1.5px solid #d9cbdf;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
+      '<div><div dir="ltr" style="text-align:right;font-size:12px;color:#5f5366;margin-bottom:3px;">Price (₪)</div><input type="number" class="cq-price" value="0" oninput="calcCaspitTotal()" style="width:100%;padding:8px;border:1.5px solid #d9cbdf;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
     '</div>' +
     '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
-      '<div style="font-size:10px;color:#888;white-space:nowrap;">Est. Hours</div>' +
-      '<input type="number" class="cq-hours" value="0.5" step="0.5" min="0" style="width:80px;padding:6px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;box-sizing:border-box;">' +
+      '<div style="font-size:12px;color:#5f5366;white-space:nowrap;">Est. hours</div>' +
+      '<input type="number" class="cq-hours" value="0.5" step="0.5" min="0" style="width:80px;padding:6px 10px;border:1.5px solid #d9cbdf;border-radius:8px;font-size:12px;font-family:Heebo,sans-serif;box-sizing:border-box;">' +
       '<span style="font-size:11px;color:#aaa;">hrs</span>' +
     '</div>' +
-    '<div class="cq-cat-chip" style="display:none;font-size:11px;color:#00695c;background:#e0f2f1;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px;">🏷️ <span class="cq-cat-label"></span></div>' +
+    '<div class="cq-cat-chip" style="display:none;font-size:11px;color:#00695c;background:#e0f2f1;border-radius:6px;padding:4px 8px;align-items:center;gap:4px;">🏷️ <span class="cq-cat-label"></span></div>' +
     '<input type="hidden" class="cq-cat" value="">';
   container.appendChild(div);
   calcCaspitTotal();
@@ -16787,7 +16763,7 @@ function calcCaspitTotal() {
   if (box)  box.style.background  = isZero ? '#fff3e0' : '#e8f5e9';
   if (lbl)  { lbl.style.color = isZero ? '#e65100' : '#2e7d32'; lbl.textContent = isZero ? 'Total = 0 — prices TBD' : 'Total (excl. VAT)'; }
   if (val)  { val.style.color = isZero ? '#e65100' : '#1b5e20'; val.textContent = '₪' + total.toLocaleString(); }
-  if (hint) hint.innerHTML = 'Status after sending: <strong style="color:' + (isZero?'#e65100':'#0d47a1') + '">' + (isZero?'Waiting for Quote':'Quote Given') + '</strong>';
+  if (hint) hint.innerHTML = 'Status after sending: <strong style="color:' + (isZero?'#e65100':'#6a1b9a') + '">' + (isZero?'Waiting for Quote':'Quote Given') + '</strong>';
   try { if(!_tagsAll.length) tagsLoad(function(){ cqTagsRender(); }); else cqTagsRender(); } catch(e){}
   if (cnt)  { cnt.textContent = rows.length + ' row' + (rows.length!==1?'s':''); }
 }
@@ -16903,7 +16879,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
     var bulkRows = rowData.map(function(r) {
       return { desc: r.desc, st: 'ממתין להצעה', pr: r.price, qt: r.qty, eh: r.hours, ca: r.cat || '' };
     });
-    saveSequential = fetch(SHEETS_URL + '?action=addJobsBulk&client=' + encodeURIComponent(sheetClient) + '&noDate=1&notes=' + encodeURIComponent((document.getElementById('caspitDetails')||{value:''}).value||'') + '&rows=' + encodeURIComponent(JSON.stringify(bulkRows))
+    saveSequential = fetch(SHEETS_URL + '?action=addJobsBulk&client=' + encodeURIComponent(sheetClient) + '&noDate=1&notes=' + encodeURIComponent(_cpNoteOf('quote')[1]) + '&rows=' + encodeURIComponent(JSON.stringify(bulkRows))
     ).then(function(r){ return r.json(); })
     .then(function(ids){ jobIds = ids || []; });
   }
@@ -16918,7 +16894,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       });
       _cqTags = {};
     } catch(e){}
-    if (!jobIds.length) { showToast('⚠️ Step 1 failed: sheet save returned no IDs'); btn.textContent = '💼 Save & Send to Caspit'; btn.disabled = false; return; }
+    if (!jobIds.length) { showToast('⚠️ Step 1 failed: sheet save returned no IDs'); btn.disabled = false; _cpBar(); return; }
     try { _dqAttach(jobIds, rowData.map(function(r) { return r.desc; }), sheetClient); } catch (_eDq) {}   // v1147
     try { _linkBriefingToJobs(_quoteBriefingId, jobIds, rowData.map(function(r){ return r.desc; })); _quoteBriefingId = null; } catch(_eLink) {}   // v1006
     _pbFastRefresh();   // accumulate these lines into מחירון כללי (fast, background)
@@ -16926,8 +16902,8 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
     var lines = rowData.map(function(r) {
       return { ProductName: r.desc, Qty: r.qty, UnitPrice: r.price > 0 ? r.price : 0.01, ChargeVAT: true };  // Details auto-filled by Caspit, then stripped by _clearCaspitLineDetails (the v919 space-hack was disproven — the PUT cleanup is what works)
     });
-    var comments = (document.getElementById('caspitComments')||{}).value||'';
-    var details  = (document.getElementById('caspitDetails')||{}).value||'';
+    var comments = _cpNoteOf('quote')[0];
+    var details  = _cpNoteOf('quote')[1];
     // v916: strip any Details line that duplicates a row description (prevents
     // the description printing twice on the Caspit PDF as both line + פרטים).
     if (details) {
@@ -16979,7 +16955,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
         if (finalIds.length > 0) showToast('✓ ' + finalIds.length + ' rows → ' + _newStatus);
       }).catch(function(){});
       _pendingQuoteIds = [];
-      btn.textContent = '💼 Save & Send to Caspit'; btn.disabled = false;
+      btn.disabled = false; _cpBar();
       showCaspitLog(result);
       if (result && (result.DocumentNumber || result.number || result.Id || result.documentId)) {
         var docNumber = result.DocNo || result.docNo || result.DocumentNumber || result.documentNumber || result.number || result.Number || result.DocNumber || '';
@@ -16999,15 +16975,15 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
           '&createdAt=' + encodeURIComponent(createdAt)
         ).catch(function(){});
         _caspitShowSuccess(result);
-        setTimeout(function(){ showToast('✓ הצעה נוצרה בכספית'); }, 1800);
-        document.getElementById('caspitOverlay').style.display = 'none';
+        setTimeout(function(){ showToast('✓ Quotation created in Caspit'); }, 1800);
+        _cpClose();   // v1151
       } else {
         var errDetail = result.error || result.Message || result.ErrorMessage || result.message || JSON.stringify(result).slice(0,120);
         showToast('⚠️ Caspit error: ' + errDetail, 6000);
       }
     });
   }).catch(function(err) {
-    btn.textContent = '💼 Save & Send to Caspit'; btn.disabled = false;
+    btn.disabled = false; _cpBar();
     showToast('⚠️ Step 2 error: ' + (err.message||String(err)), 6000);
   });
 }
@@ -18150,7 +18126,7 @@ function _bfBegin() {   // the waiting screen, then the form
     '<div id="bfLoad" style="display:flex;flex-direction:column;align-items:center;padding:40px 20px;gap:14px;">' +
     '<div style="font-size:40px;">🤖</div>' +
     '<div style="font-size:14px;font-weight:700;color:#333;text-align:center;">מנתח את הפרויקט...</div>' +
-    '<div style="width:100%;background:#e0e0e0;border-radius:4px;height:5px;overflow:hidden;"><div style="width:60%;height:100%;background:linear-gradient(90deg,#0d47a1,#1565c0);border-radius:4px;"></div></div>' +
+    '<div style="width:100%;background:#e0e0e0;border-radius:4px;height:5px;overflow:hidden;"><div style="width:60%;height:100%;background:linear-gradient(90deg,#6a1b9a,#8e24aa);border-radius:4px;"></div></div>' +
     '<div id="bfNote" role="status" style="font-size:12.5px;color:#757575;text-align:center;direction:rtl;min-height:18px;"></div>' +
     '<button onclick="' + (j._forQuotation ? '_skipToQuotation()' : '_bfSkip()') + '" style="margin-top:10px;padding:9px 20px;background:#f0f0f0;border:none;border-radius:8px;font-size:12px;font-weight:700;color:#555;cursor:pointer;font-family:Heebo,sans-serif;">Skip</button>' +
     '</div>';
@@ -18172,15 +18148,15 @@ function _bfForm(j, ai, why) {
     body.scrollTop = 0; _dqRender();   // v1147
   } catch (e2) {
     body.innerHTML = '<div style="padding:16px;direction:rtl;"><div style="color:#c62828;font-size:13px;margin-bottom:12px;">⚠️ ' + _geEsc(e2.message || 'error') + '</div>' +
-      '<button onclick="_submitBriefing()" style="width:100%;padding:13px;background:#0d47a1;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">המשך ←</button></div>';
+      '<button onclick="_submitBriefing()" style="width:100%;padding:13px;background:#6a1b9a;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">המשך ←</button></div>';
   }
 }
 function _bfBanner(st, why) {
-  var c = st === 'ok' ? ['#e8f5e9', '#1b5e20', '#a5d6a7'] : st === 'run' ? ['#e3f2fd', '#0d47a1', '#90caf9'] : ['#fff3e0', '#a34700', '#ffb74d'];
+  var c = st === 'ok' ? ['#e8f5e9', '#1b5e20', '#a5d6a7'] : st === 'run' ? ['#f3e5f5', '#6a1b9a', '#ce93d8'] : ['#fff3e0', '#a34700', '#ffb74d'];
   var btn = function(fn, t, css) { return '<button type="button" onclick="' + fn + '" style="flex:none;min-height:40px;padding:7px 18px;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;' + css + '">' + t + '</button>'; };
   return '<div id="bfBanner" role="status" data-st="' + st + '" style="background:' + c[0] + ';border:1.5px solid ' + c[2] + ';border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;font-weight:800;line-height:1.45;color:' + c[1] + ';direction:rtl;">' +
     (st === 'ok' ? '✓ ה-AI השלים את השלבים' :
-     st === 'run' ? '<div style="display:flex;align-items:center;gap:10px;"><span style="flex:1;">🤖 <span id="bfNote">מנסה שוב…</span><br><span style="font-weight:500;font-size:12px;">אפשר להמשיך לכתוב בינתיים</span></span>' + btn('_bfHalt()', 'עצור', 'background:#fff;color:#0d47a1;border:1.5px solid #90caf9;') + '</div>' :
+     st === 'run' ? '<div style="display:flex;align-items:center;gap:10px;"><span style="flex:1;">🤖 <span id="bfNote">מנסה שוב…</span><br><span style="font-weight:500;font-size:12px;">אפשר להמשיך לכתוב בינתיים</span></span>' + btn('_bfHalt()', 'עצור', 'background:#fff;color:#6a1b9a;border:1.5px solid #ce93d8;') + '</div>' :
      '⚠️ ' + (_BF_WHY[why] || _BF_WHY.ai) + '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">' + btn('_bfRetry()', '🔄 נסה שוב', 'background:#e65100;color:#fff;border:none;') + '<span style="font-weight:500;font-size:12.5px;">או מלא ידנית</span></div>') + '</div>';
 }
 function _bfSet(st, why) { var t = document.getElementById('bfTop'); if (t) t.innerHTML = st ? _bfBanner(st, why) : ''; }
@@ -18228,7 +18204,7 @@ function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, su
 
   // Description reference
   if (rawDesc || descSummary) {
-    html += '<div style="background:#e8eaf6;border-radius:12px;padding:10px 14px;margin-bottom:10px;border-right:3px solid #3949ab;">' +
+    html += '<div style="background:#f3e5f5;border-radius:12px;padding:10px 14px;margin-bottom:10px;border-right:3px solid #3949ab;">' +
       '<div style="font-size:10px;font-weight:700;color:#3949ab;margin-bottom:4px;">📄 מתיאור הפרויקט</div>' +
       '<div id="preDescSum" style="font-size:12px;color:#333;direction:rtl;line-height:1.5;margin-bottom:4px;">' + (descSummary || '') + '</div>' +
       (rawDesc ? '<div style="font-size:11px;color:#666;direction:rtl;line-height:1.4;font-style:italic;">' + rawDesc + '</div>' : '') +
@@ -18245,7 +18221,7 @@ function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, su
   html +=
     // Working Strategy — grouped per quotation line
     '<div style="background:white;border-radius:12px;padding:12px 14px;margin-bottom:10px;">' +
-      '<div style="font-size:12px;font-weight:900;color:#0d47a1;margin-bottom:8px;">🗂 Working Strategy <span style=\"font-size:10px;background:#e3f2fd;color:#0d47a1;padding:1px 6px;border-radius:4px;\">AI ✨</span></div>' +
+      '<div style="font-size:12px;font-weight:900;color:#6a1b9a;margin-bottom:8px;">🗂 Working Strategy <span style=\"font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:1px 6px;border-radius:4px;\">AI ✨</span></div>' +
       lineSteps.map(function(steps, li) {
         var stepsArr = (steps && steps.length) ? steps : ['','','',''];
         return (lineSteps.length > 1
@@ -18254,12 +18230,12 @@ function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, su
         '<div class="strategySteps" data-line="' + li + '" style="display:flex;flex-direction:column;gap:6px;">' +
           stepsArr.map(function(stepVal,i){
             return '<div style="display:flex;align-items:center;gap:8px;">' +
-              '<span style="font-size:11px;font-weight:900;color:#0d47a1;background:#e3f2fd;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + (i+1) + '</span>' +
+              '<span style="font-size:11px;font-weight:900;color:#6a1b9a;background:#f3e5f5;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + (i+1) + '</span>' +
               '<input id="pstep_'+li+'_'+i+'" placeholder="שלב ' + (i+1) + '..." data-val="' + (stepVal||'').replace(/"/g,'') + '" style="flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:12px;direction:rtl;font-family:Heebo,sans-serif;">' +
             '</div>';
           }).join('') +
         '</div>' +
-        '<button onclick="_addPreSurveyStep(' + li + ')" style="margin-top:8px;width:100%;padding:8px;background:#e3f2fd;border:1px dashed #0d47a1;border-radius:8px;font-size:12px;font-weight:700;color:#0d47a1;cursor:pointer;font-family:Heebo,sans-serif;">+ Add Step</button>';
+        '<button onclick="_addPreSurveyStep(' + li + ')" style="margin-top:8px;width:100%;padding:8px;background:#f3e5f5;border:1px dashed #6a1b9a;border-radius:8px;font-size:12px;font-weight:700;color:#6a1b9a;cursor:pointer;font-family:Heebo,sans-serif;">+ Add Step</button>';
       }).join('') +
     '</div>' +
 
@@ -18281,7 +18257,7 @@ function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, su
       '<div id="preCustomToolsList" style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px;"></div>' +
       '<div style="display:flex;gap:6px;">' +
         '<input id="preToolInp" placeholder="כלי נוסף..." style="flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:12px;direction:rtl;font-family:Heebo,sans-serif;" onkeypress="if(event.key===\'Enter\')_addPreTool()">' +
-        '<button onclick="_addPreTool()" style="background:#0d47a1;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">+</button>' +
+        '<button onclick="_addPreTool()" style="background:#6a1b9a;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">+</button>' +
       '</div>' +
     '</div>' +
 
@@ -18293,7 +18269,7 @@ function _renderPreSurveyBodyAI(descSummary, lineStepsOrAiSteps, successKeys, su
       '</div>' +
       '<div style="display:flex;gap:6px;">' +
         '<input id="preMaterialInp" placeholder="חומר / פריט..." style="flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:12px;direction:rtl;font-family:Heebo,sans-serif;" onkeypress="if(event.key===\'Enter\')_addPreMaterial()">' +
-        '<button onclick="_addPreMaterial()" style="background:#0d47a1;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">+</button>' +
+        '<button onclick="_addPreMaterial()" style="background:#6a1b9a;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">+</button>' +
       '</div>' +
     '</div>' +
 
@@ -18404,7 +18380,7 @@ function _loadCatHistory(cat, _retry) {
               ' · ' + act + ' ש׳ בפועל' + (est > 0 ? ' מול ' + est + ' בהערכה' : '') + '</div>' +
             (mats.length ? '<div style="font-size:10px;font-weight:900;color:#666;margin-bottom:3px;">🔩 חומרים</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px;">' + chips(mats, 'm') + '</div>' : '') +
             (tools.length ? '<div style="font-size:10px;font-weight:900;color:#666;margin-bottom:3px;">🔧 כלים</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px;">' + chips(tools, 't') + '</div>' : '') +
-            (l.notes ? '<div style="font-size:11px;color:#0d47a1;line-height:1.45;">💡 ' + _efEsc(String(l.notes).slice(0, 260)) + '</div>' : '') +
+            (l.notes ? '<div style="font-size:11px;color:#6a1b9a;line-height:1.45;">💡 ' + _efEsc(String(l.notes).slice(0, 260)) + '</div>' : '') +
           '</div>';
         }).join('') +
       '</div>';
@@ -18435,7 +18411,7 @@ function _addPreSurveyStep(lineIdx) {
   var n = container.querySelectorAll('input').length + 1;
   var div = document.createElement('div');
   div.style.cssText = 'display:flex;align-items:center;gap:8px;';
-  div.innerHTML = '<span style="font-size:11px;font-weight:900;color:#0d47a1;background:#e3f2fd;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + n + '</span>' +
+  div.innerHTML = '<span style="font-size:11px;font-weight:900;color:#6a1b9a;background:#f3e5f5;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + n + '</span>' +
     '<input id="pstep_' + lineIdx + '_' + (n-1) + '" placeholder="שלב ' + n + '..." style="flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:12px;direction:rtl;font-family:Heebo,sans-serif;">';
   container.appendChild(div);
 }
@@ -18644,7 +18620,7 @@ function openQuotationWithSurvey() {
     '</div>';
 
   body.innerHTML =
-    '<div style="background:#e3f2fd;border-radius:12px;padding:12px 14px;margin-bottom:12px;direction:rtl;font-size:12px;color:#0d47a1;line-height:1.5;">' +
+    '<div style="background:#f3e5f5;border-radius:12px;padding:12px 14px;margin-bottom:12px;direction:rtl;font-size:12px;color:#6a1b9a;line-height:1.5;">' +
       '💡 מלא את הטופס כדי לעזור ל-AI לנתח את הפרויקט ולהציע שלבים, כלים וחומרים — ישיר להצעת מחיר מדויקת יותר.' +
     '</div>' +
     '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">' +
@@ -18652,13 +18628,13 @@ function openQuotationWithSurvey() {
       '<select id="qsClient" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;"><option value="">⏳ טוען לקוחות…</option></select>' +
       '<div id="qsClientRetry" style="display:none;font-size:11px;color:#c00;margin-top:4px;direction:rtl;">⚠️ טעינה נכשלה — <span onclick="_loadQsClients()" style="text-decoration:underline;cursor:pointer;">נסה שוב</span></div></div>' +
       '<div>' +
-        '<div style="font-size:11px;color:#888;margin-bottom:4px;direction:rtl;">שורות להצעת מחיר <span style="color:#0d47a1;font-weight:700;">— כל שורה = פריט נפרד</span></div>' +
+        '<div style="font-size:11px;color:#888;margin-bottom:4px;direction:rtl;">שורות להצעת מחיר <span style="color:#6a1b9a;font-weight:700;">— כל שורה = פריט נפרד</span></div>' +
         '<div id="qsLinesList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:6px;">' +
           '<div style="display:flex;gap:6px;align-items:center;">' +
-            '<input class="qs-line" placeholder="תיאור שורה 1..." oninput="_guessQsCategory()" style="flex:1;padding:9px 10px;border:1.5px solid #0d47a1;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;">' +
+            '<input class="qs-line" placeholder="תיאור שורה 1..." oninput="_guessQsCategory()" style="flex:1;padding:9px 10px;border:1.5px solid #6a1b9a;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;">' +
           '</div>' +
         '</div>' +
-        '<button onclick="_addQsLine()" type="button" style="width:100%;padding:8px;background:none;border:1.5px dashed #0d47a1;border-radius:8px;color:#0d47a1;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">+ הוסף שורה</button>' +
+        '<button onclick="_addQsLine()" type="button" style="width:100%;padding:8px;background:none;border:1.5px dashed #6a1b9a;border-radius:8px;color:#6a1b9a;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">+ הוסף שורה</button>' +
       '</div>' +
       '<div><div style="font-size:11px;color:#888;margin-bottom:4px;direction:rtl;">קטגוריה</div>' +
       '<select id="qsCat" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;"><option value="">⏳ טוען קטגוריות…</option></select>' +
@@ -18667,7 +18643,7 @@ function openQuotationWithSurvey() {
     _qsWhoHtml() +
     '<div id="qsGoal"></div>' +   // v1142
     '</div>' +
-    '<button onclick="_analyzeForQuotation()" style="width:100%;padding:13px;background:#0d47a1;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:8px;">🤖 נתח ועבור להצעת מחיר</button>' +
+    '<button onclick="_analyzeForQuotation()" style="width:100%;padding:13px;background:#6a1b9a;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:8px;">🤖 נתח ועבור להצעת מחיר</button>' +
     '<button onclick="_skipToQuotation()" style="width:100%;padding:10px;background:transparent;border:none;font-size:13px;color:#aaa;cursor:pointer;font-family:Heebo,sans-serif;">Skip — Go straight to quotation</button>';
 
   // Always fetch the real client list fresh — same pattern as the quote form's own
@@ -19252,47 +19228,26 @@ function _renderTransactionLogForm() {
   var firstOfYear = new Date(today.getFullYear(), 0, 1);
   function fmtDate(d) { return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
   var savedEmail = localStorage.getItem('ybd_txlog_email') || '';
+  var types = [['1','Tax invoice'],['2','Receipt'],['7','Invoice / receipt'],['9','Credit invoice'],['16','Quotation']];
+  var checks = function(cls, on) { return '<div class="cp-ck" dir="ltr">' + types.map(function(t) { return '<label><input type="checkbox" class="' + cls + '" value="' + t[0] + '"' + (on(t[0]) ? ' checked' : '') + '>' + t[1] + '</label>'; }).join('') + '</div>'; };
   body.innerHTML =
-    '<div style="padding-top:10px;">' +
-    '<div style="font-size:12px;font-weight:900;color:#555;margin-bottom:5px;">טווח תאריכים</div>' +
-    '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
-      '<div style="flex:1;"><div style="font-size:10px;color:#aaa;margin-bottom:3px;">מתאריך</div>' +
-      '<input type="date" id="txlogFrom" value="'+fmtDate(firstOfYear)+'" style="width:100%;padding:9px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
-      '<div style="flex:1;"><div style="font-size:10px;color:#aaa;margin-bottom:3px;">עד תאריך</div>' +
-      '<input type="date" id="txlogTo" value="'+fmtDate(today)+'" style="width:100%;padding:9px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
-    '</div>' +
-    '<div style="font-size:12px;font-weight:900;color:#555;margin-bottom:8px;">סוגי מסמכים</div>' +
-    '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">' +
-      [['1','חשבונית מס'],['2','קבלה'],['7','חש / קבלה'],['9','חשבונית זיכוי'],['16','הצעת מחיר']].map(function(t){
-        return '<label style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#f8f9fa;border-radius:8px;cursor:pointer;">' +
-          '<input type="checkbox" class="txlog-type" value="'+t[0]+'" checked style="width:16px;height:16px;cursor:pointer;accent-color:#0d47a1;">' +
-          '<span style="font-size:13px;font-weight:700;color:#333;">'+t[1]+'</span>' +
-        '</label>';
-      }).join('') +
-    '</div>' +
-    '<div style="font-size:12px;font-weight:900;color:#555;margin-bottom:5px;">כתובת מייל</div>' +
-    '<input type="email" id="txlogEmail" value="'+savedEmail+'" placeholder="your@email.com" oninput="localStorage.setItem(\'ybd_txlog_email\',this.value)" style="width:100%;padding:9px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;margin-bottom:14px;direction:ltr;">' +
-    '<div id="txlogStatus" style="margin-bottom:10px;display:none;"></div>' +
-    '<button onclick="_sendTransactionLog()" id="txlogSendBtn" style="width:100%;padding:13px;background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">📧 שלח יומן למייל</button>' +
-    '<div id="txlogStatus" style="margin-top:8px;"></div>' +
-    '<hr style="border:none;border-top:1.5px solid #eee;margin:16px 0;">' +
-    '<div style="font-size:13px;font-weight:900;color:#0d47a1;margin-bottom:10px;direction:rtl;">📤 שליחת מסמכים חודשיים</div>' +
-    '<div style="margin-bottom:10px;"><div style="font-size:10px;color:#aaa;margin-bottom:3px;direction:rtl;">בחר חודש</div>' +
-    '<input type="month" id="bundleMonth" style="width:100%;padding:9px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>' +
-    '<div style="margin-bottom:10px;"><div style="font-size:10px;color:#aaa;margin-bottom:3px;direction:rtl;">לקוח (ריק = כל הלקוחות)</div>' +
-    '<select id="bundleClient" onchange="_bundleClientChanged()" style="width:100%;padding:9px 10px;border:1.5px solid #90caf9;border-radius:8px;font-size:13px;font-family:Heebo,sans-serif;box-sizing:border-box;color:#0d47a1;font-weight:700;"><option value="">— כל הלקוחות —</option></select></div>' +
-    '<div style="font-size:11px;color:#555;margin-bottom:6px;direction:rtl;">סוגי מסמכים:</div>' +
-    '<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px;">' +
-      [['1','חשבונית מס'],['2','קבלה'],['7','חש / קבלה'],['9','חשבונית זיכוי'],['16','הצעת מחיר']].map(function(t){
-        return '<label style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#f8f9fa;border-radius:8px;cursor:pointer;">' +
-          '<input type="checkbox" class="bundle-type" value="'+t[0]+'" '+(t[0]==='1'||t[0]==='2'?'checked':'')+' style="width:15px;height:15px;cursor:pointer;accent-color:#0d47a1;">' +
-          '<span style="font-size:12px;font-weight:700;color:#333;">'+t[1]+'</span></label>';
-      }).join('') +
-    '</div>' +
-    '<div style="font-size:11px;color:#888;text-align:center;margin-bottom:8px;direction:rtl;">נשלח ל-yanivberg@icloud.com</div>' +
-    '<button onclick="_sendMonthlyBundle()" style="width:100%;padding:13px;background:#1b5e20;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;" id="bundleSendBtn">📤 שלח מסמכי חודש</button>' +
-    '<div id="bundleStatus" style="margin-top:8px;"></div>' +
-    '</div>';
+    '<div class="cp-card cp-pad"><div class="cp-h3" dir="ltr">Report of transactions</div>' +
+      '<div class="cp-2" dir="ltr"><div><label class="cp-lb" for="txlogFrom">From</label><input type="date" id="txlogFrom" class="cp-in" value="' + fmtDate(firstOfYear) + '"></div>' +
+        '<div><label class="cp-lb" for="txlogTo">To</label><input type="date" id="txlogTo" class="cp-in" value="' + fmtDate(today) + '"></div></div>' +
+      '<div class="cp-lb" dir="ltr">Documents</div>' + checks('txlog-type', function() { return true; }) +
+      '<label class="cp-lb" dir="ltr" for="txlogEmail">Send to</label>' +
+      '<input type="email" id="txlogEmail" class="cp-in" dir="ltr" value="' + _cpE(savedEmail) + '" placeholder="your@email.com" oninput="localStorage.setItem(\'ybd_txlog_email\',this.value)" style="margin-bottom:13px;">' +
+      '<div id="txlogStatus" style="margin-bottom:10px;display:none;"></div>' +
+      '<button type="button" onclick="_sendTransactionLog()" id="txlogSendBtn" class="cp-b1">Email the report</button></div>' +
+    '<div class="cp-card cp-pad"><div class="cp-h3" dir="ltr">Documents of one month</div>' +
+      '<div class="cp-2" dir="ltr"><div><label class="cp-lb" for="bundleMonth">Month</label><input type="month" id="bundleMonth" class="cp-in"></div>' +
+        '<div><label class="cp-lb" for="bundleClient">Client</label><select id="bundleClient" class="cp-in" onchange="_bundleClientChanged()"><option value="">All clients</option></select></div></div>' +
+      '<div class="cp-lb" dir="ltr">Documents</div>' + checks('bundle-type', function(v) { return v === '1' || v === '2'; }) +
+      '<button type="button" onclick="_sendMonthlyBundle()" class="cp-b1" id="bundleSendBtn">Email the documents</button>' +
+      '<div dir="ltr" style="font-size:12px;color:#75687c;text-align:center;margin-top:7px;">PDF files to yanivberg@icloud.com</div>' +
+      '<div id="bundleStatus" style="margin-top:8px;"></div></div>' +
+    '<div style="text-align:center;"><button type="button" onclick="testCaspitProxy()" style="border:none;background:none;min-height:44px;padding:0 14px;font:700 13px Heebo,sans-serif;color:#75687c;cursor:pointer;">🔌 Test the Caspit connection</button></div>';
+  _bundleClientsLoaded = false;   // v1151: the list is new each time the form is drawn
   _populateBundleClients();
 }
 
@@ -19308,30 +19263,30 @@ function _populateBundleClients() {
 function _bundleClientChanged() {
   var client = (document.getElementById('bundleClient') || {}).value || '';
   var btn = document.getElementById('bundleSendBtn');
-  if (btn) btn.textContent = client ? ('📤 שלח מסמכי ' + client) : '📤 שלח מסמכי חודש';
+  if (btn) btn.textContent = client ? ('Email the documents of ' + client) : 'Email the documents';
 }
 function _sendMonthlyBundle() {
   var monthEl = document.getElementById('bundleMonth');
   var btn = document.getElementById('bundleSendBtn');
   var status = document.getElementById('bundleStatus');
-  if (!monthEl || !monthEl.value) { if(status) status.innerHTML='<div style="color:#c62828;font-size:12px;">בחר חודש תחילה</div>'; return; }
+  if (!monthEl || !monthEl.value) { if(status) status.innerHTML='<div style="color:#c62828;font-size:12px;">Choose a month first</div>'; return; }
   // Convert YYYY-MM to MM/YYYY
   var parts = monthEl.value.split('-');
   var month = parts[1] + '/' + parts[0];
   var types = [];
   document.querySelectorAll('.bundle-type:checked').forEach(function(cb){ types.push(cb.value); });
-  if (!types.length) { if(status) status.innerHTML='<div style="color:#c62828;font-size:12px;">בחר לפחות סוג מסמך אחד</div>'; return; }
+  if (!types.length) { if(status) status.innerHTML='<div style="color:#c62828;font-size:12px;">Choose at least one kind of document</div>'; return; }
   var bundleClient = (document.getElementById('bundleClient') || {}).value || '';
-  btn.disabled = true; btn.textContent = '⏳ מוריד ושולח...';
-  if (status) status.innerHTML = '<div style="font-size:12px;color:#888;direction:rtl;">⏳ מוריד PDF לכל מסמך' + (bundleClient ? (' של ' + bundleClient) : '') + '... עשוי לקחת 30-60 שניות</div>';
+  btn.disabled = true; btn.textContent = '⏳ Sending…';
+  if (status) status.innerHTML = '<div style="font-size:12px;color:#75687c;direction:ltr;">⏳ Collecting the PDF files' + (bundleClient ? (' of ' + _cpE(bundleClient)) : '') + '… it can take 30–60 seconds</div>';
   fetch(SHEETS_URL + '?action=sendMonthlyBundle&month=' + encodeURIComponent(month) + '&types=' + encodeURIComponent(types.join(',')) + (bundleClient ? '&client=' + encodeURIComponent(bundleClient) : '') + '&_t=' + Date.now())
   .then(function(r){ return r.json(); })
   .then(function(d) {
     btn.disabled = false; _bundleClientChanged();
     if (d.ok) {
-      status.innerHTML = '<div style="font-size:13px;color:#2e7d32;padding:10px;background:#e8f5e9;border-radius:8px;font-weight:700;direction:rtl;">✓ נשלח! '+d.sent+' מסמכים ל-yanivberg@icloud.com' + (d.errors&&d.errors.length?' · '+d.errors.length+' שגיאות':'') + '</div>';
+      status.innerHTML = '<div style="font-size:13px;color:#2e7d32;padding:10px;background:#e8f5e9;border-radius:8px;font-weight:700;direction:ltr;">✓ Sent: '+d.sent+' documents to yanivberg@icloud.com' + (d.errors&&d.errors.length?' · '+d.errors.length+' failed':'') + '</div>';
     } else {
-      status.innerHTML = '<div style="font-size:12px;color:#c62828;padding:8px;background:#fce4ec;border-radius:8px;direction:rtl;">⚠️ '+(d.error||'שגיאה')+'</div>';
+      status.innerHTML = '<div style="font-size:12px;color:#c62828;padding:8px;background:#fce4ec;border-radius:8px;direction:rtl;">⚠️ '+(d.error||'error')+'</div>';
     }
   }).catch(function(e){ btn.disabled=false; _bundleClientChanged(); if(status) status.innerHTML='<div style="color:#c62828;font-size:12px;">⚠️ '+e.message+'</div>'; });
 }
@@ -19343,12 +19298,12 @@ function _sendTransactionLog() {
   var types = Array.from(document.querySelectorAll('.txlog-type:checked')).map(function(cb){ return cb.value; });
   var btn   = document.getElementById('txlogSendBtn');
   var status= document.getElementById('txlogStatus');
-  if (!from || !to)   { showToast('בחר טווח תאריכים'); return; }
-  if (!types.length)  { showToast('בחר לפחות סוג מסמך אחד'); return; }
-  if (!email)         { showToast('הכנס כתובת מייל'); return; }
-  btn.disabled = true; btn.textContent = '⏳ שולח…';
+  if (!from || !to)   { showToast('Choose the dates'); return; }
+  if (!types.length)  { showToast('Choose at least one kind of document'); return; }
+  if (!email)         { showToast('Enter an email address'); return; }
+  btn.disabled = true; btn.textContent = '⏳ Sending…';
   status.style.display = 'block';
-  status.innerHTML = '<div style="font-size:12px;color:#0d47a1;padding:8px;background:#e8eaf6;border-radius:8px;">מושך נתונים מכספית…</div>';
+  status.innerHTML = '<div style="font-size:12px;color:#6a1b9a;padding:8px;background:#f3e5f5;border-radius:8px;direction:ltr;">Reading from Caspit…</div>';
   fetch(SHEETS_URL + '?action=sendTransactionLog' +
     '&from='  + encodeURIComponent(from) +
     '&to='    + encodeURIComponent(to) +
@@ -19358,13 +19313,13 @@ function _sendTransactionLog() {
     .then(function(d) {
       if (d.ok) {
         var msg = d.mailSent
-          ? '✓ ' + d.count + ' תנועות — ' + d.pdfAttached + ' PDF נשלחו ל-' + (d.toEmail||email)
-          : '✓ ' + d.count + ' תנועות — פותח דוח ↗' +
+          ? '✓ ' + d.count + ' transactions, ' + d.pdfAttached + ' PDF files sent to ' + _cpE(d.toEmail||email)
+          : '✓ ' + d.count + ' transactions — opening the report ↗' +
             (d.pdfError ? '\n⚠️ PDF: ' + d.pdfError.slice(0,120) : '') +
             (d.debugFirstDoc ? '\n🔍 DocumentId=' + JSON.stringify(d.debugFirstDoc) : '') +
-            (d.pdfAttempted===0 ? ' (אין DocumentId)' : '');
-        status.innerHTML = '<div style="font-size:13px;color:#2e7d32;padding:10px;background:#e8f5e9;border-radius:8px;font-weight:700;">' + msg + '</div>';
-        btn.textContent = '📧 שלח שוב';
+            (d.pdfAttempted===0 ? ' (no DocumentId)' : '');
+        status.innerHTML = '<div style="font-size:13px;color:#2e7d32;padding:10px;background:#e8f5e9;border-radius:8px;font-weight:700;direction:ltr;">' + msg + '</div>';
+        btn.textContent = 'Send again';
         btn.disabled = false;
         // Open HTML only if email failed
         if (!d.mailSent && d.html) {
@@ -19373,16 +19328,16 @@ function _sendTransactionLog() {
           window.open(blobUrl, '_blank');
         }
       } else {
-        status.innerHTML = '<div style="font-size:12px;color:#c62828;padding:8px;background:#fce4ec;border-radius:8px;">⚠️ ' + (d.error||'שגיאה') +
+        status.innerHTML = '<div style="font-size:12px;color:#c62828;padding:8px;background:#fce4ec;border-radius:8px;">⚠️ ' + (d.error||'error') +
           (d.debug ? '<br><small style="color:#888;word-break:break-all;">from:'+d.debug.from+' to:'+d.debug.to+' types:'+d.debug.types+
           '<br>'+JSON.stringify(d.debug.sample||d.debug.errors||'').slice(0,300)+'</small>' : '') + '</div>';
-        btn.textContent = '📧 שלח יומן למייל';
+        btn.textContent = 'Email the report';
       }
       btn.disabled = false;
     })
     .catch(function() {
-      status.innerHTML = '<div style="font-size:12px;color:#c62828;padding:8px;background:#fce4ec;border-radius:8px;">⚠️ שגיאת חיבור</div>';
-      btn.textContent = '📧 שלח יומן למייל'; btn.disabled = false;
+      status.innerHTML = '<div style="font-size:12px;color:#c62828;padding:8px;background:#fce4ec;border-radius:8px;">⚠️ No connection</div>';
+      btn.textContent = 'Email the report'; btn.disabled = false;
     });
 }
 
@@ -22045,7 +22000,7 @@ try {
 <!-- ── Pre-Project Survey Overlay ────────────────────── -->
 <div id="preProjectSurveyOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.65);z-index:10016;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:24px;width:100%;max-width:480px;max-height:94vh;display:flex;flex-direction:column;">
-    <div id="preSurveyHeader" style="background:linear-gradient(135deg,#0d47a1,#1565c0);padding:16px 18px;border-radius:24px 24px 0 0;flex-shrink:0;"></div>
+    <div id="preSurveyHeader" style="background:#6a1b9a;padding:16px 18px;border-radius:24px 24px 0 0;flex-shrink:0;"></div>
     <div id="preSurveyBody" style="flex:1;overflow-y:auto;padding:14px;background:#f8f9fa;"></div>
   </div>
 </div>
