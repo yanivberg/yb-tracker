@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1152</title>
+<title>י.ב.אחזקות — v1153</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 /* v1126: subcontractor picker */
-#mj_subName,#aj_subName,#qsSubName,#mj_supName,#aj_supName{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23546e7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 11px center!important;padding-left:30px!important}
+#mj_subName,#aj_subName,#qp_qoName,#cq_qoName,#mj_supName,#aj_supName{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23546e7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 11px center!important;padding-left:30px!important}
 .spk{margin-top:6px;background:#fff;border:1.5px solid #b0bec5;border-radius:10px;max-height:264px;overflow-y:auto;-webkit-overflow-scrolling:touch;direction:rtl;font-family:Heebo,sans-serif}
 .spk button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:none;border-bottom:1px solid #eceff1;background:none;color:#263238;font:inherit;font-size:14.5px;text-align:right;cursor:pointer}
 .spk button:last-child{border-bottom:none}.spk button[aria-selected=true]{background:#e8f5e9}.spk b{display:block;font-weight:800}.spk small{display:block;font-size:12px;color:#607d8b}
@@ -604,7 +604,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1152
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1153
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -615,6 +615,12 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1153 · 28/12/2026 · בלי שינוי ב-Apps Script (v1153 כולל את v1037–v1152, דורש Apps Script v283)
+• 👷 קבלן משנה בהצעת מחיר: אותו בלוק כמו בכרטיס העבודה (מתג, מי משלם לקבלן, שם, סכום), גם בתדריך וגם בעמוד ההצעה. קבלן אחד לכל ההצעה
+• כשההצעה נשמרת, הקבלן נשמר בעבודות שלה כמו בכרטיס העבודה: הלקוח משלם = פיקוח ועמלה, אני משלם = Suby Payments. המחיר שלו מתחלק בין השורות לפי המחיר שלהן, עם הקטגוריה והתגיות של פיקוח
+• מחיר מוצע ללקוח לפי מחיר הקבלן (ה-% ניתן לשינוי). בלחיצה הוא נכנס לשורות
+• שאלת החומרים נשארה, לא חובה
+
 v1152 · 28/12/2026 · בלי שינוי ב-Apps Script (v1152 כולל את v1037–v1151, דורש Apps Script v283)
 • 💼 הצעת מחיר וחשבונית: התגיות, ההערות וכפתור השמירה כבר לא צפים בתחתית המסך. הם בכרטיס בסוף העמוד וגוללים איתו
 
@@ -2498,7 +2504,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1152</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1153</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3849,7 +3855,7 @@ function _cqCaptureSnapshot() {
       caspitContact: (document.getElementById('caspitQuoteContactSelect')||{}).value || '',
       comments: _cpNoteOf('quote')[0],
       details:  _cpNoteOf('quote')[1]   /* v1151 */,
-      rows: rows
+      rows: rows, qo: _qo   // v1153
     };
     if (!rows.some(function(r){ return r.desc || r.price || r.qty; }) && !snap.comments && !snap.details) return;
     localStorage.setItem(CQ_SNAPSHOT_KEY, JSON.stringify(snap));
@@ -3912,6 +3918,7 @@ function _restoreCqSnapshotIfAny() {
           var comm = document.getElementById('caspitComments'); if (comm && snap.comments) { comm.value = snap.comments; _cqDetFit(comm); }   // v1008
           var det  = document.getElementById('caspitDetails');  if (det  && snap.details) { det.value  = snap.details; _cqDetFit(det); }   // v1008
           var contact = document.getElementById('caspitQuoteContactSelect'); if (contact && snap.caspitContact) contact.value = snap.caspitContact;
+          if (snap.qo) { _qo = Object.assign(_qoNew(), snap.qo); _qoPaint(); }   // v1153
           if (typeof calcCaspitTotal === 'function') calcCaspitTotal();
           showToast('📋 טופס הצעת מחיר שוחזר');
         }, 250);
@@ -3962,7 +3969,7 @@ function _savePreSurveySnapshot() {
       headerHtml: header ? header.innerHTML : '',
       bodyHtml: body.innerHTML,
       fieldValues: fieldValues,
-      pendingJob: _preSurveyPendingJob || null,
+      pendingJob: _preSurveyPendingJob || null, qo: _qo,
       ts: Date.now()
     };
     localStorage.setItem(PRE_SURVEY_SNAPSHOT_KEY, JSON.stringify(snapshot));
@@ -4122,6 +4129,7 @@ function _restorePreSurveySnapshotIfAny() {
     overlay.style.display = 'flex';
     showToast('↩️ שוחזר טופס שלא נשמר');
     setTimeout(_bfRestored, 1500);   // v1146
+    if (snap.qo) { _qo = Object.assign(_qoNew(), snap.qo); _qoPaint(); }   // v1153
     _dqRender();   // v1147
   } catch(e) {}
 }
@@ -6307,7 +6315,7 @@ function _scMailSend() {
 // ── v1126: SUBCONTRACTOR PICKER ▼ — every subcontractor known to the app (👷 + 🤝 + supplier cards), in all the "שם הקבלן" fields ──
 // Tapping the field shows the whole list, whatever is already written there; typing filters it. A new name can still be typed.
 // In the 👷 block a picked name also brings his contact and phone.
-var _SPK_IDS = { mj_subName: 'sub', aj_subName: 'sub', qsSubName: 'sub', mj_supName: 'sup', aj_supName: 'sup' };
+var _SPK_IDS = { mj_subName: 'sub', aj_subName: 'sub', mj_supName: 'sup', aj_supName: 'sup', qp_qoName: 'qo', cq_qoName: 'qo' };
 var _spkDir = null, _spkAt = 0, _spkCur = '';
 function _spkNorm(n) { return String(n || '').replace(/בע["״”']?מ/g, '').replace(/[^\u05d0-\u05eaA-Za-z0-9]+/g, '').toLowerCase(); }
 function _spkSame(a, b) {   // "עוז" = "עוז אחזקות בע״מ" (every word of the shorter name is in the longer one), but not "עוזי כהן"
@@ -6328,7 +6336,7 @@ function _spkAll() {   // [{name, contact, phone, card}] one line per subcontrac
 function _spkLoad() {
   if (!SHEETS_URL || (_spkDir && Date.now() - _spkAt < 60000)) return;
   _spkAt = Date.now();
-  fetch(SHEETS_URL + '?action=listSubDirectory&_t=' + Date.now()).then(_skJson).then(function(j) { if (j && j.ok) { _spkDir = j; if (_sdData) _sdData = j; if (_spkCur) _spkDraw(_spkCur); ['mj', 'aj'].forEach(function(px) { try { if (_oneWho(px)) _oneFields(px); } catch (e) {} }); } }).catch(function() { _spkAt = 0; });
+  fetch(SHEETS_URL + '?action=listSubDirectory&_t=' + Date.now()).then(_skJson).then(function(j) { if (j && j.ok) { _spkDir = j; if (_sdData) _sdData = j; if (_spkCur) _spkDraw(_spkCur); ['mj', 'aj'].forEach(function(px) { try { if (_oneWho(px)) _oneFields(px); } catch (e) {} }); ['qp', 'cq'].forEach(function(px) { var w = document.getElementById(px + 'QoWho'); if (w && !w.contains(document.activeElement)) _qoWhoLine(px); }); } }).catch(function() { _spkAt = 0; });
 }
 function _spkBox(id) {   // the list sits under the field's row, inside the block
   var inp = document.getElementById(id); if (!inp) return null;
@@ -6803,7 +6811,7 @@ function _mjSubInit(j) {
         _mjSub.paid = !!d.paid; _mjSub.paidDate = d.paidDate || ''; _mjSubPaidInfo();
       } else {
         var m = null; try { m = _briefingMatch(j.id, j.desc); } catch (e1) {}
-        if (m && m.s && m.s.sub) { _mjSub.on = true; setv('mj_subName', m.s.sub.name || ''); }   // the briefing said "with a subcontractor"
+        if (m && m.s && m.s.sub && !m.s.sub.who) { _mjSub.on = true; setv('mj_subName', m.s.sub.name || ''); }   // the briefing said "with a subcontractor"
       }
       _mjSub.loaded = true; _mjSubRender();
     })
@@ -6834,7 +6842,7 @@ function _mjSubBadge(j) {
 var _mjBriefSubCache = { t: 0, list: [] };
 function _mjBriefSubFor(j) {
   if (Date.now() - _mjBriefSubCache.t > 3000) {
-    _mjBriefSubCache = { t: Date.now(), list: _briefingsAll().filter(function(x){ return x && x.sub; }) };
+    _mjBriefSubCache = { t: Date.now(), list: _briefingsAll().filter(function(x){ return x && x.sub && !x.sub.who; }) };
   }
   var jid = String(j.id || '').trim(), t = _efNorm(j.desc);
   for (var i = _mjBriefSubCache.list.length - 1; i >= 0; i--) {
@@ -13579,7 +13587,8 @@ function _cpBack() {   // inside a detail: one step back · else: back to the dr
   var d = _cpFrom === 'drawer'; _cpClose(); if (d) openSetupDrawer();
 }
 function _cpClose() {
-  _cpEl('caspitOverlay').style.display = 'none'; _cpFrom = ''; _cpBackFn = null; _cpLd.st = '';
+  _cpEl('caspitOverlay').style.display = 'none'; _cpEl('caspitLogPanel').style.display = 'none'; _cpFrom = '';   // v1153: the result of the last document no longer covers the page the next time it opens
+  _cpBackFn = null; _cpLd.st = '';
   try { localStorage.removeItem('ybd_caspit_state'); } catch (e) {}
 }
 function _cpQuoteBusy() {   // something typed or open in the quotation tab? then coming back to the tab keeps it
@@ -13665,7 +13674,7 @@ function toggleCaspitAccordion(tab) {   // v1151: a tap on a tab
 function openCaspitOverlay(tab) {
   _caspitSelected = {}; _caspitDocType = 1; _caspitEdits = {};   // v1060
   _cpNote = {}; _cpNoteTab = ''; ['caspitComments','caspitDetails'].forEach(function(id) { document.getElementById(id + 'Box').style.display = 'none'; });   // v1151
-  _quoteMode = 'new'; document.getElementById('caspitBody-quote').innerHTML = '';
+  _quoteMode = 'new'; document.getElementById('caspitBody-quote').innerHTML = ''; _qo = _qoNew();
   var c = document.getElementById('caspitComments'); if(c) { c.value=''; _cqDetFit(c); }   // v1008
   var d = document.getElementById('caspitDetails');  if(d) { d.value=''; _cqDetFit(d); }   // v1008
   document.getElementById('caspitOverlay').style.display = 'flex';
@@ -15552,7 +15561,7 @@ function _sendQuoteMail(){
   if (toC && _qsValid(toC)) _qsSetTo(ctx.client, toC);
   _quoteMailCtx = null;
   var ov = document.getElementById('quoteMailOverlay'); if (ov) ov.style.display = 'none';
-  _emailCleanedQuote(ctx.docId, ctx.docNum, subject, body);
+  _emailCleanedQuote(ctx.docId, ctx.docNum, subject, body); _qoFollow();   // v1153
   _qsAdd({ docId: ctx.docId, docNum: ctx.docNum, client: ctx.client, to: _qsValid(toC) ? toC : '', subject: subject, body: body });   // v1075
 }
 function _skipQuoteMail(){
@@ -15561,7 +15570,7 @@ function _skipQuoteMail(){
   var subjS = ((document.getElementById('qmSubject') || {}).value || '').trim();
   var bodyS = (document.getElementById('qmBody') || {}).value || '';
   var toS = ((document.getElementById('qmTo') || {}).value || '').trim();
-  var ov = document.getElementById('quoteMailOverlay'); if (ov) ov.style.display = 'none';
+  var ov = document.getElementById('quoteMailOverlay'); if (ov) ov.style.display = 'none'; _qoFollow();   // v1153
   if (ctx) {
     _emailCleanedQuote(ctx.docId, ctx.docNum);   // send with the AS default subject/body
     if (toS && _qsValid(toS)) _qsSetTo(ctx.client, toS);
@@ -16475,7 +16484,8 @@ function _renderCaspitQuoteForm() {
         '<div id="caspitTotalLabel" style="font-size:12px;font-weight:600;color:#2e7d32;">Total (excl. VAT)</div>' +
       '</div>' +
       '<div id="caspitQuoteTotal" style="font-size:22px;font-weight:900;color:#1b5e20;">₪0</div>' +
-    '</div></div>';   // v1152: the explanation moved under the button (#cpHint)
+    '</div></div><div id="cqOne" class="cp-card cp-pad"></div>';   // v1153: his subcontractor · v1152: the explanation moved under the button (#cpHint)
+  _qoPaint();
 
   _aiPriceSetMat(_aiPriceMat); addCaspitQuoteRow();
   setTimeout(_updateQuoteContactInfo, 50);
@@ -16536,6 +16546,7 @@ function _renderCaspitQuoteForm() {
     }
 
     _pendingQuoteIds = (_quotePrefill && _quotePrefill.pendingIds) ? _quotePrefill.pendingIds.slice() : [];
+    if (_pendingQuoteIds.length) _qoFromJobs(_pendingQuoteIds.slice(), _quotePrefill.client || '');   // v1153
     _quotePrefill = {}; // consume — prevent re-apply on re-render
   }
   setTimeout(_applyQuotePrefill, 150); _dqRender();   // v1147
@@ -16747,6 +16758,7 @@ function calcCaspitTotal() {
   var container = document.getElementById('caspitQuoteRows');
   if (!container) return;
   _pgLoad(); _pgQSoon();   // v1142: profit warning beside the price
+  setTimeout(_qoRes, 0);   // v1153
   var total = 0;
   var rows = container.children;
   for (var i = 0; i < rows.length; i++) {
@@ -16792,6 +16804,7 @@ function createCaspitQuote() {
     }
   }
   if (!rowData.length) { showToast('Add at least one line item'); return; }
+  if (_qo.who && !_qo.name.trim()) { showToast('👷 Enter the subcontractor\'s name, or switch him off'); var _qn = document.getElementById('cq_qoName'); if (_qn) { _qn.scrollIntoView({ block: 'center' }); _qn.focus(); } return; }   // v1153
 
   // v916: skip pre-send category confirm — go straight to Caspit
   _doCreateCaspitQuote(rowData, contactId, sheetClient);
@@ -16843,6 +16856,7 @@ function _showCqCategoryConfirm(rowData, contactId, sheetClient) {
 }
 
 function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
+  rowData.forEach(_qoRow);   // v1153
   var total = 0;
   rowData.forEach(function(r){ total += r.qty * r.price; });
 
@@ -16899,6 +16913,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
     } catch(e){}
     if (!jobIds.length) { showToast('⚠️ Step 1 failed: sheet save returned no IDs'); btn.disabled = false; _cpBar(); return; }
     try { _dqAttach(jobIds, rowData.map(function(r) { return r.desc; }), sheetClient); } catch (_eDq) {}   // v1147
+    try { _qoSave(jobIds, rowData, sheetClient); } catch (_eQo) { showToast('⚠️ The subcontractor was not saved — add him in the job card', 9000); }   // v1153
     try { _linkBriefingToJobs(_quoteBriefingId, jobIds, rowData.map(function(r){ return r.desc; })); _quoteBriefingId = null; } catch(_eLink) {}   // v1006
     _pbFastRefresh();   // accumulate these lines into מחירון כללי (fast, background)
     btn.textContent = '⏳ Sending to Caspit…';
@@ -18548,52 +18563,127 @@ function submitPreProjectSurvey() {
   showToast('✓ Briefing saved — project added');
 }
 
-// ── v1017: "who does the work?" in the Pre-Quotation Briefing ──────────────────────────
+// ── v1153: THE SUBCONTRACTOR OF A QUOTATION — the block of the job card (👷 switch, who pays, name, amount), in the briefing and on the quotation page ──
+// One subcontractor for the whole quotation. Two views of one state (_qo): 'qp' = briefing (Hebrew), 'cq' = quotation page (English, like the page).
+// Saving the quotation saves him to its jobs the same way the job card does: client pays → setJobSup (Supervision), I pay → setJobSub (Suby Payments);
+// the amount is divided by the price of the rows. Both: category פיקוח + the two tags. The price is only suggested; a tap puts it in the rows.
 var _QS_MAT = { me: 'אני קונה ומקבל החזר מהלקוח', client: 'הלקוח קונה ישירות', incl: 'כלול במחיר הקבלן' };
-function _qsWhoHtml() {
-  var seg = 'flex:1;text-align:center;padding:10px 4px;border-radius:10px;border:2px solid #e0e0e0;background:#fff;color:#666;font-size:12.5px;font-weight:800;font-family:Heebo,sans-serif;line-height:1.35;cursor:pointer;';
-  return '<div style="direction:rtl;"><div style="font-size:11px;color:#888;margin-bottom:4px;">מי מבצע את העבודה? <span style="color:#e65100;font-weight:800;">— חשוב לרווח</span></div>' +
-    '<input type="hidden" id="qsWhoVal" value="self"><input type="hidden" id="qsMatVal" value="">' +
-    '<div style="display:flex;gap:6px;"><div id="qsWho_self" onclick="_qsSetWho(\'self\')" style="' + seg + '">👷 אני בעצמי</div><div id="qsWho_sub" onclick="_qsSetWho(\'sub\')" style="' + seg + '">🤝 עם קבלן משנה</div></div>' +
-    '<div id="qsSubPanel" style="display:none;background:#fff8ee;border:1.5px solid #ffb74d;border-radius:12px;padding:10px;margin-top:8px;">' +
-      '<div style="font-size:11px;color:#888;margin-bottom:4px;">שם הקבלן</div>' +
-      '<input id="qsSubName" autocomplete="off" placeholder="בחר קבלן קודם או הקלד חדש" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;"><datalist id="qsSubList"></datalist>' +
-      '<div style="font-size:11px;color:#888;margin:10px 0 4px;">חומרים — מי קונה? <span style="color:#aaa;">(אופציונלי)</span></div>' +
-      '<div style="display:flex;gap:6px;"><div id="qsMat_me" onclick="_qsSetMat(\'me\')" style="' + seg + '">אני (מוחזר)</div><div id="qsMat_client" onclick="_qsSetMat(\'client\')" style="' + seg + '">הלקוח</div><div id="qsMat_incl" onclick="_qsSetMat(\'incl\')" style="' + seg + '">כלול במחיר הקבלן</div></div>' +
-      '<div style="font-size:11px;color:#555;margin-top:8px;line-height:1.5;">💡 מחיר הקבלן נכנס בעריכת העבודה, והוא נספר כעלות כשהעבודה "בוצע".</div>' +
-    '</div></div>';
+function _qoNew() { return { who: '', name: '', contact: '', phone: '', desc: '', amt: '', pct: '10', mat: '', more: false, from: null }; }
+var _qo = _qoNew(), _qoNext = null;
+var _QO_T = {
+  qp: { dir: 'rtl', head: '👷 עבודת פיקוח על קבלן משנה', who: 'מי משלם לקבלן?', client: 'הלקוח', clientS: 'העמלה שלי בנפרד', me: 'אני', meS: 'ה-10% שלי בתוך המחיר', name: 'קבלן (שם העסק)', ph: 'בחר קבלן או הקלד חדש', contact: 'איש קשר', phone: 'טלפון', desc: 'מה הקבלן מבצע',
+    amt: 'הצעת הקבלן (לפני מע״מ)', pctC: 'עמלה %', pctM: 'תוספת %', mat: 'חומרים — מי קונה? (לא חובה)', matMe: 'אני (מוחזר)', matClient: 'הלקוח', matIncl: 'כלול במחיר שלו', more: '✏️ פרטים', fresh: '🆕 קבלן חדש. אחרי השמירה ממלאים לו כרטיס ספק, או שולחים לו קישור.' },
+  cq: { dir: 'ltr', head: '👷 Subcontractor job', who: 'Who pays him?', client: 'The client', clientS: 'my commission is separate', me: 'Me', meS: 'my 10% is inside the price', name: 'Subcontractor (business name)', ph: 'Choose, or type a new name', contact: 'Contact', phone: 'Phone', desc: 'What he does',
+    amt: 'His price (before VAT)', pctC: 'Fee %', pctM: 'Add %', mat: 'Materials — who buys? (optional)', matMe: 'Me (refunded)', matClient: 'The client', matIncl: 'In his price', more: '✏️ Details', fresh: '🆕 New subcontractor. After saving you can fill in his supplier card or send him a link.' }
+};
+function _qoN(v) { return parseFloat(String(v == null ? '' : v).replace(',', '.')) || 0; }
+function _qoSugg() {   // → the price to offer the client
+  var a = _qoN(_qo.amt), p = String(_qo.pct).trim() === '' ? 10 : _qoN(_qo.pct); if (!(a > 0) || !_qo.who) return 0;
+  return _qo.who === 'client' ? Math.round(a * p) / 100 : Math.ceil(Math.round(a * (100 + p)) / 100);
 }
-function _qsRenderWho() {
-  var who = (document.getElementById('qsWhoVal') || {}).value || 'self', mat = (document.getElementById('qsMatVal') || {}).value || '';
-  var paint = function(id, on) { var e = document.getElementById(id); if (!e) return; e.style.borderColor = on ? '#e65100' : '#e0e0e0'; e.style.background = on ? '#fff3e0' : '#fff'; e.style.color = on ? '#e65100' : '#666'; };
-  paint('qsWho_self', who !== 'sub'); paint('qsWho_sub', who === 'sub');
-  ['me','client','incl'].forEach(function(m){ paint('qsMat_' + m, who === 'sub' && mat === m); });
-  var p = document.getElementById('qsSubPanel'); if (p) p.style.display = who === 'sub' ? 'block' : 'none';
+function _qoRows() {   // rows of the quotation that are worth something: [{q, p}]
+  var b = document.getElementById('caspitQuoteRows'); if (!b) return [];
+  var L = Array.prototype.map.call(b.children, function(r) { return { d: ((r.querySelector('.cq-desc') || {}).value || '').trim(), q: r.querySelector('.cq-qty'), p: r.querySelector('.cq-price') }; }).filter(function(x) { return x.p; });
+  var named = L.filter(function(x) { return x.d; }); return named.length ? named : L;
 }
-function _qsSetWho(v) {
-  var h = document.getElementById('qsWhoVal'); if (h) h.value = v;
-  _qsRenderWho();
-  if (v === 'sub') _qsLoadSubNames();
+function _qoTot() { return _qoRows().reduce(function(s, r) { return s + (parseFloat(r.q.value) || 1) * (parseFloat(r.p.value) || 0); }, 0); }
+function _qoSplit(total, w) {   // total divided by weights (equal when there are none), whole shekels, the rest on the last
+  var s = w.reduce(function(a, b) { return a + b; }, 0), left = total;
+  return w.map(function(x, i) { if (i === w.length - 1) return Math.round(left * 100) / 100; var v = Math.round(total * (s > 0 ? x / s : 1 / w.length)); left -= v; return v; });
 }
-function _qsSetMat(v) {
-  var h = document.getElementById('qsMatVal'); if (!h) return;
-  h.value = (h.value === v) ? '' : v;      // tap again to clear
-  _qsRenderWho();
+function _qoApply() {
+  var t = _qoSugg(), R = _qoRows(); if (!t || !R.length) return;
+  var w = R.map(function(r) { return (parseFloat(r.q.value) || 1) * (parseFloat(r.p.value) || 0); }), even = w.some(function(x) { return !(x > 0); }); if (even) w = w.map(function() { return 1; });
+  _qoSplit(t, w).forEach(function(v, i) { R[i].p.value = Math.round(v / (parseFloat(R[i].q.value) || 1) * 100) / 100; });
+  calcCaspitTotal(); _cqScheduleSnapshot(); showToast('✓ ' + _supMoney(t) + (R.length > 1 ? (even ? ' divided equally between ' : ' divided between ') + R.length + ' rows' : ''), 3500);
 }
-function _qsLoadSubNames() {
-  if (!SHEETS_URL) return;
-  fetch(SHEETS_URL + '?action=listSubNames&_t=' + Date.now()).then(function(r){ return r.json(); }).then(function(names) {
-    var dl = document.getElementById('qsSubList'); if (!dl) return;
-    dl.innerHTML = (names || []).map(function(n){ return '<option value="' + _mjEsc(n) + '">'; }).join('');
-  }).catch(function(){});
+function _qoBox(px) {
+  var L = _QO_T[px], q = _qo, on = !!q.who, inp = 'style="width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1.5px solid #d9cbdf;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;background-color:#fff;color:#2a1f30;"';
+  var lab = function(t) { return '<div dir="' + L.dir + '" style="font-size:12.5px;font-weight:800;color:#5f5366;margin-bottom:5px;">' + t + '</div>'; };
+  var f = function(k, t, x) { return '<div style="flex:1;min-width:0;">' + lab(t) + '<input data-qo="' + k + '" value="' + _cpE(q[k]) + '" oninput="_qoIn(this)" ' + (x || 'dir="auto" ') + inp + '></div>'; };
+  var opt = function(v, cur, t, u, js) { var s = cur === v; return '<button type="button" role="radio" aria-checked="' + s + '" onclick="' + js + '" style="flex:1;min-width:0;min-height:44px;padding:7px 5px;border-radius:10px;border:1.5px solid ' + (s ? '#6a1b9a' : '#cdb8d6') + ';background:' + (s ? '#6a1b9a' : '#fff') + ';color:' + (s ? '#fff' : '#6a1b9a') + ';font-family:Heebo,sans-serif;line-height:1.3;cursor:pointer;"><b style="display:block;font-size:' + (u ? '14.5' : '13') + 'px;font-weight:' + (u ? 900 : 700) + ';">' + t + '</b>' + (u ? '<span style="font-size:11.5px;font-weight:600;">' + u + '</span>' : '') + '</button>'; };
+  return '<div dir="' + L.dir + '" role="switch" tabindex="0" aria-checked="' + on + '" onclick="_qoWho(_qo.who?\'\':\'client\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;cursor:pointer;"><span style="font-size:15px;font-weight:900;color:#6a1b9a;">' + L.head + '</span>' +
+      '<span style="width:44px;height:26px;border-radius:13px;background:' + (on ? '#6a1b9a' : '#c9bfce') + ';position:relative;flex:none;"><span style="position:absolute;top:3px;' + (on ? 'right' : 'left') + ':3px;width:20px;height:20px;border-radius:50%;background:#fff;"></span></span></div>' +
+    (!on ? '' : '<div style="margin-top:11px;">' + lab(L.who) + '<div dir="' + L.dir + '" role="radiogroup" aria-label="' + L.who + '" style="display:flex;gap:8px;margin-bottom:12px;">' + opt('client', q.who, L.client, L.clientS, "_qoWho('client')") + opt('me', q.who, L.me, L.meS, "_qoWho('me')") + '</div>' +
+      '<div>' + lab(L.name) + '<input id="' + px + '_qoName" autocomplete="off" dir="auto" data-qo="name" value="' + _cpE(q.name) + '" placeholder="' + L.ph + '" oninput="_qoIn(this)" onchange="_qoName(this.value)" ' + inp + '></div><div id="' + px + 'QoWho"></div>' +
+      '<div dir="' + L.dir + '" style="display:flex;gap:8px;margin-top:11px;">' + f('amt', L.amt, 'type="number" inputmode="decimal" min="0" ') + '<div style="flex:0 0 88px;">' + f('pct', q.who === 'client' ? L.pctC : L.pctM, 'type="number" inputmode="decimal" min="0" ') + '</div></div>' +
+      '<div id="' + px + 'QoRes" dir="' + L.dir + '" role="status" style="background:#faf6fc;border:1.5px solid #cdb8d6;border-radius:10px;padding:10px 11px;margin-top:9px;font-size:14px;font-weight:800;color:#4a1270;line-height:1.5;"></div>' +
+      '<div style="margin-top:12px;">' + lab(L.mat) + '<div dir="' + L.dir + '" role="radiogroup" aria-label="' + L.mat + '" style="display:flex;gap:6px;">' + opt('me', q.mat, L.matMe, '', "_qoMat('me')") + opt('client', q.mat, L.matClient, '', "_qoMat('client')") + opt('incl', q.mat, L.matIncl, '', "_qoMat('incl')") + '</div></div></div>');
 }
-// null = "I do it myself"; otherwise {name, mat, matLabel}
-function _qsGetSub() {
-  var who = (document.getElementById('qsWhoVal') || {}).value || 'self';
-  if (who !== 'sub') return null;
-  var mat = (document.getElementById('qsMatVal') || {}).value || '';
-  return { name: ((document.getElementById('qsSubName') || {}).value || '').trim(), mat: mat, matLabel: _QS_MAT[mat] || '' };
+function _qoPaint() { ['qp', 'cq'].forEach(function(px) { var e = document.getElementById(px + 'One'); if (!e) return; e.innerHTML = _qoBox(px); _qoWhoLine(px); }); _qoRes(); if (_qo.who) _spkLoad(); }
+function _qoWhoLine(px) {   // new → what happens after saving; contact and phone only when the client pays (as in the job card)
+  var e = document.getElementById(px + 'QoWho'), L = _QO_T[px], q = _qo, nm = q.name.trim(); if (!e) return;
+  var known = nm && _oneKnown(nm), h = nm && !known && _spkDir ? '<div dir="' + L.dir + '" style="background:#fff8e1;border:1px solid #ffe082;color:#7a5c00;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:800;margin-top:8px;">' + L.fresh + '</div>' : '';
+  if (q.who === 'client' && nm) {
+    var i = function(k, t, x) { return '<div style="flex:1;min-width:0;"><div dir="' + L.dir + '" style="font-size:12.5px;font-weight:800;color:#5f5366;margin-bottom:5px;">' + t + '</div><input data-qo="' + k + '" value="' + _cpE(q[k]) + '" oninput="_qoIn(this)" ' + x + ' style="width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1.5px solid #d9cbdf;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>'; };
+    if (known && q.phone && !q.more) h += '<div dir="' + L.dir + '" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:700;color:#5f5366;"><span style="flex:1;min-width:0;">' + [q.contact && !_spkSame(q.contact, nm) ? '<bdi>' + _cpE(q.contact) + '</bdi>' : '', '<bdi dir="ltr">' + _cpE(q.phone) + '</bdi>', q.desc ? '<bdi>' + _cpE(q.desc) + '</bdi>' : ''].filter(Boolean).join(' · ') + '</span><button type="button" onclick="_qo.more=true;_qoWhoLine(\'' + px + '\')" style="flex:none;min-height:38px;border:1.5px solid #cdb8d6;background:#fff;color:#6a1b9a;border-radius:9px;padding:0 11px;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + L.more + '</button></div>';
+    else h += '<div dir="' + L.dir + '" style="display:flex;gap:8px;margin-top:10px;">' + i('contact', L.contact, 'dir="auto"') + i('phone', L.phone, 'type="tel" inputmode="tel" dir="ltr"') + '</div><div style="margin-top:10px;">' + i('desc', L.desc, 'dir="auto"') + '</div>';
+  }
+  e.innerHTML = h;
 }
+function _qoRes() {
+  var q = _qo, a = _qoN(q.amt), p = String(q.pct).trim() === '' ? 10 : _qoN(q.pct), s = _qoSugg(), M = _supMoney, e = document.getElementById('qpQoRes'), n;
+  if (e) e.innerHTML = !s ? '<span style="font-weight:600;color:#75687c;">הזן את מחיר הקבלן, והמחיר ללקוח יחושב</span>' : (q.who === 'client' ? 'העמלה שלי: ' + M(s) + ' <span style="font-weight:600;">(' + p + '% מ-' + M(a) + ')</span>' : 'מחיר מוצע ללקוח: ' + M(s) + ' <span style="font-weight:600;">(' + M(a) + ' + ' + p + '%)</span>') + '<div style="font-size:12px;font-weight:600;color:#75687c;">את המחיר שמים בעמוד ההצעה, בלחיצה</div>';
+  e = document.getElementById('cqQoRes'); if (!e) return;
+  if (!s) { e.innerHTML = '<span style="font-weight:600;color:#75687c;">Enter his price to get a suggested price</span>'; return; }
+  n = _qoTot(); var same = Math.abs(n - s) < 1, left = n - a, line = '';
+  if (n > 0) line = q.who === 'client' ? (same ? ['#2e7d32', '✓ The price is your commission'] : ['#c62828', '⚠️ The price is ' + M(n) + ', not your commission']) : [left < 0 ? '#c62828' : '#2e7d32', (left < 0 ? '⚠️ ' : '') + M(n) + ' − ' + M(a) + ' = ' + (left < 0 ? '−' : '') + M(Math.abs(left)) + ' left for you (' + Math.round(left / n * 100) + '%)'];
+  e.innerHTML = '<div style="display:flex;align-items:center;gap:9px;"><span style="flex:1;min-width:0;">' + (q.who === 'client' ? 'My commission: ' + M(s) + ' <span style="font-weight:600;white-space:nowrap;">(' + p + '% of ' + M(a) + ')</span>' : 'Suggested price: ' + M(s) + ' <span style="font-weight:600;white-space:nowrap;">(' + M(a) + ' + ' + p + '%)</span>') + '</span>' +
+    (same ? '' : '<button type="button" onclick="_qoApply()" style="flex:none;min-height:42px;border:none;background:#6a1b9a;color:#fff;border-radius:10px;padding:0 14px;font-size:13.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">Use it</button>') + '</div>' +
+    (line ? '<div style="font-size:12.5px;font-weight:800;margin-top:5px;color:' + line[0] + ';">' + line[1] + '</div>' : '') +
+    '<div style="font-size:12px;font-weight:600;color:#75687c;margin-top:5px;">Saved to ' + (_qoRows().length > 1 ? 'the jobs, his price divided between them' : 'the job') + ', with category פיקוח</div>';
+}
+function _qoKeep() { try { _pgSoon(); _pgQSoon(); } catch (e) {} try { if (_vsShown('preProjectSurveyOverlay')) _savePreSurveySnapshot(); else _cqScheduleSnapshot(); } catch (e2) {} }
+function _qoWho(w) { if (_qo.who === w) return; _qo.who = w; _qoPaint(); _qoKeep(); }
+function _qoMat(m) { _qo.mat = _qo.mat === m ? '' : m; _qoPaint(); _qoKeep(); }
+function _qoIn(el) { var k = el.getAttribute('data-qo'); _qo[k] = el.value; if (k === 'amt' || k === 'pct') _qoRes(); }
+function _qoName(v) {   // picked or typed: another subcontractor never keeps the previous one's contact and phone
+  v = String(v || '').trim(); var i = _spkInfo(v), was = _qo.was || ''; _qo.name = v;
+  if (!_spkSame(was, v)) { _qo.contact = i.contact || ''; _qo.phone = i.phone || ''; if (was) _qo.desc = ''; _qo.more = false; }
+  _qo.was = v; ['qp', 'cq'].forEach(_qoWhoLine); _qoKeep();
+}
+function _qoFromJobs(ids, client) {   // waiting jobs that already have a subcontractor → shown here (only when it is the same one in all of them)
+  if (!ids.length || _qo.who) return; var go = function() {
+    if (_qo.who || _pendingQuoteIds.join() !== ids.join()) return;
+    var sup = ids.map(function(id) { return _supOf(client, id); }), sub = ids.map(function(id) { return ((_spkDir && _spkDir.subs) || []).filter(function(r) { return r.jobId === id && r.client === client; })[0]; });
+    var L = sup.every(Boolean) ? sup : sub.every(function(r) { return r && !r.paid; }) ? sub : null; if (!L || !L.every(function(r) { return r.name && _spkSame(r.name, L[0].name); })) return;
+    var c = L === sup, sum = L.reduce(function(s, r) { return s + (+(c ? r.total : r.cost) || 0); }, 0);
+    _qo = _qoNew(); _qo.who = c ? 'client' : 'me'; _qo.name = _qo.was = L[0].name; _qo.amt = sum || ''; if (c) { _qo.contact = L[0].contact || ''; _qo.phone = String(L[0].phone || '').indexOf('#') === 0 ? '' : L[0].phone || ''; _qo.desc = L[0].desc || ''; _qo.pct = L[0].pct == null || L[0].pct === '' ? '10' : L[0].pct; }
+    _qo.from = _qo.who; _qoPaint(); _qoKeep();
+  };
+  if (_spkDir) go(); else { _spkLoad(); setTimeout(go, 4000); }
+}
+function _qoRow(row, i) { if (!_qo.who) return; row.cat = _SUP_CAT; var t = _cqTags[i] || (_cqTags[i] = []); _SUP_TAGS.forEach(function(x) { if (t.indexOf(x) < 0) t.push(x); }); }   // as the job card: category פיקוח + the two tags
+function _qoSave(jobIds, rows, client) {   // the quotation's rows are in the sheet → the subcontractor goes to each of its jobs, one after another
+  var q = JSON.parse(JSON.stringify(_qo)), J = jobIds.map(function(id, i) { id = String(id || '').trim(); return { id: id, w: ((+rows[i].qty || 1) * (+rows[i].price || 0)) }; }).filter(function(x) { return x.id && !/\s|error|</i.test(x.id); }); _qoNext = null;
+  if (!J.length || (!q.who && !q.from)) return Promise.resolve();
+  var nm = q.name.trim(), best = nm && _cdBest(nm), fresh = nm && _spkDir && !_oneKnown(nm) && !(best && best.full), sh = _qoSplit(_qoN(q.amt), J.map(function(x) { return x.w; })), bad = [];
+  var sub = function(id, tail) { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(id) + '&client=' + encodeURIComponent(client) + tail).then(function(r) { return r.text(); }).then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); }); };
+  var isSub = function(id) { return ((_spkDir && _spkDir.subs) || []).some(function(r) { return r.jobId === id && r.client === client; }); };
+  var one = function(x, i) {
+    var off = function(k) { return k === 'client' ? (_supOf(client, x.id) ? _supSave(client, x.id, { on: '0' }) : Promise.resolve()) : (isSub(x.id) ? sub(x.id, '&on=0') : Promise.resolve()); };
+    if (!q.who) return off(q.from);
+    if (q.who === 'me') return off('client').then(function() { return sub(x.id, '&on=1&name=' + encodeURIComponent(nm) + '&cost=' + encodeURIComponent(sh[i] || '') + '&paid=0&keepPaid=1'); });
+    return off('me').then(function() { return _supSave(client, x.id, { on: '1', name: nm, contact: q.contact.trim(), phone: q.phone.trim(), desc: q.desc.trim(), total: sh[i] || '', pct: String(q.pct).trim() === '' ? 10 : q.pct }); });
+  };
+  return J.reduce(function(p, x, i) { return p.then(function() { return one(x, i).catch(function() { return new Promise(function(z) { setTimeout(z, 1500); }).then(function() { return one(x, i); }); }); }).catch(function() { bad.push(x.id); }); }, Promise.resolve()).then(function() {
+    if (bad.length) { _qoNext = function() { _qoFail(q, bad, function() { var keep = _qo; _qo = q; var k = jobIds.map(function(id) { return bad.indexOf(String(id || '').trim()) < 0 ? '' : id; }), part = 0; J.forEach(function(x, i) { if (bad.indexOf(x.id) >= 0) part += +sh[i] || 0; }); q.amt = part || ''; var r = _qoSave(k, rows, client); _qo = keep; r.then(_qoFollow); }); }; return; }
+    if (!q.who) return; showToast('👷 ' + nm + ' saved to ' + J.map(function(x) { return x.id; }).join(', '), 3500);
+    _spkAt = 0; _spkLoad(); try { _whoLoad(true); _scSoon(); } catch (e) {}
+    _qoNext = function() { if (q.who === 'client') _supAsk(J.map(function(x) { return { client: client, jobId: x.id, nw: fresh ? { kind: 'sup', name: nm } : null }; }), true); else if (fresh) _oneAsk(client, J[0].id, { kind: 'sub', name: nm }); };
+  });
+}
+function _qoFail(q, bad, again) {   // stays until he answers: a passing message could be missed
+  var ov = document.getElementById('qoFailOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'qoFailOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20062;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Heebo,sans-serif;';
+  var bt = 'width:100%;min-height:48px;border-radius:11px;font-size:14.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;margin-top:9px;border:none;';
+  ov.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="qoFailT" dir="ltr" style="background:#fff;border-radius:16px;width:100%;max-width:380px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25);"><div id="qoFailT" style="background:#c62828;color:#fff;padding:13px 16px;font-size:15.5px;font-weight:900;">⚠️ Subcontractor not saved</div><div style="padding:13px 16px 16px;font-size:14px;line-height:1.55;color:#333;">The quotation was saved, but <b><bdi>' + _cpE(q.name) + '</bdi></b> was not saved to ' + bad.map(_cpE).join(', ') + '. The server did not answer.' +
+    '<button type="button" id="qoAgain" style="' + bt + 'background:#6a1b9a;color:#fff;">Try again</button><button type="button" id="qoLater" style="' + bt + 'background:#eceff1;color:#455a64;">Later, in the job card</button></div></div>';
+  document.getElementById('qoAgain').onclick = function() { ov.style.display = 'none'; showToast('⏳ Saving…'); again(); };
+  document.getElementById('qoLater').onclick = function() { ov.style.display = 'none'; };
+}
+function _qoFollow() { setTimeout(function() { var f = _qoNext; _qoNext = null; if (f) f(); }, 900); }   // his quotation file / supplier card: asked after the e-mail window is closed
+function _qsGetSub() { return _qo.who ? { name: _qo.name.trim(), mat: _qo.mat, matLabel: _QS_MAT[_qo.mat] || '', who: _qo.who } : null; }   // for the AI and the saved briefing; 'who' = saved to the jobs with the quotation
 function _qsSubBannerHtml(sub) {
   if (!sub) return '';
   var esc = function(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
@@ -18643,7 +18733,7 @@ function openQuotationWithSurvey() {
       '<select id="qsCat" style="width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;direction:rtl;font-family:Heebo,sans-serif;box-sizing:border-box;"><option value="">⏳ טוען קטגוריות…</option></select>' +
       '<div id="qsCatRetry" style="display:none;font-size:11px;color:#c00;margin-top:4px;direction:rtl;">⚠️ טעינה נכשלה — <span onclick="_loadQsCategories(document.getElementById(\'qsClient\').value)" style="text-decoration:underline;cursor:pointer;">נסה שוב</span></div></div>' +
     '<div id="dqPre"></div>' +   // v1147
-    _qsWhoHtml() +
+    '<div id="qpOne" style="border:1.5px solid #cdb8d6;background:#faf6fc;border-radius:12px;padding:10px 12px;"></div>' +   // v1153
     '<div id="qsGoal"></div>' +   // v1142
     '</div>' +
     '<button onclick="_analyzeForQuotation()" style="width:100%;padding:13px;background:#6a1b9a;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:8px;">🤖 נתח ועבור להצעת מחיר</button>' +
@@ -18653,7 +18743,7 @@ function openQuotationWithSurvey() {
   // Sheet Client dropdown, so this screen never shows a stale or empty list either.
   _loadQsClients();
   _loadQsCategories('');
-  _qsRenderWho();
+  _qo = _qoNew(); _qoPaint();   // v1153: a new quotation starts without a subcontractor
   _pgWatch();   // v1142
   _dqPut([]);   // v1147: a new quotation starts without sketches (older ones are in the journal)
 }
@@ -18935,7 +19025,7 @@ function _pgWatch() {   // on opening the briefing
 function _pgLine(d) { var k = String(d || '').trim(); return _pg.lines[k] || (_pg.lines[k] = { h: '', m: '' }); }
 function _pgSurvey() {
   var el = document.getElementById('qsGoal'); if (!el) return; if (!_pg.jobs && !_pg.err) _pgLoad();   // the first try may have failed
-  var cat = (document.getElementById('qsCat') || {}).value || '', client = (document.getElementById('qsClient') || {}).value || '', sub = ((document.getElementById('qsWhoVal') || {}).value === 'sub');
+  var cat = (document.getElementById('qsCat') || {}).value || '', client = (document.getElementById('qsClient') || {}).value || '', sub = !!_qo.who;
   _getQsLines().forEach(function(d) { var v = _pgLine(d); v.cat = cat; v.sub = sub; });   // the quotation form asks for these
   var info = '', typed = _getQsLines(), tiny = 'font-size:12.5px;line-height:1.5;border-radius:10px;padding:8px 11px;margin-top:8px;direction:rtl;';
   var cs = sub ? [] : typed.map(function(d) {
@@ -18977,10 +19067,10 @@ function _pgQuote() {
   if (_quoteMode !== 'new') return;
   var client = (document.getElementById('caspitQuoteSheetClient') || {}).value || '';
   Array.prototype.forEach.call(box.children, function(row, i) {
-    var d = ((row.querySelector('.cq-desc') || {}).value || '').trim(), v = _pg.lines[d] || {}, c = v.sub ? null : _pgCheck(d, v.cat || (row.querySelector('.cq-cat') || {}).value || '', client), s = row.querySelector('.cq-goal');
+    var d = ((row.querySelector('.cq-desc') || {}).value || '').trim(), v = _pg.lines[d] || {}, c = _qo.who ? null : _pgCheck(d, v.cat || (row.querySelector('.cq-cat') || {}).value || '', client), s = row.querySelector('.cq-goal');
     if (!c) {
       row.__pgc = null; if (s) s.remove();
-      if (i === 0 && d && !_pg.jobs && _pg.err && !v.sub) { s = document.createElement('div'); s.className = 'cq-goal'; s.style.cssText = 'font-size:12px;line-height:1.5;background:#fff3e0;color:#8a4b00;font-weight:700;border-radius:9px;padding:7px 10px;margin:2px 0 9px;direction:rtl;'; s.innerHTML = _pgErrHtml(); var h0 = (row.querySelector('.cq-hours') || {}).parentNode; if (h0 && h0.parentNode === row) row.insertBefore(s, h0); }
+      if (i === 0 && d && !_pg.jobs && _pg.err && !_qo.who) { s = document.createElement('div'); s.className = 'cq-goal'; s.style.cssText = 'font-size:12px;line-height:1.5;background:#fff3e0;color:#8a4b00;font-weight:700;border-radius:9px;padding:7px 10px;margin:2px 0 9px;direction:rtl;'; s.innerHTML = _pgErrHtml(); var h0 = (row.querySelector('.cq-hours') || {}).parentNode; if (h0 && h0.parentNode === row) row.insertBefore(s, h0); }
       return;
     }
     if (!s) { s = document.createElement('div'); s.className = 'cq-goal'; var hb = (row.querySelector('.cq-hours') || {}).parentNode; if (hb && hb.parentNode === row) row.insertBefore(s, hb); else row.appendChild(s); }
