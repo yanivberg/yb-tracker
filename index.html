@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1165</title>
+<title>י.ב.אחזקות — v1166</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -620,10 +620,10 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1165
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1166
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v290 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v291 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -631,6 +631,10 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1166 · 29/12/2026 · דורש Apps Script v291 (v1166 כולל את v1037–v1165)
+• 🔑 כניסה עם Passkey: Face ID או Touch ID במקום סיסמה וקוד. מוסיפים ב-Profile › Security › Passkeys, אחרי אישור בסיסמה ובקוד
+• הסיסמה והקוד נשארים כגיבוי. מייל נשלח על כל Passkey שנוסף או הוסר
+
 v1165 · 29/12/2026 · דורש Apps Script v290 (v1165 כולל את v1037–v1164)
 • 📋 סיכומי עבודה ותדריכים נשמרים עכשיו בגיליון. עד היום השרת ענה בלי לשמור. מה ששמור במכשיר יישלח לבד, פעם אחת לכל סיכום
 • 🔢 שתי עבודות שנוספות באותו רגע לא מקבלות אותו מספר, ומספר של עבודה שנמחקה או הועברה לא חוזר לשימוש
@@ -2584,7 +2588,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1165</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1166</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3463,7 +3467,7 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
     try { localStorage.removeItem('yb_session'); localStorage.removeItem(PASS); } catch (e) {}
     var show = function () {
       var l = document.getElementById('loginScreen'), m = document.getElementById('loginError'); if (!l) return;
-      l.style.display = 'flex';
+      l.style.display = 'flex'; try { _pkPrep(); } catch (e) {}
       if (m && used && m.style.display !== 'block') { m.textContent = 'צריך להתחבר שוב. מה ששמור במכשיר לא נמחק.'; m.style.display = 'block'; }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
@@ -3481,7 +3485,7 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
   window.fetch = function (u, o) {
     var s = typeof u === 'string' ? u : '';
     if (s && typeof SHEETS_URL !== 'undefined' && has(s, SHEETS_URL)) {
-      var tk = sess(), open = /[?&]action=(adminLogin|ybVersion)(&|$)/.test(s);
+      var tk = sess(), open = /[?&]action=(adminLogin|ybVersion|passkeyStart|passkeyLogin)(&|$)/.test(s);
       if (open) return raw.call(window, u, o);
       if (tk && !/[?&]token=/.test(s)) s = add(s, 'token', tk);
       return raw.call(window, s, o).then(function (r) { return isAuth(r).then(function (bad) { if (bad) { signIn(tk); throw new Error('AUTH'); } return r; }); });
@@ -13097,7 +13101,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 290 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 290 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 290 ? '' : ' — האפליקציה מצפה ל-v290'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 291 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 291 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 291 ? '' : ' — האפליקציה מצפה ל-v291'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -20216,7 +20220,7 @@ function _checkAuth() {
     return true;
   }
   // No valid session — show login
-  loginEl.style.display = 'flex';
+  loginEl.style.display = 'flex'; setTimeout(_pkPrep, 0);
   document.querySelectorAll('.screen').forEach(function(s){ s.style.visibility = 'hidden'; });
   return false;
 }
@@ -20231,6 +20235,39 @@ function _authKeep(r) {   // the new sign-in of this device; the server says how
   var old = null; try { old = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) {}
   localStorage.setItem(SESSION_KEY, JSON.stringify({ token: r.token, expires: Date.now() + (r.days || 7) * 86400000, email: r.email || (old && old.email) || '', remember: r.remember }));
   if (r.device) localStorage.setItem('yb_device', r.device);
+}
+// ── v1166: PASSKEY ── sign in with Face ID / Touch ID. The private key stays in the device's keychain; the server knows only the public one and checks the
+// signature. The challenge is fetched when the sign-in screen opens, so the tap itself leads straight to Face ID (Safari wants that).
+var _pkCh = null, _pkAsk = null;
+function _pkCan() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.get); }
+function _pkB64(b) { var s = ''; new Uint8Array(b).forEach(function(c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function _pkBuf(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function(c) { return c.charCodeAt(0); }); }
+function _pkPrep() {   // → Promise<challenge or ''>
+  if (!_pkCan() || !SHEETS_URL) return Promise.resolve('');
+  if (_pkCh && Date.now() - _pkCh.at < 200000) return Promise.resolve(_pkCh.c);
+  if (_pkAsk) return _pkAsk;
+  var end = function(c) { _pkAsk = null; return c; };
+  return _pkAsk = _authPost('passkeyStart', {}).then(function(d) {
+    var on = !!(d && d.ok && d.has), row = document.getElementById('loginPkRow'); if (row) row.style.display = on ? 'block' : 'none';
+    _pkCh = on ? { c: d.challenge, at: Date.now() } : null; return end(on ? d.challenge : '');
+  }).catch(function() { return end(''); });
+}
+document.addEventListener('visibilitychange', function() { var l = document.getElementById('loginScreen'); if (document.visibilityState === 'visible' && l && l.style.display === 'flex') _pkPrep(); });
+function _pkWhy(e) { return e && e.name === 'NotAllowedError' ? 'Cancelled, or there is no passkey on this device' : e && e.name === 'InvalidStateError' ? 'This device already has a passkey for YB Tracker' : 'The passkey did not work' + (e && e.name ? ' (' + e.name + ')' : ''); }
+function _pkLogin() {
+  var errEl = document.getElementById('loginError'), btn = document.getElementById('loginPkBtn'); if (btn.disabled) return;
+  var bad = function(t) { btn.disabled = false; errEl.textContent = t; errEl.style.display = 'block'; _pkCh = null; _pkPrep(); };
+  errEl.style.display = 'none'; btn.disabled = true;
+  var go = function(c) {
+    if (!c) { bad('Connection error — try again'); return; }
+    _pkCh = null;   // each one works once
+    return navigator.credentials.get({ publicKey: { challenge: new TextEncoder().encode(c), rpId: location.hostname, userVerification: 'required', timeout: 120000 } }).then(function(k) {
+      var r = k.response;
+      return _authPost('passkeyLogin', { id: k.id, client: _pkB64(r.clientDataJSON), auth: _pkB64(r.authenticatorData), sig: _pkB64(r.signature), remember: (document.getElementById('rememberMe') || {}).checked ? '1' : '0', device: _authDevice(), agent: navigator.userAgent })
+        .then(function(d) { if (d && d.ok && d.token) { _authKeep(d); location.reload(); } else bad((d && d.error) || 'The passkey did not work'); }, function() { bad('Connection error — try again'); });
+    }, function(e) { bad(_pkWhy(e)); });
+  };
+  if (_pkCh && Date.now() - _pkCh.at < 200000) go(_pkCh.c); else _pkPrep().then(go);
 }
 function submitLogin() {
   var email = (document.getElementById('loginEmail').value||'').trim().toLowerCase();
@@ -20475,6 +20512,16 @@ function _profSecurityHtml() {
     h += '<button onclick="_profTfaDisable()" style="' + _PF_BTN + '">' + (_profView.needCode ? 'Turn off' : 'Continue') + '</button><button onclick="_profView={v:\'main\'};_profRender()" style="' + _PF_BTN2 + '">Cancel</button>';
     return h;
   }
+  if (v === 'pk') {   // v1166: password → code → the device makes the passkey
+    var st = _profView.step;
+    h += '<div style="font-size:15px;font-weight:900;color:#111;margin-bottom:6px;">Add a passkey</div>' +
+      '<div style="font-size:13px;color:#555;line-height:1.6;">' + (st === 'make' ? 'Confirmed ✓ Tap the button and use Face ID, Touch ID or your device code.' : st === 'totp' ? 'Enter the current 6-digit code from Google Authenticator.' : st === 'email' ? 'We sent a code to your email. Enter it here.' : 'Enter your password to continue.') + '</div>';
+    if (st === 'make') h += '<div style="' + _PF_LABEL + '">Name</div><input id="pf_pkName" type="text" maxlength="40" value="' + _profEsc(/iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(navigator.userAgent) ? 'iPad' : /Mac/.test(navigator.userAgent) ? 'Mac' : 'Passkey') + '" style="' + _PF_INPUT + '">';
+    else if (st) h += '<div style="' + _PF_LABEL + '">Code</div><input id="pf_code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" style="' + _PF_INPUT + '">';
+    else h += '<div style="' + _PF_LABEL + '">Password</div><input id="pf_pass" type="password" autocomplete="current-password" style="' + _PF_INPUT + '">';
+    h += '<button id="pf_pkBtn" onclick="' + (st === 'make' ? '_pkMake()' : '_pkAddStep()') + '" style="' + _PF_BTN + '">' + (st === 'make' ? 'Create passkey' : 'Continue') + '</button><button onclick="_profView={v:\'main\'};_profRender()" style="' + _PF_BTN2 + '">Cancel</button>';
+    return h;
+  }
   var email = (_profMeta && _profMeta.loginEmail) || '';
   h += '<div style="font-size:15px;font-weight:900;color:#111;">Password</div>' +
     '<div style="font-size:12px;color:#888;margin-top:2px;">Signing in as <b>' + _profEsc(email) + '</b></div>' +
@@ -20494,11 +20541,52 @@ function _profSecurityHtml() {
   } else {
     h += '<button onclick="_profView={v:\'disable\'};_profRender()" style="' + _PF_BTN2 + 'margin-top:14px;">Turn off</button>';
   }
+  var pks = (_profMeta && _profMeta.security && _profMeta.security.passkeys) || null;   // null = the server is older than v291
+  if (pks) {
+    var pd = function(t) { var d = new Date(t); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); };
+    h += '<div style="height:1px;background:#e0e0e0;margin:22px 0 18px;"></div>' +
+      '<div style="font-size:15px;font-weight:900;color:#111;">Passkeys</div>' +
+      '<div style="font-size:12px;color:#555;line-height:1.6;margin-top:6px;">Sign in with Face ID or Touch ID instead of the password and code. A fake site cannot steal it. Your password stays as a backup.</div>' +
+      pks.map(function(k, i) { return '<div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;"><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;color:#111;overflow-wrap:anywhere;">' + _profEsc(k.name) + '</div><div style="font-size:11px;color:#888;">Added ' + pd(k.at) + (k.used ? ' · last used ' + pd(k.used) : ' · not used yet') + '</div></div><button onclick="_pkRemove(' + i + ')" style="background:none;border:none;color:#c62828;font-size:13px;font-weight:800;padding:10px 6px;cursor:pointer;font-family:Heebo,sans-serif;">Remove</button></div>'; }).join('') +
+      (_pkCan() ? '<button onclick="_profView={v:\'pk\'};_profRender()" style="' + _PF_BTN2 + 'margin-top:12px;">Add a passkey</button>' : '<div style="font-size:12px;color:#888;margin-top:8px;">This browser does not support passkeys.</div>');
+  }
   h += '<div style="height:1px;background:#e0e0e0;margin:22px 0 18px;"></div>' +
     '<div style="font-size:15px;font-weight:900;color:#111;">Signed-in devices</div>' +
-    '<div style="font-size:12px;color:#555;line-height:1.6;margin-top:6px;">Lost a phone, or not sure who is signed in? This signs out every device except this one. Access to Caspit on them ends within 2 hours.</div>' +
+    '<div style="font-size:12px;color:#555;line-height:1.6;margin-top:6px;">Lost a phone, or not sure who is signed in? This signs out every device except this one. Access to Caspit on them ends within 2 hours.' + (pks && pks.length ? ' Passkeys stay: if a phone was lost, remove its passkey too.' : '') + '</div>' +
     '<button onclick="_profSignOutAll()" style="' + _PF_BTN2 + 'margin-top:12px;">Sign out all other devices</button>';
   return h;
+}
+function _pkAddStep() {   // v1166
+  var q = {}, st = _profView.step, btn = document.getElementById('pf_pkBtn');
+  if (!st) { q.pass = document.getElementById('pf_pass').value; if (!q.pass) { _profMsg('Enter your password', false); return; } _profView.pass = q.pass; }
+  else { q.pass = _profView.pass; q.code = (document.getElementById('pf_code').value || '').replace(/\s/g, ''); if (!/^\d{6}$/.test(q.code)) { _profMsg('Enter the 6-digit code', false); return; } }
+  btn.disabled = true; var view = _profView;
+  _authPost('passkeyAddStart', q).then(function(d) {
+    if (_profView !== view) return; btn.disabled = false;   // left meanwhile
+    if (d && d.ok) { _profView = { v: 'pk', step: 'make', d: d }; _profRender(); }
+    else if (d && d.needCode) { _profView.step = d.needCode; _profRender(); if (d.error) _profMsg(d.error, false); }
+    else _profMsg((d && d.error) || 'Could not start', false);
+  }).catch(function() { btn.disabled = false; _profMsg('Connection error — try again', false); });
+}
+function _pkMake() {
+  var d = _profView.d, btn = document.getElementById('pf_pkBtn'), name = document.getElementById('pf_pkName').value, mail = (_profMeta && _profMeta.loginEmail) || 'YB Tracker'; if (btn.disabled) return;
+  btn.disabled = true; _profMsg('');
+  navigator.credentials.create({ publicKey: { challenge: new TextEncoder().encode(d.challenge), rp: { id: d.rp, name: 'YB Tracker' }, user: { id: new TextEncoder().encode('yb-tracker-admin'), name: mail, displayName: 'YB Tracker' },
+    pubKeyCredParams: [{ type: 'public-key', alg: -7 }], authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' }, attestation: 'none', timeout: 120000,
+    excludeCredentials: d.ids.map(function(i) { return { type: 'public-key', id: _pkBuf(i) }; }) } }).then(function(k) {
+    return _authPost('passkeyAdd', { client: _pkB64(k.response.clientDataJSON), auth: _pkB64(k.response.getAuthenticatorData()), name: name }).then(function(r) {
+      if (!r || !r.ok) { _profView = { v: 'main' }; _profRender(); _profMsg(((r && r.error) || 'The passkey was not saved') + '. Delete the new "YB Tracker" passkey in the Passwords app and try again.', false); return; }
+      if (_profMeta && _profMeta.security) _profMeta.security.passkeys = r.passkeys;
+      _profView = { v: 'main' }; _profRender(); _profMsg('Passkey added ✓ — next time choose "Sign in with a passkey".', true); showToast('Passkey added ✓');
+    }, function() { _profView = { v: 'main' }; _profRender(); _profMsg('Connection error. Open Security again and see if the passkey is in the list.', false); });
+  }).catch(function(e) { btn.disabled = false; _profMsg(_pkWhy(e), false); });
+}
+function _pkRemove(i) {
+  var k = _profMeta.security.passkeys[i]; if (!k || !confirm('Remove the passkey "' + k.name + '"? It will no longer sign in here. Your password keeps working.')) return;
+  _authPost('passkeyRemove', { id: k.id }).then(function(d) {
+    if (d && d.ok) { _profMeta.security.passkeys = d.passkeys; _profRender(); _profMsg('Removed ✓ You can also delete it in the Passwords app.', true); }
+    else _profMsg((d && d.error) || 'Could not remove it', false);
+  }).catch(function() { _profMsg('Connection error — try again', false); });
 }
 function _profChangePass() {
   var o = document.getElementById('pf_oldPass').value, n = document.getElementById('pf_newPass').value, n2 = document.getElementById('pf_newPass2').value;
@@ -22796,6 +22884,9 @@ try {
         <label for="rememberMe" style="font-size:13px;color:#666;cursor:pointer;user-select:none;">Remember me for 30 days</label>
       </div>
       <button onclick="submitLogin()" id="loginBtn" style="width:100%;padding:14px;background:#0d47a1;border:none;border-radius:12px;font-size:16px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;box-shadow:0 4px 12px rgba(13,71,161,0.35);">Sign In</button>
+    </div>
+    <div id="loginPkRow" style="display:none;margin-top:10px;">
+      <button onclick="_pkLogin()" id="loginPkBtn" style="width:100%;padding:13px;background:#fff;border:1.5px solid #0d47a1;border-radius:12px;font-size:15px;font-weight:800;color:#0d47a1;cursor:pointer;font-family:Heebo,sans-serif;">Sign in with a passkey</button>
     </div>
     <div style="text-align:center;margin-top:16px;font-size:11px;color:#aaa;">YB Tracker Admin Portal</div>
   </div>
