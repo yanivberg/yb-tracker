@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1160</title>
+<title>י.ב.אחזקות — v1163</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -416,7 +416,7 @@ background: #f0c020; color: #111;
 padding: 12px 24px; border-radius: 30px;
 font-size: 15px; font-weight: 700;
 transition: transform 0.3s; z-index: 99999;
-white-space: nowrap;
+white-space: normal; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center;
 box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
@@ -620,17 +620,35 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1160
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1163
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
-Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
+Apps Script: AKfycbxqbXK…exec (v288 expected — see the status line below)
+Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
 
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1163 · 29/12/2026 · דורש Apps Script v288 (v1163 כולל את v1037–v1162)
+• 🧾 חשבונית מס לא יוצאת בלי איש קשר בכספית: האפליקציה עוצרת לפני השליחה ומראה לאיזה לקוח לבחור. לקוח שלא נמצא ברשימה — קודם מוסיפים אותו בכספית
+• "occasional client": איש הקשר שנבחר משמש רק לחשבונית הזאת, ובפעם הבאה בוחרים מחדש
+• 📱 הווידג'ט קורא מקובץ Google Sheets פרטי וקטן ("YB Tracker Widget"), בלי מפתח ובלי כתובת פתוחה
+• הודעות ארוכות מוצגות במלואן ונשארות מספיק זמן לקריאה (קודם נחתכו בקצה המסך ונעלמו אחרי 3 שניות)
+
+v1162 · 29/12/2026 · דורש Apps Script v287 (v1162 כולל את v1037–v1161)
+• 🧾 חשבונית לא יוצאת פעמיים: אם כספית לא ענתה, הניסיון הבא בודק קודם אם המסמך כבר קיים. כך גם בקבלה
+• חשבונית שנוצרה והגיליון לא עודכן — האפליקציה מעדכנת את הגיליון שוב עד שהוא מאשר
+• שתי עבודות עם אותו מספר אצל שני לקוחות כבר לא מתחלפות בבחירה לחשבונית, וההוצאות שלהן לא מתערבבות
+• הצעת מחיר שנכשלה: הסטטוס והמספר הקודם נשארים, וניסיון נוסף לא יוצר שורות כפולות
+• רווח גולמי נשאר נוסחה גם אחרי מעבר בין "הוצאות על הלקוח" ל"עליי"
+
+v1161 · 29/12/2026 · דורש Apps Script v286 (v1161 כולל את v1037–v1160)
+• 🔐 כל פנייה לשרת נשלחת עם הכניסה שלך. בלי כניסה בתוקף השרת לא עונה, והאפליקציה מבקשת להתחבר שוב
+• שמירה שהשרת סירב לה בגלל כניסה שפגה נחשבת לשמירה שנכשלה. מה ששמור במכשיר לא נמחק
+• הווידג'ט וטופס הקבלן עובדים עם מפתח משלהם
+
 v1160 · 29/12/2026 · בלי שינוי ב-Apps Script (v1160 כולל את v1037–v1159, דורש Apps Script v285)
 • 🔕 הוסרה ההתראה "עברו 10 שניות — האם זה הפרוייקט הנכון?" שקפצה אחרי Start. האפליקציה כבר לא מבקשת הרשאה להתראות
 
@@ -2552,7 +2570,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1160</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1163</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3408,6 +3426,74 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
   </div>
 </div>
 
+<script>
+// ── v1161: the sign-in goes with every request ────────────────────────────────────────────────────────────────────────
+// The innermost fetch layer (all others wrap it). Apps Script: adds the session token; an answer {ok:false,error:"AUTH"} opens the sign-in
+// screen and FAILS the request, so a save that was refused is never taken for a save that worked. Caspit worker: adds the 24-hour pass that
+// Apps Script gives (workerToken); nothing is added while the server has no worker key.
+(function () {
+  var raw = window.fetch, PASS = 'yb_wkPass', asking = null;
+  function sess() { try { return (JSON.parse(localStorage.getItem('yb_session')) || {}).token || ''; } catch (e) { return ''; } }
+  function has(s, base) { return typeof base === 'string' && !!base && s.indexOf(base) === 0; }
+  function add(s, k, v) { return s + (s.indexOf('?') === -1 ? '?' : '&') + k + '=' + encodeURIComponent(v); }
+  function isAuth(r) {   // looks only at the start of the answer
+    var c; try { c = r.clone(); } catch (e) { return Promise.resolve(false); }
+    var test = function (t) { return /^\s*\{"ok":false,"error":"AUTH"/.test(t); };
+    if (!c.body || !c.body.getReader) return c.text().then(test, function () { return false; });
+    var rd = c.body.getReader(), dec = new TextDecoder(), t = '';
+    var next = function () { return rd.read().then(function (x) { if (!x.done) t += dec.decode(x.value, { stream: true }); if (x.done || t.length >= 40) { try { rd.cancel().catch(function () {}); } catch (e) {} return test(t); } return next(); }); };
+    return next().catch(function () { return false; });
+  }
+  function signIn(used) {
+    if (used !== sess()) return;   // signed in again meanwhile: this answer belongs to the old sign-in
+    try { localStorage.removeItem('yb_session'); localStorage.removeItem(PASS); } catch (e) {}
+    var show = function () {
+      var l = document.getElementById('loginScreen'), m = document.getElementById('loginError'); if (!l) return;
+      l.style.display = 'flex';
+      if (m) { m.textContent = 'צריך להתחבר שוב. מה ששמור במכשיר לא נמחק.'; m.style.display = 'block'; }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  }
+  function pass() { try { return JSON.parse(localStorage.getItem(PASS)) || null; } catch (e) { return null; } }
+  function good(p, ms) { return !!(p && p.t && parseInt(p.t, 10) - Date.now() > ms); }
+  function ask() {   // a new pass from Apps Script; one request at a time
+    if (asking) return asking;
+    if (!sess() || typeof SHEETS_URL !== 'string') return Promise.resolve();
+    asking = window.fetch(SHEETS_URL + '?action=workerToken&_t=' + Date.now()).then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) localStorage.setItem(PASS, JSON.stringify({ t: j.t || '', on: !!j.t })); })
+      .catch(function () {}).then(function () { asking = null; });
+    return asking;
+  }
+  window.fetch = function (u, o) {
+    var s = typeof u === 'string' ? u : '';
+    if (s && typeof SHEETS_URL !== 'undefined' && has(s, SHEETS_URL)) {
+      var tk = sess(), open = /[?&]action=(adminLogin|ybVersion)(&|$)/.test(s);
+      if (open) return raw.call(window, u, o);
+      if (tk && !/[?&]token=/.test(s)) s = add(s, 'token', tk);
+      return raw.call(window, s, o).then(function (r) { return isAuth(r).then(function (bad) { if (bad) { signIn(tk); throw new Error('AUTH'); } return r; }); });
+    }
+    if (s && typeof CASPIT_PROXY_URL !== 'undefined' && has(s, CASPIT_PROXY_URL)) {
+      var send = function () {
+        var p = pass();
+        return raw.call(window, good(p, 0) ? add(s, 'yt', p.t) : s, o).then(function (r) { if (r.status === 401) { try { var q = pass(); if (q && p && q.t === p.t) localStorage.setItem(PASS, JSON.stringify({ t: '', on: true })); } catch (e) {} ask(); } return r; });
+      };
+      var p0 = pass();
+      if (!p0 || !p0.on || good(p0, 60000)) return send();
+      // The pass ran out: wait for a new one, at most 10 s. The caller gives up after 30 s, so a document must never leave late.
+      return Promise.race([ask(), new Promise(function (ok) { setTimeout(ok, 10000); })]).then(send);
+    }
+    return raw.apply(window, arguments);
+  };
+  var last = 0;
+  function keep() {   // renewed long before it is needed; while the server has no worker key, asked at most every 30 minutes
+    var p = pass(); if (document.visibilityState !== 'visible' || good(p, 12 * 3600000)) return;
+    if (Date.now() - last < (p && p.on ? 60000 : 1800000)) return;
+    last = Date.now(); ask();
+  }
+  setTimeout(keep, 6000); setInterval(keep, 3600000);
+  document.addEventListener('visibilitychange', function () { setTimeout(keep, 4000); });
+})();
+</script>
 <script>
 // ── Global loading bar ────────────────────────────────
 var _loadingCount = 0;
@@ -5084,8 +5170,7 @@ function savePQEdit(idx, jobId, client, oldDocNumber) {
   // Step 1: Update sheet row
   Promise.all([
     fetch(SHEETS_URL + '?action=updateJobFields&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) +
-      '&price=' + encodeURIComponent(price) + '&qty=' + encodeURIComponent(qty) + '&hours=' + encodeURIComponent(hours)).then(function(r){return r.text();}),
-    fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent(status)).then(function(r){return r.text();})
+      '&price=' + encodeURIComponent(price || '') + '&qty=' + encodeURIComponent(qty) + '&hours=' + encodeURIComponent(hours)).then(function(r){return r.text();})
   ]).then(function() {
     if (btn) btn.textContent = '⏳ Sending to Caspit…';
 
@@ -5095,7 +5180,8 @@ function savePQEdit(idx, jobId, client, oldDocNumber) {
     // Always carry a customer name: matched Caspit contact name if available, else the client name picked in the app
     var customerName = (matchedContact && matchedContact.Name) ? matchedContact.Name : (client || '');
 
-    var newDocId = 'YB-Q-' + Date.now();
+    var newDocId = (window._pqDocId = window._pqDocId || {})[client + '|' + jobId] || ('YB-Q-' + Date.now());   // v1162: a second try keeps the ID
+    window._pqDocId[client + '|' + jobId] = newDocId;
     var payload = {
       TrxTypeId: 16, DocumentId: newDocId, DocumentSource: 2,
       DocumentNumberBranch: 1, TrxCodeNumber: 3, ChargeVAT: true,
@@ -5107,28 +5193,19 @@ function savePQEdit(idx, jobId, client, oldDocNumber) {
       method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); });
   }).then(function(result) {
+    if (!_docOk(result)) throw new Error('the quotation was not created, the status and the old number stay. ' + _docWhy(result));   // v1162
+    delete window._pqDocId[client + '|' + jobId];
+    fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent(status))   // v1162: only now
+      .then(function(r){ return r.text(); }).then(function(t){ if (!/^OK/.test(String(t).trim())) throw new Error(t); }).catch(function(){ showToast('⚠️ ' + jobId + ': the quotation was created, but the status was not saved', 8000); });
     if (btn) { btn.textContent = '✓ Save & Send to Caspit'; btn.disabled = false; }
     var docNumber  = result.number || result.DocumentNumber || (result.rawResponse && result.rawResponse.Number) || '';
     var docId      = result.documentId || result.Id || (result.rawResponse && result.rawResponse.DocumentId) || '';
     // v923: strip Caspit's auto-filled line Details, THEN email the cleaned PDF via Gmail (AS emailQuote).
     _clearCaspitLineDetails(result).then(function(){ _composeAndEmailQuote(docId, docNumber, client, desc); });  // v982: desc = the quote line description, prefills כותרת העבודה
-    var pdfLink    = (result.rawResponse && result.rawResponse.LinkToPdf) ? result.rawResponse.LinkToPdf : '';
-    var createdAt  = new Date().toLocaleDateString('he-IL');
     var note       = oldDocNumber ? 'Updated quote — replaces ' + oldDocNumber : 'Updated quote';
 
     // Step 3: Write back to sheet + log to Caspit Documents
-    fetch(SHEETS_URL + '?action=saveCaspitDocument' +
-      '&jobId='     + encodeURIComponent(jobId) +
-      '&client='    + encodeURIComponent(client) +
-      '&jobIds='    + encodeURIComponent(jobId) +
-      '&docId='     + encodeURIComponent(docId) +
-      '&docNumber=' + encodeURIComponent(docNumber) +
-      '&trxTypeId=16' +
-      '&total='     + encodeURIComponent(price * qty) +
-      '&pdfLink='   + encodeURIComponent(pdfLink) +
-      '&createdAt=' + encodeURIComponent(createdAt) +
-      '&note='      + encodeURIComponent(note)
-    ).catch(function(){});
+    _djMade({ docId: String(docId || 'YB-Q-' + docNumber), trx: 16, at: Date.now(), client: client, jobs: [{ id: jobId, client: client }], total: price * qty, note: note }, result);   // v1162: tried again until the sheet says OK
 
     showCaspitLog(result);
     showToast('✓ ' + jobId + ' updated — ' + (docNumber||'sent'));
@@ -11540,7 +11617,7 @@ function _loadExpenses(i, _attempt) {
   if (_expCache[p.jobId]) { _renderExpenses(i, _expCache[p.jobId]); return; }
   _attempt = _attempt || 0;
   list.innerHTML = '<div style="font-size:11px;color:rgba(0,0,0,0.4);padding:4px 0;">⏳ טוען...</div>';
-  fetch(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(p.jobId) + '&_t=' + Date.now())
+  fetch(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(p.jobId) + '&client=' + encodeURIComponent(p.jobClient || p.client || '') + '&_t=' + Date.now())
   .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
   .then(function(d){
     var exps = Array.isArray(d) ? d : [];
@@ -12719,7 +12796,7 @@ function _loadExpensesForEdit() {
   var listEl = document.getElementById('editExpList');
   if (!listEl || !_editDoneJob) return;
   var jobId = _editDoneJob.id;
-  fetch(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(jobId) + '&_t=' + Date.now())
+  fetch(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(_editDoneJob.client || '') + '&_t=' + Date.now())
     .then(function(r){ return r.json(); })
     .then(function(d){
       var exps = Array.isArray(d) ? d : [];
@@ -12866,7 +12943,7 @@ function confirmSaveDoneJob() {
   var params = '?action=updateJobFields&jobId=' + encodeURIComponent(jobId) +
     '&client=' + encodeURIComponent(client) +
     '&desc=' + encodeURIComponent(desc) +
-    '&price=' + encodeURIComponent(price) +
+    '&price=' + encodeURIComponent(price) + (price !== '' && +price === 0 ? '&price0=1' : '') +   // v1162: 0 typed on purpose
     '&qty=' + encodeURIComponent(qty) +
     '&hours=' + encodeURIComponent(hours) +
     '&po=' + encodeURIComponent(po);
@@ -13002,7 +13079,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 261 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 261 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 261 ? '' : ' — האפליקציה מצפה ל-v261'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 288 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 288 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 288 ? '' : ' — האפליקציה מצפה ל-v288'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -13997,9 +14074,10 @@ function _cpBar() {
     var p = _cpEl('cprice' + j._idx), v = parseFloat(j.income) || (p ? parseFloat(p.value) || 0 : 0);
     if (v > 0) tot += v * (parseFloat(j.qty) || 1); else miss++; cl[j.client] = 1;
   });
+  var noCt = _cpNoContact(jobs).length;   // v1163
   var n = jobs.length, docs = _caspitGroupMode === 'job' ? n : Object.keys(cl).length;
   s.style.display = '';
-  s.innerHTML = '<span>' + (n ? n + (n > 1 ? ' jobs' : ' job') + ' selected' : 'No job selected') + (miss ? ' · <em>' + miss + ' without a price</em>' : '') + '</span><b>' + (n ? _cjMoney(tot) + ' + VAT' : '') + '</b>';
+  s.innerHTML = '<span>' + (n ? n + (n > 1 ? ' jobs' : ' job') + ' selected' : 'No job selected') + (miss ? ' · <em>' + miss + ' without a price</em>' : '') + (noCt ? ' · <em>' + (noCt > 1 ? noCt + ' clients' : 'a client') + ' without a Caspit contact</em>' : '') + '</span><b>' + (n ? _cjMoney(tot) + ' + VAT' : '') + '</b>';
   b.classList.toggle('off', !n);
   if (!b.disabled) b.textContent = docs > 1 ? 'Create ' + docs + ' tax invoices' : 'Create tax invoice';
 }
@@ -14045,6 +14123,7 @@ function openCaspitOverlay(tab) {
   document.getElementById('caspitOverlay').style.display = 'flex';
   _caspitTab = '';
   _caspitAccordionVisuals('');
+  _djRetry();   // v1162
   _caspitLoadData();
   if (tab) switchCaspitTab(tab);
   _saveCaspitState();
@@ -14432,12 +14511,21 @@ function _createReceiptForInvoice() {
       DocumentRelation: 1
     }]
   };
-  _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+  // v1162: same rule as the invoice — written down first, and an unclear earlier try is checked before a new one
+  var entry = { docId: payload.DocumentId, trx: 2, st: 'sent', at: 0, inv: String(inv.DocumentId || inv.Number || ''), client: '', jobs: [], total: amt }, again = false, sent = false;
+  _djClear(_djAll().filter(function(x) { return x.trx === 2 && x.inv === entry.inv; }), 'invoice ' + (inv.Number || '')).then(function(z) {
+    if (z.stop) throw { stop: z.stop };
+    if (z.docId) { payload.DocumentId = entry.docId = z.docId; again = true; }
+    entry.at = Date.now(); try { _djPut(entry); } catch (eJ) { throw { stop: 'The phone storage is full, nothing was sent' }; }
+    sent = true;
+    return _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
   })
   .then(function(r){ return r.json(); })
   .then(function(result){
-    if (result && (result.number || result.DocumentNumber || result.documentId || result.Id) && result.status !== 'error') {
+    if (_docOk(result) || (_docRefused(result) && !again)) _djDrop(entry);
+    if (_docOk(result)) {
       showToast('✓ Receipt created: ' + (result.number || ''));
       _fetchOpenInvoices(); // refresh — the paid invoice should drop off
       try { _spAfterReceipt(inv, pdate, amt); } catch (_eSp) {}   // v1018: which subcontractor jobs did this invoice cover?
@@ -14452,9 +14540,9 @@ function _createReceiptForInvoice() {
       showToast('⚠️ ' + String(detail).slice(0, 300), 9000);
     }
   })
-  .catch(function(){
+  .catch(function(eR){
     if (btn) { btn.textContent = 'Create receipt'; btn.disabled = false; }
-    showToast('⚠️ No connection — check in Caspit whether the receipt was created', 9000);
+    showToast('⚠️ ' + ((eR && eR.stop) || (sent ? 'No clear answer — check in Caspit whether the receipt was created' : 'Nothing was sent, try again')), 9000);
   });
 }
 
@@ -14480,7 +14568,7 @@ function _renderCaspitInvoiceTab() {
   var groups = {}, order = [];
   _caspitJobList.forEach(function(job, i) {
     job._idx = i;
-    if (_caspitSelected[job.id]) _caspitSelected[job.id] = job;   // v1151: the selection follows the list on the screen (row number, price)
+    if (_caspitSelected[_cjKey(job)]) _caspitSelected[_cjKey(job)] = job;   // v1151: the selection follows the list on the screen (row number, price)
     if (!groups[job.client]) { groups[job.client] = []; order.push(job.client); }
     groups[job.client].push(job);
   });
@@ -14511,7 +14599,7 @@ function _renderCaspitInvoiceTab() {
         (sortedC.length ? '' : '<div class="cp-ci" dir="ltr" style="color:#c62828;">The contacts did not load. <span onclick="_caspitLoadData()" style="text-decoration:underline;font-weight:800;cursor:pointer;">Try again</span></div>') +
         '<div id="cinfo_' + k + '" class="cp-ci">' + _caspitContactInfoHtml(_caspitMatchMap[client]||'') + '</div></div>';
     groups[client].forEach(function(job) {
-      var sel = !!_caspitSelected[job.id];
+      var sel = !!_caspitSelected[_cjKey(job)];
       html += '<div id="cjr' + job._idx + '" class="cp-r' + (sel ? ' on' : '') + '" role="checkbox" aria-checked="' + sel + '" onclick="_caspitTap(' + job._idx + ')">' + _cjRowInner(job, sel) + '</div>' +
         '<div id="cedit' + job._idx + '" style="display:none;"></div>';   // v1060: edit panel (outside the tappable row)
     });
@@ -14545,7 +14633,7 @@ function _cjRowInner(job, sel) {
 function _cjRedrawRow(idx) {
   var job = _caspitJobList[idx]; if (!job) return;
   var row = document.getElementById('cjr' + idx); if (!row) return;
-  var sel = !!_caspitSelected[job.id];
+  var sel = !!_caspitSelected[_cjKey(job)];
   row.className = 'cp-r' + (sel ? ' on' : ''); row.setAttribute('aria-checked', sel ? 'true' : 'false');
   row.innerHTML = _cjRowInner(job, sel);
   _cpBar();
@@ -14596,7 +14684,7 @@ function _cjEditSave(idx) {
   var key = _cjKey(job);
   if (Math.abs(now - origInc) < 0.005 && desc === origDesc) { delete _caspitEdits[key]; job.income = origInc; job.desc = origDesc; delete job._ed; }
   else { _caspitEdits[key] = { income: now, desc: desc, origIncome: origInc, origDesc: origDesc }; _cjApplyEdit(job); }
-  _caspitSelected[job.id] = job;   // an edited job is meant for this invoice
+  _caspitSelected[_cjKey(job)] = job;   // an edited job is meant for this invoice
   var pan = document.getElementById('cedit' + idx); if (pan) { pan.style.display = 'none'; pan.innerHTML = ''; }
   _cjRedrawRow(idx);
   showToast(job._ed ? '✏️ ' + job.id + ': ' + _cjMoney(now) : '✓ No change');
@@ -14648,6 +14736,7 @@ function _caspitSetManualContact(clientName, contactId) {
   if (infoEl) infoEl.innerHTML = _caspitContactInfoHtml(contactId || '');
   var st = document.getElementById('cst_' + _cpK(clientName)); if (st) { st.className = 'cp-st' + (contactId ? '' : ' no'); st.innerHTML = '<bdi>' + _cpCtName(clientName) + '</bdi> ▾'; }   // v1151
   _persistCaspitPair(clientName, contactId);   // v941: remember it for every future document
+  _cpBar();   // v1163
 }
 
 function _caspitContactInfoHtml(contactId) {
@@ -14665,9 +14754,10 @@ function _caspitContactInfoHtml(contactId) {
 
 function _caspitTap(idx) {
   var job = _caspitJobList[idx]; if (!job) return;
-  if (_caspitSelected[job.id]) delete _caspitSelected[job.id];
-  else _caspitSelected[job.id] = job;
-  var sel = !!_caspitSelected[job.id];
+  var ck = _cjKey(job);   // v1162: client + ID — two clients can have the same Job_ID
+  if (_caspitSelected[ck]) delete _caspitSelected[ck];
+  else _caspitSelected[ck] = job;
+  var sel = !!_caspitSelected[_cjKey(job)];
   var row = document.getElementById('cjr'  + idx);
   var dot = document.getElementById('cdot' + idx);
   if (row) { row.className = 'cp-r' + (sel ? ' on' : ''); row.setAttribute('aria-checked', sel ? 'true' : 'false'); }
@@ -14676,9 +14766,101 @@ function _caspitTap(idx) {
 }
 
 
+// ── v1162: no document twice ───────────────────────────────────────────────────────────────────────────────────────────
+// Every invoice / receipt is written down on this phone (yb_docJournal) BEFORE it is sent to Caspit, and stays there until the sheet confirmed it.
+//   st 'sent' = no clear answer yet. The next try first asks Caspit whether the document exists.
+//   st 'made' = it exists in Caspit, the sheet does not know yet. Sent to the sheet again until it says OK.
+var _DJ_WAIT = 120000, _djBusy = false;
+function _djAll() { try { return JSON.parse(localStorage.getItem('yb_docJournal') || '[]') || []; } catch (e) { return []; } }
+function _djPut(x) { var l = _djAll().filter(function(y) { return y.docId !== x.docId; }); l.push(x); localStorage.setItem('yb_docJournal', JSON.stringify(l)); }   // throws when the phone cannot store: then nothing may be sent
+function _djDrop(x) { try { localStorage.setItem('yb_docJournal', JSON.stringify(_djAll().filter(function(y) { return y.docId !== x.docId; }))); } catch (e) {} }
+function _docNum(r) { r = r || {}; return String(_cjDocNum(r) || (r.rawResponse && r.rawResponse.Number) || ''); }
+function _docOk(r) {   // did Caspit really create it? An ID alone proves nothing: it is our own ID coming back
+  if (!r || r.CLIENT_NOT_MATCHED || r.status === 'error') return false;
+  var raw = r.rawResponse || {}; if (raw.ExceptionMessage || raw.ModelState) return false;
+  return !!_docNum(r) || (r.status === 'created' && !!(r.documentId || r.Id));
+}
+function _docWhy(r) {
+  r = r || {}; var raw = r.rawResponse || {};
+  return String(raw.ExceptionMessage || raw.Message || (raw.ModelState ? JSON.stringify(raw.ModelState) : '') || (typeof raw === 'string' ? raw : '') || r.error || r.Message || r.ErrorMessage || r.message || 'Caspit did not create the document').slice(0, 200);
+}
+function _docRefused(r) { var raw = (r && r.rawResponse) || {}; return !!(r && (r.CLIENT_NOT_MATCHED || raw.ExceptionMessage || raw.ModelState || /^YB_GATE/.test(String(r.error || '')))); }   // a clear no
+function _djFind(x) {   // → {yes: result} | {no: 1} | {unsure: 1}
+  var same = function(d) { return d && String(d.DocumentId || '').toLowerCase() === x.docId.toLowerCase(); };
+  return _caspitFetch(CASPIT_PROXY_URL + '?action=getDocument&documentId=' + encodeURIComponent(x.docId) + '&trxTypeId=' + x.trx + '&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(p) {
+    var d = p && p.rawResponse ? p.rawResponse : p;
+    return same(d) && d.Number ? { yes: { number: d.Number, documentId: d.DocumentId, status: 'created', rawResponse: d } } : null;
+  }).catch(function() { return null; }).then(function(hit) {
+    if (hit) return hit; if (x.trx !== 1) return { unsure: 1 };
+    // "not found" is believed only from a list that really carries our kind of IDs
+    return _caspitFetch(CASPIT_PROXY_URL + '?action=listInvoices&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(l) {
+      if (!Array.isArray(l)) return { unsure: 1 };
+      var d = l.filter(same)[0]; if (d) return { yes: { number: d.Number, documentId: d.DocumentId, status: 'created', rawResponse: d } };
+      return Date.now() - x.at < 3 * 86400000 && l.some(function(y) { return /^YB-/i.test(String(y.DocumentId || '')); }) ? { no: 1 } : { unsure: 1 };
+    }).catch(function() { return { unsure: 1 }; });
+  });
+}
+function _djSheet(x) {   // tell the sheet → Promise<bool>
+  return fetch(SHEETS_URL + '?action=saveCaspitDocument&jobId=' + encodeURIComponent(x.jobs[0] ? x.jobs[0].id : '') + '&client=' + encodeURIComponent(x.client) +
+    '&jobIds=' + encodeURIComponent(x.jobs.map(function(j) { return j.id; }).join(',')) + '&docId=' + encodeURIComponent(x.docId) + '&docNumber=' + encodeURIComponent(x.num || '') +
+    '&trxTypeId=' + x.trx + '&total=' + encodeURIComponent(x.total) + '&pdfLink=' + encodeURIComponent(x.pdf || '') + '&createdAt=' + encodeURIComponent(x.day) + (x.note ? '&note=' + encodeURIComponent(x.note) : ''))
+  .then(function(r) { return r.text(); }).then(function(t) {
+    t = String(t).trim(); if (!/^OK/.test(t)) throw new Error(t);
+    _djDrop(x); if (t !== 'OK') showToast('⚠️ Document ' + x.num + ' exists in Caspit. In the sheet: ' + t.slice(3), 9000);
+    return true;
+  }).catch(function() { showToast('⚠️ Document ' + x.num + ' was created in Caspit, but the sheet was not updated. The app will try again by itself.', 9000); return false; });
+}
+function _djMade(x, result) {   // the document exists: remember its number, then the sheet
+  x.st = 'made'; x.num = _docNum(result); x.pdf = (result.rawResponse && result.rawResponse.LinkToPdf) || ''; x.day = x.day || new Date().toLocaleDateString('he-IL');
+  var adj = x.trx === 1 && !x.adj; x.adj = 1;
+  try { _djPut(x); } catch (e) {}
+  if (adj) _cjApplyAdjust(x.jobs, result);   // v1060: edited price / description → sheet row + note, once
+  return _djSheet(x);
+}
+// Is one of these jobs already in an invoice that was sent? → {go:1, docId?} | {stop: text}
+function _djClear(open, who) {
+  if (!open.length) return Promise.resolve({ go: 1 });
+  var x = open[0], next = function() { return _djClear(open.slice(1), who).then(function(z) { if (z.go && !z.docId) z.docId = x.docId; return z; }); };
+  var had = function(p) { return p.then(function() { return { stop: 'Document ' + (x.num || '') + ' for ' + who + ' already exists in Caspit. No second one was created.' }; }); };
+  if (x.st === 'made') return had(_djSheet(x));
+  if (Date.now() - x.at < _DJ_WAIT) return Promise.resolve({ stop: who + ': the last try is still being checked. Try again in 2 minutes.' });
+  return _djFind(x).then(function(f) {
+    if (f.yes) { if (x.trx === 2) { x.num = _docNum(f.yes); _djDrop(x); return had(Promise.resolve()); } return had(_djMade(x, f.yes)); }
+    if (f.no || confirm('An earlier try for ' + who + ' got no clear answer, and the app could not check it.\n\nLook in Caspit first. Is there NO such document there?\n\nOK = it is not there, create it\nCancel = stop')) return next();
+    return { stop: who + ': nothing was created. Check in Caspit.' };
+  });
+}
+function _djRetry() {   // app opened · back online · Accounting opened
+  if (_djBusy || !SHEETS_URL) return; _djBusy = true;
+  _djAll().reduce(function(p, x) { return p.then(function() {
+    if (!_djAll().some(function(y) { return y.docId === x.docId && y.st === x.st; })) return;
+    if (x.st === 'made') return _djSheet(x);
+    if (Date.now() - x.at < _DJ_WAIT) return;
+    return _djFind(x).then(function(f) {
+      if (!_djAll().some(function(y) { return y.docId === x.docId && y.st === 'sent' && y.at === x.at; })) return;
+      if (f.no) _djDrop(x); else if (f.yes) { if (x.trx === 2) _djDrop(x); else return _djMade(x, f.yes); }
+    });
+  }); }, Promise.resolve()).catch(function() {}).then(function() { _djBusy = false; });
+}
+setTimeout(_djRetry, 9000); window.addEventListener('online', function() { setTimeout(_djRetry, 4000); });
+
+// v1163: no tax invoice without a Caspit contact. → the clients in these jobs that have none (or one that is no longer in Caspit)
+function _cpNoContact(jobs) {
+  var has = {}, out = []; _caspitContacts.forEach(function(c) { has[String(c.Id || c.ContactId || '')] = 1; });
+  jobs.forEach(function(j) { var id = String(_caspitMatchMap[j.client] || ''); if ((!id || !has[id]) && out.indexOf(j.client) === -1) out.push(j.client); });
+  return out;
+}
 function createCaspitInvoice() {
   var selectedJobs = Object.values(_caspitSelected);
   if (!selectedJobs.length) { showToast('Select at least one job'); return; }
+  var noCt = _cpNoContact(selectedJobs);   // v1163: checked before anything is sent, for all the clients at once
+  if (noCt.length) {
+    if (!_caspitContacts.length) { showToast('⚠️ The Caspit contacts did not load, so no invoice was created. Try again.', 7000); return; }
+    noCt.forEach(function(c) { var e = _cpEl('cct_' + _cpK(c)); if (e) e.style.display = ''; });
+    var ct0 = _cpEl('cct_' + _cpK(noCt[0])); if (ct0) ct0.scrollIntoView({ block: 'center' });
+    showToast('⚠️ No invoice was created. Choose the Caspit contact for: ' + noCt.join(', ') + '. Not in the list? Add the client in Caspit first.', 9000);
+    return;
+  }
   selectedJobs.forEach(_cjApplyEdit);   // v1060: an object picked before a re-render still gets its edit
 
   // Apply any manually-entered prices (for jobs with income=0)
@@ -14724,9 +14906,10 @@ function createCaspitInvoice() {
 
   function processNext(i) {
     if (i >= groups.length) {
+      Object.keys(_caspitMatchMap).forEach(function(c) { if (created && c.trim().toLowerCase() === 'occasional client') delete _caspitMatchMap[c]; });   // v1163: a one-off customer's contact is never used for the next one
       btn.disabled = false; _cpBar();
       if (created > 0) { showToast('✓ ' + created + (created > 1 ? ' documents created' : ' document created')); _cpClose(); }
-      if (errors.length) showToast('⚠️ ' + errors.join(', '));
+      if (errors.length) setTimeout(function() { showToast('⚠️ ' + errors.join(' · '), 12000); }, created ? 1500 : 0);
       return;
     }
     var g = groups[i];
@@ -14759,56 +14942,43 @@ function createCaspitInvoice() {
         return { ProductName: lineDesc, Details: ' ', Qty: qty, UnitPrice: unitPrice, ChargeVAT: true };  // v919: line Details ' ' bypasses Caspit auto-fill
       })
     };
-    _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(result) {
-      if (result && result.CLIENT_NOT_MATCHED) {
-        _caspitAskManualContact(g.clientName, payload, function(chosenId) {
-          payload.ContactId = chosenId; payload.CustomerBusinessName = null;
-          _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
-          }).then(function(r){ return r.json(); }).then(function(r2) {
-            if (r2 && (r2.DocumentNumber || r2.number || r2.Id)) { created++; try { window._lastInvoiceClient = g.jobs[0].client || ''; g.jobs.forEach(function(j) { window._lastInvoiceJobs.push(j.id); }); var _n2 = r2.number || r2.DocumentNumber || ''; if (_n2) window._lastInvoiceNums.push(_n2); } catch (_eIx2) {} _cjApplyAdjust(g.jobs, r2); r2.__ybPayload = payload; _caspitShowSuccess(r2); }   // v1082
-            processNext(i+1);
-          }).catch(function(){ processNext(i+1); });
-        });
-        return;
-      }
-      if (result && (result.DocumentNumber || result.number || result.Id || result.documentId)) {
-        created++;
-        var docNumber = result.DocNo || result.docNo || result.DocumentNumber || result.documentNumber || result.number || result.Number || result.DocNumber || '';
-        var docId     = result.documentId || result.Id || '';
-        var pdfLink   = (result.rawResponse && result.rawResponse.LinkToPdf) ? result.rawResponse.LinkToPdf : '';
-        var createdAt = new Date().toLocaleDateString('he-IL');
-        var jobTotal  = g.jobs.reduce(function(s, j){ return s + (parseFloat(j.income)||parseFloat(j.gp)||0); }, 0);
-        var jobIdsCsv = g.jobs.map(function(j){ return j.id; }).join(',');
-        // Write back to sheet — one call per document group
-        fetch(SHEETS_URL + '?action=saveCaspitDocument' +
-          '&jobId='     + encodeURIComponent(g.jobs[0].id) +
-          '&client='    + encodeURIComponent(g.jobs[0].client) +
-          '&jobIds='    + encodeURIComponent(jobIdsCsv) +
-          '&docId='     + encodeURIComponent(docId) +
-          '&docNumber=' + encodeURIComponent(docNumber) +
-          '&trxTypeId=' + encodeURIComponent(_caspitDocType) +
-          '&total='     + encodeURIComponent(Math.round(jobTotal)) +
-          '&pdfLink='   + encodeURIComponent(pdfLink) +
-          '&createdAt=' + encodeURIComponent(createdAt)
-        ).catch(function(){});
-        showCaspitLog(result);
-        window._lastInvoiceClient = g.jobs && g.jobs[0] ? (g.jobs[0].client||'') : '';
-        try { g.jobs.forEach(function(j) { window._lastInvoiceJobs.push(j.id); }); if (docNumber) window._lastInvoiceNums.push(docNumber); } catch (_eIx) {}   // v1082
-        _cjApplyAdjust(g.jobs, result);   // v1060: edited price / description → sheet row + note, only now that the document exists
-        result.__ybPayload = payload;   // v1066
-        _caspitShowSuccess(result);
-      } else {
-        showToast('⚠️ ' + g.clientName + ': ' + (result.error || result.Message || result.ErrorMessage || 'Caspit error'), 5000);
-        errors.push(g.clientName);
-      }
+    // v1162: written down before it is sent; one way in for both answers (contact known / chosen by hand)
+    var entry = { docId: payload.DocumentId, trx: _caspitDocType, st: 'sent', at: Date.now(), client: g.jobs[0].client, jobs: g.jobs,
+      total: Math.round(g.jobs.reduce(function(s, j) { return s + (parseFloat(j.income) || parseFloat(j.gp) || 0) * (parseFloat(j.qty) || 1); }, 0)) };
+    var fail = function(why) { errors.push(g.clientName + ': ' + why); processNext(i+1); };
+    var made = function(result) {
+      created++;
+      _djMade(entry, result);
+      window._lastInvoiceClient = g.jobs[0].client || '';
+      try { g.jobs.forEach(function(j) { window._lastInvoiceJobs.push(j.id); }); if (entry.num) window._lastInvoiceNums.push(entry.num); } catch (_eIx) {}   // v1082
+      result.__ybPayload = payload;   // v1066
+      _caspitShowSuccess(result);
       processNext(i+1);
-    })
-    .catch(function() { errors.push(g.clientName); processNext(i+1); });
+    };
+    var send = function(again, manual) {
+      entry.at = Date.now();
+      try { _djPut(entry); } catch (eJ) { fail('the phone storage is full, nothing was sent'); return; }
+      _caspitFetch(CASPIT_PROXY_URL + '?action=createDocument', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).then(function(r) { return r.json(); }).then(function(result) {
+        if (_docOk(result)) { made(result); return; }
+        if (_docRefused(result) && !again) _djDrop(entry);
+        if (result && result.CLIENT_NOT_MATCHED && !manual) {
+          _caspitAskManualContact(g.clientName, payload, function(chosenId) {
+            window._caspitManualCallback = null;   // one press, one invoice
+            payload.ContactId = chosenId; payload.CustomerBusinessName = null; send(again, true);
+          });
+          return;
+        }
+        fail(_docWhy(result));
+      }).catch(function() { fail('no clear answer from Caspit. Try again in 2 minutes; the app checks first whether the invoice exists.'); });
+    };
+    var ids = {}; g.jobs.forEach(function(j) { ids[_cjKey(j)] = 1; });
+    _djClear(_djAll().filter(function(x) { return x.trx === _caspitDocType && x.jobs.some(function(j) { return ids[_cjKey(j)]; }); }), g.clientName).then(function(z) {
+      if (z.stop) { errors.push(z.stop); processNext(i+1); return; }
+      if (z.docId) payload.DocumentId = entry.docId = z.docId;   // the same ID again: Caspit can recognise it
+      send(!!z.docId);
+    }).catch(function(eC) { fail(String(eC && eC.message || eC)); });
   }
   processNext(0);
 }
@@ -17243,7 +17413,11 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
   // could write one job's price onto another job's row. On mismatch: fall back to append + warn.
   var jobIds = [];
   var pq = (_pendingQuoteIds || []).slice();
-  var reuse = pq.length > 0 && pq.length === rowData.length;
+  var fromPending = pq.length > 0 && pq.length === rowData.length;
+  // v1162: the last try saved the rows but Caspit did not create the quotation → use the same rows and the same ID
+  var sig = sheetClient + '|' + rowData.map(function(r) { return r.desc; }).join('|'), old = window._cqRetry && window._cqRetry.sig === sig ? window._cqRetry : null;
+  if (old && !fromPending) pq = old.ids.slice();
+  var reuse = fromPending || !!old, qDocId = (old && old.docId) || ('YB-Q-' + Date.now());
   var saveSequential;
   if (reuse) {
     jobIds = pq.slice();
@@ -17251,7 +17425,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       return fetch(SHEETS_URL + '?action=updateJobFields' +
         '&jobId='  + encodeURIComponent(pq[i]) +
         '&client=' + encodeURIComponent(sheetClient) +
-        '&price='  + encodeURIComponent(r.price || 0) +
+        '&price='  + encodeURIComponent(r.price || '') +   // v1162: no price here ≠ price 0
         '&qty='    + encodeURIComponent(r.qty   || 1) +
         '&hours='  + encodeURIComponent(r.hours || 0) +
         (r.cat ? '&category=' + encodeURIComponent(r.cat) : ''));
@@ -17281,6 +17455,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       _cqTags = {};
     } catch(e){}
     if (!jobIds.length) { showToast('⚠️ Step 1 failed: sheet save returned no IDs'); btn.disabled = false; _cpBar(); return; }
+    if (jobIds.length === rowData.length && !jobIds.some(function(x) { return !x || String(x).indexOf('Error') !== -1; })) window._cqRetry = { sig: sig, ids: jobIds.slice(), docId: qDocId };   // v1162
     try { _dqAttach(jobIds, rowData.map(function(r) { return r.desc; }), sheetClient); } catch (_eDq) {}   // v1147
     try { _qoSave(jobIds, rowData, sheetClient); } catch (_eQo) { showToast('⚠️ The subcontractor was not saved — add him in the job card', 9000); }   // v1153
     try { _linkBriefingToJobs(_quoteBriefingId, jobIds, rowData.map(function(r){ return r.desc; })); _quoteBriefingId = null; } catch(_eLink) {}   // v1006
@@ -17302,7 +17477,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       }).join('\n');
     }
     var payload = {
-      TrxTypeId: 16, DocumentId: 'YB-Q-' + Date.now(), DocumentSource: 2,
+      TrxTypeId: 16, DocumentId: qDocId, DocumentSource: 2,
       DocumentNumberBranch: 1, TrxCodeNumber: 3, ChargeVAT: true, ContactId: contactId,
       CustomerBusinessName: customerName || undefined,
       CustomerOsekMorshe: selectedContact ? (selectedContact.OsekMorshe || undefined) : undefined,
@@ -17320,6 +17495,12 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); })
     .then(function(result) {
+      if (!_docOk(result)) {   // v1162: checked first — no status, no email, no number for a quotation that does not exist
+        btn.disabled = false; _cpBar(); showCaspitLog(result);
+        showToast('⚠️ The quotation was not created, the jobs stay "ממתין להצעה". ' + _docWhy(result), 9000);
+        return;
+      }
+      window._cqRetry = null;
       // v923: clean the auto-filled line Details, THEN email the cleaned PDF via Gmail (AS emailQuote → getDocPdf → GmailApp).
       _clearCaspitLineDetails(result).then(function(){
         var _eqId  = (result && result.rawResponse && result.rawResponse.DocumentId) || result.documentId || result.Id || '';
@@ -17334,44 +17515,24 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
       // pending rows, so this one block covers them — the separate _pendingQuoteIds pass that
       // caused the duplicate-row bug is gone. v952.
       var finalIds = jobIds.filter(function(jid){ return jid && jid.indexOf('Error') === -1; });
-      var _newStatus = reuse ? 'ניתנה הצעה' : finalStatus;
+      var _newStatus = fromPending ? 'ניתנה הצעה' : finalStatus;
       Promise.all(finalIds.map(function(jid) {
         return fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jid) +
-          '&client=' + encodeURIComponent(sheetClient) + '&status=' + encodeURIComponent(_newStatus));
+          '&client=' + encodeURIComponent(sheetClient) + '&status=' + encodeURIComponent(_newStatus)).then(function(r) { return r.text(); }).then(function(t) { if (!/^OK/.test(String(t).trim())) throw new Error(t); });
       })).then(function() {
         if (finalIds.length > 0) showToast('✓ ' + finalIds.length + ' rows → ' + _newStatus);
-      }).catch(function(){});
+      }).catch(function(){ showToast('⚠️ The quotation was created, but a job status was not saved', 8000); });
       _pendingQuoteIds = [];
       btn.disabled = false; _cpBar();
       showCaspitLog(result);
-      if (result && (result.DocumentNumber || result.number || result.Id || result.documentId)) {
-        var docNumber = result.DocNo || result.docNo || result.DocumentNumber || result.documentNumber || result.number || result.Number || result.DocNumber || '';
-        var docId     = result.documentId || result.Id || '';
-        var pdfLink   = (result.rawResponse && result.rawResponse.LinkToPdf) ? result.rawResponse.LinkToPdf : '';
-        var createdAt = new Date().toLocaleDateString('he-IL');
-        var jobIdsCsv = jobIds.filter(function(j){ return j && j.indexOf('Error')===-1; }).join(',');
-        fetch(SHEETS_URL + '?action=saveCaspitDocument' +
-          '&jobId='     + encodeURIComponent(jobIds[0]||'') +
-          '&client='    + encodeURIComponent(sheetClient) +
-          '&jobIds='    + encodeURIComponent(jobIdsCsv) +
-          '&docId='     + encodeURIComponent(docId) +
-          '&docNumber=' + encodeURIComponent(docNumber) +
-          '&trxTypeId=16' +
-          '&total='     + encodeURIComponent(Math.round(total)) +
-          '&pdfLink='   + encodeURIComponent(pdfLink) +
-          '&createdAt=' + encodeURIComponent(createdAt)
-        ).catch(function(){});
-        _caspitShowSuccess(result);
-        setTimeout(function(){ showToast('✓ Quotation created in Caspit'); }, 1800);
-        _cpClose();   // v1151
-      } else {
-        var errDetail = result.error || result.Message || result.ErrorMessage || result.message || JSON.stringify(result).slice(0,120);
-        showToast('⚠️ Caspit error: ' + errDetail, 6000);
-      }
+      _djMade({ docId: String(result.documentId || result.Id || qDocId), trx: 16, at: Date.now(), client: sheetClient, jobs: finalIds.map(function(x) { return { id: x, client: sheetClient }; }), total: Math.round(total) }, result);   // v1162
+      _caspitShowSuccess(result);
+      setTimeout(function(){ showToast('✓ Quotation created in Caspit'); }, 1800);
+      _cpClose();   // v1151
     });
   }).catch(function(err) {
     btn.disabled = false; _cpBar();
-    showToast('⚠️ Step 2 error: ' + (err.message||String(err)), 6000);
+    showToast('⚠️ The quotation got no clear answer: ' + (err.message||String(err)) + '. Check in Caspit before you send it again.', 9000);
   });
 }
 // ── End Caspit ────────────────────────────────────────
@@ -18252,7 +18413,7 @@ function _efLoadSheetData() {
       if (stepsBox && !stepsBox.querySelector('input:checked')) stepsBox.innerHTML = _efStepsHtml();
       _efUpdateCompare();
       if (_expCache[p.jobId]) { st.exps = _expCache[p.jobId]; _efRenderMats(); return; }
-      return getJson(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(p.jobId) + '&_t=' + Date.now(), 1)
+      return getJson(SHEETS_URL + '?action=getExpenses&jobId=' + encodeURIComponent(p.jobId) + '&client=' + encodeURIComponent(p.jobClient || p.client || '') + '&_t=' + Date.now(), 1)
         .then(function(d){ if (_ef !== st) return; st.exps = Array.isArray(d) ? d : []; _efRenderMats(); })
         .catch(function(){ if (_ef === st) { st.exps = 'err'; _efRenderMats(); } });
     });
@@ -21049,12 +21210,12 @@ function _fClearAndRender(key) { _fClear(key); if (_fRerenders[key]) _fRerenders
 // ── End Filter System ─────────────────────────────────
 
 var toastTimer = null;
-function showToast(msg) {
+function showToast(msg, ms) {   // v1163: long messages wrap, and the time asked for is kept
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';
   t.style.transform = 'translateX(-50%) translateY(0)';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { t.style.transform = 'translateX(-50%) translateY(80px)'; setTimeout(function() { t.style.display = 'none'; }, 300); }, 3000);
+  toastTimer = setTimeout(function() { t.style.transform = 'translateX(-50%) translateY(80px)'; setTimeout(function() { t.style.display = 'none'; }, 300); }, Math.max(3000, +ms || 0));
 }
 
 // v917: register service worker for offline shell (network-first, see sw.js)
