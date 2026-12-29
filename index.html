@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1158</title>
+<title>י.ב.אחזקות — v1159</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -620,7 +620,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1158
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1159
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -631,6 +631,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1159 · 29/12/2026 · בלי שינוי ב-Apps Script (v1159 כולל את v1037–v1158, דורש Apps Script v285)
+• ✓ פרויקט שהסתיים נשאר סגור: לחיצה עליו פותחת כרטיס עם פרטי העבודה, ובכותרת כתוב Finished. היא כבר לא מחזירה אותו לעבודה ולא משנה את הסטטוס בגיליון
+• כדי להחזיר אותו: ⚙️ ניהול עבודה, שינוי הסטטוס ושמירה. הכרטיס חוזר לבד לעבודה של היום, מושהה, עם כל הזמן שלו
+• לפרויקט בלי מספר עבודה יש בכרטיס כפתור "Bring it back", ששואל לפני שהוא מחזיר
+
 v1158 · 29/12/2026 · דורש Apps Script v285 + הקובץ החדש knowhow.gs (v1158 כולל את v1037–v1157)
 • 📚 הידע המקצועי שלי (מגירה › AI): ההערות שלך לפי נושאים, עם חיפוש, עריכה והוספה, ושאלות ל-AI שעונה רק מההערות שלך ומראה מאיפה
 • ☑️ בדיקות לעבודה: בכרטיס היום ובכרטיס העבודה, לפי סוג העבודה. מסמנים בשטח, והסימונים זהים בכל המכשירים
@@ -2544,7 +2549,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1158</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1159</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4583,7 +4588,8 @@ function addJobAsProject(job) {
 }
 function _doAddJobAsProject(job, expensesOn) {
   var name = job.desc;
-  if (projects.find(function(p) { return p.jobId === job.id; })) { showToast('Job already added'); return; }
+  var _had = projects.find(function(p) { return p.jobId === job.id; }); if (_had && _finBack(_had)) return;   // v1159: it was reopened in the sheet and is added again
+  if (_had) { showToast('Job already added'); return; }
   // v945: adopt an orphaned pre-quotation briefing (saved with empty jobId at quote time) onto
   // this project, so its 📋 תדריך stays attached even when the sheet description differs from the
   // quote line that seeded the survey. Prefer an exact description match; otherwise take the most
@@ -6905,7 +6911,7 @@ function _ldNet() { var n = 0, now = Date.now(); Object.keys(_ld.reqs).forEach(f
   ['pointerdown', 'keydown', 'touchstart'].forEach(function(ev) { try { document.addEventListener(ev, function() { _ld.userTs = Date.now(); }, true); } catch (e) {} });
   ['keydown', 'input'].forEach(function(ev) { try { document.addEventListener(ev, function() { _ld.typeTs = Date.now(); }, true); } catch (e) {} });
 })();
-var _LD_UI = ['_setupMin', 'noteOpen', '_surveyOpen', '_notesOpen', '_minimized', '_expOpen', '_closing', '_pendingNote', '_endFormDone'];   // per-device view state, not synced
+var _LD_UI = ['_setupMin', 'noteOpen', '_surveyOpen', '_notesOpen', '_minimized', '_expOpen', '_closing', '_pendingNote', '_endFormDone', '_finOpen'];   // per-device view state, not synced
 function _ldClean(p) { var o = {}; Object.keys(p || {}).forEach(function(k) { if (_LD_UI.indexOf(k) === -1) o[k] = p[k]; }); return o; }
 function _ldIdOf(p) { return String((p && p.jobId) || '') + '|' + String((p && (p.name || p.title)) || ''); }
 function _ldSnap() {
@@ -7225,6 +7231,7 @@ function mjSave() {
     var pr = _ybParseRv(raw), res = pr.ok ? 'OK' : raw;   // v1037
     _mjOk = res === 'OK';
     if (res === 'OK' && _dc) { try { _dcApplyToCard(_dc, params); } catch (_eDc) {} }
+    if (res === 'OK') { try { _finStatus(j.id, j.client || _mjClient, params.status, j.status); } catch (_eFin) {} }   // v1159
     if (pr.ok && pr.reopen) _ybReopenShow(j.id, pr.reopen); else showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
     // v1017: the subcontractor is saved AFTER the job (the server handles one request at a time; its cost sync reads the new status)
     if (res === 'OK' && _subQs) {
@@ -7873,21 +7880,6 @@ function updateAddJobBtn() { try { _ajSubCalc(); } catch (_eAjSC) {} var categor
 function submitAddJob() { try { _supAutoPrice('aj'); } catch (_eSa) {} var _ajNw = null; try { _ajNw = _oneNew('aj'); } catch (_eNw) {} /* v1130 */ var _ajF = _oneWho('aj') ? _ajSqF.slice() : []; /* v1157 */ var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('👷 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); if (_ajF.length) return _sqSendUi(client, [_ajNewId], _ajF, 'הצעת הקבלן', function() { if (sr === 'OK' && _ajNw) _oneAsk(client, _ajNewId, _ajNw); }); /* v1157 */ if (sr === 'OK') { if (_ajNw) setTimeout(function() { _oneAsk(client, _ajNewId, _ajNw); }, 700); /* v1130 */ } }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } try { _ajP = _ajSupAfter(result, client, _ajP, _ajF); } catch (_eSuA) {} /* v1109 👷 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
 
 function setInvoiceStatusOnDone(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('להוציא חש')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('✓ יצאה חשבונית → להוציא חש'); else showToast('Invoice status: ' + res); }).catch(function() { showToast('⚠️ Invoice status update failed'); }); }
-// v1037: un-ending a project on the day screen puts the sheet status back to בתהליך ביצוע; AS v244 then clears the end date,
-// 'להוציא חש' and the not-invoiced expenses line. An older Apps Script answers plain 'OK' → fall back to the old invoice revert.
-function _reopenDayJob(p) {
-  if (!SHEETS_URL || !p.jobId) return;
-  fetch(SHEETS_URL + '?action=setStatus&rv=1&jobId=' + encodeURIComponent(p.jobId) + '&client=' + encodeURIComponent(p.jobClient || p.client) + '&status=' + encodeURIComponent('בתהליך ביצוע'))
-    .then(function(r) { return r.text(); })
-    .then(function(t) {
-      var pr = _ybParseRv(t);
-      if (!pr.ok) { showToast('⚠️ הסטטוס לא הוחזר: ' + t); return; }
-      if (pr.old) { revertInvoiceStatus(p); return; }
-      if (pr.reopen) _ybReopenShow(p.jobId, pr.reopen);
-    })
-    .catch(function() { showToast('⚠️ הסטטוס לא הוחזר בגיליון'); });
-}
-function revertInvoiceStatus(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('↩ יצאה חשבונית cleared'); else showToast('Revert status: ' + res); }).catch(function() { showToast('⚠️ Invoice revert failed'); }); }
 function setJobStatus(project, status) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&status=' + encodeURIComponent(status)).catch(function() {}); }
 
 // ── v1134: HOURS WORKED ── the job's total in the sheet = earlier days + today. Earlier days (prevMs) are loaded when a job joins the day; if that
@@ -8690,6 +8682,32 @@ function toggleProject(i, _at) {   // v1063: _at = the time of a switch / pause 
 function formatTime(ts) { var d = new Date(ts); return d.toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'}); }
 function formatDate(ts) { var d = new Date(ts); return d.toLocaleDateString('he-IL', {day:'numeric', month:'numeric'}); }
 
+// ── v1159: A FINISHED PROJECT STAYS FINISHED ── a tap opens its card (details only, "✓ Finished" in the header) and changes nothing. It comes back to
+// today's work only through its status in the job management; a project without a job number has no management, so its card has a button that asks first.
+function _finTgl(i) { var p = projects[i]; if (!p) return; p._finOpen = !p._finOpen; saveState(); reRender(); }
+function _finBack(p, msg) { if (!p || !p.done) return false; p.done = false; p.active = false; p.activeStart = null; p._finOpen = false; p._minimized = false; saveState(); reRender(); setTimeout(function() { showToast(msg || '↩ ' + (p.jobId ? p.jobId + ' is back' : 'Back') + ' in today\'s work, paused', 4000); }, msg === '' ? 0 : 1800); return true; }
+function _finStatus(jobId, client, status, was) {   // the status was changed and saved in the job management
+  status = String(status || '').trim(); if (!status || status === 'בוצע' || status === String(was || '').trim()) return;
+  projects.forEach(function(p) { if (p.done && String(p.jobId || '').trim() === String(jobId || '').trim() && String(p.jobClient || p.client || '').trim() === String(client || '').trim()) _finBack(p); });
+}
+function _finAsk(i) { var p = projects[i]; if (!p || !p.done || p.jobId) return; if (!confirm('Bring back "' + (p.title || p.name) + '"? It will be live again, paused, with the time it had.')) return; _finBack(p); try { silentSaveProjectsShortcut(); } catch (e) {} }
+function _finCard(p, i, setup) {
+  var e = _cpE, nm = p.title || p.name || '', open = !!p._finOpen, job = String(p.jobId || ''), today = p.totalMs || 0, tot = today + (p.prevMs || 0), est = +p.estHours || 0, inc = +(p.jobIncome || p.jobPrice) || 0;
+  var chev = '<span aria-hidden="true" style="flex:none;font-size:13px;font-weight:900;color:' + (open ? '#fff' : '#607d8b') + ';">' + (open ? '▲' : '▼') + '</span>', key = 'role="button" tabindex="0" aria-expanded="' + open + '" onclick="_finTgl(' + i + ')" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();this.click();}"';
+  var x = setup ? '<button type="button" onclick="event.stopPropagation();removeProject(' + i + ')" aria-label="Remove ' + e(nm) + '" style="flex:none;width:36px;height:34px;border:none;border-radius:9px;background:' + (open ? 'rgba(255,255,255,0.22);color:#fff' : '#eceff1;color:#455a64') + ';font-size:13px;font-weight:700;cursor:pointer;">✕</button>' : '';
+  var tag = '<span style="flex:none;font-size:12.5px;font-weight:900;white-space:nowrap;color:' + (open ? '#1b5e20;background:#fff;border-radius:7px;padding:3px 9px' : '#2e7d32') + ';">✓ Finished</span>';
+  if (!open) return '<div class="finc" ' + key + ' style="border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,0.07);cursor:pointer;-webkit-tap-highlight-color:transparent;"><div style="background:#9e9e9e;height:5px;"></div><div style="background:#fafafa;min-height:44px;box-sizing:border-box;padding:7px 14px;display:flex;align-items:center;gap:8px;direction:rtl;">' +
+    '<span style="font-size:13.5px;font-weight:600;color:#616161;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + e(nm) + '</span>' + (job ? '<span style="font-size:11.5px;font-weight:700;color:#616161;background:#ececec;padding:2px 7px;border-radius:6px;flex:none;">' + e(job) + '</span>' : '<span style="font-size:12px;font-weight:700;color:#757575;flex:none;">' + e(p.client || '') + '</span>') + tag + _dcGearHtml(i, p, true) + x + chev + '</div></div>';
+  var chip = function(t, v, bad) { return '<div style="background:#fff;border:1px solid ' + (bad ? '#c62828' : '#dfe5e8') + ';border-radius:9px;padding:5px 11px;"><span style="display:block;font-size:11px;font-weight:700;color:#5f6f77;">' + t + '</span><b dir="ltr" style="font-size:14.5px;font-weight:800;color:' + (bad ? '#b71c1c' : '#17242b') + ';">' + v + '</b></div>'; };
+  var notes = (p.notes || []).map(function(n) { n = String(n); var d = /^\[DONE:[^\]]+\]/.test(n); return '<div dir="auto" style="font-size:14px;font-weight:600;line-height:1.45;padding:6px 0;border-bottom:1px solid #e3e8ea;color:' + (d ? '#607d8b' : '#17242b') + ';">' + (d ? '✓ ' : '') + _escNote(n.replace(/^\[DONE:[^\]]+\]/, '')) + '</div>'; }).join('');
+  return '<div class="finc" style="border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,0.12);"><div ' + key + ' style="background:#2e7d32;min-height:50px;box-sizing:border-box;padding:8px 14px;display:flex;align-items:center;gap:8px;direction:rtl;cursor:pointer;-webkit-tap-highlight-color:transparent;">' +
+      '<span style="flex:1;min-width:0;font-size:16px;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + e(p.client || '—') + '</span>' + tag + _dcGearHtml(i, p) + x + chev + '</div>' +
+    '<div style="background:#f6f8f7;padding:12px 16px 14px;"><div dir="auto" style="font-size:20px;font-weight:900;line-height:1.3;color:#17242b;margin-bottom:9px;">' + e(nm) + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px;">' + (job ? chip('Job', e(job)) : '') + (p.jobPO ? chip('PO', e(p.jobPO)) : '') + chip('Time', formatMsHHMM(tot), est && tot > est * 3600000) + (p.prevMs >= 60000 && today >= 60000 ? chip('Today', formatMsHHMM(today)) : '') + (est ? chip('Estimate', hoursToHHMM(est)) : '') + (inc ? chip('Income', '₪' + inc.toLocaleString()) : '') + (p._expensesOn ? chip('Expenses', p._expensesOn === 'client' ? 'on the client' : 'on me') : '') + '</div>' +
+      _supDcBox(p) + _khDc(p) + (notes ? '<div style="font-size:13px;font-weight:900;color:#455a64;margin-top:4px;">📝 Notes</div>' + notes : '') + (job ? _surveyAccordionHtml(i, p, false) : '') +
+      (job ? '<button type="button" onclick="_dcOpenJob(' + i + ')" style="width:100%;min-height:46px;margin-top:12px;border:1.5px solid #2e7d32;background:#fff;color:#1b5e20;border-radius:11px;font-size:14.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">⚙️ Job management</button><div dir="ltr" style="font-size:12.5px;font-weight:600;color:#5f6f77;margin-top:6px;text-align:center;">To bring it back, change its status there and save</div>'
+        : '<button type="button" onclick="_finAsk(' + i + ')" style="width:100%;min-height:46px;margin-top:12px;border:1.5px solid #90a4ae;background:#fff;color:#37474f;border-radius:11px;font-size:14.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">↩ Bring it back</button><div dir="ltr" style="font-size:12.5px;font-weight:600;color:#5f6f77;margin-top:6px;text-align:center;">No job number, so it is not in the job management</div>') + '</div></div>';
+}
 function renderProjectBtns() {
   var now = Date.now();
   var container = document.getElementById('projectBtns');
@@ -8782,20 +8800,8 @@ function renderProjectBtns() {
       continue;
     }
 
-    // ── Done card: compact grey + ✓ Finished (tap to restore) ─
-    if (p.done) {
-      html +=
-        '<div onclick="toggleDone('+i+')" style="border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,0.07);cursor:pointer;opacity:0.82;-webkit-tap-highlight-color:transparent;">' +
-          '<div style="background:#9e9e9e;height:5px;"></div>' +
-          '<div style="background:#fafafa;padding:9px 14px;display:flex;align-items:center;gap:8px;direction:rtl;">' +
-            '<span style="font-size:13px;font-weight:500;color:#888;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + displayName + '</span>' +
-            '<span style="font-size:12px;font-weight:700;color:#aaa;flex-shrink:0;">' + (p.client||'') + '</span>' +
-            (jobId ? '<span style="font-size:11px;color:#bbb;background:#efefef;padding:2px 7px;border-radius:6px;flex-shrink:0;">' + jobId + '</span>' : '') +
-            (po ? '<span style="font-size:11px;color:#bbb;background:#efefef;padding:2px 7px;border-radius:6px;flex-shrink:0;">' + po + '</span>' : '') +
-            '<span style="font-size:12px;font-weight:900;color:#4caf50;flex-shrink:0;white-space:nowrap;">✓ Finished</span>' +
-            _dcGearHtml(i, p, true) +
-          '</div>' +
-        '</div>';
+    if (p.done) {   // v1159: tap = details, never back to work
+      html += _finCard(p, i, false);
       continue;
     }
 
@@ -8850,7 +8856,7 @@ function renderProjectBtns() {
       _tePanelHtml(i, p) +
       '<div style="margin-bottom:12px;">' +
         '<button onclick="toggleProject('+i+')" style="width:100%;padding:18px;border:none;border-radius:12px;font-size:22px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;background:' + (cc.solid||'#333') + ';color:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.25);position:relative;z-index:2;">' +
-          (p.done ? '↩ Restore' : (p.active ? '⏸ Pause' : '▶ Start')) + '</button>' +
+          (p.active ? '⏸ Pause' : '▶ Start') + '</button>' +
       '</div>' +
       '<div style="border-top:2px solid rgba(0,0,0,0.15);padding-top:10px;">' +
         '<div style="font-size:11px;font-weight:900;color:#000;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Notes</div>' +
@@ -12134,11 +12140,10 @@ function deleteNote(i, n) {
 }
 
 function toggleDone(i) {
-  var p = projects[i]; p.done = !p.done;
+  var p = projects[i]; if (!p || p.done) return; p.done = true; p._finOpen = false;   // v1159: only finishes; back = _finBack
   if (p.done && p.jobId) setTimeout(function() { try { _pdJobDone(p.jobId, p.title || p.name); } catch (e) {} }, 1500);   // v1070: off the later plan days
   if (p.done && p.active) { p.totalMs += Date.now() - p.activeStart; p.active = false; p.activeStart = null; arrangementStart = Date.now(); localStorage.setItem('yb_arrangementStart', arrangementStart); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
   if (p.done) { showToast('✓ ' + p.name + ' — ' + formatMs((p.prevMs || 0) + p.totalMs)); if (p.jobId) { syncDoneJobToSheets(p); setInvoiceStatusOnDone(p); if (p._endFormDone) _saveLessonOnComplete(p); else openProjectSurvey(i, { postDone: true }); /* v1006: was _showClosingCapture(i) — the second form */ } silentSaveProjectsShortcut(); }
-  else { showToast('↩ ' + p.name + ' — Restored'); if (p.jobId) _reopenDayJob(p); silentSaveProjectsShortcut(); }
   saveState(); renderProjectBtns();
 }
 
@@ -12539,6 +12544,7 @@ function renderSetup() {
   if (activeProjects.length > 0) { btn.disabled = false; btn.removeAttribute('disabled'); } else { btn.disabled = true; btn.setAttribute('disabled', ''); }
   _smBar();   // v1154
   list.innerHTML = projects.map((p, i) => {
+    if (p.done) return _finCard(p, i, true);   // v1159
     var cc = clientColor(p.client || p.name || '');
     var notes = p.notes || [];
     var notesOpen = !!p._notesOpen;
@@ -12876,7 +12882,7 @@ function confirmSaveDoneJob() {
   // Update status separately if changed
   if (status !== (_editDoneJob.status||'')) {
     promises.push(fetch(SHEETS_URL + '?action=setStatus&rv=1&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent(status))
-      .then(function(r){ return r.text(); }).then(function(t){ var pr = _ybParseRv(t); if (pr.reopen) setTimeout(function(){ _ybReopenShow(jobId, pr.reopen); }, 600); }));   // v1037
+      .then(function(r){ return r.text(); }).then(function(t){ var pr = _ybParseRv(t); if (pr.reopen) setTimeout(function(){ _ybReopenShow(jobId, pr.reopen); }, 600); if (pr.ok) _finStatus(jobId, client, status, 'בוצע'); }));   // v1037 · v1159
   }
   // Update hours separately
   if (hoursActual !== (_editDoneJob.hoursActual||'')) {
