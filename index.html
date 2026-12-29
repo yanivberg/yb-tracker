@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1164</title>
+<title>י.ב.אחזקות — v1165</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -620,10 +620,10 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1164
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1165
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v289 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v290 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -631,6 +631,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1165 · 29/12/2026 · דורש Apps Script v290 (v1165 כולל את v1037–v1164)
+• 📋 סיכומי עבודה ותדריכים נשמרים עכשיו בגיליון. עד היום השרת ענה בלי לשמור. מה ששמור במכשיר יישלח לבד, פעם אחת לכל סיכום
+• 🔢 שתי עבודות שנוספות באותו רגע לא מקבלות אותו מספר, ומספר של עבודה שנמחקה או הועברה לא חוזר לשימוש
+• 📅 הוצאה או קבלה שנרשמות אחרי חצות מקבלות את התאריך הנכון. יום עבודה שנגמר אחרי חצות נרשם ביומן ביום שבו התחיל
+• אם פותחים את האפליקציה בין חצות ל-5:00 בזמן עבודה, השעון ממשיך. שעון שנשכח פועל עד הבוקר: מופיעה הודעה במקום שהזמן ייעלם
+• הוספת עבודה: הודעת שגיאה מהשרת כבר לא מוצגת כמספר עבודה
+
 v1164 · 29/12/2026 · דורש Apps Script v289 (v1164 כולל את v1037–v1163)
 • 🔐 אחרי 5 סיסמאות או קודים שגויים ברצף הכניסה נעצרת ל-15 דקות, ואחר כך ל-30 ול-60. מכשיר שכבר נכנס בעבר נספר בנפרד, כך שזר לא יכול לנעול אותך בחוץ
 • הסיסמה כבר לא נשלחת בתוך כתובת הבקשה
@@ -2577,7 +2584,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1164</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1165</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -4264,8 +4271,12 @@ function init() {
   if (dayEnded) { showScreen('summary'); renderSummary(); }
   else if (dayStartTime) {
     var savedDate = new Date(dayStartTime).toDateString(); var todayDate = new Date().toDateString();
-    if (savedDate !== todayDate) {
-      projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; p.locationSaved = false; p.jobStarted = false; if (p.jobId) p._hrDue = 1; } });   // v1149: the day was not ended → its time still goes to the sheet
+    // v1165: opened again after midnight and before 5:00 = still the same work day (as in _rsBase), so the clock goes on
+    if (savedDate !== todayDate && _pdDK(new Date(Date.now() - 5 * 3600000)) !== _pdDK(new Date(dayStartTime))) {
+      var _ovr = projects.filter(function(p) { return p.active && p.activeStart && !p.done; });   // left running: nobody knows when the work stopped, so say it instead of dropping it silently
+      if (_ovr.length) setTimeout(function() { alert('⏱️ השעון של "' + (_ovr[0].title || _ovr[0].name) + '" נשאר פועל מאתמול.\n\nהזמן מ-' + _ovr[0]._ovAt + ' לא נספר, כי לא ידוע מתי הפסקת. הוסף אותו ידנית אם עבדת.'); }, 1200);
+      _ovr.forEach(function(p) { p._ovAt = formatTime(p.activeStart); });
+      projects.forEach(function(p) { if (!p.done && (p.totalMs > 0 || p.active)) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; p.locationSaved = false; p.jobStarted = false; if (p.jobId) p._hrDue = 1; } });   // v1149: the day was not ended → its time still goes to the sheet
       dayStartTime = null; arrangementMs = 0; localStorage.removeItem('yb_dayStart'); saveState(); showScreen('setup'); renderSetup();
     } else { showScreen('day'); startMainLoop(); renderProjectBtns(); checkURLProjectStart();
       // Restore arrangementStart from localStorage if no project was active
@@ -7956,7 +7967,7 @@ function _checkPikuachCategory() {
 
 function updateAddJobBtn() { try { _ajSubCalc(); } catch (_eAjSC) {} var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var allFilled = category && price && qty && hours && po; var anyFilled = category || price || qty || hours || po; var btn = document.getElementById('addJobSubmitBtn'); var msg = document.getElementById('addJobStatusMsg'); var hint = document.getElementById('addJobStatusHint'); var sel = document.getElementById('addJobStatus'); var restrictedStatuses = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע']; for (var i = 0; i < sel.options.length; i++) { var opt = sel.options[i]; if (restrictedStatuses.indexOf(opt.value) !== -1) { opt.disabled = !allFilled; } } if (!allFilled && restrictedStatuses.indexOf(sel.value) !== -1) { sel.value = 'ממתין להצעה'; } if (hint) hint.style.display = allFilled ? 'none' : 'block'; if (allFilled) { btn.textContent = '✓ Add to Sheet & Day'; btn.style.background = '#111'; btn.style.color = '#fff'; /* v1036: was black text on black */ msg.style.display = 'none'; } else if (anyFilled) { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#fff8e1'; msg.style.border = '1px solid #f0c040'; msg.style.color = '#7a5c00'; msg.textContent = '⚠️ Some fields missing — project will be saved to sheet but not added to day. Fill all fields to add to day.'; } else { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#f5f5f5'; msg.style.border = '1px solid #ddd'; msg.style.color = '#888'; msg.textContent = 'Fill category, price, quantity, estimated hours and PO number to add the project to day.'; } }
 
-function submitAddJob() { try { _supAutoPrice('aj'); } catch (_eSa) {} var _ajNw = null; try { _ajNw = _oneNew('aj'); } catch (_eNw) {} /* v1130 */ var _ajF = _oneWho('aj') ? _ajSqF.slice() : []; /* v1157 */ var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('👷 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); if (_ajF.length) return _sqSendUi(client, [_ajNewId], _ajF, 'הצעת הקבלן', function() { if (sr === 'OK' && _ajNw) _oneAsk(client, _ajNewId, _ajNw); }); /* v1157 */ if (sr === 'OK') { if (_ajNw) setTimeout(function() { _oneAsk(client, _ajNewId, _ajNw); }, 700); /* v1130 */ } }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } try { _ajP = _ajSupAfter(result, client, _ajP, _ajF); } catch (_eSuA) {} /* v1109 👷 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
+function submitAddJob() { try { _supAutoPrice('aj'); } catch (_eSa) {} var _ajNw = null; try { _ajNw = _oneNew('aj'); } catch (_eNw) {} /* v1130 */ var _ajF = _oneWho('aj') ? _ajSqF.slice() : []; /* v1157 */ var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('👷 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { result = String(result || '').trim(); if (!result || /\s/.test(result) || /error|not found|</i.test(result) || result.length > 40) throw new Error(result); /* v1165 */ btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); if (_ajF.length) return _sqSendUi(client, [_ajNewId], _ajF, 'הצעת הקבלן', function() { if (sr === 'OK' && _ajNw) _oneAsk(client, _ajNewId, _ajNw); }); /* v1157 */ if (sr === 'OK') { if (_ajNw) setTimeout(function() { _oneAsk(client, _ajNewId, _ajNw); }, 700); /* v1130 */ } }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } try { _ajP = _ajSupAfter(result, client, _ajP, _ajF); } catch (_eSuA) {} /* v1109 👷 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('⚠️ לא התקבל אישור שהעבודה נוספה. בדוק ברשימת העבודות לפני שמנסים שוב', 9000); }); }
 
 function setInvoiceStatusOnDone(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('להוציא חש')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('✓ יצאה חשבונית → להוציא חש'); else showToast('Invoice status: ' + res); }).catch(function() { showToast('⚠️ Invoice status update failed'); }); }
 function setJobStatus(project, status) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&status=' + encodeURIComponent(status)).catch(function() {}); }
@@ -11692,7 +11703,7 @@ function _addExpenseCore(i, rcptUrl, onOk) {   // v1080: was addExpense; addExpe
   var link = '';   // v1080: the Gmail link field is gone
   var receipt = rcptUrl || '';   // v1080: the invoice photo's Drive link
   if (!amt) { showToast('הכנס סכום'); return; }
-  var today = new Date().toISOString().slice(0,10);
+  var today = _pdDK(new Date());   // v1165: the local date (it was UTC: yesterday, just after midnight)
   fetch(SHEETS_URL + '?action=addExpense&jobId=' + encodeURIComponent(p.jobId) +
     '&client=' + encodeURIComponent(p.jobClient||p.client||'') +
     '&date=' + today + '&category=' + encodeURIComponent(cat) +
@@ -12154,7 +12165,7 @@ function _xpAdd() {
   var up = pd ? _xrUploadP({ jobId: mj.jobId, client: mj.client }, pd) : Promise.resolve('');
   up.then(function(url) {
     return fetch(SHEETS_URL + '?action=addExpense&jobId=' + encodeURIComponent(mj.jobId) + '&client=' + encodeURIComponent(mj.client) +
-      '&date=' + new Date().toISOString().slice(0, 10) + '&category=' + encodeURIComponent(cat) + '&desc=' + encodeURIComponent(desc) + '&amount=' + amt +
+      '&date=' + _pdDK(new Date()) + '&category=' + encodeURIComponent(cat) + '&desc=' + encodeURIComponent(desc) + '&amount=' + amt +
       '&receipt=' + encodeURIComponent(url) + '&expensesOn=' + encodeURIComponent(mj.on || 'me')).then(_xrJson);
   }).then(function(d) {
     if (!d || !d.ok) throw new Error((d && d.error) || 'שגיאה');
@@ -12243,7 +12254,7 @@ function endDay() {
 }
 
 function autoSaveSummary() {
-  var date = new Date().toLocaleDateString('he-IL'); var time = new Date().toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
+  var date = new Date(dayStartTime || Date.now()).toLocaleDateString('he-IL');   /* v1165: the day the work started, also when it ends after midnight */ var time = new Date().toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
   var totalMs = dayStartTime ? (Date.now() - dayStartTime) : 0;
   var text = 'Work Summary — ' + date + ' ' + time + '\n─────────────────\n';
   projects.forEach(function(p) { text += (p.done ? '✓ ' : '  ') + p.name; if (p.client) text += ' (' + p.client + ')'; text += '\t' + formatMs(p.totalMs) + '\n'; if (p.sessions && p.sessions.length > 0) { p.sessions.forEach(function(s) { text += '    ' + s.dateStr + ' ' + s.startStr + ' → ' + s.endStr + '\t' + formatMs(s.ms) + '\n'; }); } (p.adjustments || []).forEach(function(a) { if (!dayStartTime || a.at >= dayStartTime) text += '    \u270F\uFE0F \u05EA\u05D9\u05E7\u05D5\u05DF \u05D9\u05D3\u05E0\u05D9 ' + a.timeStr + '\tמ-' + formatMsHHMM(a.fromMs) + ' ל-' + formatMsHHMM(a.toMs) + '\n'; }); });
@@ -13086,7 +13097,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 289 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 289 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 289 ? '' : ' — האפליקציה מצפה ל-v289'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 290 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 290 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 290 ? '' : ' — האפליקציה מצפה ל-v290'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -14476,7 +14487,7 @@ function _selectInvoiceForReceipt(idx) {
   var el = document.getElementById('openInvList'); if (!el) return;
   var open = (inv.EffectiveTotal != null) ? inv.EffectiveTotal : inv.Total;
   var dateStr = inv.Date ? new Date(inv.Date).toLocaleDateString('he-IL') : '';
-  var todayIso = new Date().toISOString().slice(0,10);
+  var todayIso = _pdDK(new Date());   // v1165
   _cpBackFn = _cpRcList; _cpRcShow(false); _cpHead('Receipt for invoice ' + (inv.Number || ''));
   el.innerHTML = '<div class="cp-card cp-pad"><div class="cp-t" style="margin-bottom:13px;"><b style="font-size:16px;">' + _cpE(inv.CustomerBusinessName||'—') + '</b><small dir="ltr" style="text-align:right;">Invoice ' + _cpE(inv.Number) + (dateStr ? ' · ' + dateStr : '') + '</small></div>' +
     '<label class="cp-lb" for="receiptAmt" dir="ltr">Amount received (₪)</label>' +
@@ -14491,7 +14502,7 @@ function _selectInvoiceForReceipt(idx) {
 function _createReceiptForInvoice() {
   var inv = _openInvoices[_selectedInvoiceIdx]; if (!inv) return;
   var amt = parseFloat((document.getElementById('receiptAmt')||{}).value) || 0;
-  var pdate = (document.getElementById('receiptDate')||{}).value || new Date().toISOString().slice(0,10);
+  var pdate = (document.getElementById('receiptDate')||{}).value || _pdDK(new Date());
   if (!amt || amt <= 0) { showToast('Enter a valid amount'); return; }
   var btn = document.getElementById('receiptCreateBtn');
   if (btn) { btn.textContent = '⏳ Creating…'; btn.disabled = true; }
@@ -18088,6 +18099,33 @@ function _efNum(v) { if (v === null || v === undefined || v === '') return null;
 // v1040: tolerant text key — no spaces, punctuation, quotes, geresh or dashes (so 'ברז-מטבח, "א"' == 'ברז מטבח א')
 function _efLoose(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s.,;:!?()\[\]{}"'`״׳\-–—_\/\\|+*]/g, ''); }
 function _efSameText(a, b) { var x = _efLoose(a); return !!x && x === _efLoose(b); }
+// ── v1165: SURVEYS → THE SHEET ── until now the server answered without saving them, and the app said "saved". Each one gets an id (sid) and is sent until the
+// server says ok (_sv = 1). Those already on this device go too, one after another; the same id never makes a second row.
+var _SV_L = [['projectSurveys', 'saveProjectSurvey'], ['preProjectSurveys', 'savePreProjectSurvey']], _svBusy = false, _svMore = false;
+function _svRead(k) { try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function _svHas(s) { return !!s && typeof s === 'object' && !s._subOnly && ['steps', 'keys', 'tools', 'materials', 'toolsUsed', 'issues'].some(function(k) { return Array.isArray(s[k]) && s[k].length; }) || !!(s && (s.rating || s.issueText)); }
+function _svNext() {
+  for (var i = 0; i < _SV_L.length; i++) {
+    var k = _SV_L[i][0], all = _svRead(k), s = all.filter(function(x) { return x && !x._sv && _svHas(x); })[0]; if (!s) continue;
+    if (!s.sid) { s.sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); try { localStorage.setItem(k, JSON.stringify(all)); } catch (e) { return null; } }   // no id kept = no sending: it could be sent twice
+    return { k: k, action: _SV_L[i][1], s: s };
+  }
+  return null;
+}
+function _svSync() {   // → Promise<true = everything is in the sheet>
+  if (!SHEETS_URL || window.__ybIsDuplicate) return Promise.resolve(false);
+  if (_svBusy) { _svMore = true; return Promise.resolve(false); }
+  var n = _svNext(); if (!n) return Promise.resolve(true);
+  _svBusy = true; _svMore = false;
+  var b = {}; Object.keys(n.s).forEach(function(k) { if (k.charAt(0) !== '_') b[k] = n.s[k]; }); if (!b.jobId && b.jobIds && b.jobIds.length === 1) b.jobId = b.jobIds[0];
+  return fetch(SHEETS_URL + '?action=' + n.action, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(b) }).then(function(r) { return r.json(); }).then(function(j) {
+    if (!j || j.ok !== true) throw new Error((j && j.error) || 'survey');
+    var all = _svRead(n.k); all.forEach(function(x) { if (x && x.sid === n.s.sid) x._sv = 1; }); localStorage.setItem(n.k, JSON.stringify(all));
+    _svBusy = false; return _svSync();
+  }).catch(function() { _svBusy = false; if (_svMore) { _svMore = false; } return false; });
+}
+function _svSend() { return _svSync().then(function(ok) { if (!ok && _svNext() && !_svBusy) showToast('⚠️ הסיכום נשמר במכשיר. הוא יישלח לגיליון בפתיחה הבאה', 6000); }); }
+setTimeout(_svSync, 20000);
 function _briefingsAll() { var all = []; try { all = JSON.parse(localStorage.getItem('preProjectSurveys') || '[]'); } catch(e) { all = []; } return Array.isArray(all) ? all : []; }
 function _briefingsSave(all) { try { localStorage.setItem('preProjectSurveys', JSON.stringify(all)); } catch(e) {} }
 // v1040: once per phone — unlink every briefing that was attached by the old same-client guess (exact links stay).
@@ -18574,9 +18612,7 @@ function submitProjectSurvey() {
     localStorage.setItem('categoryTools', JSON.stringify(ct));
   }
 
-  fetch(SHEETS_URL + '?action=saveProjectSurvey', {
-    method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify(survey)
-  }).catch(function(){ showToast('⚠️ הסקר נשמר במכשיר בלבד — השמירה לשרת נכשלה'); });
+  _svSend();   // v1165
 
   // What the lesson (Lessons Learned sheet) records: ACTUAL materials and tools, plus the planned-vs-actual text.
   p._closing = {
@@ -19082,9 +19118,7 @@ function submitPreProjectSurvey() {
   if (job.id) { done[job.id] = true; localStorage.setItem('preSurveyDone', JSON.stringify(done)); }
 
   // Save to Apps Script
-  fetch(SHEETS_URL + '?action=savePreProjectSurvey', {
-    method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify(survey)
-  }).catch(function(){ showToast('\u26A0\uFE0F \u05D4\u05EA\u05D3\u05E8\u05D9\u05DA \u05E0\u05E9\u05DE\u05E8 \u05D1\u05DE\u05DB\u05E9\u05D9\u05E8 \u05D1\u05DC\u05D1\u05D3 \u2014 \u05D4\u05E9\u05DE\u05D9\u05E8\u05D4 \u05DC\u05E9\u05E8\u05EA \u05E0\u05DB\u05E9\u05DC\u05D4'); });
+  _svSend();   // v1165
 
   // Save lesson learned (async, non-blocking)
   if (!job._forQuotation) {
@@ -19452,7 +19486,7 @@ function submitQuotationSurvey() {
   var surveys = JSON.parse(localStorage.getItem('preProjectSurveys')||'[]');
   surveys.push(survey);
   localStorage.setItem('preProjectSurveys', JSON.stringify(surveys));
-  fetch(SHEETS_URL + '?action=savePreProjectSurvey', { method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify(survey) }).catch(function(){});
+  _svSend();   // v1165
   // v945: also save this briefing as a Lesson Learned — the same capture the add-project flow
   // already does. analyzeJobForPreSurvey reads the Lessons Learned sheet by category to seed
   // FUTURE briefings; the quote flow previously skipped this, so the data never reached future
