@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1156</title>
+<title>י.ב.אחזקות — v1158</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -580,6 +580,8 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
         <span style="font-size:24px;flex-shrink:0;">💫</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">AI Business Advisor</div><div style="font-size:11px;color:#888;margin-top:1px;">Most Profitable Category</div></div></div>
       <div id="axDrawerItem" onclick="closeSetupDrawer();_axOpen();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1141 -->
         <span style="font-size:24px;flex-shrink:0;">🔎</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">Expenses Analyser</div><div style="font-size:11px;color:#888;margin-top:1px;">מנתח הוצאות — לאן הכסף הולך · טעויות · חיסכון</div></div></div>
+      <div id="khDrawerItem" onclick="closeSetupDrawer();_khOpen();" style="background:#e0f7fa;border:1px solid #00838f99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1158 -->
+        <span style="font-size:24px;flex-shrink:0;">📚</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00838f;">My Know-how</div><div style="font-size:11px;color:#888;margin-top:1px;">הידע המקצועי שלי — מדריך · שאלות</div></div></div>
       </div>
       <!-- v1026: Profile — personal / business / security / accounts. Sits above Reset All. -->
       <div id="profHeader" onclick="_profToggle()" style="background:#fce4ec;border:1.5px solid #c2185b;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -618,7 +620,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1156
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1158
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -629,6 +631,16 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1158 · 29/12/2026 · דורש Apps Script v285 + הקובץ החדש knowhow.gs (v1158 כולל את v1037–v1157)
+• 📚 הידע המקצועי שלי (מגירה › AI): ההערות שלך לפי נושאים, עם חיפוש, עריכה והוספה, ושאלות ל-AI שעונה רק מההערות שלך ומראה מאיפה
+• ☑️ בדיקות לעבודה: בכרטיס היום ובכרטיס העבודה, לפי סוג העבודה. מסמנים בשטח, והסימונים זהים בכל המכשירים
+• בתדריך להצעת מחיר: מה לכלול ומה לברר, מההערות שלך, וגם ה-AI משתמש בהן לשלבים
+
+v1157 · 29/12/2026 · דורש Apps Script v284 (v1157 כולל את v1037–v1156)
+• 📎 הוספת הצעת המחיר של הקבלן (PDF או תמונה, גם כמה עמודים) בארבעה מקומות: הצעת מחיר חדשה, כרטיס העבודה, עבודה חדשה ורשימת הקבלנים
+• ה-AI קורא את שם הקבלן ואת המחיר לפני מע״מ, ואתה בודק ומתקן בחלון לפני שמשהו נכנס. הוא לא מחליף שם שכבר רשום, ומזהיר כשלא כתוב אם המחיר כולל מע״מ
+• עובד גם כשאתה משלם לקבלן (עד היום רק כשהלקוח משלם). בהצעת מחיר ובעבודה חדשה הקובץ מחכה, ועובר לעבודה כשהיא נשמרת. הלקוח לא מקבל אותו
+
 v1156 · 29/12/2026 · בלי שינוי ב-Apps Script (v1156 כולל את v1037–v1155, דורש Apps Script v283)
 • ⏱ כל מסכי שעון העצר במראה של הכרטיס (לבן, מסגרת מקווקוות, כפתור ראשי צהוב) ובאנגלית: התפריט, פרויקט חדש, פרויקט קיים, חלון השעון וחלון המחיר
 • חלון השעון מציג את מה שיש בכרטיס: העבודה שנבחרה, שעת התחלה, הערות, תמונה וסקיצה, ועוד איפוס ↺
@@ -2532,7 +2544,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1156</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1158</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -5321,6 +5333,7 @@ function mjOpenEdit(i) {
     _mjGrp('הערות') +
     '<div style="margin-bottom:4px;"><textarea id="mj_notes" style="width:100%;min-height:64px;resize:vertical;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:14.5px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;">'+(j.notes||'')+'</textarea></div>';
   _tagsInjectPicker(j);
+  try { var _khF = document.getElementById('mjForm'); if (_khF) { var _khD = document.createElement('div'); _khD.id = 'mjKhBox'; _khF.appendChild(_khD); _khMj(); _khLoad(); } } catch (_eKh) {}   // v1158: the checklist
   try { var _mjF0 = document.getElementById('mjForm'); if (_mjF0) { var _xpD = document.createElement('div'); _xpD.id = 'mjXpBox'; _mjF0.appendChild(_xpD); _xpMount(String(j.id || '').trim(), String(j.client || _mjClient || '').trim()); } } catch (_eXp) {}   // v1080: expenses
   try { var _mjF = document.getElementById('mjForm'); if (_mjF) { var _skD = document.createElement('div'); _skD.id = 'mjSkBox'; _mjF.appendChild(_skD); _skMount('mjSkBox', String(j.id || '').trim(), String(j.client || _mjClient || '').trim()); } } catch (_eSk) {}   // v1078: sketches
   try { _mjSubInit(j); } catch (_eSubI) {}   // v1017: subcontractor block
@@ -5680,11 +5693,350 @@ function _supFilesOpen(client, jobId) {   // a sheet with the files (view / add)
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20070;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
   ov.onclick = function(e) { if (e.target === ov) ov.style.display = 'none'; };
   ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:480px;max-height:80vh;overflow-y:auto;padding:14px 16px max(env(safe-area-inset-bottom,16px),16px);direction:rtl;">' +
-    '<div style="display:flex;align-items:center;margin-bottom:4px;"><div style="flex:1;font-size:15px;font-weight:900;color:#4527a0;">👷 ' + _geEsc(jobId) + ' · ההצעה שאושרה</div>' +
+    '<div style="display:flex;align-items:center;margin-bottom:4px;"><div style="flex:1;font-size:15px;font-weight:900;color:#4527a0;">👷 ' + _geEsc(jobId) + ' · הצעת הקבלן</div>' +
     '<button onclick="document.getElementById(\'supFilesOverlay\').style.display=\'none\'" aria-label="סגור" style="border:none;background:#f0f0f0;border-radius:10px;width:34px;height:34px;font-size:15px;cursor:pointer;">✕</button></div>' +
     '<div id="supFilesBox"></div></div>';
   ov.style.display = 'flex';
   _skMount('supFilesBox', jobId, client, 'subq');
+}
+// ── v1157: 📎 THE SUBCONTRACTOR'S QUOTATION (his PDF / photo) ────────────────────────────────────────────────────────────────
+// Four places, one window (_sq): 'mj' job card · 'aj' New Job · 'qo' new quotation (briefing + page) · 'dir' the subcontractors list / the files sheet.
+// The AI (receiptAI, doc 'subq', Apps Script v284) reads his name and the price before VAT; Yaniv checks them in the window before anything is used.
+// The file is a "sketch" of kind 'subq' in the job's Drive folder, whoever pays him. The client never gets it. No job yet (aj, qo) → the file waits
+// and is uploaded when the job is saved. A quotation can survive a reload, so its files wait in IndexedDB "yb_files" (deleted after 2 days).
+var _sq = null, _sqMem = {}, _ajSqF = [];
+var _SQ_T = {
+  he: { dir: 'rtl', t: '📎 הצעת הקבלן', add: '📎 הוסף את ההצעה שלו', sub: 'PDF או תמונה. ה-AI קורא שם ומחיר, ואתה בודק.', wait: 'תצורף לעבודה כשתשמור. הלקוח לא רואה אותה.', more: '＋ עוד', page: '＋ עוד עמוד', busy: '⏳ ה-AI קורא את ההצעה…', done: '✓ ה-AI קרא את ההצעה. בדוק את השם והמחיר.', none: 'ה-AI לא מצא שם או מחיר. הקלד אותם.', err: '⚠️ ה-AI לא הצליח לקרוא. אפשר להקליד לבד.', again: 'נסה שוב',
+    name: 'קבלן (שם העסק)', amt: 'המחיר שלו לפני מע״מ', known: '✓ קבלן מוכר', fresh: '🆕 קבלן חדש', other: 'בהצעה כתוב: ', use: 'השתמש', now: 'רשום עכשיו: ', incl: 'בהצעה כתוב {t} כולל מע״מ. חישבתי את המחיר לפני מע״מ.', novat: 'ההצעה בלי מע״מ (עוסק פטור).', unclear: '⚠️ לא כתוב אם המחיר כולל מע״מ. בדוק.', ok: '✓ הוסף', save: '✓ שמור', cancel: 'ביטול', rm: 'הסר', open: 'פתח' },
+  en: { dir: 'ltr', t: '📎 His quotation', add: '📎 Add his quotation', sub: 'PDF or photo. The AI reads the name and price, you check them.', wait: 'Joins the job when you save. The client does not see it.', more: '＋ More', page: '＋ Another page', busy: '⏳ The AI is reading it…', done: '✓ The AI read it. Check the name and the price.', none: 'The AI found no name or price. Type them.', err: '⚠️ The AI could not read it. You can type them yourself.', again: 'Try again',
+    name: 'Subcontractor (business name)', amt: 'His price before VAT', known: '✓ You know him', fresh: '🆕 New subcontractor', other: 'His quotation says: ', use: 'Use it', now: 'Entered now: ', incl: 'It says {t} including VAT. I calculated the price before VAT.', novat: 'No VAT on it (exempt dealer).', unclear: '⚠️ It does not say whether VAT is included. Check it.', ok: '✓ Add', save: '✓ Save', cancel: 'Cancel', rm: 'Remove', open: 'Open' }
+};
+function _sqL(px) { return _SQ_T[px === 'cq' ? 'en' : 'he']; }
+function _sqMoney(n) { return '₪' + (Math.round(n * 100) / 100).toLocaleString('he-IL'); }
+// ── files that wait ──
+function _sqDb(mode, fn) {
+  return new Promise(function(res, rej) { var o = indexedDB.open('yb_files', 1);
+    o.onupgradeneeded = function() { o.result.createObjectStore('q'); }; o.onerror = function() { rej(o.error); };
+    o.onsuccess = function() { var d = o.result, t = d.transaction('q', mode), r = fn(t.objectStore('q')); t.oncomplete = function() { d.close(); res(r && r.result); }; t.onerror = t.onabort = function() { d.close(); rej(t.error); }; }; });
+}
+function _sqKeep(f) { return f.blob.arrayBuffer().then(function(b) { return _sqDb('readwrite', function(s) { return s.put({ b: b, m: f.mime, ts: Date.now() }, f.id); }); }).catch(function() {}); }   // no storage → it stays in memory only
+function _sqBlob(f) {   // → Promise<Blob>
+  if (f.blob || _sqMem[f.id]) return Promise.resolve(f.blob || _sqMem[f.id]);
+  return _sqDb('readonly', function(s) { return s.get(f.id); }).then(function(v) { if (!v) throw new Error('הקובץ כבר לא שמור במכשיר'); return (_sqMem[f.id] = new Blob([v.b], { type: v.m })); });
+}
+function _sqDrop(ids) { ids.forEach(function(id) { delete _sqMem[id]; }); if (ids.length) _sqDb('readwrite', function(s) { ids.forEach(function(id) { s['delete'](id); }); }).catch(function() {}); }
+setTimeout(function() { try { _sqDb('readwrite', function(s) { s.openCursor().onsuccess = function(e) { var c = e.target.result; if (!c) return; if (!(Date.now() - c.value.ts < 1728e5)) c['delete'](); c['continue'](); }; }).catch(function() {}); } catch (e) {} }, 20000);
+function _sqPrep(file) {   // → Promise<{id, blob, thumb, mime, pdf, name}>
+  var pdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+  if (!pdf && !/^image\//.test(file.type || '')) return Promise.reject(new Error('רק תמונה או PDF'));
+  if (pdf && file.size > 10 * 1024 * 1024) return Promise.reject(new Error('ה-PDF גדול מ-10MB'));
+  return (pdf ? Promise.resolve([new Blob([file], { type: 'application/pdf' }), '']) : Promise.all([_skShrink(file, 1600, 0.82), _skShrink(file, 240, 0.6).then(_skB64)])).then(function(r) {
+    return { id: 'Q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), blob: r[0], thumb: r[1], mime: pdf ? 'application/pdf' : 'image/jpeg', pdf: pdf, name: String(file.name || '').slice(0, 60) }; });
+}
+// ── the box: a button, or the waiting files ──
+function _sqThumbs(L, T, where) {
+  return L.map(function(x, i) { return '<div style="position:relative;flex:none;"><button type="button" onclick="_sqView(\'' + where + '\',' + i + ')" aria-label="' + T.open + '" style="width:66px;height:66px;border:1px solid #cdb8d6;border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:pointer;">' + (x.thumb ? '<img src="' + _geEsc(x.thumb) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : '<span style="font-size:26px;">📄</span><span style="display:block;font:800 11px Heebo,sans-serif;color:#5f5366;">PDF</span>') + '</button>' +
+    '<button type="button" onclick="_sqRemove(\'' + where + '\',' + i + ')" aria-label="' + T.rm + '" style="position:absolute;top:-7px;right:-7px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#546e7a;color:#fff;font-size:12px;font-weight:900;padding:0;cursor:pointer;">✕</button></div>'; }).join('');
+}
+function _sqBoxHtml(ctx, px, L) {
+  var T = _sqL(px), bt = function(t, x) { return '<button type="button" data-sqadd="' + ctx + '" onclick="_sqPick({ctx:\'' + ctx + '\',px:\'' + px + '\'})" style="min-height:46px;border:1.5px dashed #9575cd;background:#fff;color:#5e35b1;border-radius:10px;padding:0 14px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;' + x + '">' + t + '</button>'; };
+  return '<div dir="' + T.dir + '" style="margin:0 0 12px;font-family:Heebo,sans-serif;">' + (L.length ? '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:7px;">' + _sqThumbs(L, T, ctx) + bt(T.more, '') + '</div><div style="font-size:12px;font-weight:600;color:#75687c;margin-top:6px;">' + T.wait + '</div>'
+    : bt(T.add, 'width:100%;') + '<div style="font-size:12px;font-weight:600;color:#75687c;margin-top:5px;">' + T.sub + '</div>') + '</div>';
+}
+function _sqList(where) { return where === 'win' ? (_sq ? _sq.f : []) : where === 'aj' ? _ajSqF : (_qo.files || []); }
+function _sqAjPaint() { var e = document.getElementById('ajSqBox'); if (e) e.innerHTML = _sqBoxHtml('aj', 'aj', _ajSqF); }
+function _sqRemove(where, i) {
+  if (where === 'win' && (!_sq || _sq.up)) return; var L = _sqList(where), x = L[i]; if (!x) return; L.splice(i, 1);
+  if (where === 'win') { if (!L.length) _sqClose(); else { _sqPaintF(); if (!_sq.up) _sqAI(); } } else if (where === 'aj') _sqAjPaint(); else { _sqDrop([x.id]); _qoPaint(); _qoKeep(); }
+}
+function _sqView(where, i) {   // the app's own viewer, on the files that are not in Drive yet
+  var L = _sqList(where); Promise.all(L.map(function(f) { return _sqBlob(f).then(function(b) { _skBlobs[f.id] = b; }); })).then(function() {
+    _skLists.sqtmp = L.map(function(f) { return { id: f.id, label: 'הצעת הקבלן', mime: f.mime, kind: 'subq', jobId: '' }; }); _skView = { k: 'sqtmp', i: i, boxId: '', del: false }; _skViewRender(); }).catch(function(e) { showToast('⚠️ ' + e.message); });
+}
+// ── choosing the file ──
+function _sqPick(o) {   // o: {ctx, px, client, jobId, name}
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,application/pdf'; inp.multiple = true; inp.style.display = 'none';
+  inp.onchange = function() { var fs = Array.prototype.slice.call(inp.files || []); inp.remove(); if (fs.length) _sqFiles(fs, o); };
+  document.body.appendChild(inp); inp.click();
+}
+function _sqFiles(fs, o) {
+  return Promise.all(fs.slice(0, 8).map(_sqPrep)).then(function(L) {
+    if (o.add) { if (!_sq || _sq.up) return; _sq.f = _sq.f.concat(L); _sqPaintF(); _sqAI(); return; }
+    var c = _sqCur(o); _sq = { o: o, T: _sqL(o.px), f: L, name: o.name || c.name || '', amt: '', tn: 0, ta: 0, job: o.jobId ? { id: o.jobId, client: o.client } : null, q: '', n: 0 };
+    if (o.ctx === 'dir' && !o.jobId) { _sq.mine = _sqMine(o.name); if (_sq.mine.length === 1) _sq.job = { id: _sq.mine[0][0], client: _sq.mine[0][1] }; _sqJobsLoad(); }
+    if (!_spkDir) _spkLoad(); _sqWin(); _sqAI();
+  }).catch(function(e) { showToast('⚠️ ' + e.message, 4000); });
+}
+function _sqRow(client, jobId) {   // the subcontractor that this job already has
+  var r = _supOf(client, jobId); if (r) return { k: 'sup', name: String(r.name || '').trim(), amt: +r.total || 0 };
+  r = (((_spkDir || _sdData || {}).subs) || []).filter(function(x) { return x.jobId === jobId && x.client === client; })[0]; return r ? { k: 'sub', name: String(r.name || '').trim(), amt: +r.cost || 0, paid: !!r.paid } : null;
+}
+function _sqCur(o) {   // what is entered now
+  if (o.ctx === 'qo') return { name: String(_qo.name || '').trim(), amt: _qoN(_qo.amt) };
+  if (o.ctx === 'dir') return (o.jobId && _sqRow(o.client, o.jobId)) || { name: o.name || '', amt: 0 };
+  var e = document.getElementById(o.ctx + (_oneWho(o.ctx) === 'me' ? '_subCost' : '_supTotal')); return { name: _oneName(o.ctx), amt: e ? parseFloat(e.value) || 0 : 0 };
+}
+// ── the AI ──
+function _sqAI() {
+  var s = _sq; if (!s) return; var n = ++s.n; s.ai = 'busy'; _sqPaintAi();
+  var late = new Promise(function(r, rej) { setTimeout(function() { rej(new Error('timeout')); }, 70000); });
+  var go = Promise.all(s.f.slice(0, 6).map(function(f) { return _skB64(f.blob).then(function(d) { return { mime: f.mime, b64: d.slice(d.indexOf(',') + 1) }; }); })).then(function(P) {
+    var sum = 0; P = P.filter(function(x, i) { sum += x.b64.length; return !i || sum < 18e6; });
+    return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'receiptAI', doc: 'subq', mime: P[0].mime, b64: P[0].b64, more: P.slice(1) }) }); }).then(_skJson);
+  Promise.race([go, late]).then(function(j) { if (_sq !== s || s.n !== n || s.up) return; if (!j || !j.ok) throw new Error((j && j.error) || 'AI'); s.ai = _sqRead(j); _sqUse(); })
+    .catch(function() { if (_sq !== s || s.n !== n || s.up) return; s.ai = { err: 1 }; _sqPaintAi(); });
+}
+function _sqRead(j) {   // → {name, contact, phone, desc, amt, note}
+  var S = function(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }, old = j.before === undefined, nm = S(old ? j.supplier : j.name), b = +(old ? j.subtotal : j.before) || 0, t = +j.total || 0, a = { contact: S(j.contact), phone: S(j.phone), desc: S(old ? j.items : j.desc), amt: b, note: '' };
+  if (/י\.?\s*ב\.?\s*אחזקות|יניב\s*ברג|yaniv\s*berg/i.test(nm)) nm = '';   // the one who asked for it, not the one who gave it
+  var k = nm && (_spkAll().filter(function(x) { return _spkNorm(x.name) === _spkNorm(nm); })[0] || _spkAll().filter(function(x) { return _spkSame(x.name, nm); })[0]); a.name = k ? k.name : nm;
+  if (!b && t) { if (j.vat === 'none') { a.amt = t; a.note = 'novat'; } else if (j.vat === 'included') { a.amt = Math.round(t / 1.18 * 100) / 100; a.tot = t; a.note = 'incl'; } else { a.amt = t; a.note = 'unclear'; } }
+  else if (b && j.vat === 'none') a.note = 'novat'; else if (b && j.vat === 'unclear') a.note = 'unclear';
+  return a;
+}
+function _sqUse() {   // the AI fills what he has not typed; a name that is already there stays
+  var s = _sq, a = s.ai, i = document.getElementById('sqName'), m = document.getElementById('sqAmt');
+  if (a.name && !s.name.trim() && !s.tn) { s.name = a.name; if (i) i.value = a.name; }
+  if (a.amt && !s.ta) { s.amt = String(a.amt); if (m) m.value = s.amt; }
+  _sqPaintAi();
+}
+// ── the window ──
+function _sqWin() {
+  var s = _sq, T = s.T, dir = s.o.ctx === 'dir', ov = document.getElementById('sqOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'sqOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20078;display:flex;align-items:center;justify-content:center;padding:max(env(safe-area-inset-top,0px),14px) 14px max(env(safe-area-inset-bottom,0px),14px);box-sizing:border-box;font-family:Heebo,sans-serif;';
+  var inp = 'width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1.5px solid #cdb8d6;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;background:#fff;color:#2a1f30;', lab = function(t, id) { return '<label for="' + id + '" style="display:block;font-size:13px;font-weight:800;color:#5e35b1;margin:12px 0 5px;">' + t + '</label>'; };
+  ov.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="sqT" dir="' + T.dir + '" style="background:#fff;border-radius:18px;width:100%;max-width:420px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;">' +
+    '<div style="flex:none;background:#5e35b1;color:#fff;padding:13px 16px;font-size:16px;font-weight:900;" id="sqT">' + T.t + (s.o.jobId ? ' · <bdi>' + _geEsc(s.o.jobId) + '</bdi>' : '') + (dir && s.o.name ? ' · <bdi>' + _geEsc(s.o.name) + '</bdi>' : '') + '</div>' +
+    '<div style="overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;"><div id="sqF" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:4px;"></div><div id="sqAi" role="status" style="margin-top:11px;"></div>' +
+      (dir ? '' : lab(T.name, 'sqName') + '<input id="sqName" dir="auto" autocomplete="off" oninput="_sq.name=this.value;_sq.tn=1;_sqNotes()" style="' + inp + '">') + '<div id="sqNameN"></div>' +
+      lab(T.amt, 'sqAmt') + '<input id="sqAmt" type="number" inputmode="decimal" min="0" oninput="_sq.amt=this.value;_sq.ta=1;_sqNotes()" style="' + inp + '"><div id="sqAmtN"></div>' +
+      (dir && !s.o.jobId ? '<div style="font-size:13px;font-weight:800;color:#5e35b1;margin:14px 0 5px;">לאיזו עבודה?</div><input id="sqQ" placeholder="חיפוש עבודה אחרת: מספר, לקוח או תיאור" oninput="_sq.q=this.value;_sqJobs()" style="' + inp + '"><div id="sqJobs" style="margin-top:8px;"></div>' : '') + '<div id="sqJobN"></div></div>' +
+    '<div style="flex:none;padding:10px 16px 16px;border-top:1px solid #eee;"><div id="sqErr" role="alert" style="display:none;margin-bottom:9px;background:#ffebee;color:#b71c1c;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;line-height:1.5;word-break:break-word;"></div><div style="display:flex;gap:9px;"><button type="button" id="sqOk" onclick="_sqOk()" style="flex:1;min-height:50px;border:none;border-radius:12px;background:#5e35b1;color:#fff;font-size:15.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;"></button><button type="button" id="sqNo" onclick="_sqClose()" style="flex:none;min-height:50px;padding:0 18px;border:none;border-radius:12px;background:#eceff1;color:#455a64;font-size:14.5px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + T.cancel + '</button></div></div></div>';
+  if (!dir) document.getElementById('sqName').value = s.name; _sqPaintF(); _sqJobs(); _sqNotes();
+}
+function _sqClose() { _sq = null; var ov = document.getElementById('sqOverlay'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+function _sqPaintF() { var e = document.getElementById('sqF'), s = _sq; if (!e || !s) return; e.innerHTML = _sqThumbs(s.f, s.T, 'win') + '<button type="button" onclick="_sqPick({add:1})" style="min-height:44px;border:1.5px solid #b39ddb;background:#fff;color:#5e35b1;border-radius:10px;padding:0 13px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + s.T.page + '</button>'; }
+function _sqPaintAi() {
+  var e = document.getElementById('sqAi'), s = _sq; if (!e || !s) return; var a = s.ai, T = s.T, ok = a && a !== 'busy' && !a.err, got = ok && (a.name || a.amt), c = a === 'busy' ? ['#ede7f6', '#4527a0', T.busy] : a && a.err ? ['#fff3e0', '#8a4b00', T.err] : got ? ['#e8f5e9', '#1b5e20', T.done] : ['#fff3e0', '#8a4b00', T.none];
+  e.innerHTML = '<div style="display:flex;align-items:center;gap:9px;background:' + c[0] + ';color:' + c[1] + ';border-radius:10px;padding:8px 11px;font-size:13px;font-weight:800;line-height:1.45;"><span style="flex:1;min-width:0;">' + c[2] + '</span>' + (a && a.err ? '<button type="button" onclick="_sqAI()" style="flex:none;min-height:38px;border:1.5px solid #c77700;background:#fff;color:#8a4b00;border-radius:9px;padding:0 12px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + T.again + '</button>' : '') + '</div>'; _sqNotes();
+}
+function _sqNotes() {
+  var s = _sq; if (!s) return; var T = s.T, g = function(id) { return document.getElementById(id); }, a = s.ai && s.ai !== 'busy' && !s.ai.err ? s.ai : {}, nm = s.name.trim(), dir = s.o.ctx === 'dir', row = s.job && _sqRow(s.job.client, s.job.id), cur = dir ? row || {} : _sqCur(s.o);
+  var nt = function(t, c) { return t ? '<div style="font-size:12.5px;font-weight:700;line-height:1.45;margin-top:5px;color:' + (c || '#5f5366') + ';">' + t + '</div>' : ''; }, amber = '#8a4b00', other = a.name && nm && !_spkSame(a.name, nm);
+  g('sqNameN').innerHTML = (dir || !nm ? '' : _oneKnown(nm) ? nt(T.known, '#1b5e20') : _spkDir ? nt(T.fresh) : '') + (other ? '<div style="display:flex;align-items:center;gap:8px;">' + nt(T.other + '<bdi>' + _geEsc(a.name) + '</bdi>', amber) + (dir ? '' : '<button type="button" onclick="_sqName2()" style="min-height:36px;border:1.5px solid #b39ddb;background:#fff;color:#5e35b1;border-radius:9px;padding:0 11px;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">' + T.use + '</button>') + '</div>' : '');
+  var v = parseFloat(s.amt) || 0; g('sqAmtN').innerHTML = (a.note && !s.ta ? nt(T[a.note].replace('{t}', _sqMoney(a.tot || 0)), a.note === 'unclear' ? amber : '') : '') + (cur.amt && v && Math.abs(cur.amt - v) >= 0.01 ? nt(T.now + _sqMoney(cur.amt), amber) : '');
+  var J = '', stop = false; if (dir && s.job) { if (!row) J = nt('לעבודה הזאת עוד אין קבלן. אחרי השמירה היא תיפתח עם השם והמחיר, ותבחר מי משלם לו.', amber); else if (nm && row.name && !_spkSame(row.name, nm)) { stop = true; J = nt('⚠️ בעבודה הזאת רשום קבלן אחר: ' + _geEsc(row.name) + '. כדי להחליף אותו, פתח את העבודה.', '#b71c1c'); } else if (row.paid && v && Math.abs(row.amt - v) >= 0.01) J = nt('הקבלן כבר מסומן "שולם", לכן המחיר בעבודה לא ישתנה. רק הקובץ יצורף.', amber); }
+  g('sqJobN').innerHTML = J; var b = g('sqOk'); if (s.up) return; b.disabled = stop || (dir && !s.job); b.style.opacity = b.disabled ? '.45' : '1'; b.textContent = dir && s.job && !row ? '✓ שמור ופתח את העבודה' : dir || s.o.ctx === 'mj' ? T.save : T.ok;
+}
+function _sqName2() { var i = document.getElementById('sqName'); _sq.name = _sq.ai.name; _sq.tn = 1; if (i) i.value = _sq.name; _sqNotes(); }
+// ── choosing the job (from the subcontractors list) ──
+function _sqMine(name) { var k = _sdNorm(_cdCanon(name)), d = _sdData || _spkDir || {}, m = {}; return (d.sup || []).concat(d.subs || []).filter(function(r) { var q = r.client + '|' + r.jobId; if (_sdNorm(_cdCanon(r.name)) !== k || m[q]) return false; m[q] = 1; return true; }).map(function(r) { return [r.jobId, r.client, r.desc || '', '']; }); }
+function _sqJobsLoad() { var s = _sq; fetch(SHEETS_URL + '?action=sketchJobs&_t=' + Date.now()).then(_skJson).then(function(j) { if (_sq !== s || !j || !j.ok) return; s.jobs = j.jobs; _sqJobs(); }).catch(function() { if (_sq === s) { s.jobsErr = 1; _sqJobs(); } }); }
+function _sqJobs() {
+  var e = document.getElementById('sqJobs'), s = _sq; if (!e || !s) return; var w = String(s.q || '').split(/\s+/).map(_efLoose).filter(Boolean), all = s.jobs || [], L;
+  if (w.length) L = (all.length ? all : s.mine).filter(function(j) { var t = _efLoose(j.join(' ')); return w.every(function(x) { return t.indexOf(x) !== -1; }); }).slice(0, 25);
+  else { L = s.mine.map(function(m) { return all.filter(function(j) { return j[0] === m[0] && j[1] === m[1]; })[0] || m; }); if (s.job && !L.some(function(j) { return j[0] === s.job.id && j[1] === s.job.client; })) L = [all.filter(function(j) { return j[0] === s.job.id && j[1] === s.job.client; })[0] || [s.job.id, s.job.client, '', '']].concat(L); }
+  s.show = L; e.innerHTML = '<div role="radiogroup" style="max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch;">' + L.map(function(j, i) { var on = s.job && s.job.id === j[0] && s.job.client === j[1]; return '<button type="button" role="radio" aria-checked="' + !!on + '" onclick="_sqJob(' + i + ')" style="display:block;width:100%;min-height:48px;text-align:right;border:1.5px solid ' + (on ? '#5e35b1' : '#ddd3ec') + ';background:' + (on ? '#ede7f6' : '#fff') + ';border-radius:11px;padding:8px 11px;margin-bottom:7px;cursor:pointer;font-family:Heebo,sans-serif;"><b style="font-size:13.5px;color:#311b92;">' + (on ? '✓ ' : '') + _geEsc(j[0]) + ' · ' + _geEsc(j[1]) + (j[3] ? ' <span style="font-weight:600;color:#5f5366;">· ' + _geEsc(j[3]) + '</span>' : '') + '</b>' + (j[2] ? '<span style="display:block;font-size:13px;color:#333;line-height:1.35;">' + _geEsc(j[2]) + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+    (!L.length ? '<div style="font-size:13px;font-weight:700;color:#75687c;padding:4px 0;">' + (w.length ? (!s.jobs && !s.jobsErr ? '⏳ טוען עבודות…' : s.jobsErr ? '⚠️ רשימת העבודות לא נטענה' : 'לא נמצאה עבודה') : 'עוד אין לו עבודות. חפש עבודה למעלה.') + '</div>' : '');
+}
+function _sqJob(i) { var j = (_sq.show || [])[i]; if (!j) return; _sq.job = { id: j[0], client: j[1] }; _sqJobs(); _sqNotes(); }
+// ── using it ──
+function _sqOk() {
+  var s = _sq; if (!s || s.up) return; var c = s.o.ctx, name = s.name.trim(), amt = parseFloat(s.amt) || 0, a = s.ai && s.ai !== 'busy' && !s.ai.err ? s.ai : {};
+  if (c === 'aj') { _ajSqF = _ajSqF.concat(s.f); _sqAjPaint(); _sqFill('aj', name, amt, a); _sqClose(); showToast('📎 ההצעה תצורף אחרי שהעבודה תישמר'); return; }
+  if (c === 'qo') {
+    s.f.forEach(function(f) { _sqMem[f.id] = f.blob; _sqKeep(f); }); _qo.files = (_qo.files || []).concat(s.f.map(function(f) { return { id: f.id, pdf: f.pdf, mime: f.mime, name: f.name, thumb: f.thumb }; }));
+    if (name) _qoName(_qo.name && _spkSame(_qo.name, name) ? _qo.name : name); if (amt) _qo.amt = String(amt); ['contact', 'phone', 'desc'].forEach(function(k) { if (a[k] && !String(_qo[k] || '').trim()) _qo[k] = a[k]; });
+    var en = s.T === _SQ_T.en; _qoPaint(); _qoKeep(); _sqClose(); showToast(en ? '📎 Added. It joins the job when you save' : '📎 נוספה. תצורף לעבודה כשההצעה תישמר'); return;
+  }
+  var J = s.job, row = _sqRow(J.client, J.id), b = document.getElementById('sqOk'), er = document.getElementById('sqErr'), why = function(m) { s.up = 0; document.getElementById('sqNo').disabled = false; _sqNotes(); er.textContent = '⚠️ ' + m; er.style.display = 'block'; };
+  s.up = 1; er.style.display = 'none'; b.disabled = true; b.style.opacity = '.7'; b.textContent = '⏳ שומר…'; document.getElementById('sqNo').disabled = true;
+  var lb = c === 'mj' ? (_oneWho('mj') === 'me' ? 'הצעת הקבלן' : 'הצעה שאושרה') : row && row.k === 'sup' ? 'הצעה שאושרה' : 'הצעת הקבלן';
+  var next = function() { var f = s.f[0]; if (!f) return Promise.resolve(); return _sqUp(J.client, J.id, f, lb).then(function() { s.f.shift(); if (_sq === s) _sqPaintF(); return next(); }); };   // a retry sends only what is left
+  next().then(function() {
+    if (c === 'mj') { _sqFill('mj', name, amt, a); _sqClose(); showToast(amt || name ? '✓ נשמרה. השם והמחיר יישמרו עם העבודה' : '✓ ההצעה נשמרה', 4500); return; }
+    if (!row) { _sqClose(); _sqToJob(J, name, amt, a); return; }
+    var ch = amt && Math.abs(row.amt - amt) >= 0.01, p = !ch && row.name ? Promise.resolve() : row.k === 'sup' ? _supSave(J.client, J.id, Object.assign({}, ch ? { total: amt } : {}, row.name ? {} : { name: name })) : row.paid ? Promise.resolve() :
+      fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(J.id) + '&client=' + encodeURIComponent(J.client) + '&on=1&name=' + encodeURIComponent(row.name || name) + '&cost=' + encodeURIComponent(amt || row.amt || '') + '&paid=0&keepPaid=1').then(function(r) { return r.text(); }).then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); });
+    return p.then(function() { _sqClose(); showToast('✓ ההצעה נשמרה ב-' + J.id + (ch && !row.paid ? ' · ' + _sqMoney(amt) : ''), 3500); _sqDirAgain(); }, function(e) { _sqDirAgain(); why('הקובץ נשמר, אבל המחיר לא: ' + e.message + '. לחץ שוב.'); });
+  }).catch(function(e) { if (_sq !== s) return; _skWhy(e).then(function(m) { why('ההצעה לא נשמרה: ' + m); }); });
+}
+function _sqDirAgain() { _spkAt = 0; _spkLoad(); if (_vsShown('subDirOverlay')) fetch(SHEETS_URL + '?action=listSubDirectory&_t=' + Date.now()).then(_skJson).then(function(j) { if (j && j.ok) { _sdData = j; _sdRender(); } }).catch(function() {}); }
+function _sqUp(client, jobId, f, label) {   // → Promise: one file into the job's Drive folder
+  return _sqBlob(f).then(function(b) { return _skB64(b).then(function(d) {
+    return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'addSketch', kind: 'subq', jobId: jobId, client: client, label: label, mime: f.mime, b64: d.slice(d.indexOf(',') + 1), thumb: f.thumb || '' }) });
+  }).then(_skJson).then(function(j) {
+    if (!j || !j.ok || !j.sketch) throw new Error((j && j.error) || 'לא נשמר'); _skBlobs[j.sketch.id] = b; var k = 'subq#' + _skKey(client, jobId), L = _skLists[k];
+    if (Array.isArray(L)) { _skLists[k] = L.concat([j.sketch]); _skIdxSet(k, L.length + 1); _skRenderAll(k); } else _skIdxSet(k, (+(_supOf(client, jobId) || {}).files || 0) + 1);
+  }); });
+}
+function _sqFill(px, name, amt, a) {   // into the block of the job card / New Job
+  var w = _oneWho(px), id = px + (w === 'me' ? '_subName' : '_supName'), i = document.getElementById(id), m = document.getElementById(px + (w === 'me' ? '_subCost' : '_supTotal')); if (!w || !i) return;
+  if (name && !_spkSame(i.value, name)) { i.setAttribute('data-one', i.value); i.value = name; _oneNameChanged(id); }
+  if (w === 'client') [['Contact', 'contact'], ['Phone', 'phone'], ['Desc', 'desc']].forEach(function(k) { var e = _supEl(px, k[0]); if (e && a[k[1]] && !e.value.trim()) e.value = a[k[1]]; });
+  if (amt && m) m.value = amt; _oneFields(px); _supCalc(px); if (px === 'mj') _mjSubCalc(); else { _ajSubCalc(); try { updateAddJobBtn(); } catch (e) {} }
+}
+function _sqToJob(J, name, amt, a) {   // the job had no subcontractor: open it with everything filled in, he chooses who pays and saves
+  document.getElementById('subDirOverlay').style.display = 'none'; _supOpenJob(J.client, J.id); var n = 0, t = setInterval(function() {
+    var j = _mjJobs[_mjIdx]; if (++n > 100) { clearInterval(t); showToast('ההצעה נשמרה ב-' + J.id + '. הוסף את הקבלן בכרטיס העבודה', 5000); return; }
+    if (!_vsShown('mjEditOverlay') || !j || String(j.id).trim() !== J.id || !_mjSub.loaded || !_mjSup.loaded) return; clearInterval(t);
+    if (!_oneWho('mj')) { _supEl('mj', 'Name').value = name; _oneSet('mj', 'client'); _oneContact('mj'); } _sqFill('mj', name, amt, a); showToast('✓ ההצעה נשמרה. בחר מי משלם לקבלן ולחץ "שמור"', 6000); }, 250);
+}
+// ── the job was just created: the waiting files go to it ──
+function _sqSend(client, ids, files, label) {   // → Promise<[{id, f}] that failed>, one request at a time
+  var bad = [], q = []; ids.forEach(function(id) { files.forEach(function(f) { q.push({ id: id, f: f }); }); });
+  return q.reduce(function(p, x) { return p.then(function() { return _sqUp(client, x.id, x.f, label).catch(function() { return new Promise(function(z) { setTimeout(z, 1500); }).then(function() { return _sqUp(client, x.id, x.f, label); }); }); }).catch(function() { bad.push(x); }); }, Promise.resolve()).then(function() {
+    _sqDrop(files.filter(function(f) { return !bad.some(function(b) { return b.f === f; }); }).map(function(f) { return f.id; })); return bad; });
+}
+function _sqDone(client, ids, bad, label, en, then) {
+  if (!bad.length) { showToast((en ? '📎 His quotation is saved in ' : '📎 הצעת הקבלן נשמרה ב-') + ids.join(', '), 3500); then(); return; }
+  var ov = document.getElementById('sqFailOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'sqFailOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20063;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Heebo,sans-serif;';
+  var bt = 'width:100%;min-height:48px;border-radius:11px;font-size:14.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;margin-top:9px;border:none;', at = bad.map(function(x) { return x.id; }).filter(function(x, i, A) { return A.indexOf(x) === i; }).map(_geEsc).join(', ');
+  ov.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="sqFailT" dir="' + (en ? 'ltr' : 'rtl') + '" style="background:#fff;border-radius:16px;width:100%;max-width:380px;overflow:hidden;"><div id="sqFailT" style="background:#c62828;color:#fff;padding:13px 16px;font-size:15.5px;font-weight:900;">' + (en ? '⚠️ His quotation was not saved' : '⚠️ הצעת הקבלן לא נשמרה') + '</div><div style="padding:13px 16px 16px;font-size:14px;line-height:1.55;color:#333;">' + (en ? 'The job was saved, but his file did not reach ' + at + '.' : 'העבודה נשמרה, אבל הקובץ לא הגיע ל-' + at + '.') +
+    '<button type="button" id="sqAgain" style="' + bt + 'background:#5e35b1;color:#fff;">' + (en ? 'Try again' : 'נסה שוב') + '</button><button type="button" id="sqLater" style="' + bt + 'background:#eceff1;color:#455a64;">' + (en ? 'Later, in the job card' : 'אחר כך, בכרטיס העבודה') + '</button></div></div>';
+  document.getElementById('sqAgain').onclick = function() { ov.style.display = 'none'; showToast(en ? '⏳ Saving…' : '⏳ שומר…'); var left = [], go = function() { var x = bad.shift(); if (!x) return Promise.resolve(); return _sqUp(client, x.id, x.f, label).catch(function() { left.push(x); }).then(go); }, F = bad.map(function(x) { return x.f.id; }); go().then(function() { if (!left.length) _sqDrop(F); _sqDone(client, ids, left, label, en, then); }); };
+  document.getElementById('sqLater').onclick = function() { ov.style.display = 'none'; then(); };
+}
+function _sqSendUi(client, ids, files, label, then) { showToast('⏳ מעלה את הצעת הקבלן…'); return _sqSend(client, ids, files, label).then(function(bad) { _sqDone(client, ids, bad, label, false, then); }); }
+// ── v1158: 📚 MY KNOW-HOW ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Yaniv's own notes, kept in the sheet "Know-how" (Apps Script v285 + knowhow.gs; never in this file, the repository is public). Four uses:
+// the guide + "ask" (drawer › AI), the checklist of a job (day card and job card), and what a quotation should include (briefing).
+// Everything goes through _scPost (signed login token). A copy waits on the device; ticks are shown at once and sent item by item (yb_khQ until sent).
+var _kh = { T: [], I: [], C: {}, v: 0, at: 0, p: null, err: '', tab: 'g', top: '', q: '', ask: '', ans: null, busy: 0, hid: 0, job: null, pick: 0, ed: null }, _KH_K = { q: 'לכלול בהצעת המחיר', b: 'לפני שמתחילים', d: 'תוך כדי העבודה', e: 'לפני שמסיימים', n: 'ההערות המקוריות' };
+(function() { try { var a = JSON.parse(localStorage.getItem('yb_kh') || 'null'); if (a && a.I) { _kh.v = a.v; _kh.T = a.T; _kh.I = a.I; } _kh.C = JSON.parse(localStorage.getItem('yb_khC') || '{}') || {}; } catch (e) {} })();
+function _khQ(q) { try { if (q) localStorage.setItem('yb_khQ', JSON.stringify(q)); else return JSON.parse(localStorage.getItem('yb_khQ') || '{}') || {}; } catch (e) { return {}; } }
+function _khKeep(all) { try { if (all) localStorage.setItem('yb_kh', JSON.stringify({ v: _kh.v, T: _kh.T, I: _kh.I })); localStorage.setItem('yb_khC', JSON.stringify(_kh.C)); } catch (e) {} }
+function _khLay() { var Q = _khQ(); Object.keys(Q).forEach(function(k) { var s = _kh.C[k] || (_kh.C[k] = { t: null, c: {} }), q = Q[k]; Object.keys(q.set || {}).forEach(function(i) { if (q.set[i]) s.c[i] = s.c[i] || q.d || '✓'; else delete s.c[i]; }); if (q.t) s.t = q.t; }); }   // what was not sent yet stays on top
+function _khLoad(force) {   // → Promise
+  if (!SHEETS_URL) return Promise.resolve(); if (_kh.p) return _kh.p; if (!force && _kh.at && Date.now() - _kh.at < 12e4) return Promise.resolve();
+  _kh.p = _scPost('khData', { v: _kh.I.length ? _kh.v : 0 }).then(function(j) {
+    _kh.at = Date.now(); _kh.err = ''; if (j.items) { _kh.v = j.v; _kh.T = j.topics; _kh.I = j.items; } _kh.C = j.checks || {}; _khLay(); _khKeep(!!j.items); _khFlush();
+  }).catch(function(e) { return _skWhy(e).then(function(m) { _kh.err = m; }); }).then(function() { _kh.p = null; _khPaint(); });
+  return _kh.p;
+}
+setTimeout(function() { try { if (JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')) _khLoad(); } catch (e) {} }, 21000);
+document.addEventListener('visibilitychange', function() { if (!document.hidden) setTimeout(function() { if (Object.keys(_khQ()).length) _khFlush(); }, 4000); });
+window.addEventListener('online', function() { setTimeout(_khFlush, 2500); });
+function _khPaint() { if (_khOn()) _khRender(); if (_kh.job && _vsShown('khJobOverlay')) _khJobRender(); _khMj(); ['khSurvey', 'khBody'].forEach(function(id) { var e = document.getElementById(id); if (e) _khBrief(id, _kh['x' + id] || ''); }); }
+function _khTop(k) { return _kh.T.filter(function(t) { return t[0] === k; })[0] || null; }
+function _khNz(s) { return _efLoose(s).replace(/[ךםןףץ]/g, function(c) { return { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }[c]; }); }   // search: חלון finds חלונות
+function _khOf(t, k) { return _kh.I.filter(function(x) { return x[1] === t && x[2] === k; }); }
+function _khMatch(text) { text = String(text || ''); return _kh.T.filter(function(t) { if (!t[3] || !t[4]) return false; try { return new RegExp(t[4]).test(text); } catch (e) { return false; } }).slice(0, 4).map(function(t) { return t[0]; }); }
+function _khKey(cl, id) { return String(cl || '').trim() + '|' + String(id || '').trim(); }
+function _khJobT(cl, id, text) {   // the topics of a job: what he chose, else by the words of the job
+  var s = _kh.C[_khKey(cl, id)]; if (s && s.t) return s.t.filter(_khTop); var m = _khMatch(text); if (_whoOf(cl, id) === 1 && _khTop('super') && _khTop('super')[3] && m.indexOf('super') < 0) m.push('super'); return m;
+}
+function _khProg(cl, id, text) { var T = _khJobT(cl, id, text), c = (_kh.C[_khKey(cl, id)] || {}).c || {}, n = 0, of = 0; _kh.I.forEach(function(x) { if (T.indexOf(x[1]) >= 0 && /[bde]/.test(x[2])) { of++; if (c[x[0]]) n++; } }); return { T: T, n: n, of: of, nm: T.map(function(k) { return _khTop(k)[1]; }).join(' · ') }; }
+// ── the checklist of a job ──
+function _khBtn(cl, id, text, p) {   // the button on the day card / job card
+  var a = _stgAttr(cl).replace(/'/g, ''), b = _stgAttr(id).replace(/'/g, ''), full = p.of && p.n === p.of;
+  return '<button type="button" data-kh="' + _stgAttr(text) + '" onclick="event.stopPropagation();_khJob(\'' + a + '\',\'' + b + '\',this.getAttribute(\'data-kh\'))" style="display:flex;align-items:center;gap:9px;width:100%;min-height:46px;margin:10px 0;padding:8px 12px;border:1.5px solid ' + (full ? '#81c784' : '#80cbd2') + ';background:' + (full ? '#f1f8f2' : '#fff') + ';border-radius:11px;direction:rtl;text-align:right;font-family:Heebo,sans-serif;cursor:pointer;position:relative;z-index:2;"><span style="flex:1;min-width:0;"><b style="font-size:14px;font-weight:900;color:#006064;">☑️ בדיקות</b>' + (p.nm ? '<span style="font-size:13px;font-weight:600;color:#455a64;"> · ' + _geEsc(p.nm) + '</span>' : '') + '</span>' +
+    '<b style="flex:none;font-size:13.5px;font-weight:900;color:' + (full ? '#2e7d32' : '#006064') + ';">' + (p.of ? '<bdi dir="ltr">' + p.n + '/' + p.of + '</bdi>' + (full ? ' ✓' : '') : 'בחר נושא') + '</b></button>';
+}
+function _khDc(p) { if (!p || !p.jobId || !_kh.I.length) return ''; var cl = p.jobClient || p.client, t = [p.title, p.name, p.jobDesc].filter(Boolean).join(' '), g = _khProg(cl, p.jobId, t); return g.of ? _khBtn(cl, p.jobId, t, g) : ''; }   // day card: only when his notes fit the job
+function _khMj() { var e = document.getElementById('mjKhBox'), j = _mjJobs[_mjIdx]; if (!e || !j || !_kh.I.length) return; var cl = String(j.client || _mjClient || '').trim(), t = String(j.desc || '') + ' ' + String(j.category || ''); e.innerHTML = _khBtn(cl, String(j.id || '').trim(), t, _khProg(cl, j.id, t)); }
+function _khJob(cl, id, text) {
+  _kh.job = { cl: cl, id: id, text: text }; _kh.pick = 0; var ov = document.getElementById('khJobOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'khJobOverlay'; document.body.appendChild(ov); ov.onclick = function(e) { if (e.target === ov) _khJobClose(); }; }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20066;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;'; ov.innerHTML = ''; _khJobRender(); _khLoad();
+}
+function _khJobClose() { _kh.job = null; var ov = document.getElementById('khJobOverlay'); if (ov) ov.style.display = 'none'; _khMj(); try { if (document.getElementById('screen-day').classList.contains('active')) renderProjectBtns(); } catch (e) {} }
+function _khJobRender() {
+  var ov = document.getElementById('khJobOverlay'), J = _kh.job; if (!ov || !J) return; var old = document.getElementById('khJobBody'), top = old ? old.scrollTop : 0, g = _khProg(J.cl, J.id, J.text), c = (_kh.C[_khKey(J.cl, J.id)] || {}).c || {}, wait = !!_khQ()[_khKey(J.cl, J.id)];
+  var chip = function(t, on) { return '<button type="button" aria-pressed="' + on + '" onclick="_khJobTop(\'' + t[0] + '\')" style="min-height:38px;border-radius:19px;border:1.5px solid ' + (on ? '#00838f' : '#b0bec5') + ';background:' + (on ? '#00838f' : '#fff') + ';color:' + (on ? '#fff' : '#37474f') + ';padding:0 13px;font-size:13px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + _geEsc(t[1]) + (on ? ' ✕' : '') + '</button>'; };
+  var row = function(x) { var on = c[x[0]]; return '<button type="button" role="checkbox" aria-checked="' + !!on + '" onclick="_khTick(\'' + x[0] + '\')" style="display:flex;align-items:flex-start;gap:11px;width:100%;min-height:48px;padding:11px 2px;border:none;border-bottom:1px solid #eceff1;background:none;text-align:right;font-family:Heebo,sans-serif;cursor:pointer;"><span style="flex:none;width:25px;height:25px;border-radius:7px;border:2px solid ' + (on ? '#2e7d32' : '#90a4ae') + ';background:' + (on ? '#2e7d32' : '#fff') + ';color:#fff;font-size:15px;font-weight:900;line-height:21px;text-align:center;box-sizing:border-box;">' + (on ? '✓' : '') + '</span><span style="flex:1;min-width:0;font-size:15px;line-height:1.45;font-weight:600;color:' + (on ? '#607d8b' : '#17242b') + ';">' + _geEsc(x[4]) + (on && /\d/.test(on) ? ' <span style="font-size:12px;color:#607d8b;">(' + _geEsc(on) + ')</span>' : '') + '</span></button>'; };
+  var h = g.T.map(function(k) { var t = _khTop(k); return '<div style="margin-top:16px;"><div style="display:flex;align-items:center;gap:8px;"><b style="flex:1;font-size:16px;font-weight:900;color:#006064;">' + t[2] + ' ' + _geEsc(t[1]) + '</b><button type="button" onclick="_khEdit(\'\',\'' + k + '\')" style="min-height:36px;border:1.5px solid #80cbd2;background:#fff;color:#006064;border-radius:9px;padding:0 11px;font-size:12.5px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">＋ בדיקה</button><button type="button" onclick="_khJobClose();_khOpen(\'' + k + '\')" aria-label="' + _geEsc(t[1]) + ' במדריך" style="min-height:36px;border:1.5px solid #80cbd2;background:#fff;border-radius:9px;padding:0 11px;font-size:14px;cursor:pointer;">📖</button></div>' +
+    ['b', 'd', 'e'].map(function(p) { var L = _khOf(k, p); return L.length ? '<div style="font-size:12.5px;font-weight:900;color:#00838f;margin:12px 0 0;">' + _KH_K[p] + '</div>' + L.map(row).join('') : ''; }).join('') + '</div>'; }).join('');
+  ov.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="khJobT" style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:480px;height:88vh;display:flex;flex-direction:column;direction:rtl;overflow:hidden;"><div style="flex:none;background:#00838f;color:#fff;padding:13px 16px;"><div style="display:flex;align-items:center;gap:10px;"><b id="khJobT" style="flex:1;min-width:0;font-size:17px;font-weight:900;">☑️ בדיקות · ' + _geEsc(J.id) + '</b><b style="font-size:16px;"><bdi dir="ltr">' + g.n + '/' + g.of + '</bdi></b><button type="button" onclick="_khJobClose()" aria-label="סגור" style="width:44px;height:40px;border:none;border-radius:10px;background:rgba(255,255,255,.2);color:#fff;font-size:16px;font-weight:900;cursor:pointer;">✕</button></div>' +
+    '<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.3);margin-top:9px;overflow:hidden;"><div style="height:100%;width:' + (g.of ? Math.round(g.n / g.of * 100) : 0) + '%;background:#fff;"></div></div></div>' +
+    '<div id="khJobBody" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px max(env(safe-area-inset-bottom,20px),20px);">' + (wait ? '<div role="status" style="background:#fff3e0;color:#8a4b00;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px;">נשמר במכשיר, עוד לא בגיליון. יישלח לבד כשיהיה חיבור.</div>' : '') +
+    '<div style="display:flex;flex-wrap:wrap;gap:7px;">' + g.T.map(function(k) { return chip(_khTop(k), true); }).join('') + '<button type="button" aria-expanded="' + !!_kh.pick + '" onclick="_kh.pick=!_kh.pick;_khJobRender()" style="min-height:38px;border-radius:19px;border:1.5px dashed #00838f;background:#fff;color:#006064;padding:0 13px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">＋ נושא</button></div>' +
+    (_kh.pick || !g.T.length ? '<div style="margin-top:9px;background:#f1f6f7;border-radius:12px;padding:10px;"><div style="font-size:12.5px;font-weight:800;color:#455a64;margin-bottom:8px;">איזה סוג עבודה?</div><div style="display:flex;flex-wrap:wrap;gap:7px;">' + _kh.T.filter(function(t) { return t[3] && g.T.indexOf(t[0]) < 0; }).map(function(t) { return chip(t, false); }).join('') + '</div></div>' : '') + h + '</div></div>';
+  document.getElementById('khJobBody').scrollTop = top;
+}
+function _khSend(o) {   // → the queue of this job; sent at once
+  var J = _kh.job, k = _khKey(J.cl, J.id), Q = _khQ(), d = new Date(), q = Q[k] || (Q[k] = { cl: J.cl, id: J.id, set: {} }); q.d = d.getDate() + '/' + (d.getMonth() + 1); if (o.set) Object.assign(q.set, o.set); if (o.t) q.t = o.t; q.n = (q.n || 0) + 1; _khQ(Q); _khLay(); _khKeep(); _khJobRender(); clearTimeout(_kh.tm); _kh.tm = setTimeout(_khFlush, 700);
+}
+function _khTick(id) { var J = _kh.job; if (!J) return; var s = {}; s[id] = ((_kh.C[_khKey(J.cl, J.id)] || {}).c || {})[id] ? 0 : 1; _khSend({ set: s }); }
+function _khJobTop(k) { var J = _kh.job, T = _khJobT(J.cl, J.id, J.text).slice(), i = T.indexOf(k); if (i >= 0) T.splice(i, 1); else T.push(k); _kh.pick = 0; _khSend({ t: T }); }
+function _khFlush() {
+  if (_kh.fl || !SHEETS_URL) return; var Q = _khQ(), k = Object.keys(Q)[0]; if (!k) return; var q = Q[k], b = { client: q.cl, jobId: q.id, set: q.set }; if (q.t) b.t = q.t; _kh.fl = 1;
+  _scPost('khCheck', b).then(function(j) {
+    var Q2 = _khQ(), q2 = Q2[k], more = q2 && q2.n !== q.n; if (q2) { if (!more) delete Q2[k]; else { Object.keys(q.set).forEach(function(i) { if (q2.set[i] === q.set[i]) delete q2.set[i]; }); if (JSON.stringify(q2.t) === JSON.stringify(q.t)) delete q2.t; } _khQ(Q2); }
+    _kh.C[k] = j.state; _khLay(); _khKeep(); _kh.fl = 0; _kh.bad = 0; if (_kh.job && _vsShown('khJobOverlay')) _khJobRender(); if (Object.keys(_khQ()).length) _khFlush();
+  }).catch(function(e) { _kh.fl = 0; if (!_kh.bad) showToast('⚠️ הבדיקות נשמרו במכשיר, עוד לא בגיליון: ' + e.message, 5000); _kh.bad = 1; if (_kh.job && _vsShown('khJobOverlay')) _khJobRender(); });
+}
+// ── the briefing: what the quotation should include ──
+function _khBrief(host, text) {
+  var e = document.getElementById(host); if (!e) return; _kh['x' + host] = text; var T = _khMatch(text).filter(function(k) { return _khOf(k, 'q').length; }), sig = _kh.v + '|' + T.join() + '|' + !!_kh.open1; if (_qo.who && _khTop('super') && T.indexOf('super') < 0) { T.push('super'); sig += '|s'; }
+  if (e.getAttribute('data-sig') === sig && (e.innerHTML || !T.length)) return; e.setAttribute('data-sig', sig); if (!T.length) { e.innerHTML = ''; return; }
+  e.innerHTML = '<div style="background:#eef8f9;border:1.5px solid #80cbd2;border-radius:12px;padding:10px 12px;margin:10px 0;direction:rtl;text-align:right;font-family:Heebo,sans-serif;"><button type="button" aria-expanded="' + !_kh.open1 + '" onclick="_kh.open1=!_kh.open1;_khBrief(\'' + host + '\',_kh[\'x' + host + '\'])" style="display:flex;align-items:center;gap:8px;width:100%;min-height:36px;border:none;background:none;padding:0;text-align:right;font-family:Heebo,sans-serif;cursor:pointer;"><b style="flex:1;font-size:14.5px;font-weight:900;color:#006064;">📚 מהידע שלך: לכלול ולברר</b><span aria-hidden="true" style="color:#006064;">' + (_kh.open1 ? '▼' : '▲') + '</span></button>' +
+    (_kh.open1 ? '' : T.map(function(k) { var t = _khTop(k); return '<div style="font-size:13.5px;font-weight:900;color:#006064;margin-top:8px;">' + t[2] + ' ' + _geEsc(t[1]) + '</div><ul style="margin:4px 0 0;padding:0 18px 0 0;">' + _khOf(k, 'q').map(function(x) { return '<li style="font-size:14px;line-height:1.5;color:#263238;margin-bottom:3px;">' + _geEsc(x[4]) + '</li>'; }).join('') + '</ul>'; }).join('')) + '</div>';
+}
+// ── the guide + ask (drawer › AI) ──
+function _khOn() { var o = document.getElementById('khOverlay'); return !!(o && o.style.display !== 'none'); }
+function _khOpen(top) { var ov = document.getElementById('khOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'khOverlay'; document.body.appendChild(ov); } ov.style.cssText = 'position:fixed;inset:0;background:#eef5f6;z-index:20064;display:flex;justify-content:center;font-family:Heebo,sans-serif;direction:rtl;'; _kh.tab = 'g'; _kh.top = top || ''; _kh.q = ''; _khFrame(); _khLoad(true); }
+function _khClose() { document.getElementById('khOverlay').style.display = 'none'; }
+function _khFrame() {
+  var tb = function(k, t) { var on = _kh.tab === k; return '<button type="button" onclick="_kh.tab=\'' + k + '\';_khFrame()" aria-pressed="' + on + '" style="flex:1;min-height:44px;border-radius:11px;border:1.5px solid ' + (on ? '#fff' : 'rgba(255,255,255,0.45)') + ';background:' + (on ? '#fff' : 'transparent') + ';color:' + (on ? '#006064' : '#fff') + ';font-size:14.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">' + t + '</button>'; }, inp = 'width:100%;box-sizing:border-box;min-height:46px;padding:9px 13px;border:1.5px solid #80cbd2;border-radius:11px;font-size:16px;font-family:Heebo,sans-serif;background:#fff;color:#17242b;';
+  document.getElementById('khOverlay').innerHTML = '<div style="width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:#eef5f6;"><div style="background:#00838f;color:#fff;padding:max(env(safe-area-inset-top,12px),12px) 16px 12px;flex-shrink:0;"><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;font-size:19px;font-weight:900;">📚 הידע המקצועי שלי</div><button type="button" onclick="_khClose()" aria-label="סגור" style="width:44px;height:40px;background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:11px;font-size:16px;font-weight:900;cursor:pointer;">✕</button></div><div style="display:flex;gap:8px;margin-top:10px;">' + tb('g', '📖 מדריך') + tb('a', '💬 שאל') + '</div></div>' +
+    '<div style="flex:none;padding:12px 12px 0;">' + (_kh.tab === 'g' ? '<input id="khQ" type="search" placeholder="חיפוש בהערות: מילה או נושא" value="' + _stgAttr(_kh.q) + '" oninput="_kh.q=this.value;_khRender()" style="' + inp + '">' : '<div style="display:flex;gap:8px;"><input id="khAskQ" placeholder="שאל על ההערות שלך" value="' + _stgAttr(_kh.ask) + '" oninput="_kh.ask=this.value" onkeydown="if(event.key===\'Enter\')_khAsk()" style="' + inp + 'flex:1;min-width:0;"><button type="button" id="khAskB" onclick="_khAsk()" style="flex:none;min-height:46px;border:none;border-radius:11px;background:#00838f;color:#fff;padding:0 18px;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">שאל</button></div>') + '</div>' +
+    '<div id="khPg" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px max(env(safe-area-inset-bottom,20px),20px);"></div></div>'; _khRender();
+}
+function _khLine(x, sec) { return '<button type="button" onclick="_khEdit(\'' + x[0] + '\')" style="display:block;width:100%;min-height:44px;text-align:right;border:none;border-bottom:1px solid #eceff1;background:none;padding:10px 0;font-size:15px;line-height:1.55;color:#17242b;font-family:Heebo,sans-serif;cursor:pointer;">' + (sec ? '<span style="display:block;font-size:12px;font-weight:800;color:#00838f;">' + _geEsc(sec) + '</span>' : '') + _geEsc(x[4]) + '</button>'; }
+function _khCard(h) { return '<div style="background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,60,70,.08);">' + h + '</div>'; }
+function _khSecs(L) { var last = null; return L.map(function(x) { var s = x[3] && x[3] !== last ? '<div style="font-size:13px;font-weight:900;color:#00838f;margin:12px 0 0;">' + _geEsc(x[3]) + '</div>' : ''; last = x[3]; return s + _khLine(x); }).join(''); }
+function _khRender() {
+  var e = document.getElementById('khPg'); if (!e) return; if (_kh.tab === 'a') { _khAskRender(e); return; }
+  var err = _kh.err ? '<div role="alert" style="background:#ffebee;color:#b71c1c;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5;margin-bottom:12px;">⚠️ ' + (_kh.I.length ? 'לא עודכן עכשיו. מוצג מה ששמור במכשיר. ' : '') + _geEsc(_kh.err) + '<button type="button" onclick="_kh.err=\'\';_khRender();_khLoad(true)" style="display:block;margin-top:8px;min-height:40px;border:1.5px solid #ef9a9a;background:#fff;color:#b71c1c;border-radius:9px;padding:0 14px;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">נסה שוב</button></div>' : '';
+  if (!_kh.I.length) { e.innerHTML = err || '<div role="status" style="padding:24px 4px;color:#546e7a;font-size:14.5px;font-weight:700;">⏳ טוען את ההערות. בפעם הראשונה זה לוקח קצת יותר זמן…</div>'; return; }
+  var w = String(_kh.q || '').split(/\s+/).map(_khNz).filter(Boolean), h = err;
+  if (w.length) {
+    var L = _kh.I.filter(function(x) { var t = _khTop(x[1]); if (!t) return false; var s = _khNz(t[1] + ' ' + x[3] + ' ' + x[4]); return w.every(function(y) { return s.indexOf(y) >= 0; }); }), by = {}, K = []; L.forEach(function(x) { if (!by[x[1]]) { by[x[1]] = []; K.push(x[1]); } by[x[1]].push(x); }); var left = 80;
+    h += '<div style="font-size:13px;font-weight:700;color:#546e7a;margin:0 4px 8px;">' + (L.length ? L.length === 1 ? 'נמצאה שורה אחת' : 'נמצאו ' + L.length + ' שורות' + (L.length > 80 ? ', מוצגות 80' : '') : 'לא נמצא. נסה מילה אחרת.') + '</div>' + K.map(function(k) { var l = by[k].slice(0, Math.max(0, left)); left -= l.length; var t = _khTop(k); return l.length ? _khCard('<b style="font-size:15.5px;color:#006064;">' + t[2] + ' ' + _geEsc(t[1]) + '</b>' + l.map(function(x) { return _khLine(x, x[2] === 'n' ? x[3] : _KH_K[x[2]]); }).join('')) : ''; }).join('');
+  } else if (_kh.top && _khTop(_kh.top)) {
+    var t = _khTop(_kh.top); h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><button type="button" onclick="_kh.top=\'\';_khRender();document.getElementById(\'khPg\').scrollTop=0" style="min-height:42px;border:none;background:#fff;color:#006064;border-radius:10px;padding:0 13px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">‹ כל הנושאים</button><b style="flex:1;font-size:18px;font-weight:900;color:#006064;">' + t[2] + ' ' + _geEsc(t[1]) + '</b><button type="button" onclick="_khEdit(\'\',\'' + t[0] + '\')" style="min-height:42px;border:none;background:#00838f;color:#fff;border-radius:10px;padding:0 13px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">＋ הוסף</button></div>' +
+      ['q', 'b', 'd', 'e', 'n'].map(function(k) { var L = _khOf(t[0], k); return L.length ? _khCard('<div style="font-size:15px;font-weight:900;color:#006064;">' + _KH_K[k] + '</div>' + (k === 'n' ? _khSecs(L) : L.map(function(x) { return _khLine(x); }).join(''))) : ''; }).join('') +
+      '<button type="button" onclick="_khShow(\'' + t[0] + '\',' + (t[3] ? 0 : 1) + ')" style="width:100%;min-height:46px;border:1.5px solid #b0bec5;background:#fff;color:#455a64;border-radius:12px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + (t[3] ? 'הסתר את הנושא (אני לא עושה עבודות כאלה)' : 'הצג את הנושא ברשימה הראשית') + '</button>';
+  } else {
+    var li = function(t) { var n = _kh.I.filter(function(x) { return x[1] === t[0]; }).length; return '<button type="button" onclick="_kh.top=\'' + t[0] + '\';_khRender();document.getElementById(\'khPg\').scrollTop=0" style="display:flex;align-items:center;gap:12px;width:100%;min-height:56px;background:#fff;border:none;border-radius:14px;padding:10px 14px;margin-bottom:8px;text-align:right;box-shadow:0 1px 5px rgba(0,60,70,.08);font-family:Heebo,sans-serif;cursor:pointer;"><span style="font-size:22px;">' + t[2] + '</span><b style="flex:1;font-size:16px;font-weight:800;color:#17242b;">' + _geEsc(t[1]) + '</b><span style="font-size:13px;font-weight:700;color:#607d8b;">' + n + '</span><span aria-hidden="true" style="color:#00838f;font-weight:900;">›</span></button>'; }, off = _kh.T.filter(function(t) { return !t[3]; });
+    h += _kh.T.filter(function(t) { return t[3]; }).map(li).join('') + (off.length ? '<button type="button" aria-expanded="' + !!_kh.hid + '" onclick="_kh.hid=!_kh.hid;_khRender()" style="width:100%;min-height:46px;border:1.5px dashed #90a4ae;background:none;color:#455a64;border-radius:12px;margin:6px 0 10px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">' + (_kh.hid ? '▲ הסתר ' : '▼ עוד ') + off.length + ' נושאים שאתה לא עושה היום</button>' + (_kh.hid ? off.map(li).join('') : '') : '');
+  }
+  e.innerHTML = h;
+}
+function _khShow(k, on) { _scPost('khTopic', { k: k, on: on }).then(function(j) { _kh.v = j.v; _khTop(k)[3] = on; _khKeep(true); _kh.top = ''; _khRender(); showToast(on ? '✓ הנושא מוצג' : '✓ הנושא הוסתר. הוא נשאר בתחתית הרשימה'); }).catch(function(e) { showToast('⚠️ לא נשמר: ' + e.message, 4000); }); }
+function _khEdit(id, topic) {   // id = change a line · '' + topic = a new one
+  var x = id && _kh.I.filter(function(y) { return y[0] === id; })[0]; if (id && !x) return; _kh.ed = { id: id, t: x ? x[1] : topic, k: x ? x[2] : 'b', del: 0 }; var t = _khTop(_kh.ed.t);
+  var ov = document.getElementById('khEditOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'khEditOverlay'; document.body.appendChild(ov); }
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20072;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Heebo,sans-serif;';
+  ov.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="khEdT" style="background:#fff;border-radius:18px;width:100%;max-width:420px;max-height:90%;overflow-y:auto;direction:rtl;"><div id="khEdT" style="background:#00838f;color:#fff;padding:13px 16px;font-size:16px;font-weight:900;">' + (x ? '✏️ עריכה' : '＋ שורה חדשה') + ' · ' + _geEsc(t[1]) + '</div><div style="padding:14px 16px 16px;">' +
+    (x ? '<div style="font-size:12.5px;font-weight:800;color:#00838f;margin-bottom:6px;">' + _KH_K[x[2]] + (x[3] ? ' · ' + _geEsc(x[3]) : '') + '</div>' : '<label for="khEdK" style="display:block;font-size:13px;font-weight:800;color:#006064;margin-bottom:5px;">לאן להוסיף?</label><select id="khEdK" style="width:100%;height:46px;border:1.5px solid #80cbd2;border-radius:10px;padding:0 10px;font-size:16px;font-family:Heebo,sans-serif;background:#fff;margin-bottom:11px;">' + ['b', 'd', 'e', 'q', 'n'].map(function(k) { return '<option value="' + k + '">' + (k === 'n' ? 'הערה כללית' : _KH_K[k]) + '</option>'; }).join('') + '</select>') +
+    '<textarea id="khEdX" aria-label="הטקסט" style="width:100%;box-sizing:border-box;min-height:' + (x && x[4].length > 200 ? 230 : 110) + 'px;border:1.5px solid #80cbd2;border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.5;font-family:Heebo,sans-serif;resize:vertical;"></textarea><div id="khEdE" role="alert" style="color:#b71c1c;font-size:13px;font-weight:700;"></div>' +
+    '<div style="display:flex;gap:8px;margin-top:11px;"><button type="button" id="khEdS" onclick="_khEditOk()" style="flex:1;min-height:48px;border:none;border-radius:11px;background:#00838f;color:#fff;font-size:15px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">✓ שמור</button>' + (x ? '<button type="button" id="khEdD" onclick="_khEditDel()" style="min-height:48px;border:1.5px solid #ef9a9a;border-radius:11px;background:#fff;color:#b71c1c;padding:0 14px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">🗑 מחק</button>' : '') + '<button type="button" onclick="document.getElementById(\'khEditOverlay\').style.display=\'none\'" style="min-height:48px;border:none;border-radius:11px;background:#eceff1;color:#455a64;padding:0 14px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">ביטול</button></div></div></div>';
+  if (x) document.getElementById('khEdX').value = x[4]; else setTimeout(function() { try { document.getElementById('khEdX').focus(); } catch (e) {} }, 60);
+}
+function _khEditDone() { document.getElementById('khEditOverlay').style.display = 'none'; _khKeep(true); _khPaint(); }
+function _khEditOk() {
+  var d = _kh.ed, v = document.getElementById('khEdX').value.replace(/\s+/g, ' ').trim(), b = document.getElementById('khEdS'), er = document.getElementById('khEdE'); if (!v) { er.textContent = 'אין טקסט'; return; } b.disabled = true; b.textContent = '⏳ שומר…'; er.textContent = '';
+  _scPost('khSave', d.id ? { id: d.id, x: v } : { t: d.t, k: document.getElementById('khEdK').value, x: v }).then(function(j) { if (d.id) _kh.I.forEach(function(y) { if (y[0] === d.id) y[4] = j.item[4]; }); else _kh.I.push(j.item); _kh.v = j.v; showToast('✓ נשמר'); _khEditDone(); })
+    .catch(function(e) { b.disabled = false; b.textContent = '✓ שמור'; er.textContent = '⚠️ לא נשמר: ' + e.message; });
+}
+function _khEditDel() {
+  var d = _kh.ed, b = document.getElementById('khEdD'); if (!d.del) { d.del = 1; b.textContent = 'לחץ שוב למחיקה'; b.style.background = '#ffebee'; return; } b.disabled = true; b.textContent = '⏳';
+  _scPost('khDel', { id: d.id }).then(function(j) { _kh.I = _kh.I.filter(function(y) { return y[0] !== d.id; }); _kh.v = j.v; showToast('🗑 נמחק מהאפליקציה (נשאר בגיליון, מוסתר)', 3500); _khEditDone(); }).catch(function(e) { b.disabled = false; b.textContent = '🗑 מחק'; d.del = 0; document.getElementById('khEdE').textContent = '⚠️ לא נמחק: ' + e.message; });
+}
+function _khAsk(q) {
+  if (q) { _kh.ask = q; var i = document.getElementById('khAskQ'); if (i) i.value = q; } var s = String(_kh.ask || '').trim(); if (!s || _kh.busy) return; _kh.busy = 1; _kh.ans = null; _khRender();
+  _scPost('khAsk', { q: s }).then(function(j) { _kh.ans = { q: s, p: j.points, ids: j.ids, found: j.found }; }).catch(function(e) { _kh.ans = { q: s, err: /quota|exhausted|rate limit|429/i.test(String(e && e.message)) ? 'נגמרו בקשות ה-AI החינמיות להיום. המדריך והחיפוש עובדים כרגיל.' : (e && e.message) || 'שגיאה' }; }).then(function() { _kh.busy = 0; _khRender(); });
+}
+function _khAskRender(e) {
+  var a = _kh.ans, b = document.getElementById('khAskB'); if (b) { b.disabled = !!_kh.busy; b.style.opacity = _kh.busy ? '.5' : '1'; }
+  if (_kh.busy) { e.innerHTML = '<div role="status" style="padding:20px 4px;color:#546e7a;font-size:14.5px;font-weight:700;">⏳ מחפש בהערות שלך…</div>'; return; }
+  var eg = ['מה לבדוק לפני שסוגרים קיר גבס?', 'מה לכלול בהצעת מחיר לצבע?', 'איך אוטמים סביב חלון?', 'מה לעשות אחרי יציקת בטון?'], h = '';
+  if (a && a.err) h = '<div role="alert" style="background:#ffebee;color:#b71c1c;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700;line-height:1.5;margin-bottom:12px;">⚠️ ' + _geEsc(a.err) + '</div>';
+  else if (a) h = _khCard('<div style="font-size:13px;font-weight:800;color:#00838f;margin-bottom:6px;">' + _geEsc(a.q) + '</div>' + (a.p.length > 1 ? '<ol style="margin:0;padding:0 20px 0 0;">' + a.p.map(function(x) { return '<li style="font-size:15.5px;line-height:1.55;color:#17242b;margin-bottom:6px;">' + _geEsc(x) + '</li>'; }).join('') + '</ol>' : '<div style="font-size:15.5px;line-height:1.55;color:#17242b;">' + _geEsc(a.p[0] || 'אין על זה בהערות שלך.') + '</div>')) +
+    (a.ids.length ? _khCard('<div style="font-size:14px;font-weight:900;color:#006064;">מאיפה זה בהערות שלך</div>' + a.ids.map(function(id) { var x = _kh.I.filter(function(y) { return y[0] === id; })[0]; return x ? _khLine(x, _khTop(x[1])[1] + (x[3] ? ' · ' + x[3] : '')) : ''; }).join('')) : '');
+  e.innerHTML = h + '<div style="font-size:13px;font-weight:800;color:#546e7a;margin:4px 4px 8px;">' + (a ? 'עוד שאלות' : 'התשובה באה רק מההערות שלך. לדוגמה:') + '</div>' + eg.map(function(q) { return '<button type="button" onclick="_khAsk(this.textContent)" style="display:block;width:100%;min-height:46px;text-align:right;background:#fff;border:1.5px solid #b2dfdb;border-radius:12px;padding:9px 13px;margin-bottom:8px;font-size:14.5px;font-weight:700;color:#006064;font-family:Heebo,sans-serif;cursor:pointer;">' + q + '</button>'; }).join('');
 }
 // ── Edit Job block ──
 var _mjSup = { on: false, has: false, loaded: false, row: null };
@@ -5701,7 +6053,7 @@ function _supBoxHtml(px) {   // px = 'mj' (Edit Job) | 'aj' (New Job)
       '<div style="display:flex;gap:8px;"><div style="flex:1;min-width:0;">' + lbl('הצעת הקבלן שאושרה (לפני מע״מ)') + '<input id="' + px + '_supTotal" type="number" inputmode="decimal" oninput="_supCalc(\'' + px + '\')" style="' + inp + '"></div>' +
         '<div style="flex:0 0 84px;">' + lbl('עמלה %') + '<input id="' + px + '_supPct" type="number" inputmode="decimal" value="10" oninput="_supCalc(\'' + px + '\')" style="' + inp + '"></div></div>' +
       '<div id="' + px + 'SupRes" style="background:#fff;border:1.5px solid #b39ddb;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;font-weight:800;color:#311b92;"></div>' +
-      (px === 'mj' ? '<div id="mjSupFiles"></div>' : '<div style="font-size:11.5px;color:#7e57c2;margin-top:8px;">📎 את ההצעה שאושרה מצרפים אחרי השמירה (נפתח מיד).</div>') +
+      
     '</div></div>';
 }
 function _supEl(px, f) { return document.getElementById(px + '_sup' + f); }
@@ -5725,7 +6077,7 @@ function _oneBoxHtml(px) {
       '<span style="font-size:14px;font-weight:900;color:#4527a0;">👷 עבודת פיקוח על קבלן משנה</span>' +
       '<span id="' + px + 'OneSw" style="width:40px;height:23px;border-radius:12px;background:#ccc;position:relative;display:inline-block;flex-shrink:0;transition:background .15s;"><span id="' + px + 'OneKnob" style="position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;"></span></span></div>' +
     '<div id="' + px + 'OneBody" style="display:none;margin-top:10px;"><div id="' + px + 'WhoL" style="font-size:12.5px;font-weight:800;color:#5e35b1;margin-bottom:5px;">מי משלם לקבלן?</div>' +
-      '<div role="radiogroup" aria-labelledby="' + px + 'WhoL" style="display:flex;gap:8px;">' + b('client', 'הלקוח', 'העמלה שלי בנפרד') + b('me', 'אני', 'ה-10% שלי בתוך המחיר') + '</div>' +
+      '<div role="radiogroup" aria-labelledby="' + px + 'WhoL" style="display:flex;gap:8px;">' + b('client', 'הלקוח', 'העמלה שלי בנפרד') + b('me', 'אני', 'ה-10% שלי בתוך המחיר') + '</div>' + (px === 'mj' ? '<div id="mjSupFiles"></div>' : '<div id="ajSqBox" style="margin-top:12px;"></div>') +   // v1157
       (px === 'mj' ? _mjSubBoxHtml() : _ajSubBoxHtml()) + _supBoxHtml(px) + '</div></div>';
 }
 function _onePaint(px) {
@@ -5733,6 +6085,7 @@ function _onePaint(px) {
   sw.style.background = w ? '#5e35b1' : '#ccc'; kn.style.left = w ? '' : '3px'; kn.style.right = w ? '3px' : ''; hd.setAttribute('aria-checked', w ? 'true' : 'false'); bd.style.display = w ? 'block' : 'none';
   ['client', 'me'].forEach(function(k) { var b = document.getElementById(px + 'Who_' + k), on = w === k; if (!b) return; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.style.background = on ? '#5e35b1' : '#fff'; b.style.color = on ? '#fff' : '#4527a0'; b.style.border = '1.5px solid ' + (on ? '#5e35b1' : '#b39ddb'); });
   if (w) { _spkLoad(); _oneFields(px); }
+  if (px === 'mj') { var fb = document.getElementById('mjSupFiles'), j = _mjJobs[_mjIdx]; if (w && fb && j && !fb.getAttribute('data-sk')) _skMount('mjSupFiles', String(j.id || '').trim(), String(j.client || _mjClient || '').trim(), 'subq'); else if (fb && fb.getAttribute('data-sk')) _skRender('mjSupFiles'); } else _sqAjPaint();   // v1157
 }
 function _oneSet(px, who, prevCat, keepCat) {   // who: 'client' | 'me' | '' (off)
   var sub = _oneSub(px), sup = _supState(px), was = _oneWho(px), g = function(id) { return document.getElementById(id); };
@@ -5745,7 +6098,6 @@ function _oneSet(px, who, prevCat, keepCat) {   // who: 'client' | 'me' | '' (of
   sup.on = who === 'client'; sub.on = who === 'me'; sup.more = false;
   try { if (!was) _supAutoOn(px, prevCat); else if (!who) _supAutoOff(px, !!keepCat); } catch (e) {}   // category פיקוח + tags: for both payers, untouched when only the payer changes
   if (px === 'mj') _mjSubRender(); else _ajSubRender(); _supRender(px);
-  if (who === 'client' && px === 'mj') { var fb = g('mjSupFiles'); if (fb && !fb.getAttribute('data-sk')) { var j = _mjJobs[_mjIdx]; if (j) _skMount('mjSupFiles', String(j.id || '').trim(), String(j.client || _mjClient || '').trim(), 'subq'); } }
   var n = who === 'client' ? un : who === 'me' ? sn : null; if (n && !n.value) setTimeout(function() { try { n.focus(); } catch (e) {} }, 60);
 }
 function _supToggle(px, prevCat) { _oneSet(px, _oneWho(px) === 'client' ? '' : 'client', prevCat); }
@@ -5868,7 +6220,7 @@ function _mjSupInit(j) {
   _supRender('mj');
   var cl = String(j.client || _mjClient || '').trim(), jid = String(j.id || '').trim();
   var local = _supOf(cl, jid);
-  if (local) { _mjSup.on = true; _mjSup.has = true; _mjSup.row = local; _supFill('mj', local); _mjSup.loaded = true; _supRender('mj'); _skMount('mjSupFiles', jid, cl, 'subq'); }
+  if (local) { _mjSup.on = true; _mjSup.has = true; _mjSup.row = local; _supFill('mj', local); _mjSup.loaded = true; _supRender('mj'); }
   if (!SHEETS_URL) { _mjSup.loaded = true; return; }
   fetch(SHEETS_URL + '?action=getJobSup&jobId=' + encodeURIComponent(jid) + '&client=' + encodeURIComponent(cl) + '&_t=' + Date.now()).then(_skJson).then(function(d) {
     if (_mjJobs[_mjIdx] !== j || !document.getElementById('mj_supName')) return;
@@ -5876,7 +6228,7 @@ function _mjSupInit(j) {
       var typed = _mjSup.loaded && _mjSup.has ? _supVals('mj') : null;
       _mjSup.has = true; _mjSup.row = d.sup; _supSetLocal(d.sup);
       if (!typed || JSON.stringify(typed) === JSON.stringify(_supVals('mj'))) _supFill('mj', d.sup);
-      if (!_mjSup.on) { _mjSup.on = true; _skMount('mjSupFiles', jid, cl, 'subq'); }
+      if (!_mjSup.on) _mjSup.on = true;
     } else if (d && d.ok && !d.has && local) { _supDelLocal(cl, jid); _mjSup.has = false; _mjSup.on = false; }
     _mjSup.loaded = true; _supRender('mj');
   }).catch(function() { _mjSup.loaded = true; _supRender('mj'); });
@@ -5894,14 +6246,15 @@ function _ajSupInit() {
   if (!document.getElementById('ajSupBody')) return;   // v1130: inside the one block (ajSubWrap)
   _supRender('aj');
 }
-function _ajSupAfter(result, client, prev) {   // after addJob: save the sub's details and ask for the quotation file
+function _ajSupAfter(result, client, prev, F) {   // after addJob: save the sub's details and ask for the quotation file
   if (!_ajSup2.on) return prev;
   var id = String(result || '').trim(), okId = id && !/\s/.test(id) && !/error|not found|שגיאה|</i.test(id) && id.length <= 40;
   if (!okId) { setTimeout(function() { showToast('⚠️ פרטי הקבלן לא נשמרו — השרת לא החזיר מספר עבודה'); }, 400); return prev; }
   var v = _supVals('aj'), nw = _oneNew('aj'); v.on = '1';
   return Promise.resolve(prev).then(function() { return _supSave(client, id, v); })
-    .then(function() { setTimeout(function() { _supAsk([{ client: client, jobId: id, nw: nw }], true); }, 700); })
-    .catch(function(e) { showToast('⚠️ פרטי הקבלן לא נשמרו: ' + e.message); });
+    .then(function() { if (F && F.length) return; setTimeout(function() { _supAsk([{ client: client, jobId: id, nw: nw }], true); }, 700); })
+    .catch(function(e) { showToast('⚠️ פרטי הקבלן לא נשמרו: ' + e.message); })
+    .then(function() { if (F && F.length) return _sqSendUi(client, [id], F, 'הצעה שאושרה', function() { if (nw) _oneAsk(client, id, nw); }); });   // v1157: the file is here already → no question about it
 }
 // ── v1124: SUPPLIER CARD LINK 📲 — the subcontractor fills in his own details (Apps Script v270 + kablan.html) ──────────────────
 // 👷 (kind 'sup') and 🤝 (kind 'sub'). _scAsk → a personal link (30 days) sent on WhatsApp. When he taps "סיום ושליחה" the server fills the job;
@@ -6508,7 +6861,7 @@ function _sdRender() {
           '<div style="font-size:12px;color:#607d8b;margin-top:1px;">' + (x.contact ? _geEsc(x.contact) + ' · ' : '') + (n === 1 ? 'עבודה אחת' : n + ' עבודות') + (x.sup.length ? ' · 👷 ' + x.sup.length : '') + (x.subs.length ? ' · 🤝 ' + x.subs.length : '') + (comm ? ' · עמלות ' + _supMoney(comm) : '') + '</div></div>' +
         (tel ? '<a href="tel:' + tel + '" onclick="event.stopPropagation()" aria-label="התקשר" style="flex:none;background:#ede7f6;color:#4527a0;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:800;text-decoration:none;">📞 ' + _geEsc(x.phone) + '</a>' : '') +
         '<span style="color:#9575cd;font-size:13px;">' + (open ? '▲' : '▼') + '</span></div>' + _cdRowHtml(x.name) +
-      (open ? '<div style="border-top:1px solid #eee;padding:6px 13px 10px;">' +
+      (open ? '<div style="border-top:1px solid #eee;padding:6px 13px 10px;"><button type="button" data-n="' + _stgAttr(x.name) + '" onclick="_sqPick({ctx:\'dir\',px:\'dir\',name:this.getAttribute(\'data-n\')})" style="width:100%;min-height:46px;margin:5px 0 4px;border:1.5px dashed #9575cd;background:#fff;color:#5e35b1;border-radius:10px;font-size:14px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">📎 הוסף הצעת מחיר שלו</button>' +   // v1157
         x.sup.map(function(r) {
           var a = _stgAttr(r.client).replace(/'/g, ''), c = _stgAttr(r.jobId).replace(/'/g, '');
           return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f3f1f8;">' +
@@ -6519,7 +6872,7 @@ function _sdRender() {
             '<button onclick="document.getElementById(\'subDirOverlay\').style.display=\'none\';_supOpenJob(\'' + a + '\',\'' + c + '\')" style="flex:none;border:1px solid #b39ddb;background:#fff;color:#4527a0;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">עבודה ›</button></div>';
         }).join('') +
         x.subs.map(function(r) {
-          return '<div style="padding:7px 0;border-bottom:1px solid #f3f1f8;font-size:12.5px;"><b>🤝 ' + _geEsc(r.jobId) + ' · ' + _geEsc(r.client) + '</b> <span style="color:#e65100;font-weight:700;">' + (r.cost ? 'עלות ' + _supMoney(r.cost) : '') + (r.paid ? ' · שולם' : r.cost ? ' · לא שולם' : '') + '</span></div>';
+          return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f3f1f8;font-size:12.5px;"><div style="flex:1;min-width:0;"><b>🤝 ' + _geEsc(r.jobId) + ' · ' + _geEsc(r.client) + '</b> <span style="color:#e65100;font-weight:700;">' + (r.cost ? 'עלות ' + _supMoney(r.cost) : '') + (r.paid ? ' · שולם' : r.cost ? ' · לא שולם' : '') + '</span></div>' + (r.files ? '<button onclick="_supFilesOpen(\'' + _stgAttr(r.client).replace(/'/g, '') + '\',\'' + _stgAttr(r.jobId).replace(/'/g, '') + '\')" aria-label="הצעת הקבלן" style="flex:none;border:none;background:#ede7f6;color:#4527a0;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;">📄</button>' : '') + '</div>';   // v1157: his file
         }).join('') + '</div>' : '') +
     '</div>';
   }).join('');
@@ -6736,7 +7089,7 @@ function _ajSubCalc() {
     '<small style="display:block;color:#666;font-weight:500;font-size:11px;">' + (done ? 'העבודה "בוצע" — הקבלן נספר כעלות' : 'הקבלן ייספר כעלות כשהעבודה תהיה "בוצע"') + '</small>';
 }
 function _ajSubInit() {   // called every time the New Job form opens: off, empty, names list refreshed
-  _ajSub = { on: false };
+  _ajSub = { on: false }; _ajSqF = [];   // v1157
   var w = document.getElementById('ajSubWrap'); if (!w) return;
   w.innerHTML = _oneBoxHtml('aj'); _ajSubRender(); _spkLoad();
   if (!SHEETS_URL) return;
@@ -7517,7 +7870,7 @@ function _checkPikuachCategory() {
 
 function updateAddJobBtn() { try { _ajSubCalc(); } catch (_eAjSC) {} var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var allFilled = category && price && qty && hours && po; var anyFilled = category || price || qty || hours || po; var btn = document.getElementById('addJobSubmitBtn'); var msg = document.getElementById('addJobStatusMsg'); var hint = document.getElementById('addJobStatusHint'); var sel = document.getElementById('addJobStatus'); var restrictedStatuses = ['ממתין לביצוע', 'בתהליך ביצוע', 'בוצע']; for (var i = 0; i < sel.options.length; i++) { var opt = sel.options[i]; if (restrictedStatuses.indexOf(opt.value) !== -1) { opt.disabled = !allFilled; } } if (!allFilled && restrictedStatuses.indexOf(sel.value) !== -1) { sel.value = 'ממתין להצעה'; } if (hint) hint.style.display = allFilled ? 'none' : 'block'; if (allFilled) { btn.textContent = '✓ Add to Sheet & Day'; btn.style.background = '#111'; btn.style.color = '#fff'; /* v1036: was black text on black */ msg.style.display = 'none'; } else if (anyFilled) { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#fff8e1'; msg.style.border = '1px solid #f0c040'; msg.style.color = '#7a5c00'; msg.textContent = '⚠️ Some fields missing — project will be saved to sheet but not added to day. Fill all fields to add to day.'; } else { btn.textContent = '💾 Save to Sheet Only'; btn.style.background = '#555'; btn.style.color = '#fff'; msg.style.display = 'block'; msg.style.background = '#f5f5f5'; msg.style.border = '1px solid #ddd'; msg.style.color = '#888'; msg.textContent = 'Fill category, price, quantity, estimated hours and PO number to add the project to day.'; } }
 
-function submitAddJob() { try { _supAutoPrice('aj'); } catch (_eSa) {} var _ajNw = null; try { _ajNw = _oneNew('aj'); } catch (_eNw) {} /* v1130 */ var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('👷 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else { showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); if (_ajNw) setTimeout(function() { _oneAsk(client, _ajNewId, _ajNw); }, 700); /* v1130 */ } }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } try { _ajP = _ajSupAfter(result, client, _ajP); } catch (_eSuA) {} /* v1109 👷 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
+function submitAddJob() { try { _supAutoPrice('aj'); } catch (_eSa) {} var _ajNw = null; try { _ajNw = _oneNew('aj'); } catch (_eNw) {} /* v1130 */ var _ajF = _oneWho('aj') ? _ajSqF.slice() : []; /* v1157 */ var client = document.getElementById('addJobClient').value; var desc = document.getElementById('addJobDesc').value.trim(); var status = document.getElementById('addJobStatus').value; var category = document.getElementById('addJobCategory').value; var price = document.getElementById('addJobPrice').value; var qty = document.getElementById('addJobQty').value; var hours = document.getElementById('addJobHours').value; var po = document.getElementById('addJobPO').value.trim(); var quote = (document.getElementById('addJobQuote')||{value:''}).value.trim(); if (!client) { showToast('Please select a client'); return; } if (!desc) { showToast('Please enter a description'); return; } if (!status) { showToast('Please select a status'); return; } if (_ajSub.on && !(document.getElementById('aj_subName') || { value: '' }).value.trim()) { showToast('👷 הזן שם קבלן או כבה את המתג'); try { document.getElementById('aj_subName').focus(); } catch (_eF) {} return; } /* v1052 */ if (!_ajTags.length) { var _ajb = document.getElementById('ajTagsBox'); if (_ajb) { _ajb.setAttribute('data-warn', '1'); ajTagsRender(); _ajb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } showToast('🏷 בחר לפחות תגית אחת'); return; } /* v1009 */ var statusMap = {'In Progress':'בתהליך ביצוע','Pending':'ממתין לביצוע','Waiting for Quote':'ממתין להצעה','Quote Given':'ניתנה הצעה','Done':'בוצע','Ready to Invoice':'להוציא חש'}; var statusHe = statusMap[status] || status; var allFilled = category && price && qty && hours && po; var btn = document.getElementById('addJobSubmitBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var canAddToDay = (statusHe === 'ממתין לביצוע' || statusHe === 'בתהליך ביצוע'); var params = '?action=addJob&client=' + encodeURIComponent(client) + '&desc=' + encodeURIComponent(desc) + '&st=' + encodeURIComponent(statusHe) + '&ca=' + encodeURIComponent(category) + '&pr=' + encodeURIComponent(price) + '&qt=' + encodeURIComponent(qty) + '&eh=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po) + '&iq=' + encodeURIComponent(quote) + '&incomeMode=' + encodeURIComponent(_addJobCalcMode); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function(result) { btn.disabled = false; var _ajP = null; try { _ajP = _ajSaveTags(result, client); } catch (_eAj) {} /* v1009 */ var _ajSq = ''; try { _ajSq = _ajSubParams(); } catch (_eSq) {} if (_ajSq) { var _ajNewId = String(result || '').trim(), _ajOkId = _ajNewId && !/\s/.test(_ajNewId) && !/error|not found|שגיאה|</i.test(_ajNewId) && _ajNewId.length <= 40; /* v1052: the subcontractor is saved right after the tags (one request at a time on the server); its cost sync reads the new status */ if (_ajOkId) _ajP = Promise.resolve(_ajP).then(function() { return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(_ajNewId) + '&client=' + encodeURIComponent(client) + _ajSq).then(function(r) { return r.text(); }).then(function(sr) { if (sr !== 'OK') showToast('⚠️ הקבלן לא נשמר: ' + sr + ' — הוסף אותו בעריכת העבודה'); else showToast('💾 ' + _ajNewId + ' · 🤝 ' + 'קבלן נשמר'); if (_ajF.length) return _sqSendUi(client, [_ajNewId], _ajF, 'הצעת הקבלן', function() { if (sr === 'OK' && _ajNw) _oneAsk(client, _ajNewId, _ajNw); }); /* v1157 */ if (sr === 'OK') { if (_ajNw) setTimeout(function() { _oneAsk(client, _ajNewId, _ajNw); }, 700); /* v1130 */ } }).catch(function() { showToast('⚠️ שמירת הקבלן נכשלה — הוסף אותו בעריכת העבודה'); }); }); else setTimeout(function() { showToast('⚠️ הקבלן לא נשמר — השרת לא החזיר מספר עבודה'); }, 300); } try { _ajP = _ajSupAfter(result, client, _ajP, _ajF); } catch (_eSuA) {} /* v1109 👷 */ /* v1016: status Done → invoice status 'להוציא חש', sequenced AFTER the tag save (the server handles one request at a time) */ if (statusHe === 'בוצע') { var _ajId = String(result || '').trim(); var _ajValid = _ajId && !/\s/.test(_ajId) && !/error|not found|שגיאה|</i.test(_ajId) && _ajId.length <= 40; Promise.resolve(_ajP).then(function() { setTimeout(function() { if (_ajValid) setInvoiceStatusOnDone({ jobId: _ajId, jobClient: client }); else showToast('⚠️ סטטוס חשבונית לא עודכן — בדוק את העבודה בעריכת עבודה'); }, 500); }); } document.getElementById('addJobOverlay').style.display = 'none'; var qEl = document.getElementById('addJobQuote'); if (qEl) qEl.value = ''; if (allFilled) { if (canAddToDay) { var job = { id: result, desc: desc, client: client, hours: parseFloat(hours) || 0 }; addJobAsProject(job); } else { renderSetup(); showToast('✓ ' + result + ' — saved to sheet'); } } else { renderSetup(); showToast('💾 ' + result + ' — saved to sheet'); } }).catch(function() { btn.textContent = allFilled ? '✓ Add to Sheet & Day' : '💾 Save to Sheet Only'; btn.disabled = false; showToast('Failed to add job'); }); }
 
 function setInvoiceStatusOnDone(project) { if (!SHEETS_URL || !project.jobId) return; fetch(SHEETS_URL + '?action=setInvoiceStatus&jobId=' + encodeURIComponent(project.jobId) + '&client=' + encodeURIComponent(project.jobClient || project.client) + '&invoiceStatus=' + encodeURIComponent('להוציא חש')).then(function(r) { return r.text(); }).then(function(res) { if (res === 'OK') showToast('✓ יצאה חשבונית → להוציא חש'); else showToast('Invoice status: ' + res); }).catch(function() { showToast('⚠️ Invoice status update failed'); }); }
 // v1037: un-ending a project on the day screen puts the sheet status back to בתהליך ביצוע; AS v244 then clears the end date,
@@ -8492,7 +8845,7 @@ function renderProjectBtns() {
       (p._expensesOn === 'client' ? '<div style="margin-bottom:6px;"><span style="font-size:10px;font-weight:700;background:#ffebee;color:#c62828;padding:3px 8px;border-radius:6px;border:1px solid #ef9a9a;">💰 הוצאות → לקוח</span></div>' : (p._expensesOn === 'me' ? '<div style="margin-bottom:6px;"><span style="font-size:10px;font-weight:700;background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:6px;border:1px solid #a5d6a7;">💸 הוצאות → עלי</span></div>' : '')) +
         (!p.done ? '<button onclick="event.stopPropagation();openProjectAI('+i+')" style="background:#0d47a1;color:#fff;border:none;border-radius:10px;padding:5px 11px;font-size:11px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">💫 AI</button>' : '') +
       '</div></div>' +
-      _supDcBox(p) +   // v1109 👷
+      _supDcBox(p) + _khDc(p) +   // v1109 👷 · v1158 ☑️
       _hrClock(p, i, todayMs, tillNowMs) +   // v1149
       _tePanelHtml(i, p) +
       '<div style="margin-bottom:12px;">' +
@@ -15768,7 +16121,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 283;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 285;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -15825,7 +16178,7 @@ function _skMount(boxId, jobId, client, kind) {   // v1109: kind 'subq' = the ap
 function _skRender(boxId) {
   var el = document.getElementById(boxId); if (!el) return;
   var k = el.getAttribute('data-sk'), l = _skLists[k], q = el.getAttribute('data-kind') === 'subq';   // v1109
-  var head = '<div style="display:flex;align-items:center;gap:6px;margin:4px 0 8px;"><div style="font-size:13px;font-weight:900;color:' + (q ? '#4527a0' : '#0d47a1') + ';">' + (q ? '📎 הצעת הקבלן שאושרה' : '📐 סקיצות') + (l && l.length ? ' (' + l.length + ')' : '') + '</div></div>';
+  var head = '<div style="display:flex;align-items:center;gap:6px;margin:4px 0 8px;"><div style="font-size:13px;font-weight:900;color:' + (q ? '#4527a0' : '#0d47a1') + ';">' + (q ? '📎 הצעת הקבלן' + (boxId === 'mjSupFiles' && _oneWho('mj') === 'me' ? '' : ' שאושרה') : '📐 סקיצות') + (l && l.length ? ' (' + l.length + ')' : '') + '</div></div>';
   var body = l === undefined ? '<div id="' + boxId + '_msg" style="font-size:12px;color:#90a4ae;">⏳ טוען…</div>'
     : l === null ? '<div id="' + boxId + '_msg" style="font-size:12px;color:#c62828;">⚠️ לא נטען</div>'
     : l.length ? '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;">' + l.map(function(x, i) { return _skThumbHtml(x, "_skOpen('" + boxId + "'," + i + ")"); }).join('') + '</div>'
@@ -15834,12 +16187,12 @@ function _skRender(boxId) {
   el.innerHTML = '<div style="background:' + (q ? '#fff' : '#f5f9fc') + ';border:1px solid ' + (q ? '#d1c4e9' : '#dbe7ef') + ';border-radius:12px;padding:10px 12px;margin-top:10px;direction:rtl;font-family:Heebo,sans-serif;">' + head + body +
     (q ? '' : '<button type="button" onclick="_dwJob(\'' + boxId + '\')" style="' + btn + 'width:100%;margin-top:10px;background:#f0c020;color:#111;border:none;">✏️ צייר סקיצה</button>') +   // v1147
     '<div style="display:flex;gap:8px;margin-top:' + (q ? 10 : 8) + 'px;">' +
-      '<button onclick="_skPaste(\'' + boxId + '\')" style="' + btn + 'background:' + (q ? '#5e35b1' : '#0d47a1') + ';color:#fff;border:none;">' + (q ? '📋 הדבק' : '📋 הדבק סקיצה') + '</button>' +
-      '<button onclick="document.getElementById(\'' + boxId + '_file\').click()" style="' + btn + 'background:#fff;color:' + (q ? '#5e35b1' : '#0d47a1') + ';border:1.5px solid ' + (q ? '#5e35b1' : '#0d47a1') + ';">➕ מתמונות / קבצים</button>' +
+      '<button onclick="_skPaste(\'' + boxId + '\')" style="' + btn + (q ? 'background:#fff;color:#5e35b1;border:1.5px solid #5e35b1;' : 'background:#0d47a1;color:#fff;border:none;') + '">' + (q ? '📋 הדבק' : '📋 הדבק סקיצה') + '</button>' +
+      '<button onclick="document.getElementById(\'' + boxId + '_file\').click()" style="' + btn + (q ? 'order:-1;background:#5e35b1;color:#fff;border:none;' : 'background:#fff;color:#0d47a1;border:1.5px solid #0d47a1;') + '">' + (q ? '📎 הוסף הצעה' : '➕ מתמונות / קבצים') + '</button>' +
     '</div>' +
     '<input id="' + boxId + '_file" type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="_skPicked(\'' + boxId + '\',this)">' +
     '<div id="' + boxId + '_paste" style="display:none;margin-top:8px;"></div>' +
-    '<div style="font-size:10.5px;color:#90a4ae;margin-top:6px;">מ-WhatsApp: לחיצה ארוכה על התמונה ← העתק, ואז "📋 הדבק סקיצה".</div></div>';
+    '<div style="font-size:10.5px;color:#90a4ae;margin-top:6px;">' + (q ? 'PDF או תמונה. ה-AI קורא שם ומחיר, ואתה בודק.' : 'מ-WhatsApp: לחיצה ארוכה על התמונה ← העתק, ואז "📋 הדבק סקיצה".') + '</div></div>';
 }
 function _skPaste(boxId) {
   var showBox = function() {   // fallback: a box to long-press → Paste
@@ -15865,8 +16218,10 @@ function _skOnPaste(ev, boxId) {
   var p = document.getElementById(boxId + '_paste'); if (p) { p.style.display = 'none'; p.innerHTML = ''; }
   if (f) _skPrepare(boxId, f); else showToast('📋 אין תמונה בלוח');
 }
+function _sqOf(boxId) { var el = document.getElementById(boxId); return { ctx: boxId === 'mjSupFiles' ? 'mj' : 'dir', px: 'mj', jobId: el.getAttribute('data-job'), client: el.getAttribute('data-client') }; }   // v1157
 function _skPicked(boxId, input) {
   var fs = Array.prototype.slice.call(input.files || []); input.value = '';
+  if (fs.length && (document.getElementById(boxId) || input).getAttribute('data-kind') === 'subq') { _sqFiles(fs, _sqOf(boxId)); return; }   // v1157
   var next = function() { var f = fs.shift(); if (f) _skPrepare(boxId, f, next); };
   next();
 }
@@ -15887,6 +16242,7 @@ function _skShrink(blob, max, q) {   // → Promise<Blob jpeg>
 function _skB64(blob) { return new Promise(function(res, rej) { var r = new FileReader(); r.onload = function() { res(String(r.result)); }; r.onerror = rej; r.readAsDataURL(blob); }); }
 function _skPrepare(boxId, file, after) {
   var el = document.getElementById(boxId); if (!el) return;
+  if (el.getAttribute('data-kind') === 'subq') { _sqFiles([file], _sqOf(boxId)); return; }   // v1157
   var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
   if (!isPdf && !/^image\//.test(file.type || '')) { showToast('⚠️ רק תמונה או PDF'); if (after) after(); return; }
   if (isPdf && file.size > 10 * 1024 * 1024) { showToast('⚠️ ה-PDF גדול מ-10MB'); if (after) after(); return; }
@@ -15981,7 +16337,7 @@ function _skViewRender() {
       (l.length > 1 ? '<button onclick="_skStep(-1)" aria-label="הקודם" style="' + nb + '">›</button>' : '') +
       (x.kind !== 'subq' && x.mime !== 'application/pdf' ? '<button onclick="_dwOnSketch()" style="' + nb + 'flex:1;">✏️ צייר</button>' : '') +   // v1147
       '<button onclick="_skShare()" style="' + nb + 'flex:1;">📤 שתף</button>' +
-      '<button id="skDelBtn" onclick="_skDelete()" style="' + nb + 'flex:1;' + (v.del ? 'background:#c62828;' : '') + '">' + (v.del ? 'לחץ שוב למחיקה' : '🗑 מחק') + '</button>' +
+      (v.k === 'sqtmp' ? '' : '<button id="skDelBtn" onclick="_skDelete()" style="' + nb + 'flex:1;' + (v.del ? 'background:#c62828;' : '') + '">' + (v.del ? 'לחץ שוב למחיקה' : '🗑 מחק') + '</button>') +
       (l.length > 1 ? '<button onclick="_skStep(1)" aria-label="הבא" style="' + nb + '">‹</button>' : '') + '</div>';
   ov.style.display = 'flex';
   _skFetch(x).then(function(b) {
@@ -18175,9 +18531,9 @@ function _bfForm(j, ai, why) {
   else if (!tools.length) tools = (getCategoryTools()[cat] || []).slice(0, 8);
   var ban = why ? _bfBanner('fail', why) : got && st.some(function(x) { return !x.length; }) ? _bfBanner('fail', 'part') : '';
   try {
-    body.innerHTML = '<div id="bfTop">' + ban + '</div>' + _qsSubBannerHtml(j._sub) + (j._forQuotation ? '<div id="dqPre"></div>' : '') + _renderPreSurveyBodyAI(ai.descSummary || '', steps, keys, tools, mats, L.join(' | '), cat, L);
+    body.innerHTML = '<div id="bfTop">' + ban + '</div>' + _qsSubBannerHtml(j._sub) + (j._forQuotation ? '<div id="dqPre"></div><div id="khBody" style="padding:0 2px;"></div>' : '') + _renderPreSurveyBodyAI(ai.descSummary || '', steps, keys, tools, mats, L.join(' | '), cat, L);
     body.querySelectorAll('[data-val]').forEach(function(el) { if (el.dataset.val) el.value = el.dataset.val; });
-    body.scrollTop = 0; _dqRender();   // v1147
+    body.scrollTop = 0; _dqRender(); _khBrief('khBody', L.join(' '));   // v1147 · v1158
   } catch (e2) {
     body.innerHTML = '<div style="padding:16px;direction:rtl;"><div style="color:#c62828;font-size:13px;margin-bottom:12px;">⚠️ ' + _geEsc(e2.message || 'error') + '</div>' +
       '<button onclick="_submitBriefing()" style="width:100%;padding:13px;background:#6a1b9a;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;">המשך ←</button></div>';
@@ -18582,7 +18938,7 @@ function submitPreProjectSurvey() {
 // Saving the quotation saves him to its jobs the same way the job card does: client pays → setJobSup (Supervision), I pay → setJobSub (Suby Payments);
 // the amount is divided by the price of the rows. Both: category פיקוח + the two tags. The price is only suggested; a tap puts it in the rows.
 var _QS_MAT = { me: 'אני קונה ומקבל החזר מהלקוח', client: 'הלקוח קונה ישירות', incl: 'כלול במחיר הקבלן' };
-function _qoNew() { return { who: '', name: '', contact: '', phone: '', desc: '', amt: '', pct: '10', mat: '', more: false, from: null }; }
+function _qoNew() { return { who: '', name: '', contact: '', phone: '', desc: '', amt: '', pct: '10', mat: '', more: false, from: null, files: [] }; }
 var _qo = _qoNew(), _qoNext = null;
 var _QO_T = {
   qp: { dir: 'rtl', head: '👷 עבודת פיקוח על קבלן משנה', who: 'מי משלם לקבלן?', client: 'הלקוח', clientS: 'העמלה שלי בנפרד', me: 'אני', meS: 'ה-10% שלי בתוך המחיר', name: 'קבלן (שם העסק)', ph: 'בחר קבלן או הקלד חדש', contact: 'איש קשר', phone: 'טלפון', desc: 'מה הקבלן מבצע',
@@ -18618,7 +18974,7 @@ function _qoBox(px) {
   var opt = function(v, cur, t, u, js) { var s = cur === v; return '<button type="button" role="radio" aria-checked="' + s + '" onclick="' + js + '" style="flex:1;min-width:0;min-height:44px;padding:7px 5px;border-radius:10px;border:1.5px solid ' + (s ? '#6a1b9a' : '#cdb8d6') + ';background:' + (s ? '#6a1b9a' : '#fff') + ';color:' + (s ? '#fff' : '#6a1b9a') + ';font-family:Heebo,sans-serif;line-height:1.3;cursor:pointer;"><b style="display:block;font-size:' + (u ? '14.5' : '13') + 'px;font-weight:' + (u ? 900 : 700) + ';">' + t + '</b>' + (u ? '<span style="font-size:11.5px;font-weight:600;">' + u + '</span>' : '') + '</button>'; };
   return '<div dir="' + L.dir + '" role="switch" tabindex="0" aria-checked="' + on + '" onclick="_qoWho(_qo.who?\'\':\'client\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;cursor:pointer;"><span style="font-size:15px;font-weight:900;color:#6a1b9a;">' + L.head + '</span>' +
       '<span style="width:44px;height:26px;border-radius:13px;background:' + (on ? '#6a1b9a' : '#c9bfce') + ';position:relative;flex:none;"><span style="position:absolute;top:3px;' + (on ? 'right' : 'left') + ':3px;width:20px;height:20px;border-radius:50%;background:#fff;"></span></span></div>' +
-    (!on ? '' : '<div style="margin-top:11px;">' + lab(L.who) + '<div dir="' + L.dir + '" role="radiogroup" aria-label="' + L.who + '" style="display:flex;gap:8px;margin-bottom:12px;">' + opt('client', q.who, L.client, L.clientS, "_qoWho('client')") + opt('me', q.who, L.me, L.meS, "_qoWho('me')") + '</div>' +
+    (!on ? '' : '<div style="margin-top:11px;">' + lab(L.who) + '<div dir="' + L.dir + '" role="radiogroup" aria-label="' + L.who + '" style="display:flex;gap:8px;margin-bottom:12px;">' + opt('client', q.who, L.client, L.clientS, "_qoWho('client')") + opt('me', q.who, L.me, L.meS, "_qoWho('me')") + '</div>' + _sqBoxHtml('qo', px, q.files || []) +   // v1157
       '<div>' + lab(L.name) + '<input id="' + px + '_qoName" autocomplete="off" dir="auto" data-qo="name" value="' + _cpE(q.name) + '" placeholder="' + L.ph + '" oninput="_qoIn(this)" onchange="_qoName(this.value)" ' + inp + '></div><div id="' + px + 'QoWho"></div>' +
       '<div dir="' + L.dir + '" style="display:flex;gap:8px;margin-top:11px;">' + f('amt', L.amt, 'type="number" inputmode="decimal" min="0" ') + '<div style="flex:0 0 88px;">' + f('pct', q.who === 'client' ? L.pctC : L.pctM, 'type="number" inputmode="decimal" min="0" ') + '</div></div>' +
       '<div id="' + px + 'QoRes" dir="' + L.dir + '" role="status" style="background:#faf6fc;border:1.5px solid #cdb8d6;border-radius:10px;padding:10px 11px;margin-top:9px;font-size:14px;font-weight:800;color:#4a1270;line-height:1.5;"></div>' +
@@ -18681,9 +19037,11 @@ function _qoSave(jobIds, rows, client) {   // the quotation's rows are in the sh
     return off('me').then(function() { return _supSave(client, x.id, { on: '1', name: nm, contact: q.contact.trim(), phone: q.phone.trim(), desc: q.desc.trim(), total: sh[i] || '', pct: String(q.pct).trim() === '' ? 10 : q.pct }); });
   };
   return J.reduce(function(p, x, i) { return p.then(function() { return one(x, i).catch(function() { return new Promise(function(z) { setTimeout(z, 1500); }).then(function() { return one(x, i); }); }); }).catch(function() { bad.push(x.id); }); }, Promise.resolve()).then(function() {
+    var F = q.who ? q.files || [] : [], okI = J.map(function(x) { return x.id; }).filter(function(id) { return bad.indexOf(id) < 0; }), lb = q.who === 'me' ? 'הצעת הקבלן' : 'הצעה שאושרה', up = F.length && okI.length ? _sqSend(client, okI, F, lb) : Promise.resolve([]);   // v1157: his file goes to each of the jobs
     if (bad.length) { _qoNext = function() { _qoFail(q, bad, function() { var keep = _qo; _qo = q; var k = jobIds.map(function(id) { return bad.indexOf(String(id || '').trim()) < 0 ? '' : id; }), part = 0; J.forEach(function(x, i) { if (bad.indexOf(x.id) >= 0) part += +sh[i] || 0; }); q.amt = part || ''; var r = _qoSave(k, rows, client); _qo = keep; r.then(_qoFollow); }); }; return; }
     if (!q.who) return; showToast('👷 ' + nm + ' saved to ' + J.map(function(x) { return x.id; }).join(', '), 3500);
     _spkAt = 0; _spkLoad(); try { _whoLoad(true); _scSoon(); } catch (e) {}
+    if (F.length) { _qoNext = function() { up.then(function(no) { _sqDone(client, okI, no, lb, true, function() { if (fresh) _oneAsk(client, J[0].id, { kind: q.who === 'client' ? 'sup' : 'sub', name: nm }); }); }); }; return; }   // v1157
     _qoNext = function() { if (q.who === 'client') _supAsk(J.map(function(x) { return { client: client, jobId: x.id, nw: fresh ? { kind: 'sup', name: nm } : null }; }), true); else if (fresh) _oneAsk(client, J[0].id, { kind: 'sub', name: nm }); };
   });
 }
@@ -18748,7 +19106,7 @@ function openQuotationWithSurvey() {
       '<div id="qsCatRetry" style="display:none;font-size:11px;color:#c00;margin-top:4px;direction:rtl;">⚠️ טעינה נכשלה — <span onclick="_loadQsCategories(document.getElementById(\'qsClient\').value)" style="text-decoration:underline;cursor:pointer;">נסה שוב</span></div></div>' +
     '<div id="dqPre"></div>' +   // v1147
     '<div id="qpOne" style="border:1.5px solid #cdb8d6;background:#faf6fc;border-radius:12px;padding:10px 12px;"></div>' +   // v1153
-    '<div id="qsGoal"></div>' +   // v1142
+    '<div id="qsGoal"></div><div id="khSurvey"></div>' +   // v1142 · v1158
     '</div>' +
     '<button onclick="_analyzeForQuotation()" style="width:100%;padding:13px;background:#6a1b9a;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;margin-bottom:8px;">🤖 נתח ועבור להצעת מחיר</button>' +
     '<button onclick="_skipToQuotation()" style="width:100%;padding:10px;background:transparent;border:none;font-size:13px;color:#aaa;cursor:pointer;font-family:Heebo,sans-serif;">Skip — Go straight to quotation</button>';
@@ -19038,7 +19396,7 @@ function _pgWatch() {   // on opening the briefing
 }
 function _pgLine(d) { var k = String(d || '').trim(); return _pg.lines[k] || (_pg.lines[k] = { h: '', m: '' }); }
 function _pgSurvey() {
-  var el = document.getElementById('qsGoal'); if (!el) return; if (!_pg.jobs && !_pg.err) _pgLoad();   // the first try may have failed
+  var el = document.getElementById('qsGoal'); if (!el) return; try { _khBrief('khSurvey', _getQsLines().join(' ')); _khLoad(); } catch (_eKb) {} if (!_pg.jobs && !_pg.err) _pgLoad();   // the first try may have failed
   var cat = (document.getElementById('qsCat') || {}).value || '', client = (document.getElementById('qsClient') || {}).value || '', sub = !!_qo.who;
   _getQsLines().forEach(function(d) { var v = _pgLine(d); v.cat = cat; v.sub = sub; });   // the quotation form asks for these
   var info = '', typed = _getQsLines(), tiny = 'font-size:12.5px;line-height:1.5;border-radius:10px;padding:8px 11px;margin-top:8px;direction:rtl;';
