@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1163</title>
+<title>י.ב.אחזקות — v1164</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -620,10 +620,10 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1163
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1164
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v288 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v289 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -631,6 +631,13 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1164 · 29/12/2026 · דורש Apps Script v289 (v1164 כולל את v1037–v1163)
+• 🔐 אחרי 5 סיסמאות או קודים שגויים ברצף הכניסה נעצרת ל-15 דקות, ואחר כך ל-30 ול-60. מכשיר שכבר נכנס בעבר נספר בנפרד, כך שזר לא יכול לנעול אותך בחוץ
+• הסיסמה כבר לא נשלחת בתוך כתובת הבקשה
+• הכניסה נשמרת 7 ימים, או 30 עם "Remember me" (במקום 30 ו-90). אחרי העדכון נכנסים פעם אחת מחדש בכל מכשיר
+• כפתור חדש ב-Profile › Security: "Sign out all other devices"
+• מייל על כל כניסה, ועל ניסיונות כניסה שגויים חוזרים
+
 v1163 · 29/12/2026 · דורש Apps Script v288 (v1163 כולל את v1037–v1162)
 • 🧾 חשבונית מס לא יוצאת בלי איש קשר בכספית: האפליקציה עוצרת לפני השליחה ומראה לאיזה לקוח לבחור. לקוח שלא נמצא ברשימה — קודם מוסיפים אותו בכספית
 • "occasional client": איש הקשר שנבחר משמש רק לחשבונית הזאת, ובפעם הבאה בוחרים מחדש
@@ -2570,7 +2577,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1163</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1164</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3429,7 +3436,7 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
 <script>
 // ── v1161: the sign-in goes with every request ────────────────────────────────────────────────────────────────────────
 // The innermost fetch layer (all others wrap it). Apps Script: adds the session token; an answer {ok:false,error:"AUTH"} opens the sign-in
-// screen and FAILS the request, so a save that was refused is never taken for a save that worked. Caspit worker: adds the 24-hour pass that
+// screen and FAILS the request, so a save that was refused is never taken for a save that worked. Caspit worker: adds the 2-hour pass that
 // Apps Script gives (workerToken); nothing is added while the server has no worker key.
 (function () {
   var raw = window.fetch, PASS = 'yb_wkPass', asking = null;
@@ -3450,7 +3457,7 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
     var show = function () {
       var l = document.getElementById('loginScreen'), m = document.getElementById('loginError'); if (!l) return;
       l.style.display = 'flex';
-      if (m) { m.textContent = 'צריך להתחבר שוב. מה ששמור במכשיר לא נמחק.'; m.style.display = 'block'; }
+      if (m && used && m.style.display !== 'block') { m.textContent = 'צריך להתחבר שוב. מה ששמור במכשיר לא נמחק.'; m.style.display = 'block'; }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
   }
@@ -3486,11 +3493,11 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
   };
   var last = 0;
   function keep() {   // renewed long before it is needed; while the server has no worker key, asked at most every 30 minutes
-    var p = pass(); if (document.visibilityState !== 'visible' || good(p, 12 * 3600000)) return;
+    var p = pass(); if (document.visibilityState !== 'visible' || good(p, 45 * 60000)) return;
     if (Date.now() - last < (p && p.on ? 60000 : 1800000)) return;
     last = Date.now(); ask();
   }
-  setTimeout(keep, 6000); setInterval(keep, 3600000);
+  setTimeout(keep, 6000); setInterval(keep, 1800000);
   document.addEventListener('visibilitychange', function () { setTimeout(keep, 4000); });
 })();
 </script>
@@ -13079,7 +13086,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 288 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 288 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 288 ? '' : ' — האפליקציה מצפה ל-v288'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 289 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 289 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 289 ? '' : ' — האפליקציה מצפה ל-v289'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -13124,6 +13131,7 @@ function copyAppScript() {
     'updateQuote (POST; caspitDoc, client, desc, price[, noMail:true = change the quote, do not e-mail the PDF])',
     'getGrossProfitSummary (&period, &scope, &undated) — v243: also returns jobs{client:[{id,desc,gp,d,x}]}',
     'getProfile, saveProfile, changeAdminPassword, twofaStart, twofaConfirm, twofaDisable — v241 (signed session token required)',
+    'signOutAll — v289 (POST, signed session token required)',
     'deleteExpense, createExpenseRow, repairExpenseRollups(dryRun)',
     'NOTE: read actions are doGet; write actions are doPost',
     'getCaspitToken'
@@ -20179,6 +20187,17 @@ function _checkAuth() {
   return false;
 }
 
+// v1164: passwords and codes travel in the body of a POST. An address can end up in logs, a body does not.
+function _authPost(action, data) {
+  var b = { action: action }; Object.keys(data || {}).forEach(function(k) { b[k] = String(data[k] == null ? '' : data[k]); });
+  return fetch(SHEETS_URL + '?action=' + action + '&_t=' + Date.now(), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(function(r) { return r.json(); });
+}
+function _authDevice() { try { return localStorage.getItem('yb_device') || ''; } catch (e) { return ''; } }
+function _authKeep(r) {   // the new sign-in of this device; the server says how long it lasts
+  var old = null; try { old = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) {}
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ token: r.token, expires: Date.now() + (r.days || 7) * 86400000, email: r.email || (old && old.email) || '', remember: r.remember }));
+  if (r.device) localStorage.setItem('yb_device', r.device);
+}
 function submitLogin() {
   var email = (document.getElementById('loginEmail').value||'').trim().toLowerCase();
   var pass  = (document.getElementById('loginPassword').value||'');
@@ -20195,14 +20214,12 @@ function submitLogin() {
     _code = (document.getElementById('loginCode').value || '').replace(/\s/g, '');
     if (!_code) { errEl.textContent = 'Enter the verification code'; errEl.style.display = 'block'; btn.textContent = 'Sign In'; btn.disabled = false; return; }
   }
-  fetch(SHEETS_URL + '?action=adminLogin&email=' + encodeURIComponent(email) + '&pass=' + encodeURIComponent(pass) + '&remember=' + (rememberMe?'1':'0') + (_code ? '&code=' + encodeURIComponent(_code) : ''))
-    .then(function(r){ return r.json(); })
+  _authPost('adminLogin', { email: email, pass: pass, remember: rememberMe ? '1' : '0', code: _code, device: _authDevice(), agent: navigator.userAgent })   // v1164: in the body, not in the address
     .then(function(result) {
       btn.textContent = 'Sign In'; btn.disabled = false;
       if (result && result.need2fa) { _loginShow2fa(result); return; }
       if (result.ok && result.token) {
-        var expiryDays = result.remember === '1' ? 90 : 30;
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ token: result.token, expires: Date.now() + expiryDays*24*60*60*1000, email: email, remember: result.remember }));
+        _authKeep(result);
         document.getElementById('loginScreen').style.display = 'none';
         document.querySelectorAll('.screen').forEach(function(s){ s.style.visibility = ''; });
         location.reload();
@@ -20443,6 +20460,10 @@ function _profSecurityHtml() {
   } else {
     h += '<button onclick="_profView={v:\'disable\'};_profRender()" style="' + _PF_BTN2 + 'margin-top:14px;">Turn off</button>';
   }
+  h += '<div style="height:1px;background:#e0e0e0;margin:22px 0 18px;"></div>' +
+    '<div style="font-size:15px;font-weight:900;color:#111;">Signed-in devices</div>' +
+    '<div style="font-size:12px;color:#555;line-height:1.6;margin-top:6px;">Lost a phone, or not sure who is signed in? This signs out every device except this one. Access to Caspit on them ends within 2 hours.</div>' +
+    '<button onclick="_profSignOutAll()" style="' + _PF_BTN2 + 'margin-top:12px;">Sign out all other devices</button>';
   return h;
 }
 function _profChangePass() {
@@ -20451,12 +20472,20 @@ function _profChangePass() {
   if (n.length < 8) { _profMsg('The new password must be at least 8 characters', false); return; }
   if (n !== n2) { _profMsg('The two new passwords are not the same', false); return; }
   var remember = false; try { remember = (JSON.parse(localStorage.getItem(SESSION_KEY)) || {}).remember === '1'; } catch (e) {}
-  _profApi('changeAdminPassword', { oldPass: o, newPass: n, remember: remember ? '1' : '0' }).then(function(d) {
+  _authPost('changeAdminPassword', { oldPass: o, newPass: n, remember: remember ? '1' : '0' }).then(function(d) {
     if (d && d.ok && d.token) {
-      try { var s = JSON.parse(localStorage.getItem(SESSION_KEY)) || {}; s.token = d.token; localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+      _authKeep(d);
       showToast('Password changed ✓'); _profRender(); _profMsg('Password changed ✓ — other devices will ask you to sign in again.', true);
     } else if (d && d.error === 'AUTH') { _profAuthLost = true; _profRender(); }
     else _profMsg((d && d.error) || 'Could not change the password', false);
+  }).catch(function() { _profMsg('Connection error — try again', false); });
+}
+function _profSignOutAll() {   // v1164
+  if (!confirm('Sign out all other devices? This device stays signed in.')) return;
+  var remember = false; try { remember = (JSON.parse(localStorage.getItem(SESSION_KEY)) || {}).remember === '1'; } catch (e) {}
+  _authPost('signOutAll', { remember: remember ? '1' : '0' }).then(function(d) {
+    if (d && d.ok && d.token) { _authKeep(d); _profMsg('Done ✓ — every other device must sign in again.', true); }
+    else _profMsg((d && d.error) || 'Could not sign out the other devices', false);
   }).catch(function() { _profMsg('Connection error — try again', false); });
 }
 function _profTfaStart(method) {
@@ -20479,7 +20508,7 @@ function _profTfaStart(method) {
 function _profTfaConfirm(method) {
   var code = (document.getElementById('pf_code').value || '').replace(/\s/g, '');
   if (!/^\d{6}$/.test(code)) { _profMsg('Enter the 6-digit code', false); return; }
-  _profApi('twofaConfirm', { method: method, code: code }).then(function(d) {
+  _authPost('twofaConfirm', { method: method, code: code }).then(function(d) {
     if (d && d.ok) {
       if (_profMeta && _profMeta.security) _profMeta.security.method = d.method;
       _profView = { v: 'main' }; showToast('2-step verification is on ✓'); _profRender();
@@ -20491,7 +20520,7 @@ function _profTfaDisable() {
   var params = {};
   if (!_profView.needCode) { var pw = document.getElementById('pf_pass').value; if (!pw) { _profMsg('Enter your password', false); return; } params.pass = pw; _profView.pass = pw; }
   else { var code = (document.getElementById('pf_code').value || '').replace(/\s/g, ''); if (!/^\d{6}$/.test(code)) { _profMsg('Enter the 6-digit code', false); return; } params.pass = _profView.pass; params.code = code; }
-  _profApi('twofaDisable', params).then(function(d) {
+  _authPost('twofaDisable', params).then(function(d) {
     if (d && d.ok) {
       if (_profMeta && _profMeta.security) _profMeta.security.method = 'off';
       _profView = { v: 'main' }; showToast('2-step verification is off'); _profRender(); _profMsg('2-step verification is off.', true);
@@ -20511,7 +20540,7 @@ function _loginShow2fa(r) {
 }
 function _loginResend() {
   var email = (document.getElementById('loginEmail').value || '').trim().toLowerCase(), pass = document.getElementById('loginPassword').value || '';
-  fetch(SHEETS_URL + '?action=adminLogin&email=' + encodeURIComponent(email) + '&pass=' + encodeURIComponent(pass) + '&resend=1').then(function(r) { return r.json(); })
+  _authPost('adminLogin', { email: email, pass: pass, resend: '1', device: _authDevice() })
     .then(function(r) { document.getElementById('loginCodeHint').textContent = r.need2fa ? 'A new code was sent (if the last one was more than 30 seconds ago).' : (r.error || 'Could not send'); }).catch(function() {});
 }
 
@@ -22730,7 +22759,7 @@ try {
       <div id="loginError" style="display:none;background:#fce4ec;border-radius:8px;padding:8px 12px;font-size:12px;color:#c62828;text-align:center;direction:rtl;"></div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
         <input type="checkbox" id="rememberMe" style="width:16px;height:16px;cursor:pointer;">
-        <label for="rememberMe" style="font-size:13px;color:#666;cursor:pointer;user-select:none;">Remember me for 90 days</label>
+        <label for="rememberMe" style="font-size:13px;color:#666;cursor:pointer;user-select:none;">Remember me for 30 days</label>
       </div>
       <button onclick="submitLogin()" id="loginBtn" style="width:100%;padding:14px;background:#0d47a1;border:none;border-radius:12px;font-size:16px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;box-shadow:0 4px 12px rgba(13,71,161,0.35);">Sign In</button>
     </div>
