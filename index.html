@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1159</title>
+<title>י.ב.אחזקות — v1160</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -620,7 +620,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1159
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1160
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -631,6 +631,9 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1160 · 29/12/2026 · בלי שינוי ב-Apps Script (v1160 כולל את v1037–v1159, דורש Apps Script v285)
+• 🔕 הוסרה ההתראה "עברו 10 שניות — האם זה הפרוייקט הנכון?" שקפצה אחרי Start. האפליקציה כבר לא מבקשת הרשאה להתראות
+
 v1159 · 29/12/2026 · בלי שינוי ב-Apps Script (v1159 כולל את v1037–v1158, דורש Apps Script v285)
 • ✓ פרויקט שהסתיים נשאר סגור: לחיצה עליו פותחת כרטיס עם פרטי העבודה, ובכותרת כתוב Finished. היא כבר לא מחזירה אותו לעבודה ולא משנה את הסטטוס בגיליון
 • כדי להחזיר אותו: ⚙️ ניהול עבודה, שינוי הסטטוס ושמירה. הכרטיס חוזר לבד לעבודה של היום, מושהה, עם כל הזמן שלו
@@ -2549,7 +2552,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1159</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1160</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3558,14 +3561,6 @@ function setVoiceFeedback(msg) { var el = document.getElementById('voiceFeedback
 function startVoiceCommand() { if (!SpeechRecognition) { showToast('Browser does not support voice'); return; } voiceState = 'waiting-project'; setVoiceFeedback('🎤 מאזין… אמור שם פרוייקט'); var recognition = new SpeechRecognition(); recognition.lang = 'he-IL'; recognition.interimResults = false; recognition.maxAlternatives = 5; recognition.onresult = function(event) { var results = []; for (var i = 0; i < event.results[0].length; i++) { results.push(event.results[0][i].transcript.trim()); } handleVoiceResult(results); }; recognition.onerror = function(e) { setVoiceFeedback('Could not hear — try again'); setTimeout(function() { setVoiceFeedback(''); }, 3000); }; recognition.start(); }
 function handleVoiceResult(candidates) { var matched = null; var matchedIdx = -1; for (var c = 0; c < candidates.length; c++) { var spoken = candidates[c].toLowerCase(); for (var i = 0; i < projects.length; i++) { var pname = projects[i].name.toLowerCase(); if (spoken.indexOf(pname) !== -1 || pname.indexOf(spoken) !== -1) { matched = projects[i]; matchedIdx = i; break; } } if (matched) break; } if (matched) { if (matched.done) { setVoiceFeedback('הפרוייקט "' + matched.name + '" מסומן כגמור'); setTimeout(function() { setVoiceFeedback(''); }, 3000); return; } setVoiceFeedback('✓ עובר ל: ' + matched.name); projects.forEach(function(p, idx) { if (p.active) { toggleProject(idx); } }); if (!matched.active) toggleProject(matchedIdx); setTimeout(function() { setVoiceFeedback(''); }, 3000); } else { var heard = candidates[0] || ''; setVoiceFeedback('לא מצאתי פרוייקט בשם "' + heard + '"'); setTimeout(function() { setVoiceFeedback(''); }, 3000); } }
 
-// ── Notifications ─────────────────────────────────────
-var notifyTimeout = null;
-function requestNotificationPermission() { if ('Notification' in window && Notification.permission === 'default') { Notification.requestPermission(); } }
-function sendNotification(title, body) { if (!('Notification' in window) || Notification.permission !== 'granted') return; try { var n = new Notification(title, { body: body, tag: 'yb-timer', requireInteraction: true }); n.onclick = function() { window.focus(); n.close(); }; } catch(e) {} }
-function scheduleNotification(title, body, delayMs) { if (notifyTimeout) clearTimeout(notifyTimeout); notifyTimeout = setTimeout(function() { sendNotification(title, body); }, delayMs); }
-function cancelNotification() { if (notifyTimeout) { clearTimeout(notifyTimeout); notifyTimeout = null; } }
-function notifyProjectStart(name, client) { scheduleNotification('▶ ' + name + ' — still working?', (client ? 'לקוח: ' + client + '\n' : '') + 'עברו 10 שניות — האם זה הפרוייקט הנכון?', 10000); }
-function notifyArrangementStart() { scheduleNotification('⏳ Setup Time', 'עברו 10 שניות — האם עברת לפרוייקט חדש?', 10000); }
 
 // ── Clients ───────────────────────────────────────────
 var savedClients = JSON.parse(localStorage.getItem('yb_clients') || '[]');
@@ -8667,14 +8662,13 @@ function toggleProject(i, _at) {   // v1063: _at = the time of a switch / pause 
     var anyStillActive = projects.some(function(p, idx) { return p.active && idx !== i; });
     if (!anyStillActive) { arrangementStart = now; localStorage.setItem('yb_arrangementStart', now); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>Setup'; }
     else { var activeNames = projects.filter(function(p) { return p.active; }).map(function(p) { return p.name; }); document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>' + activeNames.join(', '); }
-    cancelNotification(); _hrSoon(proj);   // v1149
+    _hrSoon(proj);   // v1149
   } else {
     if (arrangementStart && !projects.some(function(p) { return p.active; })) { arrangementMs += now - arrangementStart; arrangementStart = null; localStorage.setItem('yb_arrangement', arrangementMs); localStorage.removeItem('yb_arrangementStart'); }
     proj.active = true; proj.activeStart = now;
     if (proj.jobId && !proj.jobDateStart) { proj.jobDateStart = new Date().toLocaleDateString('he-IL'); if (!proj.jobStarted) { proj.jobStarted = true; setJobStatus(proj, 'בתהליך ביצוע'); } }
     var activeNames = projects.filter(function(p) { return p.active; }).map(function(p) { return p.name; });
     document.getElementById('statusValue').innerHTML = '<span class="status-dot"></span>' + activeNames.join(', ');
-    cancelNotification(); notifyProjectStart(proj.name, proj.client);
   }
   saveState(); renderProjectBtns();
 }
@@ -12152,7 +12146,7 @@ function endDay() {
   const now = Date.now();
   projects.forEach(p => { if (p.active) { if (!p.sessions) p.sessions = []; const sessionMs = now - p.activeStart; p.sessions.push({ start: p.activeStart, end: now, startStr: formatTime(p.activeStart), endStr: formatTime(now), dateStr: formatDate(now), ms: sessionMs }); p.totalMs += sessionMs; p.active = false; p.activeStart = null; } });
   if (arrangementStart) { arrangementMs += now - arrangementStart; arrangementStart = null; }
-  clearInterval(mainInterval); cancelNotification();
+  clearInterval(mainInterval);
   dayEnded = true; try { _nowSync(); } catch(e) {} localStorage.setItem('yb_dayEnded', 'true'); localStorage.setItem('yb_dayEndTime', now.toString()); localStorage.setItem('yb_arrangement', arrangementMs);
   saveState(); autoSaveSummary();
   // Save session to structured history
@@ -12628,7 +12622,6 @@ function startDay(at) {   // v1117: at = the widget's tap time (else now)
   var activeProjects = projects.filter(function(p) { return !p.done; });
   if (activeProjects.length === 0) return;
   var t0 = (typeof at === 'number' && at > 0 && at <= Date.now()) ? at : Date.now();
-  try { requestNotificationPermission(); } catch (eN) {}
   dayStartTime = t0; arrangementStart = t0; arrangementMs = 0;
   localStorage.setItem('yb_arrangement', '0'); localStorage.setItem('yb_dayStart', dayStartTime); localStorage.setItem('yb_dayEnded', 'false'); localStorage.setItem('yb_arrangementStart', arrangementStart);
   projects.forEach(function(p) { if (!p.done && p.totalMs > 0) { if (p._prevOk === undefined && !p.prevMs) p._prevOk = false; var carried = (p.prevMs || 0) + p.totalMs; p.prevMs = carried; if (!p.notes) p.notes = []; p.notes = p.notes.filter(function(n) { return n.indexOf('סה״כ עד כה') === -1; }); p.totalMs = 0; p.active = false; p.activeStart = null; } });
