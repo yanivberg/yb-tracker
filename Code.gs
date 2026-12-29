@@ -1,4 +1,7 @@
-// Apps Script – v290
+// Apps Script – v291
+// v291: PASSKEYS (HTML v1166). passkeyStart / passkeyLogin = sign in with Face ID or Touch ID in place of password + code; passkeyAddStart / passkeyAdd /
+//       passkeyRemove = Profile > Security. Adding one needs the password and, when it is on, the 2-step code. Only the public key is kept here
+//       (Script Property YB_PASSKEYS). The password stays as the way in when no passkey is at hand.
 // v290: SURVEYS, JOB NUMBERS, DATES (HTML v1165). saveProjectSurvey / savePreProjectSurvey reach their code: the routing stood inside another `if`, and the
 //       code asked for `request`, which does not exist here. Each survey carries an id (last column), so sending it again adds no second row.
 //       Whatever makes or removes a job runs one at a time (ybIdGuard), and a number that was used once is not given again after the job was deleted or
@@ -1218,7 +1221,7 @@ function ybReopenReply(e, info) {
 }
 
 // ── v286 THE GATE — every web request passes here first ──────────────────────────────────────────────────────────────────
-var YB_OPEN_ACTIONS = ['ybVersion', 'adminLogin', 'subFormGet', 'subFormSubmit'];
+var YB_OPEN_ACTIONS = ['ybVersion', 'adminLogin', 'passkeyStart', 'passkeyLogin', 'subFormGet', 'subFormSubmit'];
 function ybGate(e) {   // → null = go on; else the answer to send
   var p = (e && e.parameter) || {}, b = {};
   try { b = JSON.parse((e && e.postData && e.postData.contents) || '{}') || {}; } catch (x) { b = {}; }
@@ -1226,7 +1229,7 @@ function ybGate(e) {   // → null = go on; else the answer to send
   if (!action) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   if (ybRequireAuth({ parameter: { token: String(p.token || b.session || b.token || '') } })) return null;
   var same = !a1 || !a2 || a1 === a2;   // two different names in one request: never let the open one carry the other in
-  if (same && YB_OPEN_ACTIONS.indexOf(action) !== -1) return null;
+  if (same && YB_OPEN_ACTIONS.indexOf(action) !== -1 && (action.indexOf('passkey') !== 0 || (e && e.postData))) return null;   // v291: passkeys only by POST
   return ybJson({ ok: false, error: 'AUTH' });
 }
 function doGet(e) { return ybGate(e) || ybIdGuard(e, ybDoGet); }
@@ -1288,7 +1291,7 @@ function ybSurveySave(ss, name, head, color, row, sid) {
   } finally { lock.releaseLock(); }
 }
 // v289: these arrive by POST so that no password stands in an address. They are answered by the same code as before, further down in ybDoGet.
-var YB_AUTH_POSTS = ['adminLogin', 'changeAdminPassword', 'twofaConfirm', 'twofaDisable', 'signOutAll'];
+var YB_AUTH_POSTS = ['adminLogin', 'changeAdminPassword', 'twofaConfirm', 'twofaDisable', 'signOutAll', 'passkeyStart', 'passkeyLogin', 'passkeyAddStart', 'passkeyAdd', 'passkeyRemove'];
 function ybAuthPost(e) {   // → the answer, or null when this is some other action
   var p = (e && e.parameter) || {}, b = {}, q = {};
   try { b = JSON.parse((e && e.postData && e.postData.contents) || '{}') || {}; } catch (x) { return null; }
@@ -1297,6 +1300,7 @@ function ybAuthPost(e) {   // → the answer, or null when this is some other ac
   Object.keys(b).forEach(function (k) { if (typeof b[k] === 'string') q[k] = b[k]; });
   Object.keys(p).forEach(function (k) { q[k] = p[k]; });
   q.action = action; q.token = String(p.token || b.session || b.token || '');
+  if (action.indexOf('passkey') === 0) return ybJson(ybPk(action, q));   // v291
   return ybDoGet({ parameter: q });
 }
 
@@ -1411,7 +1415,7 @@ function ybDoGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 290 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 291 })).setMimeType(ContentService.MimeType.JSON);   // v244
   if (action === 'workerToken') return ybJson({ ok: true, t: ybWorkerPass(120) });   // v286; v289: 2 hours
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
@@ -4805,7 +4809,7 @@ if (action === 'scanPOEmails') {
     if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
     var v241p = PropertiesService.getScriptProperties();
     return ybJson({ ok: true, profile: ybProfileGet(true), targets: ybTargets(),
-      security: { method: v241p.getProperty('ADMIN_2FA') || 'off', ownPassword: !!v241p.getProperty('ADMIN_PASS_HASH') },
+      security: { method: v241p.getProperty('ADMIN_2FA') || 'off', ownPassword: !!v241p.getProperty('ADMIN_PASS_HASH'), passkeys: ybPkPublic() },
       loginEmail: String(v241p.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim() });
   }
 
@@ -7392,15 +7396,15 @@ function ybLoginUndo(who, t) {   // the password was right and a code is asked f
   ybLoginLocked(function (p) { var g = ybLoginRead(p, who); g.n = Math.max(0, g.n - 1); if (g.n < YB_LOGIN_MAX) g.until = 0; else if (t && t.was) g.until = t.was.until; p.setProperty('YB_LOGIN_' + who, JSON.stringify(g)); return {}; });
 }
 function ybLoginClear(who) { ybLoginLocked(function (p) { p.deleteProperty('YB_LOGIN_' + who); return {}; }); }
-function ybLoginMail(what, who, agent) {   // never stops a sign-in
+function ybLoginMail(what, who, agent, pk) {   // never stops a sign-in
   try {
     var p = PropertiesService.getScriptProperties(), to = String(p.getProperty('ADMIN_EMAIL') || '').trim(), now = new Date();
     if (!to) return;
     var at = Utilities.formatDate(now, 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), lines;
     if (what === 'in') {
       var ua = String(agent || '').replace(/[^\x20-\x7E]/g, '').replace(/[<>]/g, '').slice(0, 160);
-      lines = ['Someone signed in to YB Tracker on ' + at + '.', who === 'known' ? 'The device has signed in before.' : 'This is a new device, or one that was signed out of everything.', ua ? 'What the device says it is: ' + ua : '',
-        '', 'If this was you, there is nothing to do.', 'If it was not you: open YB Tracker > Profile > Security and change your password. That signs out every other device.'];
+      lines = ['Someone signed in to YB Tracker ' + (pk ? 'with a passkey ' : '') + 'on ' + at + '.', who === 'known' ? 'The device has signed in before.' : 'This is a new device, or one that was signed out of everything.', ua ? 'What the device says it is: ' + ua : '',
+        '', 'If this was you, there is nothing to do.', 'If it was not you: open YB Tracker > Profile > Security and change your password. That signs out every other device.' + (pk ? ' Remove your passkeys there too.' : '')];
       GmailApp.sendEmail(to, who === 'known' ? 'YB Tracker: sign-in' : 'YB Tracker: sign-in from a new device', lines.join('\n'));
       return;
     }
@@ -7409,6 +7413,157 @@ function ybLoginMail(what, who, agent) {   // never stops a sign-in
     GmailApp.sendEmail(to, 'YB Tracker: repeated wrong sign-in tries', ['There were ' + YB_LOGIN_MAX + ' or more wrong sign-in tries in a row, the last on ' + at + '.', 'Sign-in is stopped for a while' + (who === 'known' ? '.' : '. Devices that signed in before can still sign in.'),
       '', 'If this was you, wait and try again.', 'If it was not you: nobody got in with these tries. Make sure your password is long and that 2-step verification is on (Profile > Security).'].join('\n'));
   } catch (x) {}
+}
+// ── v291 PASSKEYS (WebAuthn, ES256) ──────────────────────────────────────────────────────────────────────────────────────
+var YB_PK_ORIGIN = 'https://yanivberg.github.io', YB_PK_RP = 'yanivberg.github.io', YB_PK_MAX = 10;
+function ybPk(action, q) {
+  try {
+    if (action === 'passkeyStart') { var has = ybPkRead().length > 0; return { ok: true, has: has, challenge: has ? ybPkChallenge('login') : '' }; }
+    if (action === 'passkeyLogin') return ybPkLogin(q);
+    if (!ybRequireAuth({ parameter: { token: q.token } })) return { ok: false, error: 'AUTH' };
+    if (action === 'passkeyAddStart') return ybPkAddStart(q);
+    if (action === 'passkeyAdd') return ybPkAdd(q);
+    if (action === 'passkeyRemove') {
+      var r = ybLoginLocked(function () { var a = ybPkRead(), b = a.filter(function (k) { return k.id !== q.id; }); if (b.length === a.length) return { error: 'This passkey is not in the list any more' }; ybPkWrite(b); return {}; });
+      if (r.error) return { ok: false, error: r.error };
+      ybPkMail('removed'); return { ok: true, passkeys: ybPkPublic() };
+    }
+  } catch (x) { return { ok: false, error: 'The passkey could not be checked' }; }
+  return { ok: false, error: 'Unknown action' };
+}
+function ybPkRead() { try { var a = JSON.parse(PropertiesService.getScriptProperties().getProperty('YB_PASSKEYS') || '[]'); return Array.isArray(a) ? a : []; } catch (x) { return []; } }
+function ybPkWrite(a) { PropertiesService.getScriptProperties().setProperty('YB_PASSKEYS', JSON.stringify(a)); }
+function ybPkPublic() { return ybPkRead().map(function (k) { return { id: k.id, name: k.name, at: k.at, used: k.used || 0 }; }); }
+// What the device signs: "<login|add>.<expires>.<id>.<HMAC>", 5 minutes, works once. Nothing is stored until it was used.
+function ybPkSig(body) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature('passkey|' + body, ybAuthSecret())); }
+function ybPkChallenge(kind) { var b = kind + '.' + (new Date().getTime() + 300000) + '.' + Utilities.getUuid(); return b + '.' + ybPkSig(b); }
+function ybPkChallengeOk(c, kind) {
+  var x = String(c || '').split('.');
+  return x.length === 4 && x[0] === kind && ybPkSig(x.slice(0, 3).join('.')) === x[3] && parseInt(x[1], 10) > new Date().getTime() ? x[2] : '';
+}
+function ybPkOnce(id) {   // inside the lock
+  var c = CacheService.getScriptCache(), k = 'YB_PK_' + id; if (c.get(k)) return false; c.put(k, '1', 600); return true;
+}
+function ybPkBytes(s) { s = String(s || '').replace(/=+$/, ''); while (s.length % 4) s += '='; return Utilities.base64DecodeWebSafe(s); }
+function ybPkHex(b) { var s = ''; for (var i = 0; i < b.length; i++) s += ('0' + (b[i] & 255).toString(16)).slice(-2); return s; }
+function ybPkSha(b) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, b); }
+// The part that adding and signing in share → {id: challenge id, auth: bytes, client: bytes} or {error}
+function ybPkCheck(q, kind) {
+  if (String(q.client || '').length > 4000 || String(q.auth || '').length > 4000 || String(q.sig || '').length > 400) return { error: 'Not a passkey answer' };
+  var client = ybPkBytes(q.client), auth = ybPkBytes(q.auth), c = JSON.parse(Utilities.newBlob(client).getDataAsString());
+  if (c.type !== (kind === 'add' ? 'webauthn.create' : 'webauthn.get') || c.origin !== YB_PK_ORIGIN || c.crossOrigin === true) return { error: 'The passkey answer is for another site' };
+  var id = ybPkChallengeOk(Utilities.newBlob(ybPkBytes(c.challenge)).getDataAsString(), kind); if (!id) return { error: 'This took too long. Try again' };
+  if (auth.length < 37 || ybPkHex(auth.slice(0, 32)) !== ybHashHex(YB_PK_RP)) return { error: 'The passkey answer is for another site' };
+  if ((auth[32] & 5) !== 5) return { error: 'Face ID, Touch ID or the device code is needed' };   // person present + verified
+  return { id: id, auth: auth, client: client };
+}
+function ybPkAddStart(q) {   // the same proof as for switching 2-step off: password, then code
+  var p = PropertiesService.getScriptProperties(), m = p.getProperty('ADMIN_2FA') || '', t = ybLoginTry('inside');
+  if (t.error) return { ok: false, error: t.error };
+  if (!ybPassOk(q.pass)) return { ok: false, error: 'Password is wrong' };
+  if (m) {
+    var code = String(q.code || '').replace(/\s/g, '');
+    if (!code) {
+      ybLoginUndo('inside', t);
+      if (m === 'email') { var s = ybSend2faMail(String(p.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim()); if (s.error) return { ok: false, error: 'Could not send the email: ' + s.error }; }
+      return { ok: false, needCode: m };
+    }
+    if (!(m === 'totp' ? ybTotpVerify(p.getProperty('ADMIN_TOTP_SECRET') || '', code) : ybMailCodeOk(code))) return { ok: false, needCode: m, error: 'Wrong code' };
+  }
+  ybLoginClear('inside');
+  if (ybPkRead().length >= YB_PK_MAX) return { ok: false, error: 'There are already ' + YB_PK_MAX + ' passkeys. Remove one first' };
+  if (!ybPkSelfTest()) return { ok: false, error: 'The server cannot check passkeys. Nothing was changed' };   // before the device makes one
+  return { ok: true, challenge: ybPkChallenge('add'), rp: YB_PK_RP, ids: ybPkRead().map(function (k) { return k.id; }) };
+}
+function ybPkAdd(q) {
+  var c = ybPkCheck(q, 'add'); if (c.error) return { ok: false, error: c.error };
+  var a = c.auth, n = ((a[53] & 255) << 8) | (a[54] & 255), at = 55 + n, h = ybPkHex(a.slice(at, at + 77));
+  if (!(a[32] & 64) || n < 1 || n > 512) return { ok: false, error: 'Not a passkey answer' };
+  // the public key, always written this way: {1: 2, 3: -7, -1: 1, -2: x, -3: y}
+  if (h.length !== 154 || h.slice(0, 20) !== 'a5010203262001215820' || h.slice(84, 90) !== '225820') return { ok: false, error: 'This kind of passkey is not supported' };
+  var k = { id: Utilities.base64EncodeWebSafe(a.slice(55, at)).replace(/=+$/, ''), x: h.slice(20, 84), y: h.slice(90, 154), n: ybPkCount(a), at: new Date().getTime(),
+    name: String(q.name || '').replace(/[^\w .,()'\-\u0590-\u05FF]/g, '').trim().slice(0, 40) || 'Passkey' };
+  if (!ybEcPoint(k.x, k.y)) return { ok: false, error: 'Not a passkey answer' };
+  var r = ybLoginLocked(function () {
+    if (!ybPkOnce(c.id)) return { error: 'This took too long. Try again' };
+    var l = ybPkRead(); if (l.some(function (o) { return o.id === k.id; })) return { error: 'This passkey is already in the list' };
+    if (l.length >= YB_PK_MAX) return { error: 'There are already ' + YB_PK_MAX + ' passkeys. Remove one first' };
+    l.push(k); ybPkWrite(l); return {};
+  });
+  if (r.error) return { ok: false, error: r.error };
+  ybPkMail('added', k.name); return { ok: true, passkeys: ybPkPublic() };
+}
+function ybPkCount(a) { return ((a[33] & 255) * 16777216) + ((a[34] & 255) << 16) + ((a[35] & 255) << 8) + (a[36] & 255); }
+function ybPkLogin(q) {
+  var id = String(q.id || '').replace(/=+$/, ''), no = { ok: false, error: 'This passkey is not known here. Sign in with your password' };
+  var k = ybPkRead().filter(function (o) { return o.id === id; })[0]; if (!k) return no;
+  var c = ybPkCheck(q, 'login'); if (c.error) return { ok: false, error: c.error };
+  if (!ybEcVerify(c.auth.concat(ybPkSha(c.client)), ybPkBytes(q.sig), k.x, k.y)) return { ok: false, error: 'The passkey could not be checked' };
+  var n = ybPkCount(c.auth), r = ybLoginLocked(function () {
+    var l = ybPkRead(), o = l.filter(function (z) { return z.id === id; })[0]; if (!o) return { error: no.error };   // removed meanwhile
+    if (!ybPkOnce(c.id)) return { error: 'This took too long. Try again' };
+    if ((n || o.n) && n <= o.n) return { error: 'The passkey could not be checked' };   // a counter that goes back = a copy. Apple always sends 0
+    o.n = n; o.used = new Date().getTime(); ybPkWrite(l); return {};
+  });
+  if (r.error) return { ok: false, error: r.error };
+  ybLoginMail('in', ybDeviceOk(q.device) ? 'known' : 'other', q.agent, true);
+  return ybSignedIn(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL'), q.remember === '1');
+}
+function ybPkMail(what, name) {
+  try {
+    var to = String(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL') || '').trim(); if (!to) return;
+    GmailApp.sendEmail(to, 'YB Tracker: passkey ' + what, ['A passkey was ' + what + ' on ' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm') + (name ? ': ' + name : '') + '.', '', 'If this was you, there is nothing to do.',
+      'If it was not you: open YB Tracker > Profile > Security, remove every passkey you do not know, and change your password.'].join('\n'));
+  } catch (x) {}
+}
+// ECDSA on P-256 with SHA-256: Apps Script has no function for it. Public values only, so its running time gives nothing away.
+var YB_EC = null;
+function ybEc() {
+  if (YB_EC) return YB_EC; var H = function (s) { return BigInt('0x' + s); };
+  return YB_EC = { p: H('ffffffff00000001000000000000000000000000ffffffffffffffffffffffff'), n: H('ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551'), b: H('5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b'),
+    g: [H('6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'), H('4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5'), BigInt(1)] };
+}
+function ybEcMod(a, m) { var r = a % m; return r < BigInt(0) ? r + m : r; }
+function ybEcInv(a, m) { var x = ybEcMod(a, m), y = m, u = BigInt(1), v = BigInt(0), O = BigInt(0); while (x > O) { var q = y / x, t = y - q * x; y = x; x = t; t = v - q * u; v = u; u = t; } return ybEcMod(v, m); }
+function ybEcDbl(P) {   // Jacobian, a = -3
+  var p = ybEc().p, X = P[0], Y = P[1], Z = P[2], O = BigInt(0); if (Z === O || Y === O) return [O, BigInt(1), O];
+  var d = Z * Z % p, g = Y * Y % p, b = X * g % p, a = BigInt(3) * (X - d) * (X + d) % p, x = ybEcMod(a * a - BigInt(8) * b, p);
+  return [x, ybEcMod(a * (BigInt(4) * b - x) - BigInt(8) * g * g, p), ybEcMod(BigInt(2) * Y * Z, p)];
+}
+function ybEcAdd(P, Q) {
+  var p = ybEc().p, O = BigInt(0); if (P[2] === O) return Q; if (Q[2] === O) return P;
+  var z1 = P[2] * P[2] % p, z2 = Q[2] * Q[2] % p, u1 = P[0] * z2 % p, u2 = Q[0] * z1 % p, s1 = P[1] * Q[2] % p * z2 % p, s2 = Q[1] * P[2] % p * z1 % p;
+  var h = ybEcMod(u2 - u1, p), r = ybEcMod(s2 - s1, p);
+  if (h === O) return r === O ? ybEcDbl(P) : [O, BigInt(1), O];
+  var h2 = h * h % p, h3 = h2 * h % p, v = u1 * h2 % p, x = ybEcMod(r * r - h3 - BigInt(2) * v, p);
+  return [x, ybEcMod(r * (v - x) - s1 * h3, p), h * P[2] % p * Q[2] % p];
+}
+function ybEcPoint(xh, yh) {   // → the point, or null when it is not on the curve
+  if (!/^[0-9a-f]{64}$/.test(xh) || !/^[0-9a-f]{64}$/.test(yh)) return null;
+  var E = ybEc(), x = BigInt('0x' + xh), y = BigInt('0x' + yh); if (x >= E.p || y >= E.p) return null;
+  return ybEcMod(y * y - x * x * x + BigInt(3) * x - E.b, E.p) === BigInt(0) ? [x, y, BigInt(1)] : null;
+}
+function ybEcDer(b) {   // 30 len 02 len r 02 len s → [r, s] or null
+  var u = b.map(function (v) { return v & 255; }), i = 2, out = []; if (u.length < 8 || u.length > 72 || u[0] !== 48 || u[1] !== u.length - 2) return null;
+  for (var k = 0; k < 2; k++) {
+    var n = u[i + 1]; if (u[i] !== 2 || !(n > 0) || n > 33 || i + 2 + n > u.length || u[i + 2] > 127) return null;
+    out.push(BigInt('0x' + ybPkHex(u.slice(i + 2, i + 2 + n)))); i += 2 + n;
+  }
+  return i === u.length ? out : null;
+}
+function ybEcVerify(msg, sig, xh, yh) {
+  var E = ybEc(), Q = ybEcPoint(xh, yh), d = ybEcDer(sig), O = BigInt(0); if (!Q || !d || d[0] <= O || d[1] <= O || d[0] >= E.n || d[1] >= E.n) return false;
+  var w = ybEcInv(d[1], E.n), a = (BigInt('0x' + ybPkHex(ybPkSha(msg))) * w % E.n).toString(2), b = (d[0] * w % E.n).toString(2), GQ = ybEcAdd(E.g, Q), R = [O, BigInt(1), O];
+  while (a.length < 256) a = '0' + a; while (b.length < 256) b = '0' + b;
+  for (var i = 0; i < 256; i++) { R = ybEcDbl(R); var s = a.charAt(i) + b.charAt(i); if (s !== '00') R = ybEcAdd(R, s === '11' ? GQ : s === '10' ? E.g : Q); }
+  if (R[2] === O) return false;
+  var z = ybEcInv(R[2], E.p); return ybEcMod(R[0] * z % E.p * z, E.p) % E.n === d[0];
+}
+function ybPkSelfTest() {   // a known signature must pass, the same one over other text must not
+  try {
+    var x = '66db918688e31ce4d042d40910e6679dca18f62e63b3585076b28e4d1dfa53d5', y = '759b6616883292b4c7a90d58a6c213b1104eb65e6c94eb583adc4c6fb5dc2610', s = ybPkBytes('MEUCIQCaCblmLXQCICfRBueyl1KZKjpjJFmzKpGRyxE-yEvQaQIgO3aLFoJcwm42v6325tyQz_i0lfNcETUJjUhGk2cQ0hw'), m = function (t) { return Utilities.newBlob(t).getBytes(); };
+    return ybEcVerify(m('YB passkey self-test'), s, x, y) && !ybEcVerify(m('YB passkey self-tesT'), s, x, y);
+  } catch (e) { return false; }
 }
 function ybRequireAuth(e) {
   var em = ybTokenEmail(e && e.parameter && e.parameter.token);
