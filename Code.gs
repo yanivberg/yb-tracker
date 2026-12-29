@@ -1,4 +1,19 @@
-// Apps Script – v285
+// Apps Script – v288
+// v288: THE WIDGET READS A SMALL PRIVATE SHEET (HTML v1163). The Home Screen widget no longer calls this address and has no key. It reads and writes a
+//       separate file, "YB Tracker Widget", through the owner's own Google connection: C1 = what the app is timing (same JSON as YB_NOW_STATE), column A
+//       from row 2 = its taps, one JSON per row {cmd, k, at}. getNowCommands takes the taps in and removes the rows; nothing else reads that file.
+//       ybSetupKeys makes the file (and YB_WORKER_KEY). getNowState / nowCommand now need the sign-in like every other action; YB_WIDGET_KEY is gone.
+// v287: INVOICES + PROFIT (HTML v1162). recalcJobCosts keeps רווח גולמי a live formula (it wrote a fixed number, so later expenses never lowered it).
+//       Expenses of the same Job_ID under another client no longer count here (ybExpOf). saveCaspitDocument: safe to send twice, never blanks the
+//       document number, answers 'OK not found: …' for a missing row. updateJobFull fills formulas on its own row, not the one above.
+//       ybWriteDerived: a missing column is missing (it used the row number). updateJobFields: price0=1 saves a price of 0.
+//       _syncExpenseRollup: SRC:R0080 no longer matches SRC:R00801.
+//       By hand, from the editor: ybFrozenProfitCheck (only reports) and ybFrozenProfitFix (puts the formula back).
+// v286: SIGN-IN ON EVERY ACTION (HTML v1161). doGet / doPost are now a gate (ybGate) in front of ybDoGet / ybDoPost: without a signed session token
+//       the answer is {ok:false, error:'AUTH'}. Open without it: ybVersion, adminLogin, subFormGet, subFormSubmit (they check their own link token).
+//       The widget's key (Script Property YB_WIDGET_KEY, sent as wk) opens only getNowState and nowCommand.
+//       New: workerToken → a 24-hour pass for the Caspit worker; every call from here to the worker carries a pass too (ybW). Both do nothing until
+//       the Script Property YB_WORKER_KEY exists. ybSetupKeys (run once, from the editor) makes the two keys. Removed: deployFromDrive.
 // v285: MY KNOW-HOW (HTML v1158). The file knowhow.gs holds the actions kh… (guide, checklists, ask) and the data; here only the routing, the three
 //       new sheets as system sheets ("Know-how", "Know-how Topics", "Job Checks"), moveJob, and his own notes in the briefing AI
 //       (analyzeQuotationLines, analyzeJobForPreSurvey). Without knowhow.gs everything works as before.
@@ -1180,9 +1195,9 @@ function ybReopenExpenses(ss, client, jobId) {
   if (out.expRemoved && !out.expKept) {
     var expSh = ss.getSheetByName('Expenses');
     if (expSh) {
-      var ed = expSh.getDataRange().getValues();
+      var ed = expSh.getDataRange().getValues(), _mine = ybExpOf(ss, jobId, client);
       for (var er = 1; er < ed.length; er++)
-        if (String(ed[er][0]).trim() === jobId && String(ed[er][9] || '').trim() !== '') expSh.getRange(er + 1, 10).setValue('');
+        if (_mine(ed[er]) && String(ed[er][9] || '').trim() !== '') expSh.getRange(er + 1, 10).setValue('');
     }
   }
   return out;
@@ -1192,7 +1207,120 @@ function ybReopenReply(e, info) {
   return ContentService.createTextOutput(JSON.stringify({ ok: true, reopen: info || null })).setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet(e) {
+// ── v286 THE GATE — every web request passes here first ──────────────────────────────────────────────────────────────────
+var YB_OPEN_ACTIONS = ['ybVersion', 'adminLogin', 'subFormGet', 'subFormSubmit'];
+function ybGate(e) {   // → null = go on; else the answer to send
+  var p = (e && e.parameter) || {}, b = {};
+  try { b = JSON.parse((e && e.postData && e.postData.contents) || '{}') || {}; } catch (x) { b = {}; }
+  var a1 = String(p.action || ''), a2 = String(b.action || ''), action = a1 || a2;
+  if (!action) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+  if (ybRequireAuth({ parameter: { token: String(p.token || b.session || b.token || '') } })) return null;
+  var same = !a1 || !a2 || a1 === a2;   // two different names in one request: never let the open one carry the other in
+  if (same && YB_OPEN_ACTIONS.indexOf(action) !== -1) return null;
+  return ybJson({ ok: false, error: 'AUTH' });
+}
+function doGet(e) { return ybGate(e) || ybDoGet(e); }
+function doPost(e) { return ybGate(e) || ybDoPost(e); }
+
+// A pass for the Caspit worker: "<expires ms>.<HMAC-SHA256 of it with YB_WORKER_KEY>". '' while the key is not set.
+function ybWorkerPass(minutes) {
+  var k = String(PropertiesService.getScriptProperties().getProperty('YB_WORKER_KEY') || '');
+  if (!k) return '';
+  var exp = String(new Date().getTime() + minutes * 60000);
+  return exp + '.' + Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(exp, k)).replace(/=+$/, '');
+}
+var _ybWPass = null;
+function ybW(url) {   // worker address → the same address with a pass
+  if (_ybWPass === null) _ybWPass = ybWorkerPass(15);
+  return _ybWPass ? url + (url.indexOf('?') === -1 ? '?' : '&') + 'yt=' + encodeURIComponent(_ybWPass) : url;
+}
+// Run ONCE from the editor (Run ▶). Makes the worker's key and the widget's file if they do not exist yet. Running it again changes nothing.
+function ybSetupKeys() {
+  var p = PropertiesService.getScriptProperties();
+  if (p.getProperty('YB_WIDGET_KEY')) p.deleteProperty('YB_WIDGET_KEY');   // v288: not used any more
+  if (!p.getProperty('YB_WORKER_KEY')) p.setProperty('YB_WORKER_KEY', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
+  Logger.log('YB_WORKER_KEY = ' + p.getProperty('YB_WORKER_KEY'));
+  if (!ybWidgetSheet()) {
+    var f = SpreadsheetApp.create('YB Tracker Widget'), sh = f.getSheets()[0];
+    sh.setName('Widget'); sh.getRange(1, 1).setValue('taps'); sh.setFrozenRows(1);
+    p.setProperty('YB_WIDGET_SHEET', f.getId()); _ybWSh = null;
+  }
+  ybWidgetPut(p.getProperty('YB_NOW_STATE') || '{"s":"none","jobs":[]}');
+  Logger.log('The file "YB Tracker Widget" is ready in Google Drive. Nothing to copy from it.');
+}
+
+// ── v288 THE WIDGET'S FILE ── a problem with it never stops the app: every use is in a try
+var _ybWSh = null;
+function ybWidgetSheet() {   // → its sheet, or null when there is none
+  if (_ybWSh) return _ybWSh;
+  var id = String(PropertiesService.getScriptProperties().getProperty('YB_WIDGET_SHEET') || '');
+  if (!id) return null;
+  try { _ybWSh = SpreadsheetApp.openById(id).getSheetByName('Widget'); } catch (e) { _ybWSh = null; }
+  return _ybWSh;
+}
+function ybWidgetPut(json) {
+  try { var sh = ybWidgetSheet(); if (sh) sh.getRange(1, 3).setValue(String(json)); } catch (e) {}
+}
+function ybWidgetTake(ss) {   // the taps waiting in the file → the app's queue, in the order they were made. Call it with the script lock held.
+  var sh = ybWidgetSheet(); if (!sh) return;
+  var n = sh.getLastRow() - 1; if (n < 1) return;
+  var now = new Date().getTime(), taps = [];
+  sh.getRange(2, 1, n, 1).getValues().forEach(function (r) {
+    var o = null; try { o = JSON.parse(String(r[0] || '')); } catch (e) {}
+    if (o && typeof o === 'object' && YB_NOW_CMDS_OK.indexOf(String(o.cmd)) !== -1 && +o.at > 0) taps.push({ cmd: String(o.cmd), k: String(o.k || '').slice(0, 40), at: Math.min(Math.round(+o.at), now) });
+  });
+  taps.sort(function (a, b) { return a.at - b.at; });
+  taps.forEach(function (t) { try { ybNowCmd(ss, t.cmd, t.k, t.at); } catch (e) {} });
+  if (sh.getMaxRows() - n < 50) sh.insertRowsAfter(sh.getMaxRows(), 200);
+  sh.deleteRows(2, n);   // whole rows: a tap written meanwhile moves up and waits for the next time
+}
+var YB_NOW_CMDS_OK = ['switch', 'pause', 'prestart', 'prestop', 'startday', 'notedone'];
+
+// v288: one tap (cmd, k, the time of the tap) → the app's queue, and the change in YB_NOW_STATE at once. Was the body of nowCommand. → the new state, or {ok:false, error}
+function ybNowCmd(ss, _ncCmd, _ncK, _ncNow) {
+  var _ncProps = PropertiesService.getScriptProperties();
+  var _ncSt = { s: 'none' }; try { _ncSt = JSON.parse(_ncProps.getProperty('YB_NOW_STATE') || '{"s":"none"}'); } catch (_ncE1) {}
+  var _ncJobs = Array.isArray(_ncSt.jobs) ? _ncSt.jobs : [];
+  if (_ncCmd === 'switch') {
+    var _ncT = _ncJobs.filter(function (j) { return j.k === _ncK; })[0];
+    if (!_ncT) return ({ ok: false, error: 'job not on today\'s list' });
+    if (_ncT.done) return ({ ok: false, error: 'job is finished' });
+  }
+  if (_ncCmd === 'startday' && _ncSt.s === 'running') return ({ ok: false, error: 'the work day is already running' });   // v266
+  if (_ncCmd === 'notedone' && _ncK.indexOf('|') < 1) return ({ ok: false, error: 'which note?' });   // v267
+  var _ncQ = []; try { _ncQ = JSON.parse(_ncProps.getProperty('YB_NOW_CMDS') || '[]'); } catch (_ncE2) { _ncQ = []; }
+  var _ncId = (_ncQ.length ? _ncQ[_ncQ.length - 1].id : (parseInt(_ncProps.getProperty('YB_NOW_CMD_LAST') || '0', 10) || 0)) + 1;
+  _ncQ.push({ id: _ncId, cmd: _ncCmd, k: _ncK, at: _ncNow });
+  if (_ncQ.length > 30) _ncQ = _ncQ.slice(_ncQ.length - 30);
+  _ncProps.setProperty('YB_NOW_CMDS', JSON.stringify(_ncQ));
+  _ncProps.setProperty('YB_NOW_CMD_LAST', String(_ncId));
+  var _ncPre = _ncSt.pre || null, _ncNotes0 = _ncSt.notes, _ncNotesN0 = _ncSt.notesN;   // v268
+  if (_ncCmd === 'notedone') {   // v267: the note leaves the widget's list at once; the app ticks it when opened
+    var _ncNs = Array.isArray(_ncSt.notes) ? _ncSt.notes : [], _ncBefore = _ncNs.length;
+    _ncSt.notes = _ncNs.filter(function (x) { return (x.k + '|' + x.id) !== _ncK; });
+    if (_ncSt.notes.length < _ncBefore) _ncSt.notesN = Math.max(0, (parseInt(_ncSt.notesN, 10) || _ncBefore) - 1);
+    _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none';
+    try { ybNtDone(ss, { day: _ncK.split('|')[0], id: _ncK.split('|').slice(1).join('|'), done: true }); } catch (_ncNd) {}   // v275: in the sheet now, for the other device
+  } else if (_ncCmd === 'startday') { _ncSt.dayPending = true; _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none'; }   // v266: the app starts it when opened
+  else if (_ncCmd === 'prestart' || _ncCmd === 'prestop') {   // v265: the pre-project timer only; the day's jobs stay as they are
+    var _ncP = _ncPre || { on: false, since: 0, ms: 0, label: '' };
+    if (_ncCmd === 'prestart' && !_ncP.on) _ncP = { on: true, since: _ncNow, ms: _ncP.ms || 0, label: _ncP.label || '' };
+    if (_ncCmd === 'prestop' && _ncP.on) _ncP = { on: false, since: 0, ms: (_ncP.ms || 0) + Math.max(0, _ncNow - (_ncP.since || _ncNow)), label: _ncP.label || '' };
+    _ncSt.pre = _ncP; _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none';
+  } else {
+    if (_ncSt.s === 'running' && _ncSt.since) _ncJobs.forEach(function (j) { if (j.run && j.ms >= 0) j.ms += Math.max(0, _ncNow - _ncSt.since); });   // v283: this run joins the job's total
+    _ncJobs.forEach(function (j) { j.run = _ncCmd === 'switch' && j.k === _ncK; });
+    if (_ncCmd === 'switch') { var _ncJ = _ncJobs.filter(function (j) { return j.k === _ncK; })[0]; _ncSt = { s: 'running', jobId: _ncJ.jobId, client: _ncJ.client, title: _ncJ.title, since: _ncNow, ts: _ncNow, jobs: _ncJobs, pending: true }; if (_ncJ.ms >= 0) _ncSt.base = _ncJ.ms; }
+    else _ncSt = { s: 'none', ts: _ncNow, jobs: _ncJobs, pending: true };
+    if (_ncPre) _ncSt.pre = _ncPre;
+    if (Array.isArray(_ncNotes0)) { _ncSt.notes = _ncNotes0; _ncSt.notesN = _ncNotesN0; }   // v268: the day's notes stay
+  }
+  _ncProps.setProperty('YB_NOW_STATE', JSON.stringify(_ncSt));
+  ybWidgetPut(JSON.stringify(_ncSt));
+  return _ncSt;
+}
+
+function ybDoGet(e) {
   // v236: survey saves arrive as POST with a JSON body, and their handlers (~line 2795)
   // read `body`. `var body` is declared further down (3839/3929/4355), so it hoists to
   // undefined here and those handlers threw on body.date. Seed it from e.postData.
@@ -1205,7 +1333,8 @@ function doGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 285 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 288 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'workerToken') return ybJson({ ok: true, t: ybWorkerPass(1440) });   // v286
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -1220,7 +1349,7 @@ function doGet(e) {
     ];
     formats.forEach(function(fmt) {
       try {
-        var r = UrlFetchApp.fetch(workerBase + '/?action=listDocsByDate&trxTypeId=1&page=0&datStart=' + encodeURIComponent(fmt.from) + '&datEnd=' + encodeURIComponent(fmt.to), {muteHttpExceptions:true, deadline:15});
+        var r = UrlFetchApp.fetch(ybW(workerBase + '/?action=listDocsByDate&trxTypeId=1&page=0&datStart=' + encodeURIComponent(fmt.from) + '&datEnd=' + encodeURIComponent(fmt.to)), {muteHttpExceptions:true, deadline:15});
         results.push({format:fmt.label, code:r.getResponseCode(), body:r.getContentText().slice(0,200)});
       } catch(e2) { results.push({format:fmt.label, error:e2.message}); }
     });
@@ -1229,7 +1358,7 @@ function doGet(e) {
 
 
   if (action === 'testCaspitContacts') {
-    var tcResp = UrlFetchApp.fetch('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=getContacts', { muteHttpExceptions: true });
+    var tcResp = UrlFetchApp.fetch(ybW('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=getContacts'), { muteHttpExceptions: true });
     return ContentService.createTextOutput(JSON.stringify({
       code: tcResp.getResponseCode(), raw: tcResp.getContentText().slice(0, 500)
     })).setMimeType(ContentService.MimeType.JSON);
@@ -1405,7 +1534,7 @@ function doGet(e) {
         e.parameter.receipt  || ''    // v259: col I — the invoice photo (Drive URL)
       ]);
       // Update עלויות + רווח גולמי — only if expenses are on me (not on client)
-      if ((e.parameter.expensesOn||'me') !== 'client') {
+      if ((e.parameter.expensesOn || ybXrOnMap()[String(e.parameter.client || '').trim() + '|' + String(e.parameter.jobId || '').trim()] || 'me') !== 'client') {   // v287: the job's own setting when the app sends none
         _updateJobCosts(ss, e.parameter.jobId||'', e.parameter.client||'');
       }
       return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
@@ -1431,10 +1560,7 @@ function doGet(e) {
               if (String(cdat[cr][ccols.jobId] || '').trim() !== rjJobId) continue;
               var _rcSub = _subCounted(ss, rjJobId, rjClient);   // v238: the subcontractor is never "billed to the client"
               cs.getRange(cr + 1, ccols.costs + 1).setValue(_rcSub || '');
-              if (ccols.grossProfit !== -1 && ccols.income !== -1) {
-                var inc = parseFloat(cdat[cr][ccols.income] || 0);
-                cs.getRange(cr + 1, ccols.grossProfit + 1).setValue(inc - _rcSub);
-              }
+              ybThawProfit(cs, ccols, cr + 1);   // v287: the formula gives income − costs; a fixed number here froze the profit
               break;
             }
           }
@@ -1442,6 +1568,7 @@ function doGet(e) {
       } else {
         // 'me' — count expenses toward costs/gross profit
         _updateJobCosts(ss, rjJobId, rjClient);
+        ybThawIfFrozen(ss, rjJobId, rjClient);   // v287
       }
       return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
     } catch(erc) { return ContentService.createTextOutput('err:' + erc.message).setMimeType(ContentService.MimeType.TEXT); }
@@ -1456,7 +1583,7 @@ function doGet(e) {
       var jobId2 = (e.parameter.jobId||'').trim();
       var clientFilter2 = (e.parameter.client||'').trim();
       var allForClient = e.parameter.allForClient === '1';
-      var exps = [];
+      var exps = [], _mine2 = ybExpOf(ss, jobId2, clientFilter2);   // v287
       // v208: mark each returned expense invoiced from the client-sheet rollup row (try/catch — never break the response)
       var _v208inv={},_v208invByTitle={},_v208titleByJob={};
       try{
@@ -1482,7 +1609,7 @@ function doGet(e) {
         if (allForClient) {
           if (clientFilter2 && String(expD[er][1]).trim() !== clientFilter2) continue;
         } else {
-          if (String(expD[er][0]).trim() !== jobId2) continue;
+          if (!_mine2(expD[er])) continue;
         }
         exps.push({
           row:      er+1,
@@ -1574,7 +1701,7 @@ function doGet(e) {
     try {
       var wb2 = 'https://yb-caspit-proxy.sunroof-dictate-39.workers.dev';
       var num2 = e.parameter.number || ''; var qry2 = e.parameter.query || '';
-      var u2 = wb2 + '/?action=searchQuotes&number=' + encodeURIComponent(num2) + '&query=' + encodeURIComponent(qry2);
+      var u2 = ybW(wb2 + '/?action=searchQuotes&number=' + encodeURIComponent(num2) + '&query=' + encodeURIComponent(qry2));
       var r2 = UrlFetchApp.fetch(u2, {muteHttpExceptions:true, deadline:20});
       return ContentService.createTextOutput(r2.getContentText()).setMimeType(ContentService.MimeType.JSON);
     } catch(esq){return ContentService.createTextOutput(JSON.stringify({error:esq.message})).setMimeType(ContentService.MimeType.JSON);}
@@ -1584,7 +1711,7 @@ function doGet(e) {
   if (action === 'debugQuotes') {
     try {
       var wbDbg = 'https://yb-caspit-proxy.sunroof-dictate-39.workers.dev';
-      var rDbg = UrlFetchApp.fetch(wbDbg + '/?action=debugQuotes', {muteHttpExceptions:true, deadline:20});
+      var rDbg = UrlFetchApp.fetch(ybW(wbDbg + '/?action=debugQuotes'), {muteHttpExceptions:true, deadline:20});
       return ContentService.createTextOutput(rDbg.getContentText()).setMimeType(ContentService.MimeType.JSON);
     } catch(edbg){return ContentService.createTextOutput(JSON.stringify({error:edbg.message})).setMimeType(ContentService.MimeType.JSON);}
   }
@@ -1595,7 +1722,7 @@ function doGet(e) {
       var wb3 = 'https://yb-caspit-proxy.sunroof-dictate-39.workers.dev';
       var did3 = e.parameter.docId  || '';
       var num3 = e.parameter.number || '';
-      var r3 = UrlFetchApp.fetch(wb3 + '/?action=getDocument&documentId=' + encodeURIComponent(did3) + '&number=' + encodeURIComponent(num3) + '&trxTypeId=16', {muteHttpExceptions:true, deadline:20});
+      var r3 = UrlFetchApp.fetch(ybW(wb3 + '/?action=getDocument&documentId=' + encodeURIComponent(did3) + '&number=' + encodeURIComponent(num3) + '&trxTypeId=16'), {muteHttpExceptions:true, deadline:20});
       return ContentService.createTextOutput(r3.getContentText()).setMimeType(ContentService.MimeType.JSON);
     } catch(egq){return ContentService.createTextOutput(JSON.stringify({error:egq.message})).setMimeType(ContentService.MimeType.JSON);}
   }
@@ -1930,20 +2057,26 @@ if (action === 'getYoman') {
     var note       = e.parameter.note || '';
 
 
+    var _sdLock = LockService.getScriptLock(); _sdLock.waitLock(20000);   // v287: the app sends this again until it is answered
+    try {
+    var _sdMiss = [];
     var sheet = ss.getSheetByName(client);
+    if (!sheet) _sdMiss.push(client);
     if (sheet) {
       var data = sheet.getDataRange().getValues();
       var cols = findColumns(data);
       var jobIdList = jobIds.split(',');
       jobIdList.forEach(function(jid) {
-        jid = jid.trim();
+        jid = jid.trim(); var _sdHit = false;
         for (var r = cols.headerRow + 1; r < data.length; r++) {
           if (String(data[r][cols.jobId] || '').trim() === jid) {
-            if (cols.invoiceQuote !== -1) sheet.getRange(r+1, cols.invoiceQuote+1).setValue(docNumber);
+            _sdHit = true;
+            if (cols.invoiceQuote !== -1 && docNumber) sheet.getRange(r+1, cols.invoiceQuote+1).setValue(docNumber);
             if (cols.invoice !== -1 && trxTypeId === '1') sheet.getRange(r+1, cols.invoice+1).setValue('יצאה חש');
             break;
           }
         }
+        if (!_sdHit && jid) _sdMiss.push(jid);
       });
     }
 
@@ -1959,8 +2092,11 @@ if (action === 'getYoman') {
       logSheet.getRange(1, 10).setFontWeight('bold');
     }
     var lastRow = logSheet.getLastRow();
-    logSheet.appendRow([lastRow, createdAt, docNumber, docType, client, total ? '₪' + total : '', jobIds, docId, pdfLink, note]);
-    return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+    var _sdSeen = !!docId && logSheet.getRange(1, 1, Math.max(1, lastRow), 10).getValues().some(function (x) { return String(x[7]) === docId; });
+    if (!_sdSeen) logSheet.appendRow([lastRow, createdAt, docNumber, docType, client, total ? '₪' + total : '', jobIds, docId, pdfLink, note]);
+    SpreadsheetApp.flush();
+    return ContentService.createTextOutput('OK' + (_sdMiss.length ? ' not found: ' + _sdMiss.join(', ') : '')).setMimeType(ContentService.MimeType.TEXT);
+    } finally { _sdLock.releaseLock(); }
   }
 
 
@@ -2034,7 +2170,7 @@ if (action === 'getYoman') {
       if (String(data[r][cols.jobId] || '').trim() === jobId) {
         if (cols.desc     !== -1 && descPresent && desc !== '') sheet.getRange(r+1, cols.desc+1).setValue(desc);
         if (cols.category !== -1 && category) sheet.getRange(r+1, cols.category+1).setValue(category);
-        if (cols.price    !== -1 && price)    sheet.getRange(r+1, cols.price+1).setValue(price);
+        if (cols.price    !== -1 && (price || e.parameter.price0 === '1'))    sheet.getRange(r+1, cols.price+1).setValue(price);
         if (cols.qty      !== -1 && qty)      sheet.getRange(r+1, cols.qty+1).setValue(qty);
         if (cols.hours    !== -1 && hours)    sheet.getRange(r+1, cols.hours+1).setValue(hours);
         if (cols.po       !== -1 && po)       sheet.getRange(r+1, cols.po+1).setValue(po);
@@ -2246,9 +2382,9 @@ if (action === 'getYoman') {
           if (typeof P[k2] !== 'undefined' && cols[numMap[k2]] !== -1) {
             var raw = P[k2];
             sheet.getRange(r+1, cols[numMap[k2]]+1).setValue(raw === '' ? '' : (parseFloat(raw) || 0));
-      try { ybWriteDerived(sheet, cols, r); } catch (eD2) {}
           }
         }
+        try { ybWriteDerived(sheet, cols, r + 1); } catch (eD2) {}   // v287: r is 0-based, it wrote on the row above
         var _ro2 = null;   // v244
         if (typeof P.status !== 'undefined') { try { var _roI2 = ybReopenClear(sheet, cols, r, _oldStF, P.status); if (_roI2) { _ro2 = ybReopenExpenses(ss, client, jobId); _ro2.invoice = _roI2; } } catch (_eRo2) {} }
         try { _subSync(ss, client, jobId); } catch (_eSub2) {}   // v238: status may have just changed
@@ -2887,6 +3023,7 @@ if (action === 'getGrossProfitSummary') {
     var _nsN = _nsP.notes; if (typeof _nsN === 'string') { try { _nsN = JSON.parse(_nsN); } catch (_nsE4) { _nsN = null; } }   // v267
     if (Array.isArray(_nsN) && _nsN.length) { _ns.notes = _nsN.slice(0, 8).map(function (x) { return { k: String(x.k || '').slice(0, 10), id: String(x.id || '').slice(0, 28), t: String(x.t || '').slice(0, 120), old: !!x.old }; }); _ns.notesN = Math.max(_ns.notes.length, parseInt(_nsP.notesN, 10) || 0); }
     PropertiesService.getScriptProperties().setProperty('YB_NOW_STATE', JSON.stringify(_ns));
+    ybWidgetPut(JSON.stringify(_ns));   // v288
     return ybJson({ ok: true });
   }
   // v253 — a switch / pause from the widget: queued for the app, shown at once in YB_NOW_STATE
@@ -2894,50 +3031,14 @@ if (action === 'getGrossProfitSummary') {
     var _ncL = LockService.getScriptLock();
     try {
       _ncL.waitLock(10000);
-      var _ncProps = PropertiesService.getScriptProperties(), _ncNow = new Date().getTime();
       var _ncRaw = String(e.parameter.cmd || ''), _ncCmd = (_ncRaw === 'pause' || _ncRaw === 'prestart' || _ncRaw === 'prestop' || _ncRaw === 'startday' || _ncRaw === 'notedone') ? _ncRaw : 'switch', _ncK = String(e.parameter.k || '').slice(0, 40);   // v265: prestart / prestop
-      var _ncSt = { s: 'none' }; try { _ncSt = JSON.parse(_ncProps.getProperty('YB_NOW_STATE') || '{"s":"none"}'); } catch (_ncE1) {}
-      var _ncJobs = Array.isArray(_ncSt.jobs) ? _ncSt.jobs : [];
-      if (_ncCmd === 'switch') {
-        var _ncT = _ncJobs.filter(function (j) { return j.k === _ncK; })[0];
-        if (!_ncT) return ybJson({ ok: false, error: 'job not on today\'s list' });
-        if (_ncT.done) return ybJson({ ok: false, error: 'job is finished' });
-      }
-      if (_ncCmd === 'startday' && _ncSt.s === 'running') return ybJson({ ok: false, error: 'the work day is already running' });   // v266
-      if (_ncCmd === 'notedone' && _ncK.indexOf('|') < 1) return ybJson({ ok: false, error: 'which note?' });   // v267
-      var _ncQ = []; try { _ncQ = JSON.parse(_ncProps.getProperty('YB_NOW_CMDS') || '[]'); } catch (_ncE2) { _ncQ = []; }
-      var _ncId = (_ncQ.length ? _ncQ[_ncQ.length - 1].id : (parseInt(_ncProps.getProperty('YB_NOW_CMD_LAST') || '0', 10) || 0)) + 1;
-      _ncQ.push({ id: _ncId, cmd: _ncCmd, k: _ncK, at: _ncNow });
-      if (_ncQ.length > 30) _ncQ = _ncQ.slice(_ncQ.length - 30);
-      _ncProps.setProperty('YB_NOW_CMDS', JSON.stringify(_ncQ));
-      _ncProps.setProperty('YB_NOW_CMD_LAST', String(_ncId));
-      var _ncPre = _ncSt.pre || null, _ncNotes0 = _ncSt.notes, _ncNotesN0 = _ncSt.notesN;   // v268
-      if (_ncCmd === 'notedone') {   // v267: the note leaves the widget's list at once; the app ticks it when opened
-        var _ncNs = Array.isArray(_ncSt.notes) ? _ncSt.notes : [], _ncBefore = _ncNs.length;
-        _ncSt.notes = _ncNs.filter(function (x) { return (x.k + '|' + x.id) !== _ncK; });
-        if (_ncSt.notes.length < _ncBefore) _ncSt.notesN = Math.max(0, (parseInt(_ncSt.notesN, 10) || _ncBefore) - 1);
-        _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none';
-        try { ybNtDone(ss, { day: _ncK.split('|')[0], id: _ncK.split('|').slice(1).join('|'), done: true }); } catch (_ncNd) {}   // v275: in the sheet now, for the other device
-      } else if (_ncCmd === 'startday') { _ncSt.dayPending = true; _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none'; }   // v266: the app starts it when opened
-      else if (_ncCmd === 'prestart' || _ncCmd === 'prestop') {   // v265: the pre-project timer only; the day's jobs stay as they are
-        var _ncP = _ncPre || { on: false, since: 0, ms: 0, label: '' };
-        if (_ncCmd === 'prestart' && !_ncP.on) _ncP = { on: true, since: _ncNow, ms: _ncP.ms || 0, label: _ncP.label || '' };
-        if (_ncCmd === 'prestop' && _ncP.on) _ncP = { on: false, since: 0, ms: (_ncP.ms || 0) + Math.max(0, _ncNow - (_ncP.since || _ncNow)), label: _ncP.label || '' };
-        _ncSt.pre = _ncP; _ncSt.ts = _ncNow; _ncSt.pending = true; if (!_ncSt.s) _ncSt.s = 'none';
-      } else {
-        if (_ncSt.s === 'running' && _ncSt.since) _ncJobs.forEach(function (j) { if (j.run && j.ms >= 0) j.ms += Math.max(0, _ncNow - _ncSt.since); });   // v283: this run joins the job's total
-        _ncJobs.forEach(function (j) { j.run = _ncCmd === 'switch' && j.k === _ncK; });
-        if (_ncCmd === 'switch') { var _ncJ = _ncJobs.filter(function (j) { return j.k === _ncK; })[0]; _ncSt = { s: 'running', jobId: _ncJ.jobId, client: _ncJ.client, title: _ncJ.title, since: _ncNow, ts: _ncNow, jobs: _ncJobs, pending: true }; if (_ncJ.ms >= 0) _ncSt.base = _ncJ.ms; }
-        else _ncSt = { s: 'none', ts: _ncNow, jobs: _ncJobs, pending: true };
-        if (_ncPre) _ncSt.pre = _ncPre;
-        if (Array.isArray(_ncNotes0)) { _ncSt.notes = _ncNotes0; _ncSt.notesN = _ncNotesN0; }   // v268: the day's notes stay
-      }
-      _ncProps.setProperty('YB_NOW_STATE', JSON.stringify(_ncSt));
-      return ybJson(_ncSt);
+      return ybJson(ybNowCmd(ss, _ncCmd, _ncK, new Date().getTime()));
     } catch (_ncE) { return ybJson({ ok: false, error: String(_ncE) }); }
     finally { try { _ncL.releaseLock(); } catch (_ncE3) {} }
   }
   if (action === 'getNowCommands') {
+    var _gcL = LockService.getScriptLock();   // v288: first take in what was tapped in the widget
+    try { if (_gcL.tryLock(5000)) { try { ybWidgetTake(ss); } finally { _gcL.releaseLock(); } } } catch (_gcW) {}
     var _gcQ = []; try { _gcQ = JSON.parse(PropertiesService.getScriptProperties().getProperty('YB_NOW_CMDS') || '[]'); } catch (_gcE) {}
     return ybJson({ ok: true, cmds: _gcQ });
   }
@@ -3489,7 +3590,7 @@ if (action === 'scanPOEmails') {
   if (action === 'getCaspitContacts') {
     try {
       var workerUrl = 'https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=getContacts';
-      var resp = UrlFetchApp.fetch(workerUrl, { muteHttpExceptions: true, deadline: 30 });
+      var resp = UrlFetchApp.fetch(ybW(workerUrl), { muteHttpExceptions: true, deadline: 30 });
       var raw = resp.getContentText();
       var contacts = JSON.parse(raw); // [{Id, Name}]
       if (!Array.isArray(contacts)) throw new Error('Worker returned: ' + raw.slice(0,100));
@@ -3525,7 +3626,7 @@ if (action === 'scanPOEmails') {
       if (!payload.DocumentId) payload.DocumentId = 'YB-' + Date.now();
       if (!payload.DocumentSource) payload.DocumentSource = 2;
       // Route through Cloudflare Worker (Caspit blocks Google IPs)
-      var resp = UrlFetchApp.fetch('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=createDocument', {
+      var resp = UrlFetchApp.fetch(ybW('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=createDocument'), {
         method: 'post', contentType: 'application/json',
         payload: JSON.stringify(payload), muteHttpExceptions: true
       });
@@ -3544,7 +3645,7 @@ if (action === 'scanPOEmails') {
   if (action === 'getCaspitTokenDirect') {
     // Route through Worker testAuth instead of calling Caspit directly
     try {
-      var resp = UrlFetchApp.fetch('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=testAuth', { muteHttpExceptions: true });
+      var resp = UrlFetchApp.fetch(ybW('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=testAuth'), { muteHttpExceptions: true });
       return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
     } catch(err) {
       return ContentService.createTextOutput(JSON.stringify({error: err.toString()})).setMimeType(ContentService.MimeType.JSON);
@@ -4981,7 +5082,7 @@ if (action === 'scanPOEmails') {
 
       // Fetch docs for each selected type
       var allDocs = [];
-      var reqs = types.map(function(tid){ return { url: wb+'/?action=listDocsByDate&trxTypeId='+tid+'&datStart='+encodeURIComponent(datStart)+'&datEnd='+encodeURIComponent(datEnd)+'&page=0', muteHttpExceptions:true }; });
+      var reqs = types.map(function(tid){ return { url: ybW(wb+'/?action=listDocsByDate&trxTypeId='+tid+'&datStart='+encodeURIComponent(datStart)+'&datEnd='+encodeURIComponent(datEnd)+'&page=0'), muteHttpExceptions:true }; });
       var resps = UrlFetchApp.fetchAll(reqs);
       resps.forEach(function(resp, idx) {
         try {
@@ -5030,9 +5131,9 @@ if (action === 'scanPOEmails') {
       function _sanitize(s){ return String(s||'').replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim().slice(0,60); }
       function _pdfReq(d){
         return {
-          url: wb + '/?action=getDocPdf&docNumber=' + encodeURIComponent(d.Number||'') +
+          url: ybW(wb + '/?action=getDocPdf&docNumber=' + encodeURIComponent(d.Number||'') +
                '&trxTypeId=' + encodeURIComponent(d._typeId||'') +
-               '&docId=' + encodeURIComponent(d.DocumentId||''),
+               '&docId=' + encodeURIComponent(d.DocumentId||'')),
           muteHttpExceptions: true
         };
       }
@@ -5470,9 +5571,9 @@ function _buildMonthlyListPdf(allDocs, month) {
       rounds++;
       var roundReqs = pending.map(function(p) {
         return {
-          url: workerBase + '/?action=listDocsByDate&trxTypeId=' + p.typeId +
+          url: ybW(workerBase + '/?action=listDocsByDate&trxTypeId=' + p.typeId +
             '&datStart=' + encodeURIComponent(datStart) +
-            '&datEnd=' + encodeURIComponent(datEnd) + '&page=' + p.page,
+            '&datEnd=' + encodeURIComponent(datEnd) + '&page=' + p.page),
           muteHttpExceptions: true
         };
       });
@@ -5625,9 +5726,9 @@ function _buildMonthlyListPdf(allDocs, month) {
       var totalExp = 0;
       var billedRows = [];   // v205: Expenses rows to stamp as billed (col J) once the rollup is written
       if (expSh) {
-        var expData = expSh.getDataRange().getValues();
+        var expData = expSh.getDataRange().getValues(), _mine = ybExpOf(ss, jobId, client);
         for (var er = 1; er < expData.length; er++) {
-          if (String(expData[er][0]).trim() !== jobId) continue;
+          if (!_mine(expData[er])) continue;
           totalExp += parseFloat(expData[er][5]||0);   // unchanged: rollup stays the FULL job total (v204 set-to-total)
           if (String(expData[er][9]||'').trim() === '') billedRows.push(er + 1);
         }
@@ -5679,7 +5780,7 @@ function _buildMonthlyListPdf(allDocs, month) {
       row[cols.jobId] = newJobId;
       // v213: stamp the expense's own date on the rollup row; start = end (same day).
       var _expD = (e.parameter.date ? (function(s){var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?_ilDate(new Date(+m[1],+m[2]-1,+m[3])):String(s);})(e.parameter.date) : '')
-                  || _expenseDateForJob(ss, jobId) || _ilDate(new Date());
+                  || _expenseDateForJob(ss, jobId, client) || _ilDate(new Date());
       if (cols.dateStart !== -1) row[cols.dateStart] = _expD;
       if (cols.dateEnd   !== -1) row[cols.dateEnd]   = _expD;
       if (cols.notes !== -1) row[cols.notes] = 'SRC:' + jobId;  // v204: back-ref so the rollup line is findable by source job
@@ -5726,8 +5827,8 @@ function _syncExpenseRollup(ss, jobId, client, title) {
   var expSh = ss.getSheetByName('Expenses');
   var total = 0;
   if (expSh) {
-    var ed = expSh.getDataRange().getValues();
-    for (var er = 1; er < ed.length; er++) if (String(ed[er][0]).trim() === jobId) total += parseFloat(ed[er][5]||0);
+    var ed = expSh.getDataRange().getValues(), _mine = ybExpOf(ss, jobId, client);
+    for (var er = 1; er < ed.length; er++) if (_mine(ed[er])) total += parseFloat(ed[er][5]||0);
   }
   var sh = ss.getSheetByName(client);
   if (!sh) return false;
@@ -5740,7 +5841,7 @@ function _syncExpenseRollup(ss, jobId, client, title) {
   for (var r = cols.headerRow + 1; r < dat.length; r++) {
     var noteVal = (cols.notes !== -1) ? String(dat[r][cols.notes] || '') : '';
     var descVal = (cols.desc  !== -1) ? String(dat[r][cols.desc]  || '').trim() : '';
-    var isSrc = (cols.notes !== -1) && noteVal.indexOf(SRC) !== -1;
+    var isSrc = (cols.notes !== -1) && noteVal.split(SRC).slice(1).some(function (x) { return !/^[0-9A-Za-z]/.test(x); });
     var isLegacy = legacyDesc && descVal === legacyDesc && noteVal.indexOf('SRC:') === -1; // untagged legacy line, this title
     if (isSrc || isLegacy) hits.push(r);
   }
@@ -5880,15 +5981,28 @@ function _subSync(ss, client, jobId) {
   _subWriteNote(jr.sheet, jr.cols, jr.row, _subNoteLine(String(v[2]), cost, !!v[4] && String(v[4]) !== 'false', _subFmtDate(v[5])));
 }
 
+// v287: which Expenses rows belong to this job. Two clients can have the same Job_ID, so the client counts too — but a row is left out only when
+// its own client really has a job with this ID (an old or renamed client name still counts, as before).
+function ybExpOf(ss, jobId, client) {
+  var other = {}; jobId = String(jobId || '').trim(); client = String(client || '').trim();
+  return function (row) {
+    if (String(row[0] || '').trim() !== jobId) return false;
+    var c = String(row[1] || '').trim();
+    if (!client || !c || c === client) return true;
+    if (other[c] === undefined) other[c] = !!_subJobRow(ss, c, jobId);
+    return !other[c];
+  };
+}
+
 function _updateJobCosts(ss, jobId, client) {
   if (!jobId || !client) return;
   // Sum all expenses for this jobId
   var expSh = ss.getSheetByName('Expenses');
   var totalCosts = 0;
   if (expSh) {
-    var expData = expSh.getDataRange().getValues();
+    var expData = expSh.getDataRange().getValues(), _mine = ybExpOf(ss, jobId, client);
     for (var er = 1; er < expData.length; er++) {
-      if (String(expData[er][0]).trim() === jobId) {
+      if (_mine(expData[er])) {
         totalCosts += parseFloat(expData[er][5] || 0);
       }
     }
@@ -5963,8 +6077,8 @@ function emailQuotePdfViaGmail(docId, docNum, to, subjArg, bodyArg, opts) {   //
   var toAddr = to || 'yanivberg@icloud.com';
   Utilities.sleep(2000); // let Caspit regenerate the PDF after the cleanup PUT
   function _fetchPdf() {
-    var url = wb + '/?action=getDocPdf&docNumber=' + encodeURIComponent(docNum||'') +
-      '&trxTypeId=16&docId=' + encodeURIComponent(docId||'');
+    var url = ybW(wb + '/?action=getDocPdf&docNumber=' + encodeURIComponent(docNum||'') +
+      '&trxTypeId=16&docId=' + encodeURIComponent(docId||''));
     try {
       var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true, deadline: 25 });
       var pd = JSON.parse(resp.getContentText());
@@ -6051,14 +6165,14 @@ function repairExpenseRowDates(dryRun){
 function _ilDate(d){ return Utilities.formatDate(d,'Asia/Jerusalem','dd/MM/yyyy'); }
 // v213: latest expense date for a job, as dd/MM/yyyy. Client sheets use dd/MM/yyyy while the
 // Expenses sheet stores yyyy-MM-dd, so the value MUST be converted, never copied verbatim.
-function _expenseDateForJob(ss, jobId){
+function _expenseDateForJob(ss, jobId, client){
   try{
     if(!jobId) return '';
     var sh = ss.getSheetByName('Expenses'); if(!sh) return '';
-    var vals = sh.getDataRange().getValues();
+    var vals = sh.getDataRange().getValues(), _mine = ybExpOf(ss, jobId, client);
     var best = null;
     for (var r=1; r<vals.length; r++){
-      if (String(vals[r][0]||'').trim() !== String(jobId).trim()) continue;
+      if (!_mine(vals[r])) continue;
       var raw = vals[r][2];
       var dt = (raw instanceof Date) ? raw : (function(){
         var s=String(raw||'').trim(); if(!s) return null;
@@ -7285,6 +7399,45 @@ function ybColLetter(idx0) {
   while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - m) / 26); }
   return s;
 }
+function ybProfitFormula(cols, R) {   // רווח גולמי = income − costs
+  var num = function (ci) { return 'IFERROR(VALUE(' + ybColLetter(ci) + R + '),0)'; };
+  return '=IFERROR(' + num(cols.income) + (cols.costs != null && cols.costs >= 0 ? '-' + num(cols.costs) : '') + ',"")';
+}
+function ybThawProfit(sheet, cols, R) {   // v287: a fixed number (or nothing) in רווח גולמי → the formula. A formula is left alone.
+  if (!(cols.grossProfit >= 0) || !(cols.income >= 0)) return false;
+  var c = sheet.getRange(R, cols.grossProfit + 1);
+  if (String(c.getFormula() || '') !== '') return false;
+  c.setFormula(ybProfitFormula(cols, R)); return true;
+}
+function ybThawIfFrozen(ss, jobId, client) {   // only the number the old bug wrote (income − subcontractor); another typed number stays
+  var j = _subJobRow(ss, client, jobId); if (!j || j.cols.grossProfit === -1 || j.cols.income === -1) return;
+  var gp = parseFloat(j.sheet.getRange(j.row, j.cols.grossProfit + 1).getValue()), inc = parseFloat(j.sheet.getRange(j.row, j.cols.income + 1).getValue()) || 0;
+  if (Math.abs(gp - (inc - _subCounted(ss, jobId, client))) < 0.01) ybThawProfit(j.sheet, j.cols, j.row);
+}
+// v287: jobs whose profit was frozen by "expenses on the client" before v287: a fixed number equal to income − subcontractor.
+// Check only writes to the log. Fix puts the formula back on the rows marked FROZEN; every other row is only reported.
+function ybFrozenProfitCheck() { return ybFrozenProfit(false); }
+function ybFrozenProfitFix() { return ybFrozenProfit(true); }
+function ybFrozenProfit(apply) {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID), subs = {}, out = [], n = 0, m = 0;
+  var sb = _subSheet(ss, false); if (sb) sb.getDataRange().getValues().slice(1).forEach(function (r) { subs[String(r[1]).trim() + '|' + String(r[0]).trim()] = parseFloat(r[7]) || 0; });
+  var N = function (v) { return parseFloat(String(v).replace(/[^0-9.\-]/g, '')) || 0; };
+  ss.getSheets().forEach(function (sh) {
+    var name = sh.getName(); if (isSystemSheet(name)) return;
+    var rg = sh.getDataRange(), d = rg.getValues(), f = rg.getFormulas(), c = findColumns(d);
+    if (c.headerRow === -1 || c.grossProfit === -1 || c.income === -1) return;
+    for (var r = c.headerRow + 1; r < d.length; r++) {
+      var id = String(d[r][c.jobId] || '').trim(), gp = d[r][c.grossProfit];
+      if (!id || String(gp) === '' || f[r][c.grossProfit]) continue;
+      var inc = N(d[r][c.income]), cost = c.costs !== -1 ? N(d[r][c.costs]) : 0, now = Math.round((inc - cost) * 100) / 100;
+      var frozen = Math.abs(N(gp) - (inc - (subs[name + '|' + id] || 0))) < 0.01;
+      if (frozen) { n++; if (apply) ybThawProfit(sh, c, r + 1); } else m++;
+      out.push(name + ' ' + id + ' row ' + (r + 1) + ' | profit ' + N(gp) + ' | income − costs = ' + now + ' | ' + (frozen ? (apply ? 'FIXED' : 'FROZEN') : 'typed by hand? not touched'));
+    }
+  });
+  var msg = (apply ? 'FIXED ' : 'CHECK ONLY, nothing written. FROZEN ') + n + ' · other fixed numbers ' + m + '\n' + out.join('\n');
+  Logger.log(msg); return msg;
+}
 function ybWriteDerived(sheet, cols, rowNum, force) {
   /* v218: coerce with VALUE(), not bare arithmetic. Hand-typed figures land in the
      sheet as TEXT; text minus number throws #VALUE! and the old IFERROR swallowed it
@@ -7293,9 +7446,9 @@ function ybWriteDerived(sheet, cols, rowNum, force) {
      existing formula currently evaluates to blank. */
   try {
     if (!sheet || !cols || !rowNum) return 0;
-    var R = rowNum, wrote = 0;
+    var R = rowNum, wrote = 0, has = function (ci) { return ci != null && ci >= 0; };   // v287: findColumns says -1 for a missing column
     var writable = function (ci) {
-      if (ci == null) return false;
+      if (!has(ci)) return false;
       var cell = sheet.getRange(R, ci + 1);
       var v = cell.getValue();
       /* v240: a cell that already holds a formula is NEVER rewritten without force. The old order treated a formula
@@ -7306,16 +7459,15 @@ function ybWriteDerived(sheet, cols, rowNum, force) {
       return false;
     };
     var num = function (ci) { return 'IFERROR(VALUE(' + ybColLetter(ci) + R + '),0)'; };
-    if (cols.income != null && cols.price != null && cols.qty != null && writable(cols.income)) {
+    if (has(cols.income) && has(cols.price) && has(cols.qty) && writable(cols.income)) {
       sheet.getRange(R, cols.income + 1).setFormula('=IFERROR(' + num(cols.price) + '*' + num(cols.qty) + ',"")');
       wrote++;
     }
-    if (cols.grossProfit != null && cols.income != null && writable(cols.grossProfit)) {
-      var costPart = (cols.costs != null) ? ('-' + num(cols.costs)) : '';
-      sheet.getRange(R, cols.grossProfit + 1).setFormula('=IFERROR(' + num(cols.income) + costPart + ',"")');
+    if (has(cols.grossProfit) && has(cols.income) && writable(cols.grossProfit)) {
+      sheet.getRange(R, cols.grossProfit + 1).setFormula(ybProfitFormula(cols, R));
       wrote++;
     }
-    if (cols.profitPerHour != null && cols.grossProfit != null && cols.hours != null && writable(cols.profitPerHour)) {
+    if (has(cols.profitPerHour) && has(cols.grossProfit) && has(cols.hours) && writable(cols.profitPerHour)) {
       sheet.getRange(R, cols.profitPerHour + 1).setFormula('=IF(' + num(cols.hours) + '=0,"",IFERROR(' + num(cols.grossProfit) + '/' + num(cols.hours) + ',""))');
       wrote++;
     }
@@ -8049,7 +8201,7 @@ function ybMoveJob(ss, jobId, fromName, toName) {
   // 1 — the new row (new id in the target client's own series, native formulas, formats)
   var reply = '';
   try {
-    reply = String(doGet({ parameter: { action: 'addJob', client: toName,
+    reply = String(ybDoGet({ parameter: { action: 'addJob', client: toName,
       desc: String(val('desc') || ''), st: String(val('status') || 'ממתין לביצוע'), ca: String(val('category') || ''),
       pr: String(val('price') || ''), qt: String(val('qty') || ''), eh: String(val('hours') || ''),
       po: String(val('po') || ''), iq: quoteNum } }).getContent() || '').trim();
@@ -8160,7 +8312,7 @@ function findColumns(data) {
 }
 
 
-function doPost(e) {
+function ybDoPost(e) {
   /* v226: general-expenses.gs owns a few actions of its own. GEROUTE returns a response
      ONLY for those and null for everything else, so the dispatch below is unchanged.
      If general-expenses.gs is deleted, typeof GEROUTE !== 'function' and this is a no-op. */
@@ -8183,12 +8335,12 @@ function doPost(e) {
   if (action === 'uploadExpenseReceipt' || action === 'receiptAI' || action === 'getReceiptFile' || action === 'getExpOn' || action === 'setExpOn' || action === 'getDataFolders' || action === 'deleteExpenseReceipts' || action === 'editExpense') return YBXRROUTE(action, e.parameter, body);   // v259 / v260 / v261 / v264
   // v246: Job Stages are POSTed as text/plain JSON; the handler lives in doGet (keeps e.postData).
   if (action === 'saveJobStages' || action === 'planDay' || action === 'saveDayPlan') {   // v247: + planDay, saveDayPlan
-    return doGet({ parameter: { action: action }, postData: e && e.postData });
+    return ybDoGet({ parameter: { action: action }, postData: e && e.postData });
   }
   // v253: the day's job list (app) and switch / pause (widget) arrive as POST
   if (action === 'saveNowState' || action === 'nowCommand') {
     var _nwP = { action: action }; if (e && e.parameter) Object.keys(e.parameter).forEach(function (k) { _nwP[k] = e.parameter[k]; });
-    return doGet({ parameter: _nwP, postData: e && e.postData });
+    return ybDoGet({ parameter: _nwP, postData: e && e.postData });
   }
 
   // Route AI actions (sent as POST with JSON body) through a synthetic e object to doGet
@@ -8199,7 +8351,7 @@ function doPost(e) {
       parameter: { action: action }
     };
     Object.keys(body).forEach(function(k) { syntheticE.parameter[k] = typeof body[k] === 'string' ? body[k] : JSON.stringify(body[k]); });
-    return doGet(syntheticE);
+    return ybDoGet(syntheticE);
 
   // v236: saveProjectSurvey / savePreProjectSurvey are POSTed from the app, but their
   // handlers live in doGet and doPost routed neither — so both sheets were never created.
@@ -8209,7 +8361,7 @@ function doPost(e) {
     var fe = { parameter: {}, postData: e && e.postData };
     if (e && e.parameter) Object.keys(e.parameter).forEach(function (k) { fe.parameter[k] = e.parameter[k]; });
     fe.parameter.action = action;
-    return doGet(fe);
+    return ybDoGet(fe);
   }
   }
 
@@ -8243,7 +8395,7 @@ function doPost(e) {
       // ── End lookup ──
 
 
-      var updResp = UrlFetchApp.fetch(wb4 + '/?action=updateDocument', {
+      var updResp = UrlFetchApp.fetch(ybW(wb4 + '/?action=updateDocument'), {
         method: 'post', contentType: 'application/json',
         payload: JSON.stringify(caspitDoc), muteHttpExceptions: true, deadline: 25
       });
@@ -8371,90 +8523,13 @@ if (action === 'addJobsBulk') {
 
   if (action === 'getCaspitTokenDirect') {
     try {
-      var resp = UrlFetchApp.fetch('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=testAuth', { muteHttpExceptions: true });
+      var resp = UrlFetchApp.fetch(ybW('https://yb-caspit-proxy.sunroof-dictate-39.workers.dev/?action=testAuth'), { muteHttpExceptions: true });
       var text = resp.getContentText();
       var logSheet = ss.getSheetByName('Caspit Log') || ss.insertSheet('Caspit Log');
       logSheet.appendRow([new Date(), 'getCaspitTokenDirect via Worker', resp.getResponseCode(), text.length > 10 ? 'OK' : 'FAILED']);
       return ContentService.createTextOutput(text).setMimeType(ContentService.MimeType.JSON);
     } catch(err) {
       return ContentService.createTextOutput(JSON.stringify({error: err.toString()})).setMimeType(ContentService.MimeType.JSON);
-    }
-  }
-
-
-  // ── Deploy Latest File from Drive to GitHub ────────────────────────────────
-  if (action === 'deployFromDrive') {
-    try {
-      var ghToken = e.parameter.ghToken || PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
-      if (!ghToken) return ContentService.createTextOutput(JSON.stringify({ok:false,error:'GITHUB_TOKEN not set in Script Properties'})).setMimeType(ContentService.MimeType.JSON);
-
-
-      var folderName  = e.parameter.folder  || '';
-      var filePattern = e.parameter.pattern || 'yb-tracker-v';
-      var repo        = e.parameter.repo    || 'yanivberg/yb-tracker';
-      var targetPath  = e.parameter.path    || 'index.html';
-
-
-      // ── Find latest matching file in Drive ──
-      var query = 'title contains "' + filePattern + '" and trashed = false';
-      if (folderName) {
-        var folderIter = DriveApp.getFoldersByName(folderName);
-        if (folderIter.hasNext()) {
-          var folderId = folderIter.next().getId();
-          query += ' and "' + folderId + '" in parents';
-        }
-      }
-      var files = DriveApp.searchFiles(query);
-      var latest = null, latestVersion = -1;
-      while (files.hasNext()) {
-        var f = files.next();
-        var m = f.getName().match(/v(\d+)/);
-        var v = m ? parseInt(m[1]) : 0;
-        if (v > latestVersion) { latestVersion = v; latest = f; }
-      }
-      if (!latest) return ContentService.createTextOutput(JSON.stringify({ok:false,error:'No file found matching "' + filePattern + '"' + (folderName ? ' in folder "' + folderName + '"' : ' in Drive')})).setMimeType(ContentService.MimeType.JSON);
-
-
-      var fileName = latest.getName();
-      var content  = latest.getBlob().getDataAsString('UTF-8');
-      var encoded  = Utilities.base64Encode(Utilities.newBlob(content, 'text/html').getBytes());
-
-
-      // ── Get current SHA from GitHub ──
-      var ghBase = 'https://api.github.com/repos/' + repo + '/contents/' + targetPath;
-      var ghHeaders = { 'Authorization': 'token ' + ghToken, 'Accept': 'application/vnd.github.v3+json' };
-      var shaResp = UrlFetchApp.fetch(ghBase, { headers: ghHeaders, muteHttpExceptions: true });
-      var shaData = {};
-      try { shaData = JSON.parse(shaResp.getContentText()); } catch(e2) {}
-      var sha = shaData.sha || null;
-
-
-      // ── Push to GitHub ──
-      var pushPayload = { message: 'Deploy ' + fileName, content: encoded };
-      if (sha) pushPayload.sha = sha;
-      var pushResp = UrlFetchApp.fetch(ghBase, {
-        method: 'put',
-        headers: Object.assign({}, ghHeaders, {'Content-Type':'application/json'}),
-        payload: JSON.stringify(pushPayload),
-        muteHttpExceptions: true
-      });
-      var pushData = {};
-      try { pushData = JSON.parse(pushResp.getContentText()); } catch(e3) {}
-
-
-      if (pushResp.getResponseCode() === 200 || pushResp.getResponseCode() === 201) {
-        return ContentService.createTextOutput(JSON.stringify({
-          ok: true,
-          file: fileName,
-          version: latestVersion > 0 ? 'v' + latestVersion : fileName,
-          commitSha: pushData.commit ? pushData.commit.sha.slice(0,7) : '',
-          url: 'https://' + repo.split('/')[0] + '.github.io/' + repo.split('/')[1] + '/'
-        })).setMimeType(ContentService.MimeType.JSON);
-      } else {
-        return ContentService.createTextOutput(JSON.stringify({ok:false,error:'GitHub API error ' + pushResp.getResponseCode() + ': ' + (pushData.message||'')})).setMimeType(ContentService.MimeType.JSON);
-      }
-    } catch(deployErr) {
-      return ContentService.createTextOutput(JSON.stringify({ok:false,error:String(deployErr)})).setMimeType(ContentService.MimeType.JSON);
     }
   }
 
