@@ -8,11 +8,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1155</title>
+<title>י.ב.אחזקות — v1156</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 .ptc{background:#fff;border:2px dashed #90a4ae;border-radius:16px;margin:0 0 11px;overflow:hidden;direction:rtl;font-family:Heebo,sans-serif}   /* v1155: not a scheduled job */
+/* v1156: stopwatch screens */
+.ptw{position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:max(env(safe-area-inset-top,0px),14px) 14px max(env(safe-area-inset-bottom,0px),14px);box-sizing:border-box;direction:rtl;font-family:Heebo,sans-serif}
+.ptw-c{background:#fff;border:2px dashed #90a4ae;border-radius:18px;width:100%;max-width:420px;max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.ptw-h{flex:none;display:flex;align-items:center;gap:8px;min-height:54px;padding:6px 14px 4px;box-sizing:border-box}.ptw-h span{flex:1;min-width:0;font-size:16px;font-weight:900;color:#546e7a}
+.ptw-h button{flex:none;width:40px;height:36px;border:none;border-radius:9px;background:#eceff1;color:#455a64;font:800 13px Heebo,sans-serif;cursor:pointer}
+.ptw-b{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 14px 16px}#ptCard-win{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ptw-r{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-bottom:10px;padding:10px 14px;border:1.5px solid #b0bec5;border-radius:13px;background:#fff;color:#17242b;direction:ltr;text-align:left;font-family:Heebo,sans-serif;cursor:pointer}.ptw-r:last-child{margin-bottom:0}
+.ptw-r .i{flex:none;width:36px;height:36px;border-radius:50%;background:#eceff1;color:#37474f;display:flex;align-items:center;justify-content:center}.ptw-r .t{flex:1;min-width:0}.ptw-r b{display:block;font-size:17px;font-weight:900}.ptw-r small{display:block;font-size:13px;color:#607d8b;margin-top:1px}.ptw-r .a{color:#90a4ae;font-size:22px}
+.ptw-r.y{background:#f0c020;border-color:#f0c020}.ptw-r.y .i{background:rgba(0,0,0,.15);color:#111}.ptw-r.y small,.ptw-r.y .a{color:#4d3f00}.ptw-r.d{border-color:#e57373;color:#b71c1c}.ptw-r.d .i{background:#ffebee;color:#b71c1c}
+.ptw-l{font-size:13px;font-weight:800;color:#546e7a;direction:ltr;text-align:left}span.ptw-l+*{margin-top:5px}
+.ptw-i{display:block;width:100%;min-width:0;min-height:46px;margin:5px 0 11px;padding:9px 12px;border:1.5px solid #cfd8dc;border-radius:10px;background:#fff;color:#17242b;font:500 16px Heebo,sans-serif;box-sizing:border-box}.ptw-i:focus{outline:none;border-color:#546e7a}#ptPriceOverlay .ptw-i{margin-bottom:0}
+.ptw-1,.ptw-2{width:100%;min-height:50px;border-radius:12px;font:900 15.5px Heebo,sans-serif;cursor:pointer;direction:ltr}.ptw-1{border:none;background:#f0c020;color:#111}.ptw-2{border:1.5px solid #b0bec5;background:#fff;color:#263238}
+.ptw-j{display:block;width:100%;margin-bottom:9px;padding:11px 13px;border:1.5px solid #b0bec5;border-radius:12px;background:#fff;color:#17242b;text-align:right;direction:rtl;font-family:Heebo,sans-serif;cursor:pointer}.ptw-j b{font-size:15.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
 /* v1126: subcontractor picker */
 #mj_subName,#aj_subName,#qp_qoName,#cq_qoName,#mj_supName,#aj_supName{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23546e7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 11px center!important;padding-left:30px!important}
 .spk{margin-top:6px;background:#fff;border:1.5px solid #b0bec5;border-radius:10px;max-height:264px;overflow-y:auto;-webkit-overflow-scrolling:touch;direction:rtl;font-family:Heebo,sans-serif}
@@ -605,7 +618,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1155
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1156
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v261 expected — see the status line below)
@@ -616,6 +629,11 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v31 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1156 · 29/12/2026 · בלי שינוי ב-Apps Script (v1156 כולל את v1037–v1155, דורש Apps Script v283)
+• ⏱ כל מסכי שעון העצר במראה של הכרטיס (לבן, מסגרת מקווקוות, כפתור ראשי צהוב) ובאנגלית: התפריט, פרויקט חדש, פרויקט קיים, חלון השעון וחלון המחיר
+• חלון השעון מציג את מה שיש בכרטיס: העבודה שנבחרה, שעת התחלה, הערות, תמונה וסקיצה, ועוד איפוס ↺
+• בפרויקט חדש, "Start timer" מפעיל את השעון מיד (עד היום הוא חיכה ללחיצה נוספת). רשימת העבודות אומרת כשהיא לא נטענה, ולא "אין עבודות"
+
 v1155 · 28/12/2026 · בלי שינוי ב-Apps Script (v1155 כולל את v1037–v1154, דורש Apps Script v283)
 • ⏱ שעון עצר (Pre-Project Timer) מופיע ככרטיס לבן עם מסגרת מקווקוות, ראשון מעל העבודות, בעמוד הראשי ובעמוד העבודה: הזמן, מתי התחיל, הערות, תמונה / סקיצה והעבודה שבחרת לשייך אליה. אפשר למזער אותו. השורה הקטנה שהייתה מתחת לעבודות ירדה
 • תמונות וסקיצות של השעון נשמרות בהערות, ועוברות לעבודה אחרי שמשייכים אותו לעבודה בגיליון (פרויקט חדש: אחרי השמירה)
@@ -2514,7 +2532,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1155</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1156</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2829,62 +2847,33 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
 </div>
 
 <!-- Pre-Project Timer Picker -->
-<div id="preTimerPickerOverlay" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10013;align-items:center;justify-content:center;">
-  <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:90vh;display:flex;flex-direction:column;font-family:Heebo,sans-serif;">
-    <div style="padding:18px 20px 12px;border-bottom:1px solid #eee;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;">
-      <div style="font-size:17px;font-weight:900;color:#00695c;">⏱ Pre-Project Timer</div>
-      <button onclick="document.getElementById('preTimerPickerOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
-    </div>
-    <div id="preTimerPickerContent" style="overflow-y:auto;flex:1;padding:16px 20px 32px;"></div>
+<!-- v1156: every stopwatch screen in the look of its card (white, dashed border, yellow main button), in English -->
+<div id="preTimerPickerOverlay" class="ptw" role="dialog" aria-modal="true" aria-labelledby="ptPickT" onclick="if(event.target===this)this.style.display='none'" style="display:none;z-index:10013;">
+  <div class="ptw-c">
+    <div class="ptw-h"><span id="ptPickT">⏱ Stopwatch</span><button type="button" onclick="document.getElementById('preTimerPickerOverlay').style.display='none'" aria-label="Close">✕</button></div>
+    <div id="preTimerPickerContent" class="ptw-b"></div>
   </div>
 </div>
 
 <!-- Pre-Project Timer Overlay -->
-<div id="ptPriceOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10030;align-items:center;justify-content:center;">
-  <div style="background:#fff;border-radius:20px;padding:22px 20px 18px;width:88%;max-width:380px;direction:rtl;font-family:Heebo,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,0.25);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-      <div id="ptPriceTitle" style="font-size:17px;font-weight:900;color:#1a1a2e;">💰 מחיר וכמות</div>
-      <button onclick="_ptPriceCancel()" aria-label="סגור" style="background:none;border:none;font-size:22px;color:#999;cursor:pointer;padding:0 4px;">✕</button>
+<div id="ptPriceOverlay" class="ptw" role="dialog" aria-modal="true" aria-labelledby="ptPriceTitle" style="display:none;z-index:10030;">
+  <div class="ptw-c"><div class="ptw-h"><span id="ptPriceTitle">💰 Price and quantity</span><button type="button" onclick="_ptPriceCancel()" aria-label="Close">✕</button></div>
+  <div class="ptw-b">
+    <div id="ptPriceJob" style="margin-bottom:12px;"></div>
+    <div id="ptPriceReq" dir="ltr" style="display:none;font-size:13.5px;font-weight:700;color:#b71c1c;background:#fdecea;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.45;"></div>
+    <div dir="ltr" style="display:flex;gap:10px;margin-bottom:11px;">
+      <label class="ptw-l" style="flex:1.4;min-width:0;">Unit price (₪)<input id="ptPriceUnit" class="ptw-i" type="number" inputmode="decimal" min="0" step="any" oninput="_ptPriceCalc()"></label>
+      <label class="ptw-l" style="flex:1;min-width:0;">Quantity<input id="ptPriceQty" class="ptw-i" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="_ptPriceCalc()"></label>
     </div>
-    <div id="ptPriceJob" style="font-size:12px;color:#777;margin-bottom:16px;"></div>
-    <div id="ptPriceReq" style="display:none;font-size:13px;font-weight:700;color:#b71c1c;background:#fdecea;border-radius:10px;padding:9px 12px;margin:-6px 0 14px;"></div>
-    <div style="display:flex;gap:10px;margin-bottom:12px;">
-      <label style="flex:1.4;font-size:12px;font-weight:700;color:#555;">מחיר ליחידה (₪)
-        <input id="ptPriceUnit" type="number" inputmode="decimal" min="0" step="any" oninput="_ptPriceCalc()" style="width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;">
-      </label>
-      <label style="flex:1;font-size:12px;font-weight:700;color:#555;">כמות
-        <input id="ptPriceQty" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="_ptPriceCalc()" style="width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;">
-      </label>
-    </div>
-    <div id="ptPriceTotal" style="font-size:15px;font-weight:800;color:#00695c;background:#f4fbfa;border-radius:10px;padding:10px 12px;margin-bottom:16px;min-height:20px;">סה״כ: —</div>
-    <button id="ptPriceSaveBtn" onclick="_ptPriceConfirm()" disabled style="width:100%;padding:14px;background:#1a1a2e;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;margin-bottom:8px;opacity:.45;">💾 שמור עם מחיר</button>
-    <button id="ptPriceSkipBtn" onclick="_ptPriceSkip()" style="width:100%;padding:12px;background:#f1f3f4;color:#444;border:none;border-radius:12px;font-size:14px;font-weight:700;font-family:Heebo,sans-serif;cursor:pointer;">אחר כך — שמור בלי מחיר</button>
-  </div>
+    <div id="ptPriceTotal" dir="ltr" style="font-size:16px;font-weight:900;color:#17242b;background:#f5f7f8;border-radius:10px;padding:11px 12px;margin-bottom:13px;">Total: —</div>
+    <button type="button" id="ptPriceSaveBtn" class="ptw-1" onclick="_ptPriceConfirm()" disabled style="opacity:.45;">💾 Save with the price</button>
+    <button type="button" id="ptPriceSkipBtn" class="ptw-2" onclick="_ptPriceSkip()" style="margin-top:9px;">Later, save without a price</button>
+  </div></div>
 </div>
 <input id="ptFile" type="file" accept="image/*" onchange="_ptPhoto(this)" style="display:none;">
-<div id="preTimerOverlay" onclick="if(event.target===this)closePreTimerOverlay()" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10012;align-items:center;justify-content:center;">
-  <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;padding:24px 20px 36px;font-family:Heebo,sans-serif;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <div style="font-size:18px;font-weight:900;color:#00695c;">⏱ Pre-Project Timer</div>
-      <button onclick="closePreTimerOverlay()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;line-height:1;">✕</button>
-    </div>
-    <div id="preTimerJobLabel" style="font-size:13px;color:#888;margin-bottom:20px;"></div>
-    <button id="preTimerAttachBtn" onclick="_ptAttach(false)" style="display:none;width:100%;margin:-10px 0 16px;padding:11px;background:#e0f2f1;color:#00695c;border:1.5px dashed #00695c;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">🔗 שייך לפרויקט</button>
-    <div style="text-align:center;margin-bottom:24px;">
-      <div id="preTimerDisplay" style="font-size:56px;font-weight:900;letter-spacing:-2px;color:#00695c;font-variant-numeric:tabular-nums;">00:00:00</div>
-      <div id="preTimerStatus" style="font-size:12px;color:#aaa;margin-top:4px;">paused</div>
-    </div>
-    <div style="margin-bottom:14px;">
-      <label for="preTimerNotes" style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:5px;">📝 הערות</label>
-      <textarea id="preTimerNotes" rows="3" placeholder="כתוב הערות לעבודה הזו…" oninput="_ptNotesInput(this.value)" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;direction:rtl;line-height:1.5;resize:vertical;"></textarea>
-    </div>
-    <div style="display:flex;gap:10px;margin-bottom:14px;">
-      <button id="preTimerToggleBtn" onclick="togglePreTimer()" style="flex:1;padding:14px;background:#00695c;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">▶ Start</button>
-      <button id="preTimerResetBtn" onclick="resetPreTimer()" style="padding:14px 18px;background:#f5f5f5;color:#888;border:1px solid #ddd;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">↺</button>
-    </div>
-    <button id="preTimerSaveBtn" onclick="savePreTimerToSheet()" style="width:100%;padding:14px;background:#1a1a2e;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">💾 Save to Sheet</button>
-    <button onclick="clearPreTimer()" style="width:100%;margin-top:8px;padding:10px;background:transparent;border:none;font-size:13px;color:#ccc;cursor:pointer;font-family:Heebo,sans-serif;">✕ Clear timer</button>
-  </div>
+<div id="preTimerOverlay" class="ptw" role="dialog" aria-modal="true" aria-label="Stopwatch" onclick="if(event.target===this)closePreTimerOverlay()" style="display:none;z-index:10012;">
+  <div class="ptw-c"><div id="ptCard-win"></div></div>
+  <button type="button" id="preTimerSaveBtn" style="display:none;">💾 Save to Sheet</button>   <!-- its text / disabled = the state of a save, read by the card -->
 </div>
 
 <!-- Work Log Overlay -->
@@ -5517,11 +5506,12 @@ function _cqDrawerRender(resetScroll){
 function ajTagsRender(){ _ajTagsRenderInto(document.getElementById('ajTagsBox')); _ajTagsRenderInto(document.getElementById('ptTagsBox')); }   // v1020: Quick Timer form shares the same tag state
 function _ajTagsRenderInto(box){
   if(!box) return;
+  var en=box.id==='ptTagsBox', col=en?'#37474f':'#1565c0';   // v1156
   var has=_ajTags.length>0, warn=box.getAttribute('data-warn')==='1' && !has;
-  var html='<div onclick="ajTagDrawerOpen()" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 11px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1.5px solid '+(warn?'#e53935':'#ddd')+';background:'+(warn?'#ffebee':'#fff')+';">';
-  if(has) for(var q=0;q<_ajTags.length;q++) html+='<span style="display:inline-block;padding:4px 10px;border-radius:13px;font-size:12px;font-weight:700;background:#1565c0;color:#fff;">'+_cqEsc(_ajTags[q])+'</span>';
-  else html+='<span style="font-size:14px;color:'+(warn?'#c62828':'#999')+';">'+(warn?'בחר לפחות תגית אחת':'לא נבחרו תגיות')+'</span>';
-  html+='<span style="margin-right:auto;border:1.5px solid '+(has?'#1565c0':'#b0bec5')+';border-radius:14px;padding:4px 11px;font-size:12px;font-weight:800;color:'+(has?'#1565c0':'#546e7a')+';background:#fff;white-space:nowrap;">🏷 '+(has?'שנה':'הוסף')+'</span>';
+  var html='<div onclick="ajTagDrawerOpen()" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 11px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1.5px solid '+(warn?'#e53935':en?'#cfd8dc':'#ddd')+';background:'+(warn?'#ffebee':'#fff')+';">';
+  if(has) for(var q=0;q<_ajTags.length;q++) html+='<span style="display:inline-block;padding:4px 10px;border-radius:13px;font-size:12px;font-weight:700;background:'+col+';color:#fff;">'+_cqEsc(_ajTags[q])+'</span>';
+  else html+='<span style="font-size:14px;color:'+(warn?'#c62828':'#999')+';">'+(en?(warn?'Choose at least one tag':'No tags yet'):warn?'בחר לפחות תגית אחת':'לא נבחרו תגיות')+'</span>';
+  html+='<span style="margin-right:auto;border:1.5px solid '+(has?col:'#b0bec5')+';border-radius:14px;padding:4px 11px;font-size:12px;font-weight:800;color:'+(has?col:'#546e7a')+';background:#fff;white-space:nowrap;">🏷 '+(en?(has?'Change':'Add'):has?'שנה':'הוסף')+'</span>';
   html+='</div>';
   box.innerHTML=html;
 }
@@ -20043,32 +20033,35 @@ function _ptPic(x, i) {   // a small picture; ✕ only while it still waits for 
   return '<div style="position:relative;flex:none;"><button type="button" onclick="_ptPicOpen(' + i + ')" aria-label="Open picture ' + (i + 1) + '" style="width:58px;height:58px;border:1px solid #cfd8dc;border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:pointer;">' + im + '</button>' +
     (x.j ? '' : '<button type="button" onclick="_ptPicDrop(' + i + ')" aria-label="Remove picture ' + (i + 1) + '" style="position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:#546e7a;color:#fff;font-size:11px;font-weight:900;padding:0;cursor:pointer;">✕</button>') + '</div>';
 }
-function _ptCardHtml(k) {
-  var t = _preTimer, on = !!t.active, min = _ptMin(), e = _geEsc, quick = !!t.isQuick, sv = _ptAllSaved(), L = t.sk || [], F = 'font-family:Heebo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;', nm = quick ? 'ללא שם' : (t.desc || t.jobId || '');
+function _ptJobHtml() {   // the job it belongs to
+  var t = _preTimer, e = _geEsc, cc = null; try { cc = clientColor(t.client || ''); } catch (x) {}
+  return '<div style="background:#f5f7f8;border-radius:11px;padding:9px 11px;"><div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;"><span style="font-size:12px;font-weight:900;color:#fff;background:' + ((cc && cc.solid) || '#546e7a') + ';border-radius:6px;padding:2px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + e(t.client || '—') + '</span><span style="flex:none;font-size:12.5px;font-weight:700;color:#546e7a;">' + (t.isNew ? 'New project' : '<bdi>' + e(t.jobId) + '</bdi>') + '</span></div><div style="font-size:16.5px;font-weight:900;color:#17242b;line-height:1.35;overflow-wrap:anywhere;">' + e(t.desc || t.jobId || '') + '</div></div>';
+}
+function _ptCardHtml(k) {   // k: 'setup' | 'day' = the card on the page · 'win' (v1156) = the timer window, the same details + reset
+  var w = k === 'win', t = _preTimer, on = !!t.active, min = !w && _ptMin(), e = _geEsc, quick = !!t.isQuick, sv = _ptAllSaved(), L = t.sk || [], F = 'font-family:Heebo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;', nm = quick ? 'Unnamed' : (t.desc || t.jobId || '');
   var ic = function(s, js, lab) { return '<button type="button" onclick="event.stopPropagation();' + js + '" aria-label="' + lab + '" style="flex:none;width:40px;height:34px;border:none;border-radius:9px;background:#eceff1;color:#455a64;font-size:13px;font-weight:800;' + F + '">' + s + '</button>'; };
   var dot = '<i aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:' + (on ? '#00a383' : '#b0bec5') + ';' + (on ? 'animation:blink 1.2s infinite;' : '') + '"></i>';
   var bt = function(s, js, main, dis) { return '<button type="button" onclick="' + js + '"' + (dis ? ' disabled' : '') + ' style="flex:' + (main ? 1.3 : 1) + ';min-width:0;min-height:48px;border-radius:12px;padding:0 3px;font-size:min(15px,4vw);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + F + (main ? 'background:#f0c020;color:#111;border:none;' : 'background:#fff;color:#263238;border:1.5px solid #b0bec5;') + (dis ? 'opacity:.6;' : '') + '">' + s + '</button>'; };
-  var head = '<div onclick="_ptMin(!_ptMin())" style="display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px 6px 8px;box-sizing:border-box;cursor:pointer;">' +
+  var head = '<div' + (w ? '' : ' onclick="_ptMin(!_ptMin())"') + ' style="display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px 6px 8px;box-sizing:border-box;' + (w ? '' : 'cursor:pointer;') + '">' +
     (min ? dot + '<span style="flex:1;min-width:0;font-size:14.5px;font-weight:800;color:' + (quick ? '#607d8b' : '#17242b') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⏱ ' + e(nm) + '</span><span data-ptt style="flex:none;font-size:17px;font-weight:900;color:#17242b;direction:ltr;font-variant-numeric:tabular-nums;"></span>'
          : '<span style="flex:1;min-width:0;font-size:15px;font-weight:900;color:#546e7a;">⏱ Stopwatch</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:' + (on ? '#00695c' : '#607d8b') + ';direction:ltr;">' + dot + (on ? 'running' : 'paused') + '</span>') +
-    ic(min ? '▼' : '▲', '_ptMin(' + !min + ')', min ? 'Open the stopwatch card' : 'Minimise the stopwatch card') + ic('✕', 'clearPreTimer()', 'Remove the stopwatch') + '</div>';
+    (w ? ic('✕', 'closePreTimerOverlay()', 'Close') : ic(min ? '▼' : '▲', '_ptMin(' + !min + ')', min ? 'Open the stopwatch card' : 'Minimise the stopwatch card') + ic('✕', 'clearPreTimer()', 'Remove the stopwatch')) + '</div>';
   if (min) return head;
-  var cc = null; try { cc = quick ? null : clientColor(t.client || ''); } catch (x) {}
-  var job = quick ? '<div style="font-size:17px;font-weight:900;color:#607d8b;">' + nm + '</div>' :
-    '<div style="background:#f5f7f8;border-radius:11px;padding:9px 11px;"><div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;"><span style="font-size:12px;font-weight:900;color:#fff;background:' + ((cc && cc.solid) || '#546e7a') + ';border-radius:6px;padding:2px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + e(t.client || '—') + '</span><span style="flex:none;font-size:12.5px;font-weight:700;color:#546e7a;">' + (t.isNew ? 'New project' : '<bdi>' + e(t.jobId) + '</bdi>') + '</span></div><div style="font-size:16.5px;font-weight:900;color:#17242b;line-height:1.35;overflow-wrap:anywhere;">' + e(nm) + '</div></div>';
+  var job = quick ? '<div style="font-size:17px;font-weight:900;color:#607d8b;">' + nm + '</div>' : _ptJobHtml();
   var sb = document.getElementById('preTimerSaveBtn'), busy = !!(sb && sb.disabled), since = _ptSince(), wait = L.filter(function(x) { return !x.j; }).length;
   return head + '<div style="padding:2px 14px 14px;">' + job +
-    '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:5px 0 8px;"><button type="button" onclick="openPreTimerOverlay()" aria-label="Open the timer window" data-ptt style="border:none;background:none;padding:0;font-size:min(44px,11.4vw);line-height:1.15;font-weight:900;color:#17242b;direction:ltr;font-variant-numeric:tabular-nums;' + F + '"></button><span style="flex:none;font-size:12.5px;font-weight:700;color:#607d8b;direction:ltr;">' + since + '</span></div>' +
+    (w ? '<div style="text-align:center;margin:8px 0 12px;direction:ltr;"><div data-ptt style="font-size:min(62px,16vw);line-height:1.1;font-weight:900;color:#17242b;font-variant-numeric:tabular-nums;"></div><div style="font-size:12.5px;font-weight:700;color:#607d8b;">' + since + '</div></div>' :
+    '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:5px 0 8px;"><button type="button" onclick="openPreTimerOverlay()" aria-label="Open the timer window" data-ptt style="border:none;background:none;padding:0;font-size:min(44px,11.4vw);line-height:1.15;font-weight:900;color:#17242b;direction:ltr;font-variant-numeric:tabular-nums;' + F + '"></button><span style="flex:none;font-size:12.5px;font-weight:700;color:#607d8b;direction:ltr;">' + since + '</span></div>') +
     (+t.savedMs > 0 ? '<div style="font-size:12.5px;font-weight:800;color:#2e7d32;margin:-4px 0 8px;direction:ltr;">✓ ' + _formatPreTimer(+t.savedMs) + ' saved to ' + e(t.jobId) + '</div>' : '') +
-    '<textarea id="ptN-' + k + '" rows="2" aria-label="הערות" placeholder="📝 הערות…" oninput="_ptNotesInput(this.value)" style="width:100%;box-sizing:border-box;display:block;padding:10px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;direction:rtl;line-height:1.45;resize:vertical;background:#fff;color:#17242b;"></textarea>' +
+    '<textarea id="ptN-' + k + '" rows="2" dir="auto" aria-label="Notes" placeholder="📝 Notes…" oninput="_ptNotesInput(this.value)" style="width:100%;box-sizing:border-box;display:block;padding:10px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;line-height:1.45;resize:vertical;background:#fff;color:#17242b;"></textarea>' +
     '<div style="display:flex;gap:9px;align-items:center;margin:9px 0 11px;direction:rtl;overflow-x:auto;padding:' + (L.length ? '6px 6px 2px' : '0') + ';">' + L.map(_ptPic).join('') +
       '<button type="button" onclick="document.getElementById(\'ptFile\').click()" style="flex:' + (L.length ? 'none' : 1) + ';min-height:42px;border:1.5px solid #cfd8dc;border-radius:10px;background:#fff;color:#455a64;font-size:13.5px;font-weight:800;padding:0 12px;white-space:nowrap;' + F + '">📷 Photo</button><button type="button" onclick="_ptDraw()" style="flex:' + (L.length ? 'none' : 1) + ';min-height:42px;border:1.5px solid #cfd8dc;border-radius:10px;background:#fff;color:#455a64;font-size:13.5px;font-weight:800;padding:0 12px;white-space:nowrap;' + F + '">✏️ Sketch</button></div>' +
     (wait ? '<div style="font-size:12px;color:#607d8b;margin:-5px 0 10px;direction:ltr;">' + (_ptReal() ? 'Not in the job yet. <span role="button" tabindex="0" onclick="_ptSkFlush(true)" style="text-decoration:underline;font-weight:800;cursor:pointer;">Send again</span>' : (quick ? 'Goes to the job you attach. Until then it is in your notes.' : 'Goes to the job when you save. Until then it is in your notes.')) + '</div>' : '') +
-    '<div style="display:flex;gap:8px;direction:ltr;">' + bt(on ? '⏸ Pause' : '▶ ' + (_preTimerMs() ? 'Resume' : 'Start'), 'togglePreTimer()', true) + (quick ? bt('⏹ Stop', '_ptQuickStop()') + bt('🔗 Attach', '_ptAttach(false)') : bt(busy ? '⏳ Saving…' : sv ? '✓ Saved' : '💾 Save', 'savePreTimerToSheet()', false, busy || sv)) + '</div></div>';
+    '<div style="display:flex;gap:8px;direction:ltr;">' + bt(on ? '⏸ Pause' : '▶ ' + (_preTimerMs() ? 'Resume' : 'Start'), 'togglePreTimer()', true) + (w ? '<button type="button" onclick="resetPreTimer()" aria-label="Reset to 00:00:00" style="flex:0 0 54px;min-height:48px;border:1.5px solid #b0bec5;border-radius:12px;background:#fff;color:#263238;font-size:18px;font-weight:900;' + F + '">↺</button></div><div style="display:flex;gap:8px;direction:ltr;margin-top:8px;">' : '') + (quick ? bt('⏹ Stop', '_ptQuickStop()') + bt('🔗 Attach', '_ptAttach(false)') : bt(busy ? '⏳ Saving…' : sv ? '✓ Saved' : '💾 Save', 'savePreTimerToSheet()', false, busy || sv)) + '</div>' + (w ? '<button type="button" onclick="clearPreTimer()" style="display:block;margin:10px auto 0;min-height:40px;border:none;background:none;color:#b71c1c;font-size:13.5px;font-weight:800;padding:0 14px;' + F + '">Remove the stopwatch</button>' : '') + '</div>';
 }
 function _ptCards(force) {   // from the half-second tick: draws only when something other than the clock changed
   var t = _preTimer, sb = document.getElementById('preTimerSaveBtn'), sig = !t.jobId ? '' : JSON.stringify([t.jobId, t.client, t.desc, !!t.isNew, !!t.isQuick, !!t.active, !!_preTimerMs(), _ptMin(), _ptSince(), +t.savedMs || 0, _ptAllSaved(), !!(sb && sb.disabled), (t.sk || []).map(function(x) { return [x.id, x.j, !!_nkMap()[x.c || '#' + x.id]]; })]);
-  ['setup', 'day'].forEach(function(k) {
+  ['setup', 'day', 'win'].forEach(function(k) {
     var el = document.getElementById('ptCard-' + k); if (!el) return;
     if (force || _ptc.sig[k] !== sig) {
       _ptc.sig[k] = sig; var a = document.activeElement, sel = a && a.id === 'ptN-' + k ? [a.selectionStart, a.selectionEnd] : null;
@@ -20089,7 +20082,7 @@ function _ptSkAdd(s, inJob) {   // after the upload
   var c = ''; if (inJob) { _nkMap()['#' + s.id] = { at: Date.now(), id: s.id, thumb: s.thumb }; _nkSave(); } else c = _nkPut(s);
   if (!_preTimer.jobId) return; _preTimer.sk = (_preTimer.sk || []).concat([inJob ? { id: s.id, j: 1 } : { id: s.id, c: c }]); _savePreTimer(); _ptCards(); if (!inJob && _ptReal()) _ptSkFlush();
 }
-function _ptPicDrop(i) { var l = (_preTimer.sk || []).slice(); if (!l[i] || l[i].j) return; l.splice(i, 1); _preTimer.sk = l; _savePreTimer(); _ptCards(); showToast('הוסר מהשעון — התמונה נשארת בהערות'); }
+function _ptPicDrop(i) { var l = (_preTimer.sk || []).slice(); if (!l[i] || l[i].j) return; l.splice(i, 1); _preTimer.sk = l; _savePreTimer(); _ptCards(); showToast('Removed. The picture stays in your notes.'); }
 function _ptPicOpen(i) {
   var x = (_preTimer.sk || [])[i]; if (!x) return; if (!x.j) { _nkOpen(x.c); return; }
   var k = _skKey(_preTimer.client, _preTimer.jobId), go = function() { var n = (_skLists[k] || []).map(function(y) { return y.id; }).indexOf(x.id); if (n < 0) return false; _skView = { k: k, i: n, boxId: '', del: false }; _skViewRender(); return true; };
@@ -20126,37 +20119,21 @@ function _updatePreTimerUI() {
   try { _ptCards(); } catch (_ePc) {}   // v1155
   var ms = _preTimerMs();
   var disp = _formatPreTimer(ms);
-  var el = document.getElementById('preTimerDisplay');
-  if (el) el.textContent = disp;
-  var st = document.getElementById('preTimerStatus');
-  if (st) st.textContent = _preTimer.active ? 'running' : 'paused';
-  var btn = document.getElementById('preTimerToggleBtn');
-  if (btn) { btn.textContent = _preTimer.active ? '⏸ Pause' : '▶ Start'; btn.style.background = _preTimer.active ? '#c62828' : '#00695c'; }
-  var lbl = document.getElementById('preTimerJobLabel');
-  if (lbl) lbl.textContent = _preTimer.isQuick ? '⏱ ללא שם — שייך לפרויקט כדי לשמור' : (_preTimer.jobId ? _preTimer.jobId + ' — ' + (_preTimer.desc || '') + ' (' + (_preTimer.client || '') + ')' : '');
-  var attB = document.getElementById('preTimerAttachBtn'); if (attB) attB.style.display = _preTimer.isQuick ? 'block' : 'none';   // v1085
+  var pm = document.getElementById('ptPickMs'); if (pm) pm.textContent = disp;   // v1156: the clock in the attach menu
   var svB = document.getElementById('preTimerSaveBtn');
   if (svB && !svB.disabled) { if (_preTimer.isQuick) svB.textContent = '⏹ Stop'; else if (svB.textContent === '⏹ Stop') svB.textContent = '💾 Save to Sheet'; }
   ['ptQuickDot','ptQuickDotDay'].forEach(function (id) { var qDot = document.getElementById(id); if (qDot) qDot.style.display = _preTimer.active ? 'block' : 'none'; });   // v1097: the working page has the same ⏱ icon
   ['ptQuickIcon','ptQuickIconDay'].forEach(function (id) { var qIc = document.getElementById(id); if (qIc) qIc.style.background = '#f0c020'; });   // v1086: always yellow like Today's Projects (the dot shows a running timer)
-  var dot = document.getElementById('preTimerDayDot');
-  if (dot) dot.style.display = _preTimer.active ? 'inline-block' : 'none';
-  var dayRow = document.getElementById('preTimerDayRow');
-  if (dayRow) dayRow.style.display = _preTimer.jobId ? 'flex' : 'none';
-  var dayTime = document.getElementById('preTimerDayTime');
-  if (dayTime) dayTime.textContent = disp;
   // v1032: notes box (timer window + main screen) — shown while a timer job exists; never overwrite what is being typed
-  ['preTimerNotes', 'ptN-setup', 'ptN-day'].forEach(function(id) {
+  ['ptN-win', 'ptN-setup', 'ptN-day'].forEach(function(id) {
     var ta = document.getElementById(id);
     if (ta && document.activeElement !== ta && ta.value !== (_preTimer.notes || '')) ta.value = _preTimer.notes || '';
   });
-  var dayName = document.getElementById('preTimerDayName');
-  if (dayName) dayName.textContent = _preTimer.isQuick ? 'ללא שם' : (_preTimer.desc ? _preTimer.desc.substring(0, 20) : 'Pre-Project');
   var drawerItem = document.getElementById('drawerPreTimerItem');
   if (drawerItem) {
     var svgHtml = '<svg width="52" height="52" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="28" stroke="#111" stroke-width="5"/><line x1="40" y1="44" x2="40" y2="24" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="44" x2="54" y2="54" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="34" y1="8" x2="46" y2="8" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="16" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>';
     if (_preTimer.jobId) {
-      drawerItem.innerHTML = svgHtml + '<span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">▶ ' + (_preTimer.isQuick ? 'ללא שם' : (_preTimer.desc || 'Timer')) + '</span>';
+      drawerItem.innerHTML = svgHtml + '<span style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#00695c;">▶ ' + (_preTimer.isQuick ? 'Unnamed' : (_preTimer.desc || 'Timer')) + '</span>';
       drawerItem.style.background = '#e0f7fa';
       drawerItem.style.borderColor = '#4db6ac';
     } else {
@@ -20186,7 +20163,7 @@ function startPreTimerForJob(jobId, client, desc, isNew) {
     document.getElementById('preTimerPickerOverlay').style.display = 'none';
     _updatePreTimerUI();
     document.getElementById('preTimerOverlay').style.display = 'flex';
-    showToast('🔗 הטיימר שויך ל-' + (desc || jobId)); if (!isNew && mode !== 'save') _ptSkFlush();   // v1155: its pictures move to the job
+    showToast('🔗 Attached to ' + (desc || jobId)); if (!isNew && mode !== 'save') _ptSkFlush();   // v1155: its pictures move to the job
     if (mode === 'save') setTimeout(function() { savePreTimerToSheet(); }, 0);   // after the caller sets cat / status / tags of a new project
     return;
   }
@@ -20228,21 +20205,17 @@ function openPreTimerPicker() {
   }
 }
 
+function _ptTitle(t) { var e = document.getElementById('ptPickT'); if (e) e.textContent = t; }
 function _renderPreTimerPickerHome() {
-  var el = document.getElementById('preTimerPickerContent');
-  var att = !!_preTimer.isQuick;   // v1085: attaching an instant timer (from 🔗 or ⏹ Stop)
-  el.innerHTML =
-    '<div style="display:flex;flex-direction:column;gap:14px;">' +
-      (att ? '<div style="font-size:15px;font-weight:900;color:#00695c;text-align:center;direction:rtl;">' + (_ptAttachMode === 'save' ? '⏹ הטיימר נעצר · ' : '🔗 שייך לפרויקט · ') + _formatPreTimer(_preTimerMs()) + '</div>'
-           : '<button onclick="_ptQuickStart()" style="padding:22px 20px;background:#00695c;border:none;border-radius:14px;font-size:19px;font-weight:900;color:#fff;cursor:pointer;font-family:Heebo,sans-serif;box-shadow:0 4px 14px rgba(0,105,92,0.3);">⚡ התחל עכשיו<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:4px;">השעון רץ מיד · את הלקוח והפרויקט בוחרים אחר כך</div></button>') +
-      '<button onclick="_renderPreTimerNewProject()" style="padding:20px;background:#f0faf8;border:2px solid #00695c;border-radius:14px;font-size:16px;font-weight:700;color:#00695c;cursor:pointer;font-family:Heebo,sans-serif;text-align:right;">' +
-        '➕ New Project<div style="font-size:12px;font-weight:400;color:#777;margin-top:4px;">בחר לקוח + שם פרויקט</div>' +
-      '</button>' +
-      '<button onclick="_renderPreTimerExisting()" style="padding:20px;background:#f5f5f5;border:2px solid #ddd;border-radius:14px;font-size:16px;font-weight:700;color:#333;cursor:pointer;font-family:Heebo,sans-serif;text-align:right;">' +
-        '📋 Existing Project<div style="font-size:12px;font-weight:400;color:#777;margin-top:4px;">ממתין להצעה</div>' +
-      '</button>' +
-      (att && _ptAttachMode === 'save' ? '<button onclick="_ptQuickDiscard()" style="padding:14px;background:#fff;border:1.5px solid #e57373;border-radius:14px;font-size:15px;font-weight:800;color:#c62828;cursor:pointer;font-family:Heebo,sans-serif;">🗑 בטל וסגור<div style="font-size:12px;font-weight:400;color:#999;margin-top:3px;">לא נשמר כלום בגיליון</div></button>' : '') +
-    '</div>';
+  var el = document.getElementById('preTimerPickerContent'), att = !!_preTimer.isQuick, stop = att && _ptAttachMode === 'save';   // v1085: attaching an instant timer (from 🔗 or ⏹ Stop)
+  var ic = { go: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', add: '<path d="M12 5v14M5 12h14"/>', list: '<rect x="5" y="5" width="14" height="16" rx="2.500"/><path d="M9 5V3.500h6V5M9 11h6M9 15h6"/>', del: '<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>' };
+  var row = function(k, js, t, s, c) { return '<button type="button" class="ptw-r' + (c ? ' ' + c : '') + '" onclick="' + js + '"><span class="i"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[k] + '</svg></span><span class="t"><b>' + t + '</b><small>' + s + '</small></span><span class="a" aria-hidden="true">›</span></button>'; };
+  _ptTitle(stop ? '⏹ Stopped' : att ? '🔗 Attach to a project' : '⏱ Stopwatch');
+  el.innerHTML = (att ? '<div dir="ltr" style="display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 12px;"><span style="font-size:13.5px;font-weight:700;color:#607d8b;">' + (stop ? 'Where does this time go?' : 'The clock keeps running') + '</span><b id="ptPickMs" style="font-size:22px;font-weight:900;color:#17242b;font-variant-numeric:tabular-nums;">' + _formatPreTimer(_preTimerMs()) + '</b></div>'
+      : row('go', '_ptQuickStart()', 'Start now', 'The clock runs at once. Pick the job later.', 'y')) +
+    row('add', '_renderPreTimerNewProject()', 'New project', 'Choose a client and a name') +
+    row('list', '_renderPreTimerExisting()', 'Existing project', 'Jobs that wait for a quotation') +
+    (stop ? row('del', '_ptQuickDiscard()', 'Delete the time', 'Nothing is saved in the sheet', 'd') : '');
 }
 // ── v1085: instant timer — the clock starts now, the client / project are attached later (🔗 while it runs, or at ⏹ Stop) ──
 var _ptAttachMode = null;   // 'run' (from 🔗) | 'save' (from ⏹ Stop)
@@ -20253,7 +20226,7 @@ function _ptQuickStart() {
   document.getElementById('preTimerPickerOverlay').style.display = 'none';
   _updatePreTimerUI();
   document.getElementById('preTimerOverlay').style.display = 'flex';
-  showToast('⏱ הטיימר רץ');
+  showToast('⏱ The clock is running');
 }
 function _ptAttach(fromStop) {
   if (!_preTimer.isQuick) return;
@@ -20272,49 +20245,43 @@ function _ptQuickStop() {
   _ptAttach(true);
 }
 function _ptQuickDiscard() {
-  if (!confirm('למחוק את ' + _formatPreTimer(_preTimerMs()) + ' ולסגור?')) return;
+  if (!confirm('Delete ' + _formatPreTimer(_preTimerMs()) + '? Nothing is saved.')) return;
   _ptAttachMode = null;
   document.getElementById('preTimerPickerOverlay').style.display = 'none';
   _ptClearNow(false);
-  showToast('🗑 הטיימר נמחק — לא נשמר כלום');
+  showToast('🗑 Deleted, nothing was saved');
 }
 
 var _PT_CATS = ['אחר','איטום','אינסטלציה','אספקת חומרים','הובלות','הנדימן','מסגרות','נגרות','עיצוב','פיקוח','פיתוח מוצר','צבע','קבלנות'];
 var _PT_STATUSES = ['ממתין להצעה','ממתין לביצוע','בתהליך ביצוע','בוצע'];
 var _PT_REQ_STATUSES = ['ממתין לביצוע','בתהליך ביצוע','בוצע'];   // v1020: only these write the requester name into the PO column
-function _ptFieldLbl(t, extra) { return '<label style="font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:6px;">' + t + (extra || '') + '</label>'; }
-var _PT_INPUT = 'width:100%;padding:11px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;background:#fff;box-sizing:border-box;direction:rtl;';
+function _ptFieldLbl(t, extra) { return '<span class="ptw-l" style="display:block;">' + t + (extra || '') + '</span>'; }
+function _ptGo() { return _preTimer.isQuick ? (_ptAttachMode === 'save' ? 'Attach and save' : '🔗 Attach') : '▶ Start timer'; }
 function _renderPreTimerNewProject() {
-  var el = document.getElementById('preTimerPickerContent');
-  var clientOpts = '<option value="">— בחר לקוח —</option>';
-  _preTimerClients.forEach(function(c) { clientOpts += '<option value="' + c + '">' + c + '</option>'; });
-  var catOpts = '<option value="">— בחר קטגוריה —</option>' + _PT_CATS.map(function(c){ return '<option value="' + c + '">' + c + '</option>'; }).join('');
-  var stOpts = _PT_STATUSES.map(function(s){ return '<option value="' + s + '">' + s + '</option>'; }).join('');
+  var el = document.getElementById('preTimerPickerContent'), e = _geEsc, o = function(v) { return '<option value="' + e(v) + '">' + e(v) + '</option>'; };
   _ajTags = [];   // v1020: the tag drawer's "job" state is shared with the Add Job form — start clean
+  _ptTitle('➕ New project');
   el.innerHTML =
-    '<button onclick="_renderPreTimerPickerHome()" style="background:none;border:none;font-size:13px;color:#888;cursor:pointer;padding:0 0 14px;font-family:Heebo,sans-serif;">← Back</button>' +
-    '<div style="font-size:15px;font-weight:900;color:#1a1a2e;margin-bottom:16px;">➕ New Project</div>' +
-    '<div style="margin-bottom:12px;">' + _ptFieldLbl('לקוח') + '<select id="ptNewClient" style="' + _PT_INPUT + '">' + clientOpts + '</select></div>' +
-    '<div style="margin-bottom:12px;">' + _ptFieldLbl('שם פרויקט') + '<input id="ptNewTitle" type="text" placeholder="תיאור הפרויקט…" style="' + _PT_INPUT + '" onfocus="this.style.borderColor=\'#00695c\'" onblur="this.style.borderColor=\'#ddd\'"></div>' +
-    '<div style="margin-bottom:12px;">' + _ptFieldLbl('קטגוריה') + '<select id="ptNewCat" style="' + _PT_INPUT + '">' + catOpts + '</select></div>' +
-    '<div style="margin-bottom:12px;">' + _ptFieldLbl('סטטוס') + '<select id="ptNewStatus" onchange="_ptStatusChanged()" style="' + _PT_INPUT + '">' + stOpts + '</select></div>' +
-    '<div id="ptReqWrap" style="margin-bottom:12px;display:none;">' + _ptFieldLbl('מי ביקש את העבודה?', ' <span style="font-weight:400;color:#aaa;">(נכתב במספר רכש)</span>') + '<input id="ptNewReq" type="text" placeholder="שם המבקש…" maxlength="50" style="' + _PT_INPUT + '" onfocus="this.style.borderColor=\'#00695c\'" onblur="this.style.borderColor=\'#ddd\'"></div>' +
-    '<div style="margin-bottom:20px;">' + _ptFieldLbl('תגיות', ' <span style="color:#e53935;">*</span>') + '<div id="ptTagsBox"></div></div>' +
-    '<button onclick="_confirmPreTimerNew()" style="width:100%;padding:14px;background:#00695c;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">▶ Start Timer</button>';
+    '<label>' + _ptFieldLbl('Client') + '<select id="ptNewClient" class="ptw-i"><option value="">— Choose a client —</option>' + _preTimerClients.map(o).join('') + '</select></label>' +
+    '<label>' + _ptFieldLbl('Project name') + '<input id="ptNewTitle" class="ptw-i" type="text" dir="auto" placeholder="What is the job?"></label>' +
+    '<label>' + _ptFieldLbl('Category') + '<select id="ptNewCat" class="ptw-i"><option value="">— Choose a category —</option>' + _PT_CATS.map(o).join('') + '</select></label>' +
+    '<label>' + _ptFieldLbl('Status') + '<select id="ptNewStatus" class="ptw-i" onchange="_ptStatusChanged()">' + _PT_STATUSES.map(o).join('') + '</select></label>' +
+    '<label id="ptReqWrap" style="display:none;">' + _ptFieldLbl('Who asked for it?', ' <span style="font-weight:500;">(written as the PO)</span>') + '<input id="ptNewReq" class="ptw-i" type="text" dir="auto" placeholder="Name" maxlength="50"></label>' +
+    '<div style="margin-bottom:14px;">' + _ptFieldLbl('Tags', ' <span style="color:#c62828;">*</span>') + '<div id="ptTagsBox"></div></div>' +
+    '<div dir="ltr" style="display:flex;gap:8px;"><button type="button" class="ptw-2" onclick="_renderPreTimerPickerHome()" style="flex:1;">Back</button><button type="button" class="ptw-1" onclick="_confirmPreTimerNew()" style="flex:2;">' + _ptGo() + '</button></div>';
   try { ajTagsRender(); } catch (_ePt) {}
   // Always fetch fresh client list — never gate on a previous (possibly empty/stale) cache,
   // and update the select the moment the fetch resolves instead of guessing with a fixed delay.
   if (SHEETS_URL) {
     fetch(SHEETS_URL + '?action=getClients').then(function(r){ return r.json(); }).then(function(c){
-      _preTimerClients = c || [];
+      if (!Array.isArray(c)) throw new Error('not a list');
+      _preTimerClients = c;
       var i = document.getElementById('ptNewClient');
       if (!i) return;
       var prevVal = i.value;
-      var opts = '<option value="">— בחר לקוח —</option>';
-      _preTimerClients.forEach(function(cl){ opts += '<option value="' + cl + '">' + cl + '</option>'; });
-      i.innerHTML = opts;
+      i.innerHTML = '<option value="">— Choose a client —</option>' + _preTimerClients.map(o).join('');
       if (prevVal && _preTimerClients.indexOf(prevVal) !== -1) i.value = prevVal;
-    }).catch(function(){ showToast('⚠️ טעינת לקוחות נכשלה — בדוק חיבור'); });
+    }).catch(function(){ showToast('⚠️ The clients did not load. Check the connection.'); });
   }
   if (!_tagsAll.length) { try { tagsLoad(); } catch (_eTl) {} }   // warm the tag list so the drawer opens instantly
 }
@@ -20329,50 +20296,43 @@ function _confirmPreTimerNew() {
   var cat    = (document.getElementById('ptNewCat') || {}).value || '';
   var st     = (document.getElementById('ptNewStatus') || {}).value || 'ממתין להצעה';
   var req    = ((document.getElementById('ptNewReq') || {}).value || '').trim();
-  if (!client) { showToast('בחר לקוח'); return; }
-  if (!title)  { showToast('הזן שם פרויקט'); return; }
-  if (!cat)    { showToast('בחר קטגוריה'); return; }
+  if (!client) { showToast('Choose a client'); return; }
+  if (!title)  { showToast('Enter the project name'); return; }
+  if (!cat)    { showToast('Choose a category'); return; }
   if (!_ajTags.length) {
     var _b = document.getElementById('ptTagsBox'); if (_b) { _b.setAttribute('data-warn', '1'); ajTagsRender(); _b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-    showToast('🏷 בחר לפחות תגית אחת'); return;
+    showToast('🏷 Choose at least one tag'); return;
   }
   // Use a temp ID — real ID assigned on save
-  var tempId = 'NEW_' + Date.now();
+  var tempId = 'NEW_' + Date.now(), fresh = !_preTimer.isQuick;
   startPreTimerForJob(tempId, client, title, true);
   _preTimer.cat = cat; _preTimer.st = st; _preTimer.tags = _ajTags.slice();
   _preTimer.req = (_PT_REQ_STATUSES.indexOf(st) !== -1) ? req : '';   // requester only for done / in progress / waiting for execution
   _savePreTimer();
+  if (fresh && _preTimer.jobId === tempId && !_preTimer.active) togglePreTimer();   // v1156: "Start timer" starts it
 }
 
+function _ptPickJob(i) { var j = _preTimerPendingJobs[i]; if (j) startPreTimerForJob(j.id, j.client || '', j.desc || '', false); }
 function _renderPreTimerExisting() {
-  var el = document.getElementById('preTimerPickerContent');
-  var render = function(jobs) {
-    if (!jobs || jobs.length === 0) {
-      el.innerHTML = '<button onclick="_renderPreTimerPickerHome()" style="background:none;border:none;font-size:13px;color:#888;cursor:pointer;padding:0 0 14px;font-family:Heebo,sans-serif;">← Back</button><div style="padding:32px;text-align:center;color:#aaa;font-size:14px;">אין פרויקטים ממתינים להצעה</div>';
-      return;
-    }
-    var html = '<button onclick="_renderPreTimerPickerHome()" style="background:none;border:none;font-size:13px;color:#888;cursor:pointer;padding:0 0 14px;font-family:Heebo,sans-serif;">← Back</button>';
-    html += '<div style="font-size:15px;font-weight:900;color:#1a1a2e;margin-bottom:14px;">📋 בחר פרויקט</div>';
-    jobs.forEach(function(job) {
-      var cc = clientColor(job.client);
-      html += '<div onclick="startPreTimerForJob(\'' + job.id + '\',\'' + job.client.replace(/'/g,"\\'") + '\',\'' + (job.desc||'').replace(/'/g,"\\'") + '\',false)" style="padding:14px;border:1.5px solid #eee;border-radius:12px;margin-bottom:10px;cursor:pointer;background:#fafafa;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
-          '<span style="font-size:11px;font-weight:900;color:#fff;background:' + cc.grad + ';padding:2px 8px;border-radius:6px;">' + job.client + '</span>' +
-          '<span style="font-size:11px;color:#aaa;">' + job.id + '</span>' +
-        '</div>' +
-        '<div style="font-size:14px;font-weight:700;color:#111;">' + (job.desc || '—') + '</div>' +
-      '</div>';
-    });
-    el.innerHTML = html;
+  var el = document.getElementById('preTimerPickerContent'), back = '<button type="button" class="ptw-2" onclick="_renderPreTimerPickerHome()" style="margin-top:4px;">Back</button>', msg = function(t, b) { return '<div dir="ltr" style="padding:26px 10px;text-align:center;color:#607d8b;font-size:14.5px;font-weight:700;line-height:1.5;">' + t + (b || '') + '</div>' + back; };
+  _ptTitle('📋 Existing project');
+  var render = function() {
+    if (!document.getElementById('ptPickT') || document.getElementById('ptPickT').textContent !== '📋 Existing project') return;   // he went back meanwhile
+    if (!_preTimerPendingJobs.length) { el.innerHTML = msg('No jobs are waiting for a quotation.'); return; }
+    el.innerHTML = _preTimerPendingJobs.map(function(job, i) {
+      var cc = clientColor(job.client || '');
+      return '<button type="button" class="ptw-j" onclick="_ptPickJob(' + i + ')"><span style="display:flex;align-items:center;gap:7px;margin-bottom:4px;"><span style="font-size:12px;font-weight:900;color:#fff;background:' + (cc.solid || '#546e7a') + ';border-radius:6px;padding:2px 8px;">' + _geEsc(job.client || '—') + '</span><bdi style="font-size:12.5px;font-weight:700;color:#607d8b;">' + _geEsc(job.id) + '</bdi></span><b>' + _geEsc(job.desc || '—') + '</b></button>';
+    }).join('') + back;
   };
-  if (_preTimerPendingJobs.length > 0) { render(_preTimerPendingJobs); return; }
-  el.innerHTML = '<div style="padding:32px;text-align:center;color:#aaa;">⏳ טוען…</div>';
+  if (_preTimerPendingJobs.length > 0) { render(); return; }
+  el.innerHTML = msg('⏳ Loading…');
   if (SHEETS_URL) {
-    fetch(SHEETS_URL + '?action=getPendingQuote').then(function(r){ return r.json(); }).then(function(j){ _preTimerPendingJobs = j || []; render(_preTimerPendingJobs); }).catch(function(){ render([]); });
-  } else { render([]); }
+    fetch(SHEETS_URL + '?action=getPendingQuote').then(function(r){ return r.json(); }).then(function(j){ if (!Array.isArray(j)) throw new Error('not a list'); _preTimerPendingJobs = j; render(); })
+      .catch(function(){ if (document.getElementById('ptPickT').textContent === '📋 Existing project') el.innerHTML = msg('⚠️ The jobs did not load.', '<button type="button" class="ptw-2" onclick="_renderPreTimerExisting()" style="margin-top:12px;">Try again</button>'); });   // v1156: a failure is not "no jobs"
+  } else render();
 }
 
-function openPreTimerOverlay() {
+function openPreTimerOverlay() {   // v1156: the window is the card, larger
   if (!_preTimer.jobId) { openPreTimerPicker(); return; }
   _updatePreTimerUI();
   document.getElementById('preTimerOverlay').style.display = 'flex';
@@ -20385,7 +20345,7 @@ function closePreTimerOverlay() {
 function _ptNotesInput(v) {   // v1032: one text, two boxes
   _preTimer.notes = v;
   _savePreTimer();
-  ['preTimerNotes', 'ptN-setup', 'ptN-day'].forEach(function(id) {
+  ['ptN-win', 'ptN-setup', 'ptN-day'].forEach(function(id) {
     var ta = document.getElementById(id);
     if (ta && document.activeElement !== ta && ta.value !== v) ta.value = v;
   });
@@ -20429,7 +20389,7 @@ function clearPreTimer() {
     })
     .catch(function() {
       _ptPriceBusy = false;
-      if (confirm('לא הצלחתי לבדוק בגיליון אם יש לעבודה מחיר.\nלנקות את הטיימר בכל זאת?')) _ptClearNow(false);
+      if (confirm('I could not check whether the job has a price.\nRemove the stopwatch anyway?')) _ptClearNow(false);
     });
 }
 function _ptClearNow(ask) {
@@ -20463,13 +20423,13 @@ var _ptPriceMode = 'save';
 function _ptPriceOpen(mode, st) {
   _ptPriceMode = mode || 'save';
   var clr = _ptPriceMode === 'clear';
-  document.getElementById('ptPriceTitle').textContent = clr ? '💰 חסר מחיר — לפני ניקוי הטיימר' : '💰 מחיר וכמות';
+  document.getElementById('ptPriceTitle').textContent = clr ? '💰 The price is missing' : '💰 Price and quantity';
   var req = document.getElementById('ptPriceReq');
   req.style.display = clr ? 'block' : 'none';
-  req.textContent = clr ? 'העבודה בסטטוס "' + st + '" — חובה למלא מחיר וכמות לפני ניקוי הטיימר.' : '';
+  req.textContent = clr ? 'The job is "' + st + '". Enter a price and quantity before you remove the stopwatch.' : '';
   document.getElementById('ptPriceSkipBtn').style.display = clr ? 'none' : 'block';
-  document.getElementById('ptPriceSaveBtn').textContent = clr ? '💾 שמור מחיר ונקה טיימר' : '💾 שמור עם מחיר';
-  document.getElementById('ptPriceJob').textContent = (_preTimer.isNew ? 'פרויקט חדש' : _preTimer.jobId) + ' — ' + (_preTimer.desc || '') + ' (' + (_preTimer.client || '') + ')';
+  document.getElementById('ptPriceSaveBtn').textContent = clr ? 'Save the price and remove' : '💾 Save with the price';
+  document.getElementById('ptPriceJob').innerHTML = _ptJobHtml();
   document.getElementById('ptPriceUnit').value = '';
   document.getElementById('ptPriceQty').value = '1';
   _ptPriceCalc();
@@ -20482,7 +20442,7 @@ function _ptPriceVals() {
 function _ptPriceCalc() {
   var v = _ptPriceVals(), ok = v.pr > 0 && v.qt > 0, b = document.getElementById('ptPriceSaveBtn');
   var f = function(n) { return '₪' + n.toLocaleString('he-IL', { maximumFractionDigits: 2 }); };
-  document.getElementById('ptPriceTotal').textContent = ok ? 'סה״כ: ' + f(v.pr) + ' × ' + v.qt.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' = ' + f(v.pr * v.qt) : 'סה״כ: —';
+  document.getElementById('ptPriceTotal').textContent = ok ? 'Total: ' + f(v.pr) + ' × ' + v.qt.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' = ' + f(v.pr * v.qt) : 'Total: —';
   b.disabled = !ok; b.style.opacity = ok ? '1' : '.45';
 }
 function _ptPriceClose() { document.getElementById('ptPriceOverlay').style.display = 'none'; }
@@ -20493,18 +20453,18 @@ function _ptPriceConfirm() {
   if (!(v.pr > 0 && v.qt > 0)) return;
   if (_ptPriceMode !== 'clear') { _ptPriceClose(); _ptDoSave(v); return; }
   var b = document.getElementById('ptPriceSaveBtn');
-  b.disabled = true; b.textContent = '⏳ שומר…';
+  b.disabled = true; b.textContent = '⏳ Saving…';
   fetch(SHEETS_URL + '?action=updateJobFields&jobId=' + encodeURIComponent(_preTimer.jobId) + '&client=' + encodeURIComponent(_preTimer.client) + '&price=' + encodeURIComponent(v.pr) + '&qty=' + encodeURIComponent(v.qt))
     .then(function(r) { return r.text(); })
     .then(function(t) {
       if (String(t).trim() !== 'OK') throw new Error(t);
       var id = _preTimer.jobId;
       _ptPriceClose(); _ptClearNow(false);
-      showToast('✓ מחיר נשמר ל-' + id + ' · הטיימר נוקה');
+      showToast('✓ Price saved to ' + id + ', stopwatch removed');
     })
     .catch(function() {
-      b.disabled = false; b.textContent = '💾 שמור מחיר ונקה טיימר';
-      showToast('⚠️ המחיר לא נשמר — הטיימר לא נוקה. נסה שוב');
+      b.disabled = false; b.textContent = 'Save the price and remove';
+      showToast('⚠️ The price was not saved. Try again.');
     });
 }
 
