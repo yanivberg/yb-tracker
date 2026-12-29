@@ -1,4 +1,9 @@
-// Apps Script – v289
+// Apps Script – v290
+// v290: SURVEYS, JOB NUMBERS, DATES (HTML v1165). saveProjectSurvey / savePreProjectSurvey reach their code: the routing stood inside another `if`, and the
+//       code asked for `request`, which does not exist here. Each survey carries an id (last column), so sending it again adds no second row.
+//       Whatever makes or removes a job runs one at a time (ybIdGuard), and a number that was used once is not given again after the job was deleted or
+//       moved (ybIdTop, Script Property YB_ID_HIGH). A waiting numbered row whose number another job already has is skipped.
+//       The AI briefings read the surveys directly (they asked this address without a sign-in and got nothing). addExpense: the date in Israel, not UTC.
 // v289: STRONGER SIGN-IN (HTML v1164). Wrong passwords and codes are counted (ybLoginTry): after 5 in a row sign-in stops for 15 minutes, then 30, then 60
 //       after each further miss. A device that has signed in before has its own count, so a stranger's guesses cannot lock the owner out of it.
 //       The password arrives in the body of a POST (ybAuthPost), not in the address. A sign-in lasts 7 days, or 30 with "Remember me" (was 30 / 90);
@@ -652,7 +657,7 @@ function isSystemSheet(name) {
   var lower = name.toLowerCase();
   return ['sheet 1','projects list','בקשות הצעה','golmat הצעות','clients',
           'מיקום נוכחי','יומן','לוג עבודה','caspit documents','caspit log',
-          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile','job stages','day plans','sketches','supervision','live day','supplier cards','know-how','know-how topics','job checks'].indexOf(lower) !== -1;   // v258: + sketches · v262: + supervision
+          'new tamplate','new template','lessons learned','weekly plan','expenses','subcontractors','profile','job stages','day plans','sketches','supervision','live day','supplier cards','know-how','know-how topics','job checks','job surveys','pre-project surveys'].indexOf(lower) !== -1;   // v258: + sketches · v262: + supervision
 }
 
 
@@ -1224,8 +1229,64 @@ function ybGate(e) {   // → null = go on; else the answer to send
   if (same && YB_OPEN_ACTIONS.indexOf(action) !== -1) return null;
   return ybJson({ ok: false, error: 'AUTH' });
 }
-function doGet(e) { return ybGate(e) || ybDoGet(e); }
-function doPost(e) { return ybGate(e) || ybAuthPost(e) || ybDoPost(e); }
+function doGet(e) { return ybGate(e) || ybIdGuard(e, ybDoGet); }
+function doPost(e) { return ybGate(e) || ybAuthPost(e) || ybIdGuard(e, ybDoPost); }
+// v290: actions that make or remove a job, one at a time: two at once read the same last number and both used it. The value = how the action answers.
+var YB_ID_ACTIONS = { addJob: 'text', addPONewRow: 'text', deleteJob: 'text', addJobsBulk: 'json', createExpenseRow: 'json', moveJob: 'json' };
+function ybIdGuard(e, run) {
+  var p = (e && e.parameter) || {}, action = String(p.action || ''), body = {};
+  if (e && e.postData && e.postData.contents && (!action || YB_ID_ACTIONS[action])) { try { body = JSON.parse(e.postData.contents) || {}; } catch (x) {} action = action || String(body.action || ''); }
+  if (!Object.prototype.hasOwnProperty.call(YB_ID_ACTIONS, action)) return run(e);
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(25000); } catch (x) {
+    var m = 'Error: the server is busy, nothing was changed. Try again';
+    return YB_ID_ACTIONS[action] === 'json' ? ybJson({ ok: false, error: m }) : ContentService.createTextOutput(m).setMimeType(ContentService.MimeType.TEXT);
+  }
+  try {
+    if (action === 'deleteJob' || action === 'moveJob') ybIdNote(String(p.client || body.client || ''));   // its number may be the highest one
+    return run(e);
+  } finally { try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); } }   // written before the next one reads
+}
+// → the highest number this client's jobs ever had; `take` numbers after it are now taken. sheetMax = the highest in the sheet now.
+// A kept number far above the sheet's (over 200) was a typing mistake that was removed: it is ignored.
+function ybIdTop(name, sheetMax, take) {
+  var p = PropertiesService.getScriptProperties(), all = {}, top = sheetMax;
+  try { all = JSON.parse(p.getProperty('YB_ID_HIGH') || '{}') || {}; } catch (x) { all = {}; }
+  var kept = parseInt(all[name], 10) || 0;
+  if (kept > sheetMax && kept <= sheetMax + 200) top = kept;
+  if (top + take !== kept) { all[name] = top + take; try { p.setProperty('YB_ID_HIGH', JSON.stringify(all)); } catch (x) {} }
+  return top;
+}
+function ybIdNote(client) {
+  try {
+    var sh = client && SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(client); if (!sh) return;
+    var d = sh.getDataRange().getValues(), c = findColumns(d), m = 0; if (c.headerRow === -1) return;
+    for (var r = c.headerRow + 1; r < d.length; r++) m = Math.max(m, parseInt(String(d[r][c.jobId] || '').replace(/[^0-9]/g, ''), 10) || 0);
+    ybIdTop(client, m, 0);
+  } catch (x) {}
+}
+function ybIdOnce(data, cols, id) {   // is this number on one row only?
+  var n = 0; for (var r = cols.headerRow + 1; r < data.length; r++) if (String(data[r][cols.jobId] || '').trim() === id) n++;
+  return n < 2;
+}
+// v290: one survey → one row. The id stands in the column after the known ones; a second send of the same id adds nothing.
+function ybSurveySave(ss, name, head, color, row, sid) {
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = ss.getSheetByName(name), c = head.length + 1; sid = String(sid || '').slice(0, 60);
+    if (!sh) {
+      sh = ss.insertSheet(name); sh.appendRow(head.concat(['ID']));
+      sh.getRange(1, 1, 1, c).setFontWeight('bold').setBackground(color).setFontColor('#ffffff');
+    } else {
+      if (sh.getMaxColumns() < c) sh.insertColumnsAfter(sh.getMaxColumns(), c - sh.getMaxColumns());
+      if (!String(sh.getRange(1, c).getValue() || '')) sh.getRange(1, c).setValue('ID');
+    }
+    var n = sh.getLastRow() - 1;
+    if (sid && n > 0 && sh.getRange(2, c, n, 1).getValues().some(function (v) { return String(v[0]) === sid; })) return ybJson({ ok: true, again: true });
+    sh.appendRow(row.concat([sid])); SpreadsheetApp.flush();
+    return ybJson({ ok: true });
+  } finally { lock.releaseLock(); }
+}
 // v289: these arrive by POST so that no password stands in an address. They are answered by the same code as before, further down in ybDoGet.
 var YB_AUTH_POSTS = ['adminLogin', 'changeAdminPassword', 'twofaConfirm', 'twofaDisable', 'signOutAll'];
 function ybAuthPost(e) {   // → the answer, or null when this is some other action
@@ -1350,7 +1411,7 @@ function ybDoGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 289 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 290 })).setMimeType(ContentService.MimeType.JSON);   // v244
   if (action === 'workerToken') return ybJson({ ok: true, t: ybWorkerPass(120) });   // v286; v289: 2 hours
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
@@ -1538,7 +1599,7 @@ function ybDoGet(e) {
         s.getRange(1,1,1,7).setFontWeight('bold').setBackground('#e8f0fe');
         return s;
       })();
-      var expDate = e.parameter.date || new Date().toISOString().slice(0,10);
+      var expDate = e.parameter.date || Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd');   // v290
       expSh.appendRow([
         e.parameter.jobId    || '',
         e.parameter.client   || '',
@@ -3167,6 +3228,7 @@ if (action === 'getGrossProfitSummary') {
       var rid = String(data[r][cols.jobId] || '').trim();
       if (rid) { var p = rid.replace(/[0-9]/g,''); if (p) prefix = p; var n = parseInt(rid.replace(/[^0-9]/g,'')) || 0; if (n > maxNum) maxNum = n; }
     }
+    maxNum = ybIdTop(client, maxNum, rows.length);   // v290
 
 
     var today = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy');
@@ -3267,7 +3329,8 @@ if (action === 'getGrossProfitSummary') {
       var rd = cols.desc      !== -1 ? String(data[r][cols.desc]      || '').trim() : 'x';
       var rs = cols.dateStart !== -1 ? String(data[r][cols.dateStart]  || '').trim() : '';
       var rp = cols.po        !== -1 ? String(data[r][cols.po]         || '').trim() : '';
-      if (ri && !rd && !rs && !rp && targetRow === -1) { targetRow = r; break; }
+      if (ri && !rd && !rs && !rp && targetRow === -1 && ybIdOnce(data, cols, ri)) {   // v290: a number of its own
+        targetRow = r; break; }
     }
 
 
@@ -3287,7 +3350,7 @@ if (action === 'getGrossProfitSummary') {
         var rid = String(data[r][cols.jobId] || '').trim();
         if (rid) { var n = parseInt(rid.replace(/[^0-9]/g, '')) || 0; if (n > maxNum) maxNum = n; }
       }
-      newId = prefix + String(maxNum + 1).padStart(4, '0');
+      newId = prefix + String(ybIdTop(client, maxNum, 1) + 1).padStart(4, '0');   // v290
       var lastDataRow = cols.headerRow + 1;
       for (var r = cols.headerRow + 1; r < data.length; r++) {
         if (String(data[r][cols.jobId] || '').trim()) lastDataRow = r;
@@ -3402,6 +3465,15 @@ if (action === 'scanPOEmails') {
 
   if (action === 'runPOImport') {
     try {
+      // v290: the import reads mails for minutes, so only the writing of each row waits its turn (POADDROW stands in gmail-po-import.gs)
+      if (typeof POADDROW === 'function' && !POADDROW.yb) {
+        var _poAdd = POADDROW;
+        POADDROW = function () {
+          var lk = LockService.getScriptLock(); lk.waitLock(25000);
+          try { return _poAdd.apply(null, arguments); } finally { try { SpreadsheetApp.flush(); } finally { lk.releaseLock(); } }
+        };
+        POADDROW.yb = true;
+      }
       var results = POIMPORT_RETURN();
       return ContentService.createTextOutput(JSON.stringify({ ok: true, count: results.length, rows: results })).setMimeType(ContentService.MimeType.JSON);
     } catch(err) {
@@ -3986,9 +4058,7 @@ if (action === 'scanPOEmails') {
     var bSurveyData = { pre: [], post: [] };
     todayProjects.forEach(function(tp) {
       try {
-        var url = ScriptApp.getService().getUrl() + '?action=getSurveyData&client=' + encodeURIComponent(tp.client||'') + '&cat=' + encodeURIComponent(tp.cat||'');
-        var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-        var d = JSON.parse(r.getContentText());
+        var d = JSON.parse(ybDoGet({ parameter: { action: 'getSurveyData', client: tp.client || '', cat: tp.cat || '' } }).getContent());   // v290
         if (d.pre) bSurveyData.pre = bSurveyData.pre.concat(d.pre.slice(0,3));
         if (d.post) bSurveyData.post = bSurveyData.post.concat(d.post.slice(0,3));
       } catch(e) {}
@@ -4069,9 +4139,7 @@ if (action === 'scanPOEmails') {
     var sSurveys = { pre:[], post:[] };
     sessionProjects.forEach(function(sp) {
       try {
-        var sUrl = ScriptApp.getService().getUrl() + '?action=getSurveyData&client=' + encodeURIComponent(sp.client||'') + '&cat=' + encodeURIComponent(sp.cat||'');
-        var sr = UrlFetchApp.fetch(sUrl, { muteHttpExceptions: true });
-        var sd = JSON.parse(sr.getContentText());
+        var sd = JSON.parse(ybDoGet({ parameter: { action: 'getSurveyData', client: sp.client || '', cat: sp.cat || '' } }).getContent());   // v290
         if (sd.pre) sSurveys.pre = sSurveys.pre.concat(sd.pre.slice(0,3));
         if (sd.post) sSurveys.post = sSurveys.post.concat(sd.post.slice(0,3));
       } catch(e2) {}
@@ -4127,51 +4195,20 @@ if (action === 'scanPOEmails') {
   }
 
 
-  if (action === 'saveProjectSurvey') {
-    if (request.method !== 'POST') return ContentService.createTextOutput(JSON.stringify({error:'POST required'})).setMimeType(ContentService.MimeType.JSON);
-    var body; try { body = JSON.parse(request.postData.contents); } catch(e) { return ContentService.createTextOutput(JSON.stringify({error:'Invalid JSON'})).setMimeType(ContentService.MimeType.JSON); }
-    // Get or create Job Surveys sheet
-    var surveySheet = ss.getSheetByName('Job Surveys');
-    if (!surveySheet) {
-      surveySheet = ss.insertSheet('Job Surveys');
-      surveySheet.appendRow(['Date','JobID','Client','Description','Category','Hours','Rating','Tools Used','Process Steps','Issues','Issue Notes']);
-      surveySheet.getRange(1,1,1,11).setFontWeight('bold').setBackground('#263238').setFontColor('#ffffff');
-    }
-    surveySheet.appendRow([
-      body.date || '',
-      body.jobId || '',
-      body.client || '',
-      body.desc || '',
-      body.cat || '',
-      body.hrs || 0,
-      body.rating || 0,
-      (body.toolsUsed || []).join(', '),
-      (body.steps || []).join(', '),
-      (body.issues || []).join(', '),
-      body.issueText || ''
-    ]);
-    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
-  }
-
-
-  if (action === 'savePreProjectSurvey') {
-    if (request.method !== 'POST') return ContentService.createTextOutput(JSON.stringify({error:'POST required'})).setMimeType(ContentService.MimeType.JSON);
-    var body; try { body = JSON.parse(request.postData.contents); } catch(e) { return ContentService.createTextOutput(JSON.stringify({error:'Invalid JSON'})).setMimeType(ContentService.MimeType.JSON); }
-    var sheet = ss.getSheetByName('Pre-Project Surveys');
-    if (!sheet) {
-      sheet = ss.insertSheet('Pre-Project Surveys');
-      sheet.appendRow(['Date','JobID','Client','Description','Category','Strategy Steps','Key for Success','Planned Tools','Materials','Height Work','Workers','Location','Power Supply','Agreement Needed','Height Docs OK']);
-      sheet.getRange(1,1,1,15).setFontWeight('bold').setBackground('#1a237e').setFontColor('#ffffff');
-    }
-    sheet.appendRow([
-      body.date||'', body.jobId||'', body.client||'', body.desc||'', body.cat||'',
-      (body.steps||[]).join(' → '),
-      (body.keys||[]).join(', '),
-      (body.tools||[]).join(', '),
-      (body.materials||[]).join(', '),
-      body.heightWork||'', body.workers||'', body.location||'', body.powerSupply||'', body.needAgreement||'', body.heightDocs||''
-    ]);
-    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+  if (action === 'saveProjectSurvey' || action === 'savePreProjectSurvey') {   // v290
+    var _svB = null; try { _svB = JSON.parse(e.postData.contents); } catch (_svE) {}
+    if (!_svB || typeof _svB !== 'object') return ybJson({ ok: false, error: 'POST with JSON required' });
+    var _svL = function (v, sep) { return (Array.isArray(v) ? v : []).join(sep); };
+    try {
+      if (action === 'saveProjectSurvey') return ybSurveySave(ss, 'Job Surveys',
+        ['Date','JobID','Client','Description','Category','Hours','Rating','Tools Used','Process Steps','Issues','Issue Notes'], '#263238',
+        [_svB.date || '', _svB.jobId || '', _svB.client || '', _svB.desc || '', _svB.cat || '', _svB.hrs || 0, _svB.rating || 0,
+         _svL(_svB.toolsUsed, ', '), _svL(_svB.steps, ', '), _svL(_svB.issues, ', '), _svB.issueText || ''], _svB.sid);
+      return ybSurveySave(ss, 'Pre-Project Surveys',
+        ['Date','JobID','Client','Description','Category','Strategy Steps','Key for Success','Planned Tools','Materials','Height Work','Workers','Location','Power Supply','Agreement Needed','Height Docs OK'], '#1a237e',
+        [_svB.date || '', _svB.jobId || '', _svB.client || '', _svB.desc || '', _svB.cat || '', _svL(_svB.steps, ' → '), _svL(_svB.keys, ', '), _svL(_svB.tools, ', '), _svL(_svB.materials, ', '),
+         _svB.heightWork || '', _svB.workers || '', _svB.location || '', _svB.powerSupply || '', _svB.needAgreement || '', _svB.heightDocs || ''], _svB.sid);
+    } catch (_svX) { return ybJson({ ok: false, error: String(_svX && _svX.message || _svX) }); }
   }
 
 
@@ -5786,7 +5823,7 @@ function _buildMonthlyListPdf(allDocs, month) {
         var eid = String(dat[r][cols.jobId]||'').trim();
         if (eid) { prefix = eid.replace(/[0-9]/g,'') || prefix; var n = parseInt(eid.match(/\d+/)||[0]); if (n > maxNum) maxNum = n; }
       }
-      var newJobId = prefix + String(maxNum+1).padStart(4,'0');
+      var newJobId = prefix + String(ybIdTop(client, maxNum, 1) + 1).padStart(4,'0');   // v290
 
 
       // Find last data row and append after it
@@ -8416,7 +8453,7 @@ function ybDoPost(e) {
     return ybDoGet({ parameter: { action: action }, postData: e && e.postData });
   }
   // v253: the day's job list (app) and switch / pause (widget) arrive as POST
-  if (action === 'saveNowState' || action === 'nowCommand') {
+  if (action === 'saveNowState' || action === 'nowCommand' || action === 'saveProjectSurvey' || action === 'savePreProjectSurvey') {   // v290: + the surveys
     var _nwP = { action: action }; if (e && e.parameter) Object.keys(e.parameter).forEach(function (k) { _nwP[k] = e.parameter[k]; });
     return ybDoGet({ parameter: _nwP, postData: e && e.postData });
   }
@@ -8430,17 +8467,6 @@ function ybDoPost(e) {
     };
     Object.keys(body).forEach(function(k) { syntheticE.parameter[k] = typeof body[k] === 'string' ? body[k] : JSON.stringify(body[k]); });
     return ybDoGet(syntheticE);
-
-  // v236: saveProjectSurvey / savePreProjectSurvey are POSTed from the app, but their
-  // handlers live in doGet and doPost routed neither — so both sheets were never created.
-  // Forward the original e (keeps postData) rather than a synthetic parameter-only object.
-  var SURVEY_POST_ACTIONS = ['saveProjectSurvey', 'savePreProjectSurvey'];
-  if (SURVEY_POST_ACTIONS.indexOf(action) !== -1) {
-    var fe = { parameter: {}, postData: e && e.postData };
-    if (e && e.parameter) Object.keys(e.parameter).forEach(function (k) { fe.parameter[k] = e.parameter[k]; });
-    fe.parameter.action = action;
-    return ybDoGet(fe);
-  }
   }
 
 
@@ -8555,6 +8581,7 @@ if (action === 'addJobsBulk') {
       var rid = String(data[r][cols.jobId] || '').trim();
       if (rid) { var p = rid.replace(/[0-9]/g,''); if (p) prefix = p; var n = parseInt(rid.replace(/[^0-9]/g,'')) || 0; if (n > maxNum) maxNum = n; }
     }
+    maxNum = ybIdTop(client, maxNum, rows.length);   // v290
 
 
     var today = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy');
@@ -9163,7 +9190,7 @@ function addPORowAndReturn(sheet, clientName, description, price, poNumber, qty)
     var ri = String(data[r][cols.jobId]||'').trim();
     var rd = cols.desc !== -1 ? String(data[r][cols.desc]||'').trim() : 'x';
     var rp = cols.po   !== -1 ? String(data[r][cols.po]||'').trim()   : '';
-    if (ri && !rd && !rp) { targetRow = r; break; }
+    if (ri && !rd && !rp && ybIdOnce(data, cols, ri)) { targetRow = r; break; }   // v290
   }
   var newId;
   if (targetRow !== -1) {
@@ -9179,7 +9206,7 @@ function addPORowAndReturn(sheet, clientName, description, price, poNumber, qty)
     for (var r=cols.headerRow+1;r<data.length;r++){var e=String(data[r][cols.jobId]||'').trim();if(e){pfx=e.replace(/[0-9]/g,'');break;}}
     var maxN = 0;
     for (var r=cols.headerRow+1;r<data.length;r++){var mx=String(data[r][cols.jobId]||'').match(/\d+/);if(mx)maxN=Math.max(maxN,parseInt(mx[0]));}
-    newId = pfx + String(maxN + 1).padStart(4, '0');
+    newId = pfx + String(ybIdTop(clientName, maxN, 1) + 1).padStart(4, '0');   // v290
     var lastR = cols.headerRow;
     for (var r=cols.headerRow+1;r<data.length;r++) if(String(data[r][cols.jobId]||'').trim()) lastR=r;
     var newR = lastR + 2;
