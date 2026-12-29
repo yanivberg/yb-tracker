@@ -1,4 +1,9 @@
-// Apps Script – v288
+// Apps Script – v289
+// v289: STRONGER SIGN-IN (HTML v1164). Wrong passwords and codes are counted (ybLoginTry): after 5 in a row sign-in stops for 15 minutes, then 30, then 60
+//       after each further miss. A device that has signed in before has its own count, so a stranger's guesses cannot lock the owner out of it.
+//       The password arrives in the body of a POST (ybAuthPost), not in the address. A sign-in lasts 7 days, or 30 with "Remember me" (was 30 / 90);
+//       tokens from before v289 are not accepted, so every device signs in once. New: signOutAll. An e-mail tells of each sign-in and of repeated misses.
+//       The worker pass lasts 2 hours (was 24), so a signed-out device loses Caspit too.
 // v288: THE WIDGET READS A SMALL PRIVATE SHEET (HTML v1163). The Home Screen widget no longer calls this address and has no key. It reads and writes a
 //       separate file, "YB Tracker Widget", through the owner's own Google connection: C1 = what the app is timing (same JSON as YB_NOW_STATE), column A
 //       from row 2 = its taps, one JSON per row {cmd, k, at}. getNowCommands takes the taps in and removes the rows; nothing else reads that file.
@@ -1220,7 +1225,19 @@ function ybGate(e) {   // → null = go on; else the answer to send
   return ybJson({ ok: false, error: 'AUTH' });
 }
 function doGet(e) { return ybGate(e) || ybDoGet(e); }
-function doPost(e) { return ybGate(e) || ybDoPost(e); }
+function doPost(e) { return ybGate(e) || ybAuthPost(e) || ybDoPost(e); }
+// v289: these arrive by POST so that no password stands in an address. They are answered by the same code as before, further down in ybDoGet.
+var YB_AUTH_POSTS = ['adminLogin', 'changeAdminPassword', 'twofaConfirm', 'twofaDisable', 'signOutAll'];
+function ybAuthPost(e) {   // → the answer, or null when this is some other action
+  var p = (e && e.parameter) || {}, b = {}, q = {};
+  try { b = JSON.parse((e && e.postData && e.postData.contents) || '{}') || {}; } catch (x) { return null; }
+  var action = String(p.action || b.action || '');
+  if (YB_AUTH_POSTS.indexOf(action) === -1) return null;
+  Object.keys(b).forEach(function (k) { if (typeof b[k] === 'string') q[k] = b[k]; });
+  Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+  q.action = action; q.token = String(p.token || b.session || b.token || '');
+  return ybDoGet({ parameter: q });
+}
 
 // A pass for the Caspit worker: "<expires ms>.<HMAC-SHA256 of it with YB_WORKER_KEY>". '' while the key is not set.
 function ybWorkerPass(minutes) {
@@ -1333,8 +1350,8 @@ function ybDoGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 288 })).setMimeType(ContentService.MimeType.JSON);   // v244
-  if (action === 'workerToken') return ybJson({ ok: true, t: ybWorkerPass(1440) });   // v286
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 289 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'workerToken') return ybJson({ ok: true, t: ybWorkerPass(120) });   // v286; v289: 2 hours
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
 
@@ -4770,15 +4787,24 @@ if (action === 'scanPOEmails') {
     if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
     var v241pr = PropertiesService.getScriptProperties();
     var v241old = String(e.parameter.oldPass || ''), v241new = String(e.parameter.newPass || '');
+    var v289a = ybLoginTry('inside');                                       // v289: counted here too
+    if (v289a.error) return ybJson({ ok: false, error: v289a.error });
     if (!ybPassOk(v241old)) return ybJson({ ok: false, error: 'Current password is wrong' });
+    ybLoginClear('inside');
     if (v241new.length < 8) return ybJson({ ok: false, error: 'New password must be at least 8 characters' });
     if (v241new === v241old) return ybJson({ ok: false, error: 'New password must be different' });
     var v241salt = Utilities.getUuid();
     v241pr.setProperty('ADMIN_PASS_HASH', v241salt + ':' + ybHashHex(v241salt + ':' + v241new));
     v241pr.setProperty('ADMIN_PASSWORD', '(moved to ADMIN_PASS_HASH)');
     v241pr.deleteProperty('AUTH_SECRET');                                   // every other signed-in device must sign in again
-    var v241tok = ybMakeToken(String(v241pr.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim(), e.parameter.remember === '1' ? 90 : 30);
-    return ybJson({ ok: true, token: v241tok });
+    return ybJson(ybSignedIn(v241pr.getProperty('ADMIN_EMAIL'), e.parameter.remember === '1'));
+  }
+
+  if (action === 'signOutAll') {   // v289: every token and known device stops working; the caller gets a new token
+    if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
+    var v289p = PropertiesService.getScriptProperties();
+    v289p.deleteProperty('AUTH_SECRET');
+    return ybJson(ybSignedIn(v289p.getProperty('ADMIN_EMAIL'), e.parameter.remember === '1'));
   }
 
   if (action === 'twofaStart') {
@@ -4820,19 +4846,21 @@ if (action === 'scanPOEmails') {
 
   if (action === 'twofaDisable') {
     if (!ybRequireAuth(e)) return ybJson({ ok: false, error: 'AUTH' });
-    var v241pd = PropertiesService.getScriptProperties(), v241cd = CacheService.getScriptCache();
+    var v241pd = PropertiesService.getScriptProperties();
     var v241cur = v241pd.getProperty('ADMIN_2FA') || '';
+    var v289d = ybLoginTry('inside');
+    if (v289d.error) return ybJson({ ok: false, error: v289d.error });
     if (!ybPassOk(e.parameter.pass)) return ybJson({ ok: false, error: 'Password is wrong' });
-    if (!v241cur) return ybJson({ ok: true, method: 'off' });
+    if (!v241cur) { ybLoginClear('inside'); return ybJson({ ok: true, method: 'off' }); }
     var v241cd_code = String(e.parameter.code || '').replace(/\s/g, '');
     if (!v241cd_code) {
+      ybLoginUndo('inside', v289d);
       if (v241cur === 'email') { var v241s2 = ybSend2faMail(String(v241pd.getProperty('ADMIN_EMAIL') || '').toLowerCase().trim()); if (v241s2.error) return ybJson({ ok: false, error: 'Could not send the email: ' + v241s2.error }); }
       return ybJson({ ok: false, needCode: v241cur });
     }
-    if (parseInt(v241cd.get('YB_2FA_FAILS') || '0', 10) >= 5) return ybJson({ ok: false, needCode: v241cur, error: 'Too many wrong codes. Wait 10 minutes.' });
     var v241dok = (v241cur === 'totp') ? ybTotpVerify(v241pd.getProperty('ADMIN_TOTP_SECRET') || '', v241cd_code) : ybMailCodeOk(v241cd_code);
-    if (!v241dok) { v241cd.put('YB_2FA_FAILS', String(parseInt(v241cd.get('YB_2FA_FAILS') || '0', 10) + 1), 600); return ybJson({ ok: false, needCode: v241cur, error: 'Wrong code' }); }
-    v241cd.remove('YB_2FA_FAILS');
+    if (!v241dok) return ybJson({ ok: false, needCode: v241cur, error: 'Wrong code' });
+    ybLoginClear('inside');
     v241pd.deleteProperty('ADMIN_2FA');
     v241pd.deleteProperty('ADMIN_TOTP_SECRET');
     return ybJson({ ok: true, method: 'off' });
@@ -4847,28 +4875,30 @@ if (action === 'scanPOEmails') {
     if (!adminEmail || (!adminPass && !v241lp.getProperty('ADMIN_PASS_HASH'))) {
       return ContentService.createTextOutput(JSON.stringify({ ok:false, error:'Admin credentials not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD in Script Properties.' })).setMimeType(ContentService.MimeType.JSON);
     }
+    var v289b = ybDeviceOk(e.parameter.device) ? 'known' : 'other', v289t = ybLoginTry(v289b);   // v289: counted BEFORE the password is looked at
+    if (v289t.error) return ybJson({ ok: false, error: v289t.error });
     if (email !== adminEmail.toLowerCase().trim() || !ybPassOk(pass)) {
+      if (v289t.n >= YB_LOGIN_MAX) ybLoginMail('miss', v289b);
       return ContentService.createTextOutput(JSON.stringify({ ok:false, error:'Invalid email or password' })).setMimeType(ContentService.MimeType.JSON);
     }
     // v241: 2-step verification (only when switched on in Profile → Security). Password is checked first, so wrong codes can't be spammed by outsiders.
     var v241tfa = v241lp.getProperty('ADMIN_2FA') || '';
     if (v241tfa === 'totp' || v241tfa === 'email') {
-      var v241code = String(e.parameter.code || '').replace(/\s/g, ''), v241lc = CacheService.getScriptCache();
+      var v241code = String(e.parameter.code || '').replace(/\s/g, '');
       if (!v241code || e.parameter.resend === '1') {
+        ybLoginUndo(v289b, v289t);   // the password was right: not a miss, but earlier misses still count
         if (v241tfa === 'email') {
           var v241sm2 = ybSend2faMail(adminEmail.toLowerCase().trim());
           if (v241sm2.error) return ybJson({ ok:false, error:'Could not send the email code: ' + v241sm2.error });
         }
         return ybJson({ ok:false, need2fa:v241tfa, masked: ybMaskEmail(adminEmail) });
       }
-      if (parseInt(v241lc.get('YB_2FA_FAILS') || '0', 10) >= 5) return ybJson({ ok:false, need2fa:v241tfa, error:'Too many wrong codes. Wait 10 minutes.' });
       var v241lok = (v241tfa === 'totp') ? ybTotpVerify(v241lp.getProperty('ADMIN_TOTP_SECRET') || '', v241code) : ybMailCodeOk(v241code);
-      if (!v241lok) { v241lc.put('YB_2FA_FAILS', String(parseInt(v241lc.get('YB_2FA_FAILS') || '0', 10) + 1), 600); return ybJson({ ok:false, need2fa:v241tfa, error:'Wrong code' }); }
-      v241lc.remove('YB_2FA_FAILS');
+      if (!v241lok) { if (v289t.n >= YB_LOGIN_MAX) ybLoginMail('miss', v289b); return ybJson({ ok:false, need2fa:v241tfa, error:'Wrong code' }); }
     }
-    var rememberMe = e.parameter.remember || '0';
-    var token = ybMakeToken(email, rememberMe === '1' ? 90 : 30);       // v241: signed token (was random) — checked by the Profile actions
-    return ContentService.createTextOutput(JSON.stringify({ ok:true, token:token, email:email, remember:rememberMe })).setMimeType(ContentService.MimeType.JSON);
+    ybLoginClear(v289b);
+    ybLoginMail('in', v289b, e.parameter.agent);
+    return ybJson(ybSignedIn(adminEmail, e.parameter.remember === '1'));
   }
 
 
@@ -7279,7 +7309,7 @@ function ybAuthSecret() {
   return s;
 }
 function ybMakeToken(email, days) {
-  var body = String(email).toLowerCase() + '|' + (new Date().getTime() + days * 86400000);
+  var body = String(email).toLowerCase() + '|' + (new Date().getTime() + days * 86400000) + '|2';   // v289: |2 = made by v289 or later
   var sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(body, ybAuthSecret()));
   return Utilities.base64EncodeWebSafe(body) + '.' + sig;
 }
@@ -7291,9 +7321,57 @@ function ybTokenEmail(tok) {
     var sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(body, ybAuthSecret()));
     if (sig !== parts[1]) return '';
     var bits = body.split('|');
-    if (bits.length !== 2 || !(parseInt(bits[1], 10) > new Date().getTime())) return '';
+    if (bits.length !== 3 || bits[2] !== '2' || !(parseInt(bits[1], 10) > new Date().getTime())) return '';
     return bits[0];
   } catch (e) { return ''; }
+}
+// v289: what a device gets when it signs in: a token, how long it lasts, and a mark that says "this device has signed in before"
+function ybSignedIn(email, remember) {
+  var days = remember ? 30 : 7, em = String(email || '').toLowerCase().trim(), id = Utilities.getUuid();
+  return { ok: true, token: ybMakeToken(em, days), days: days, email: em, remember: remember ? '1' : '0', device: id + '.' + ybDeviceSig(id) };
+}
+function ybDeviceSig(id) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature('device|' + id, ybAuthSecret())); }
+function ybDeviceOk(d) { var x = String(d || '').split('.'); return x.length === 2 && /^[0-9a-f-]{36}$/.test(x[0]) && ybDeviceSig(x[0]) === x[1]; }
+// v289: the count of misses in a row. who = 'known' (a device that signed in before) | 'other' | 'inside' (a password asked for in Profile → Security).
+// A try is written down before the password is checked, one at a time, so many requests at once do not get more tries.
+var YB_LOGIN_MAX = 5;
+function ybLoginLocked(fn) {
+  var lk = LockService.getScriptLock();
+  try { lk.waitLock(15000); } catch (x) { return { error: 'The server is busy — try again in a moment' }; }
+  try { return fn(PropertiesService.getScriptProperties()); } finally { lk.releaseLock(); }
+}
+function ybLoginRead(p, who) { try { return JSON.parse(p.getProperty('YB_LOGIN_' + who)) || { n: 0, until: 0 }; } catch (x) { return { n: 0, until: 0 }; } }
+function ybLoginTry(who) {   // → {n, was} = go on; {error} = stop
+  var r = ybLoginLocked(function (p) {
+    var g = ybLoginRead(p, who), now = new Date().getTime();
+    if (g.until > now) { var m = Math.ceil((g.until - now) / 60000); return { error: 'Too many wrong tries. Try again in ' + m + (m === 1 ? ' minute' : ' minutes') }; }
+    var n = g.n + 1, wait = n < YB_LOGIN_MAX ? 0 : [15, 30, 60][Math.min(2, n - YB_LOGIN_MAX)];
+    p.setProperty('YB_LOGIN_' + who, JSON.stringify({ n: n, until: wait ? now + wait * 60000 : 0 }));
+    return { n: n, was: g };
+  });
+  return r;
+}
+function ybLoginUndo(who, t) {   // the password was right and a code is asked for next: take this one try back
+  ybLoginLocked(function (p) { var g = ybLoginRead(p, who); g.n = Math.max(0, g.n - 1); if (g.n < YB_LOGIN_MAX) g.until = 0; else if (t && t.was) g.until = t.was.until; p.setProperty('YB_LOGIN_' + who, JSON.stringify(g)); return {}; });
+}
+function ybLoginClear(who) { ybLoginLocked(function (p) { p.deleteProperty('YB_LOGIN_' + who); return {}; }); }
+function ybLoginMail(what, who, agent) {   // never stops a sign-in
+  try {
+    var p = PropertiesService.getScriptProperties(), to = String(p.getProperty('ADMIN_EMAIL') || '').trim(), now = new Date();
+    if (!to) return;
+    var at = Utilities.formatDate(now, 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), lines;
+    if (what === 'in') {
+      var ua = String(agent || '').replace(/[^\x20-\x7E]/g, '').replace(/[<>]/g, '').slice(0, 160);
+      lines = ['Someone signed in to YB Tracker on ' + at + '.', who === 'known' ? 'The device has signed in before.' : 'This is a new device, or one that was signed out of everything.', ua ? 'What the device says it is: ' + ua : '',
+        '', 'If this was you, there is nothing to do.', 'If it was not you: open YB Tracker > Profile > Security and change your password. That signs out every other device.'];
+      GmailApp.sendEmail(to, who === 'known' ? 'YB Tracker: sign-in' : 'YB Tracker: sign-in from a new device', lines.join('\n'));
+      return;
+    }
+    if (now.getTime() - (+p.getProperty('YB_LOGIN_MAILED') || 0) < 6 * 3600000) return;   // at most one such mail in 6 hours
+    p.setProperty('YB_LOGIN_MAILED', String(now.getTime()));
+    GmailApp.sendEmail(to, 'YB Tracker: repeated wrong sign-in tries', ['There were ' + YB_LOGIN_MAX + ' or more wrong sign-in tries in a row, the last on ' + at + '.', 'Sign-in is stopped for a while' + (who === 'known' ? '.' : '. Devices that signed in before can still sign in.'),
+      '', 'If this was you, wait and try again.', 'If it was not you: nobody got in with these tries. Make sure your password is long and that 2-step verification is on (Profile > Security).'].join('\n'));
+  } catch (x) {}
 }
 function ybRequireAuth(e) {
   var em = ybTokenEmail(e && e.parameter && e.parameter.token);
