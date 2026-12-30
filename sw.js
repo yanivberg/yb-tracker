@@ -19,6 +19,7 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/kablan.html')) return;   // v1124: the subcontractor's page is not the app — never cached as the app's offline shell
+  if (url.pathname.endsWith('/signin.html')) return;   // v1168: "Was this you?" is not the app either: it took the place of the app's offline copy
 
   var isNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
 
