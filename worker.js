@@ -1,3 +1,5 @@
+// v34: "where": the city, country and network a request comes from, signed with YB_WORKER_KEY, for the sign-in mails (Apps Script v293). Open like health,
+//      because it is asked before the sign-in. It tells the caller only about their own connection. Everything else is as in v33.
 // v33: LOCK. When the Secret YB_WORKER_KEY exists, every action except health needs a pass from the app or from Apps Script (v286+).
 //      Without that Secret the worker answers everyone, as before, so this file can go up before the app does. health shows locked: true / false.
 //      testCreateInvoice is removed: opening its address created a real invoice for a real client. health no longer tells password lengths.
@@ -43,7 +45,7 @@ const ybOriginal = {
       const action = url.searchParams.get('action') || 'health';
 
       if (action === 'health') {
-        return json({ ok: true, service: 'yb-caspit-proxy', version: 'worker-proxy-33',
+        return json({ ok: true, service: 'yb-caspit-proxy', version: 'worker-proxy-34',
           hosts: CASPIT_HOSTS, activeBase: activeBase,
           hasUser: !!env.CASPIT_USER, hasPassword: !!env.CASPIT_PWD, hasOsekMorshe: !!env.CASPIT_OSEK_MORSHE, locked: !!env.YB_WORKER_KEY });
       }
@@ -724,10 +726,24 @@ async function ybPassOk(pass, secret) {
   return crypto.subtle.verify('HMAC', key, sig, enc.encode(m[1]));
 }
 
+// v34: → {ok, t: "<base64url JSON {x: expires ms, c: city, n: country, o: network}>.<HMAC-SHA256 of 'where|' + it>"}. The prefix keeps it from ever being a pass.
+async function ybWhere(request, env) {
+  const cf = request.cf || {}, cut = (v) => String(v || '').replace(/[\u0000-\u001f<>"&]/g, ' ').trim().slice(0, 60);
+  let land = cut(cf.country);
+  if (land === 'T1') land = 'Tor (hidden)';
+  else if (/^[A-Z]{2}$/.test(land)) { try { land = new Intl.DisplayNames(['en'], { type: 'region' }).of(land) || land; } catch (_) {} }
+  if (!env.YB_WORKER_KEY || !land) return new Response(JSON.stringify({ ok: false }), { headers: YB_GATE_CORS });
+  const enc = new TextEncoder(), b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const body = b64(enc.encode(JSON.stringify({ x: Date.now() + 900000, c: cut(cf.city), n: land, o: cut(cf.asOrganization) })));
+  const key = await crypto.subtle.importKey('raw', enc.encode(env.YB_WORKER_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return new Response(JSON.stringify({ ok: true, t: body + '.' + b64(await crypto.subtle.sign('HMAC', key, enc.encode('where|' + body))) }), { headers: YB_GATE_CORS });
+}
+
 export default {
   ...ybOriginal,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (request.method === 'GET' && url.searchParams.getAll('action').join() === 'where') return ybWhere(request, env);
     const open = !env.YB_WORKER_KEY || request.method === 'OPTIONS' || (request.method === 'GET' && url.searchParams.getAll('action').join() === 'health');
     if (!open && !(await ybPassOk(url.searchParams.get('yt'), env.YB_WORKER_KEY))) {
       return new Response(JSON.stringify({ ok: false, error: 'YB_GATE: sign in to YB Tracker again' }), { status: 401, headers: YB_GATE_CORS });

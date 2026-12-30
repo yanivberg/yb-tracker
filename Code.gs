@@ -1,4 +1,6 @@
-// Apps Script – v292
+// Apps Script – v293
+// v293: the mails about sign-ins and about repeated wrong tries say where it came from: city, country, network. The Caspit worker (v34) reads it from the
+//       connection and signs it (YB_WORKER_KEY); a missing, old or changed one is shown as "Unknown" in red and never stops a sign-in. HTML v1167.
 // v292: the sign-in mail looks like the app and links to signin.html, which asks "Was this you?" (signinCheck / signinNo). "No" signs out every device and
 //       removes the passkey that was used, and any passkey added since. The link is signed with a key of its own (Script Property YB_MAIL_SECRET), so it
 //       still works after somebody else pressed "Sign out all other devices". Works with HTML v1166.
@@ -1419,7 +1421,7 @@ function ybDoGet(e) {
 
   if (!e || !e.parameter) return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
   var action = e.parameter.action;
-  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 292 })).setMimeType(ContentService.MimeType.JSON);   // v244
+  if (action === 'ybVersion') return ContentService.createTextOutput(JSON.stringify({ ok: true, v: 293 })).setMimeType(ContentService.MimeType.JSON);   // v244
   if (action === 'workerToken') return ybJson({ ok: true, t: ybWorkerPass(120) });   // v286; v289: 2 hours
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
@@ -4923,7 +4925,7 @@ if (action === 'scanPOEmails') {
     var v289b = ybDeviceOk(e.parameter.device) ? 'known' : 'other', v289t = ybLoginTry(v289b);   // v289: counted BEFORE the password is looked at
     if (v289t.error) return ybJson({ ok: false, error: v289t.error });
     if (email !== adminEmail.toLowerCase().trim() || !ybPassOk(pass)) {
-      if (v289t.n >= YB_LOGIN_MAX) ybLoginMail('miss', v289b);
+      if (v289t.n >= YB_LOGIN_MAX) ybLoginMail('miss', v289b, '', '', e.parameter.where);
       return ContentService.createTextOutput(JSON.stringify({ ok:false, error:'Invalid email or password' })).setMimeType(ContentService.MimeType.JSON);
     }
     // v241: 2-step verification (only when switched on in Profile → Security). Password is checked first, so wrong codes can't be spammed by outsiders.
@@ -4939,10 +4941,10 @@ if (action === 'scanPOEmails') {
         return ybJson({ ok:false, need2fa:v241tfa, masked: ybMaskEmail(adminEmail) });
       }
       var v241lok = (v241tfa === 'totp') ? ybTotpVerify(v241lp.getProperty('ADMIN_TOTP_SECRET') || '', v241code) : ybMailCodeOk(v241code);
-      if (!v241lok) { if (v289t.n >= YB_LOGIN_MAX) ybLoginMail('miss', v289b); return ybJson({ ok:false, need2fa:v241tfa, error:'Wrong code' }); }
+      if (!v241lok) { if (v289t.n >= YB_LOGIN_MAX) ybLoginMail('miss', v289b, '', '', e.parameter.where); return ybJson({ ok:false, need2fa:v241tfa, error:'Wrong code' }); }
     }
     ybLoginClear(v289b);
-    ybLoginMail('in', v289b, e.parameter.agent);
+    ybLoginMail('in', v289b, e.parameter.agent, '', e.parameter.where);
     return ybJson(ybSignedIn(adminEmail, e.parameter.remember === '1'));
   }
 
@@ -7400,24 +7402,25 @@ function ybLoginUndo(who, t) {   // the password was right and a code is asked f
   ybLoginLocked(function (p) { var g = ybLoginRead(p, who); g.n = Math.max(0, g.n - 1); if (g.n < YB_LOGIN_MAX) g.until = 0; else if (t && t.was) g.until = t.was.until; p.setProperty('YB_LOGIN_' + who, JSON.stringify(g)); return {}; });
 }
 function ybLoginClear(who) { ybLoginLocked(function (p) { p.deleteProperty('YB_LOGIN_' + who); return {}; }); }
-function ybLoginMail(what, who, agent, pk) {   // never stops a sign-in
+function ybLoginMail(what, who, agent, pk, where) {   // never stops a sign-in
   try {
     var p = PropertiesService.getScriptProperties(), to = String(p.getProperty('ADMIN_EMAIL') || '').trim(), now = new Date();
     if (!to) return;
-    var at = Utilities.formatDate(now, 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), lines;
+    var at = Utilities.formatDate(now, 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), lines, w = ybWhere(where), wt = 'Where: ' + (w ? w.p + (w.o ? ' (' + w.o + ')' : '') : 'unknown. The app did not say, which is unusual');   // v293
     if (what === 'in') {
       var ua = String(agent || '').replace(/[^\x20-\x7E]/g, '').replace(/[<>]/g, '').slice(0, 160);
-      lines = ['Someone signed in to YB Tracker ' + (pk ? 'with a passkey ' : '') + 'on ' + at + '.', who === 'known' ? 'The device has signed in before.' : 'This is a new device, or one that was signed out of everything.', ua ? 'What the device says it is: ' + ua : '',
+      lines = ['Someone signed in to YB Tracker ' + (pk ? 'with a passkey ' : '') + 'on ' + at + '.', wt, who === 'known' ? 'The device has signed in before.' : 'This is a new device, or one that was signed out of everything.', ua ? 'What the device says it is: ' + ua : '',
         '', 'If this was you, there is nothing to do.', 'If it was not you: open YB Tracker > Profile > Security and change your password. That signs out every other device.' + (pk ? ' Remove your passkeys there too.' : '')];
-      var link = YB_SIGNIN_PAGE + '#' + ybSigninToken({ at: now.getTime(), dev: ybDevName(agent), known: who === 'known', pk: String(pk || '') });   // v292
+      var link = YB_SIGNIN_PAGE + '#' + ybSigninToken({ at: now.getTime(), dev: ybDevName(agent), known: who === 'known', pk: String(pk || ''), p: w ? w.p : '', o: w ? w.o : '' });   // v292
       lines.push('', 'Was this you? Answer here: ' + link);
-      GmailApp.sendEmail(to, who === 'known' ? 'YB Tracker: sign-in' : 'YB Tracker: sign-in from a new device', lines.join('\n'), { name: 'YB Tracker', htmlBody: ybSigninHtml(at, ybDevName(agent), who === 'known', !!pk, link) });
+      GmailApp.sendEmail(to, who === 'known' ? 'YB Tracker: sign-in' : 'YB Tracker: sign-in from a new device', lines.join('\n'), { name: 'YB Tracker', htmlBody: ybSigninHtml(at, ybDevName(agent), who === 'known', !!pk, link, w) });
       return;
     }
     if (now.getTime() - (+p.getProperty('YB_LOGIN_MAILED') || 0) < 6 * 3600000) return;   // at most one such mail in 6 hours
     p.setProperty('YB_LOGIN_MAILED', String(now.getTime()));
-    GmailApp.sendEmail(to, 'YB Tracker: repeated wrong sign-in tries', ['There were ' + YB_LOGIN_MAX + ' or more wrong sign-in tries in a row, the last on ' + at + '.', 'Sign-in is stopped for a while' + (who === 'known' ? '.' : '. Devices that signed in before can still sign in.'),
-      '', 'If this was you, wait and try again.', 'If it was not you: nobody got in with these tries. Make sure your password is long and that 2-step verification is on (Profile > Security).'].join('\n'));
+    var stop = 'Sign-in is stopped for a while' + (who === 'known' ? '.' : '. Devices that signed in before can still sign in.'), safe = 'If it was not you: nobody got in with these tries. Make sure your password is long and that 2-step verification is on (Profile > Security).';
+    GmailApp.sendEmail(to, 'YB Tracker: repeated wrong sign-in tries', ['There were ' + YB_LOGIN_MAX + ' or more wrong sign-in tries in a row, the last on ' + at + '.', wt, stop, '', 'If this was you, wait and try again.', safe].join('\n'),
+      { name: 'YB Tracker', htmlBody: ybMailHtml('Wrong sign-in tries', [['How many', YB_LOGIN_MAX + ' or more in a row'], ['Last try', at]].concat(ybWhereRows(w)), '', [stop, 'If this was you, wait and try again.', safe.replace('>', '&gt;')]) });
   } catch (x) {}
 }
 // ── v292 "WAS THIS YOU?" ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -7427,6 +7430,16 @@ function ybDevName(agent) {   // 'iPhone · Chrome'. Only fixed words come out, 
   var b = /Edg(e|A|iOS)?\//.test(a) ? 'Edge' : /FxiOS|Firefox/.test(a) ? 'Firefox' : /CriOS|Chrome/.test(a) ? 'Chrome' : /Safari/.test(a) ? 'Safari' : '';
   return [d, b].filter(String).join(' · ') || 'Unknown device';
 }
+function ybWhere(t) {   // v293: what the worker signed → {p: 'Tel Aviv, Israel', o: network}, or null
+  try {
+    var k = String(PropertiesService.getScriptProperties().getProperty('YB_WORKER_KEY') || ''), x = String(t || '').split('.'); if (!k || x.length !== 2 || x[0].length > 800) return null;
+    if (Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature('where|' + x[0], k)).replace(/=+$/, '') !== x[1]) return null;
+    var o = JSON.parse(Utilities.newBlob(ybPkBytes(x[0])).getDataAsString()); if (!(o.x > new Date().getTime())) return null;
+    var c = function (v) { return String(v || '').replace(/[\u0000-\u001f<>"&]/g, ' ').trim().slice(0, 60); }, city = c(o.c), land = c(o.n);
+    return land ? { p: city && city !== land ? city + ', ' + land : land, o: c(o.o) } : null;
+  } catch (e) { return null; }
+}
+function ybWhereRows(w) { return w ? [['Location', w.p]].concat(w.o ? [['Network', w.o]] : []) : [['Location', '<span style="color:#c62828;">Unknown</span>']]; }
 function ybSigninSig(b) {
   var p = PropertiesService.getScriptProperties(), s = p.getProperty('YB_MAIL_SECRET'); if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('YB_MAIL_SECRET', s); }
   return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature('signin|' + b, s)).replace(/=+$/, '');
@@ -7440,7 +7453,7 @@ function ybSigninRead(t) {   // → what the mail was about, or null
 }
 function ybSignin(action, q) {
   var o = ybSigninRead(q.t); if (!o) return { ok: false, error: 'LINK' };
-  var out = { ok: true, when: Utilities.formatDate(new Date(o.at), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), dev: o.dev, known: !!o.known, pk: !!o.pk };
+  var out = { ok: true, when: Utilities.formatDate(new Date(o.at), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), dev: o.dev, known: !!o.known, pk: !!o.pk, place: o.p, net: o.o || '' };
   var done = function (p) { return (+p.getProperty('YB_NOTME_AT') || 0) >= o.at; };
   if (action === 'signinCheck') { out.done = done(PropertiesService.getScriptProperties()); return out; }
   var r = ybLoginLocked(function (p) {
@@ -7453,16 +7466,20 @@ function ybSignin(action, q) {
   if (r.error) return { ok: false, error: r.error };
   out.done = true; out.gone = r.gone; return out;
 }
-function ybSigninHtml(at, dev, known, pk, link) {   // the sign-in screen of the app, as a mail
+function ybSigninHtml(at, dev, known, pk, link, w) {
+  return ybMailHtml(known ? 'New sign-in' : 'Sign-in from a new device', [['When', at]].concat(ybWhereRows(w), [['Device', dev], ['Signed in with', pk ? 'Passkey' : 'Password'], ['Signed in before', known ? 'Yes' : 'No']]), link,
+    [w ? 'The location comes from the internet connection and can be off by a city.' : 'The app normally sends a location. If you did not sign in just now, press the button.', 'If it was you, there is nothing to do.']);
+}
+function ybMailHtml(title, rows, link, notes) {   // the sign-in screen of the app, as a mail
   var F = "font-family:Heebo,-apple-system,'Segoe UI',Arial,sans-serif;", row = function (a, b) { return '<tr><td style="' + F + 'padding:9px 0;border-bottom:1px solid #eeeeee;font-size:13px;color:#777777;">' + a + '</td><td align="right" style="' + F + 'padding:9px 0;border-bottom:1px solid #eeeeee;font-size:14px;font-weight:700;color:#111111;">' + b + '</td></tr>'; };
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"></head><body style="margin:0;padding:0;background:#0d47a1;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0d47a1" style="background:#0d47a1;background-image:linear-gradient(135deg,#0d47a1,#1565c0);"><tr><td align="center" style="padding:36px 16px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:380px;background:#ffffff;border-radius:24px;"><tr><td style="padding:30px 26px;">' +
     '<div style="' + F + 'text-align:center;font-size:22px;font-weight:900;color:#0d47a1;">BLUE</div><div style="' + F + 'text-align:center;font-size:13px;color:#777777;margin-top:4px;">YB Tracker</div>' +
-    '<div style="' + F + 'text-align:center;font-size:19px;font-weight:900;color:#111111;margin:24px 0 14px;">' + (known ? 'New sign-in' : 'Sign-in from a new device') + '</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + row('When', at) + row('Device', dev) + row('Signed in with', pk ? 'Passkey' : 'Password') + row('Signed in before', known ? 'Yes' : 'No') + '</table>' +
-    '<a href="' + link + '" style="' + F + 'display:block;margin-top:24px;padding:14px;background:#0d47a1;border-radius:12px;font-size:16px;font-weight:900;color:#ffffff;text-align:center;text-decoration:none;">Was this you?</a>' +
-    '<div style="' + F + 'text-align:center;font-size:12px;color:#777777;line-height:1.5;margin-top:14px;">If it was you, there is nothing to do.</div>' +
+    '<div style="' + F + 'text-align:center;font-size:19px;font-weight:900;color:#111111;margin:24px 0 14px;">' + title + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows.map(function (r) { return row(r[0], r[1]); }).join('') + '</table>' +
+    (!link ? '' : '<a href="' + link + '" style="' + F + 'display:block;margin-top:24px;padding:14px;background:#0d47a1;border-radius:12px;font-size:16px;font-weight:900;color:#ffffff;text-align:center;text-decoration:none;">Was this you?</a>') +
+    notes.map(function (n) { return '<div style="' + F + 'text-align:center;font-size:12px;color:#777777;line-height:1.5;margin-top:14px;">' + n + '</div>'; }).join('') +
     '</td></tr></table></td></tr></table></body></html>';
 }
 
@@ -7558,7 +7575,7 @@ function ybPkLogin(q) {
     o.n = n; o.used = new Date().getTime(); ybPkWrite(l); return {};
   });
   if (r.error) return { ok: false, error: r.error };
-  ybLoginMail('in', ybDeviceOk(q.device) ? 'known' : 'other', q.agent, id);
+  ybLoginMail('in', ybDeviceOk(q.device) ? 'known' : 'other', q.agent, id, q.where);
   return ybSignedIn(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL'), q.remember === '1');
 }
 function ybPkMail(what, name) {
