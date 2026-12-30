@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1166</title>
+<title>י.ב.אחזקות — v1167</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -620,17 +620,21 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1166
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1167
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v291 expected — see the status line below)
-Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v33 · app1.caspit.biz)
+Apps Script: AKfycbxqbXK…exec (v293 expected — see the status line below)
+Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v34 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
 
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1167 · 30/12/2026 · דורש Apps Script v293 ו-Worker v34 (v1167 כולל את v1037–v1166)
+• 📍 המייל על כניסה, ועל ניסיונות כניסה שגויים, מראה מאיפה: עיר, מדינה וספק אינטרנט. המיקום נקרא מהחיבור עצמו ולא מה-GPS, ולכן הוא משוער
+• כניסה בלי מיקום לא נחסמת, אבל במייל כתוב באדום Unknown
+
 v1166 · 29/12/2026 · דורש Apps Script v291 (v1166 כולל את v1037–v1165)
 • 🔑 כניסה עם Passkey: Face ID או Touch ID במקום סיסמה וקוד. מוסיפים ב-Profile › Security › Passkeys, אחרי אישור בסיסמה ובקוד
 • הסיסמה והקוד נשארים כגיבוי. מייל נשלח על כל Passkey שנוסף או הוסר
@@ -2588,7 +2592,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1166</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1167</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3491,6 +3495,7 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
       return raw.call(window, s, o).then(function (r) { return isAuth(r).then(function (bad) { if (bad) { signIn(tk); throw new Error('AUTH'); } return r; }); });
     }
     if (s && typeof CASPIT_PROXY_URL !== 'undefined' && has(s, CASPIT_PROXY_URL)) {
+      if (/[?&]action=where(&|$)/.test(s)) return raw.call(window, u, o);   // v1167: asked before the sign-in, no pass
       var send = function () {
         var p = pass();
         return raw.call(window, good(p, 0) ? add(s, 'yt', p.t) : s, o).then(function (r) { if (r.status === 401) { try { var q = pass(); if (q && p && q.t === p.t) localStorage.setItem(PASS, JSON.stringify({ t: '', on: true })); } catch (e) {} ask(); } return r; });
@@ -13101,7 +13106,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 291 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 291 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 291 ? '' : ' — האפליקציה מצפה ל-v291'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 293 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 293 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 293 ? '' : ' — האפליקציה מצפה ל-v293'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -20236,6 +20241,15 @@ function _authKeep(r) {   // the new sign-in of this device; the server says how
   localStorage.setItem(SESSION_KEY, JSON.stringify({ token: r.token, expires: Date.now() + (r.days || 7) * 86400000, email: r.email || (old && old.email) || '', remember: r.remember }));
   if (r.device) localStorage.setItem('yb_device', r.device);
 }
+// v1167: city, country and network of this connection for the sign-in mail, read and signed by the Caspit worker. It never holds a sign-in up for more than 3 s.
+var _where = null, _whereAsk = null;
+function _whereGet() {   // → Promise<signed text or ''>
+  if (_where && Date.now() - _where.at < 480000) return Promise.resolve(_where.t);
+  if (!_whereAsk) { var end = function(t) { _whereAsk = null; return t; };
+    _whereAsk = fetch(CASPIT_PROXY_URL + '?action=where&_t=' + Date.now()).then(function(r) { return r.json(); }).then(function(d) { if (d && d.ok && d.t) _where = { t: d.t, at: Date.now() }; return end((d && d.t) || ''); }).catch(function() { return end(''); }); }
+  return Promise.race([_whereAsk, new Promise(function(ok) { setTimeout(function() { ok(''); }, 3000); })]);
+}
+function _authIn(action, data) { return _whereGet().then(function(t) { data.where = t; return _authPost(action, data); }); }
 // ── v1166: PASSKEY ── sign in with Face ID / Touch ID. The private key stays in the device's keychain; the server knows only the public one and checks the
 // signature. The challenge is fetched when the sign-in screen opens, so the tap itself leads straight to Face ID (Safari wants that).
 var _pkCh = null, _pkAsk = null;
@@ -20243,6 +20257,7 @@ function _pkCan() { return !!(window.PublicKeyCredential && navigator.credential
 function _pkB64(b) { var s = ''; new Uint8Array(b).forEach(function(c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function _pkBuf(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function(c) { return c.charCodeAt(0); }); }
 function _pkPrep() {   // → Promise<challenge or ''>
+  _whereGet();
   if (!_pkCan() || !SHEETS_URL) return Promise.resolve('');
   if (_pkCh && Date.now() - _pkCh.at < 200000) return Promise.resolve(_pkCh.c);
   if (_pkAsk) return _pkAsk;
@@ -20263,7 +20278,7 @@ function _pkLogin() {
     _pkCh = null;   // each one works once
     return navigator.credentials.get({ publicKey: { challenge: new TextEncoder().encode(c), rpId: location.hostname, userVerification: 'required', timeout: 120000 } }).then(function(k) {
       var r = k.response;
-      return _authPost('passkeyLogin', { id: k.id, client: _pkB64(r.clientDataJSON), auth: _pkB64(r.authenticatorData), sig: _pkB64(r.signature), remember: (document.getElementById('rememberMe') || {}).checked ? '1' : '0', device: _authDevice(), agent: navigator.userAgent })
+      return _authIn('passkeyLogin', { id: k.id, client: _pkB64(r.clientDataJSON), auth: _pkB64(r.authenticatorData), sig: _pkB64(r.signature), remember: (document.getElementById('rememberMe') || {}).checked ? '1' : '0', device: _authDevice(), agent: navigator.userAgent })
         .then(function(d) { if (d && d.ok && d.token) { _authKeep(d); location.reload(); } else bad((d && d.error) || 'The passkey did not work'); }, function() { bad('Connection error — try again'); });
     }, function(e) { bad(_pkWhy(e)); });
   };
@@ -20285,7 +20300,7 @@ function submitLogin() {
     _code = (document.getElementById('loginCode').value || '').replace(/\s/g, '');
     if (!_code) { errEl.textContent = 'Enter the verification code'; errEl.style.display = 'block'; btn.textContent = 'Sign In'; btn.disabled = false; return; }
   }
-  _authPost('adminLogin', { email: email, pass: pass, remember: rememberMe ? '1' : '0', code: _code, device: _authDevice(), agent: navigator.userAgent })   // v1164: in the body, not in the address
+  _authIn('adminLogin', { email: email, pass: pass, remember: rememberMe ? '1' : '0', code: _code, device: _authDevice(), agent: navigator.userAgent })   // v1164: in the body, not in the address
     .then(function(result) {
       btn.textContent = 'Sign In'; btn.disabled = false;
       if (result && result.need2fa) { _loginShow2fa(result); return; }
@@ -20662,7 +20677,7 @@ function _loginShow2fa(r) {
 }
 function _loginResend() {
   var email = (document.getElementById('loginEmail').value || '').trim().toLowerCase(), pass = document.getElementById('loginPassword').value || '';
-  _authPost('adminLogin', { email: email, pass: pass, resend: '1', device: _authDevice() })
+  _authIn('adminLogin', { email: email, pass: pass, resend: '1', device: _authDevice() })
     .then(function(r) { document.getElementById('loginCodeHint').textContent = r.need2fa ? 'A new code was sent (if the last one was more than 30 seconds ago).' : (r.error || 'Could not send'); }).catch(function() {});
 }
 

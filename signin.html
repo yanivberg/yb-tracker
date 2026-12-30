@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0d47a1">
 <title>YB Tracker: was this you?</title>
-<!-- Opened from the sign-in mail (link = signin.html#<signed link>). Apps Script v292: signinCheck / signinNo. Nothing changes until "No" is pressed. -->
+<!-- Opened from the sign-in mail (link = signin.html#<signed link>). Apps Script v293: signinCheck / signinNo. Nothing changes until "No" is pressed. -->
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0d47a1 linear-gradient(135deg, #0d47a1, #1565c0); font-family: Heebo, -apple-system, 'Segoe UI', Arial, sans-serif; color: #111; }
@@ -48,7 +48,7 @@ function out(d, before) {
 }
 function show(d) {
   if (d.done) { box.innerHTML = '<h1>Already taken care of</h1><p>Every device was signed out after this sign-in. If you have not changed your password since, do it now under Profile, Security.</p>' + OPEN; return; }
-  box.innerHTML = '<h1>Was this you?</h1><dl><div><dt>When</dt><dd>' + esc(d.when) + '</dd></div><div><dt>Device</dt><dd>' + esc(d.dev) + '</dd></div><div><dt>Signed in with</dt><dd>' + (d.pk ? 'Passkey' : 'Password') + '</dd></div><div><dt>Signed in before</dt><dd>' + (d.known ? 'Yes' : 'No') + '</dd></div></dl>' +
+  box.innerHTML = '<h1>Was this you?</h1><dl><div><dt>When</dt><dd>' + esc(d.when) + '</dd></div><div><dt>Location</dt><dd' + (d.place ? '>' + esc(d.place) : d.place === '' ? ' style="color:#c62828">Unknown' : '>Not recorded') + '</dd></div>' + (d.net ? '<div><dt>Network</dt><dd>' + esc(d.net) + '</dd></div>' : '') + '<div><dt>Device</dt><dd>' + esc(d.dev) + '</dd></div><div><dt>Signed in with</dt><dd>' + (d.pk ? 'Passkey' : 'Password') + '</dd></div><div><dt>Signed in before</dt><dd>' + (d.known ? 'Yes' : 'No') + '</dd></div></dl>' +
     '<button id="yes">Yes, it was me</button><button id="no" class="no">No, sign out everyone</button><p class="hint">"No" signs out every device, including yours, and removes ' + (d.pk ? 'the passkey that was used and ' : '') + 'any passkey added since. No job data is deleted.</p><p id="err" class="err" role="alert" hidden></p>';
   document.getElementById('yes').onclick = function () { box.innerHTML = '<h1>Thanks ✓</h1><p>Nothing was changed.</p>' + OPEN; };
   document.getElementById('no').onclick = function () {
