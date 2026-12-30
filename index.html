@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1170</title>
+<title>י.ב.אחזקות — v1171</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -622,16 +622,22 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1170
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1171
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v294 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v295 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v34 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
 
 ─────────────────
 CHANGELOG (recent)
+─────────────────
+v1171 · 31/12/2026 · דורש Apps Script v295 (v1171 כולל את v1037–v1170)
+• יומן: אפשר לערוך הערה. לחיצה על + ליד ההערה ← ✏️ ערוך. גם בכרטיס "הערות להיום". הטקסט משתנה גם בתכנית היום
+• הערה יכולה לכלול עד 6 תמונות וציורים, בהערה חדשה או קיימת. לחיצה על תמונה חדשה פותחת ציור עליה
+• הערה שהופכת להצעת מחיר: כל התמונות עוברות לעבודה בניהול עבודות, וההערה נסגרת אחרי השמירה
+• "🔗 לעבודה" מעביר את כל התמונות של ההערה
 ─────────────────
 v1170 · 30/12/2026 · בלי שינוי ב-Apps Script (v294). כולל את v1037–v1169
 • האפליקציה קלה יותר: היסטוריית השינויים הישנה (429 גרסאות) הועברה לקובץ נפרד, וקוד שלא היה בשימוש הוסר
@@ -712,7 +718,7 @@ v1161 · 29/12/2026 · דורש Apps Script v286 (v1161 כולל את v1037–v1
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1170</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1171</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -887,16 +893,23 @@ v1161 · 29/12/2026 · דורש Apps Script v286 (v1161 כולל את v1037–v1
   </div>
 </div>
 
-<!-- Day Note Overlay -->
+<!-- Day Note Overlay (v1171: also edits a note; pictures and drawings) -->
 <div id="dayNoteOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10010;align-items:center;justify-content:center;">
-  <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;padding:24px 20px 36px;font-family:Heebo,sans-serif;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <div style="font-size:18px;font-weight:900;color:#1a1a2e;">📝 Day Note</div>
-      <button onclick="closeDayNote()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;line-height:1;">✕</button>
+  <div role="dialog" aria-labelledby="dayNoteTitle" style="background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:94vh;overflow-y:auto;box-sizing:border-box;padding:20px 20px 26px;font-family:Heebo,sans-serif;direction:rtl;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div id="dayNoteTitle" style="font-size:18px;font-weight:900;color:#1a1a2e;">📝 הערה חדשה</div>
+      <button onclick="_nwX()" aria-label="סגור" style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;line-height:1;width:44px;height:44px;">✕</button>
     </div>
-    <div style="font-size:12px;color:#aaa;margin-bottom:10px;" id="dayNoteTimestamp"></div>
-    <textarea id="dayNoteInput" placeholder="כתוב הערה כללית ליום..." style="width:100%;height:140px;border:1.5px solid #ddd;border-radius:12px;padding:12px 14px;font-size:16px;font-family:Heebo,sans-serif;resize:none;outline:none;line-height:1.5;" dir="rtl"></textarea>
-    <button onclick="submitDayNote()" id="dayNoteSubmitBtn" style="width:100%;margin-top:14px;padding:14px;background:#1a1a2e;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">💾 שמור הערה</button>
+    <div style="font-size:12px;color:#777;margin-bottom:10px;" id="dayNoteTimestamp"></div>
+    <textarea id="dayNoteInput" placeholder="כתוב הערה כללית ליום..." style="width:100%;height:120px;box-sizing:border-box;border:1.5px solid #ddd;border-radius:12px;padding:12px 14px;font-size:16px;font-family:Heebo,sans-serif;resize:none;outline:none;line-height:1.5;" dir="rtl"></textarea>
+    <div id="nwPics" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button type="button" onclick="_nwAdd('p')" style="flex:1;height:44px;border:1px solid #90caf9;border-radius:11px;background:#e3f2fd;color:#0d47a1;font-size:14px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">📷 הוסף תמונה</button>
+      <button type="button" onclick="_nwAdd('d')" style="flex:1;height:44px;border:1px solid #90caf9;border-radius:11px;background:#e3f2fd;color:#0d47a1;font-size:14px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;">✏️ צייר</button>
+    </div>
+    <input id="nwFile" type="file" accept="image/*" multiple style="display:none;" onchange="_nwFiles(this)">
+    <div id="nwErr" role="alert" style="display:none;margin-top:10px;background:#ffebee;color:#c62828;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;"></div>
+    <button onclick="submitDayNote()" id="dayNoteSubmitBtn" style="width:100%;margin-top:12px;padding:14px;background:#1a1a2e;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">💾 שמור הערה</button>
   </div>
 </div>
 
@@ -8276,13 +8289,14 @@ function _ynMenu(idx, el) {   // v1101: the note's + → a row of 📋 העתק 
   _ynMenuClose(); if (was) return;
   var entry = el && el.closest ? el.closest('.yentry') : null; if (!entry) return;
   _yn.entry = entry; el.style.transform = 'rotate(45deg)'; el.style.background = '#e0e0e0';
-  var b = 'flex:1;border-radius:9px;padding:8px 4px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;';
+  var b = 'flex:1 1 22%;min-height:40px;border-radius:9px;padding:8px 4px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;';
   var row = document.createElement('div'); row.id = 'ynActs'; row.setAttribute('data-idx', idx);
-  row.style.cssText = 'display:flex;gap:7px;padding:2px 2px 10px 2px;border-bottom:1px solid #eef2f6;';
-  row.innerHTML = (_nkCode(((_yomanItems || [])[idx] || {}).note) ? '<button class="yjob" onclick="_nkAttach(' + idx + ')" style="' + b + 'background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;">🔗 לעבודה</button>'   // v1147
-    : '<button class="ycopy" onclick="_copyNote(' + idx + ');_ynMenuClose()" style="' + b + 'background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;">📋 העתק</button>') +
-    '<button class="yquote" onclick="_ynMenuClose();_quoteFromNote(' + idx + ')" style="' + b + 'background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;">💰 הצעה</button>' +
-    '<button class="yday" onclick="_ynToggle(' + idx + ',this)" style="' + b + 'background:#f3e5f5;border:1px solid #ce93d8;color:#6a1b9a;">📅 ליום</button>';
+  row.style.cssText = 'display:flex;flex-wrap:wrap;gap:7px;padding:2px 2px 10px 2px;border-bottom:1px solid #eef2f6;';
+  var nt = ((_yomanItems || [])[idx] || {}).note, hasP = !!_nkCode(nt), hasT = !!_nkBare(nt), c = function(k, bg, bd, col, on, tx) { return '<button class="' + k + '" onclick="' + on + '" style="' + b + 'background:' + bg + ';border:1px solid ' + bd + ';color:' + col + ';">' + tx + '</button>'; };
+  row.innerHTML = c('yedit', '#fff8e1', '#ffd54f', '#6d4c00', '_nwEdit(' + idx + ')', '✏️ ערוך') +   // v1171
+    (hasT || !hasP ? c('ycopy', '#e3f2fd', '#90caf9', '#0d47a1', '_copyNote(' + idx + ');_ynMenuClose()', '📋 העתק') : '') +
+    (hasP ? c('yjob', '#e3f2fd', '#90caf9', '#0d47a1', '_nkAttach(' + idx + ')', '🔗 לעבודה') : '') +   // v1147
+    c('yquote', '#e8f5e9', '#a5d6a7', '#2e7d32', '_ynMenuClose();_quoteFromNote(' + idx + ')', '💰 הצעה') + c('yday', '#f3e5f5', '#ce93d8', '#6a1b9a', '_ynToggle(' + idx + ',this)', '📅 ליום');
   entry.insertAdjacentElement('afterend', row);
 }
 function _ynToggle(idx, el) {
@@ -8367,6 +8381,7 @@ function _dnRender() {
         '<div style="flex:1;min-width:0;overflow-wrap:anywhere;">' +
           (old ? '<span style="display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:#c62828;border-radius:5px;padding:0 6px;margin-left:5px;">מ-' + _dnDM(k) + '</span>' : '') +
           '<span style="font-size:13px;color:#3e2723;line-height:1.45;white-space:pre-wrap;">' + _pdE(_nkTxt(x.n.t)) + '</span></div>' + _nkThumb(x.n.t, 40) +
+        (x.n.row ? '<button onclick="_nwEditDay(\'' + k + '\',\'' + id + '\')" aria-label="ערוך הערה" title="ערוך" style="flex:none;width:36px;height:32px;border:1px solid #ffd54f;background:#fff;border-radius:8px;font-size:14px;cursor:pointer;padding:0;">✏️</button>' : '') +   // v1171
         '<button onclick="_dnMoveOpen(\'' + k + '\',\'' + id + '\',this)" aria-label="העבר ליום אחר" title="העבר ליום אחר" style="flex:none;border:1px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;font-family:Heebo,sans-serif;white-space:nowrap;">📅 העבר</button></div>';
     }).join('') +
     (l.length > MAX ? '<button onclick="_dnExpanded=!_dnExpanded;_dnRender()" style="width:100%;border:none;background:none;color:#8d6e63;font-size:12px;font-weight:800;padding:6px 0 4px;cursor:pointer;font-family:Heebo,sans-serif;">' + (_dnExpanded ? '▲ הצג פחות' : '▼ עוד ' + (l.length - MAX)) + '</button>' : '<div style="height:3px;"></div>') +
@@ -11233,7 +11248,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 294 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 294 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 294 ? '' : ' — האפליקציה מצפה ל-v294'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 295 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 295 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 295 ? '' : ' — האפליקציה מצפה ל-v295'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -11649,44 +11664,97 @@ function fetchAvgPph() {
 // ── Day Note (Global) ─────────────────────────────────
 var _dayNotes = JSON.parse(localStorage.getItem('yb_dayNotes') || '[]');
 
-function openDayNote() {
-  var overlay = document.getElementById('dayNoteOverlay');
-  var input = document.getElementById('dayNoteInput');
-  var ts = document.getElementById('dayNoteTimestamp');
-  var now = new Date();
-  var timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-  var dateStr = now.getDate() + '.' + (now.getMonth()+1) + '.' + now.getFullYear();
-  ts.textContent = dateStr + ' · ' + timeStr;
-  input.value = '';
-  overlay.style.display = 'flex';
-  setTimeout(function() { input.focus(); }, 100);
+function openDayNote() { _nwOpen(null); }
+// ── v1171: the note window: a new note or one that is there, with pictures and drawings ──
+// _nw.row 0 = a new note. pics: {c, id} = in the sheet, {b, th} = waiting here. Nothing is sent before 💾. The text goes first, then each picture is
+// added to the note (addSketch + noteRow). What was saved is not sent again when he presses 💾 once more after an error.
+var _nw = null, _NW_MAX = 6;
+function _nwOpen(n) {   // n = {row, t, when} or null
+  var now = new Date(), ts = document.getElementById('dayNoteTimestamp'), inp = document.getElementById('dayNoteInput');
+  _nw = { row: n ? n.row : 0, t: n ? n.t : '', pics: n ? _nkCodes(n.t).map(function(c) { return { c: c }; }) : [], del: [], busy: false };
+  document.getElementById('dayNoteTitle').textContent = n ? '✏️ עריכת הערה' : '📝 הערה חדשה';
+  ts.textContent = n ? (n.when || '') : now.getDate() + '.' + (now.getMonth() + 1) + '.' + now.getFullYear() + ' · ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  inp.value = _nw.was = n ? _nkTxt(n.t).trim() : ''; _nwErr(''); _nwPaint(); _nwBtn();
+  document.getElementById('dayNoteOverlay').style.display = 'flex'; if (n && _nw.pics.length) _nkNeed([n.t], _nwPaint);
+  if (!n) setTimeout(function() { inp.focus(); }, 100);   // an edit opens without the keyboard, so the pictures are in view
+}
+function _nwEdit(idx) { var n = (_yomanItems || [])[idx]; _ynMenuClose(); if (!n || !n.row) { showToast('הערה לא נמצאה'); return; } _nwOpen({ row: n.row, t: String(n.note || ''), when: (n.date || '') + ' · ' + (n.time || '') }); }
+function _nwEditDay(k, id) { var pl = _pdPlan(k), n = pl && (pl.notes || []).filter(function(x) { return x.id === id; })[0]; if (!n || !n.row) { showToast('הערה לא נמצאה'); return; } _nwOpen({ row: n.row, t: String(n.t || ''), when: '📅 ' + _pdDLabel(k) }); }
+function _nwErr(t) { var e = document.getElementById('nwErr'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }
+function _nwBtn(t) { var b = document.getElementById('dayNoteSubmitBtn'); b.disabled = !!t; b.textContent = t || (_nw && _nw.row ? '💾 שמור שינויים' : '💾 שמור הערה'); }
+function _nwPaint() {
+  var el = document.getElementById('nwPics'); if (!el || !_nw) return; el.style.marginTop = _nw.pics.length ? '10px' : '0';
+  el.innerHTML = _nw.pics.map(function(p, i) {
+    var th = p.th || (_nkMap()[p.c] || {}).thumb || '';
+    return '<div style="position:relative;"><button type="button" onclick="_nwTap(' + i + ')" aria-label="' + (p.c ? 'פתח תמונה ' : 'צייר על תמונה ') + (i + 1) + '" style="width:76px;height:76px;border:1px solid #cfd8dc;border-radius:12px;overflow:hidden;background:#f5f7f9;padding:0;cursor:pointer;font-size:24px;">' + (th ? '<img src="' + _geEsc(th) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : '📐') + '</button>' +
+      '<button type="button" onclick="_nwRm(' + i + ')" aria-label="הסר תמונה ' + (i + 1) + '" style="position:absolute;top:-9px;left:-9px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#c62828;color:#fff;font-size:13px;font-weight:900;line-height:1;padding:0;cursor:pointer;">✕</button></div>';
+  }).join('');
+}
+function _nwTap(i) {   // a new picture: draw on it. One that is in the sheet: look at it
+  var p = _nw && !_nw.busy && _nw.pics[i]; if (!p) return;
+  if (p.c) { _nkOpen(_nw.pics.map(function(x) { return x.c; }).filter(Boolean).join(','), p.c, true); return; }
+  _dwOpen({ nw: 1, at: i }, p.b);
+}
+function _nwRm(i) { if (!_nw || _nw.busy) return; var p = _nw.pics.splice(i, 1)[0]; if (p && p.c) _nw.del.push(p.c); _nwPaint(); }
+function _nwAdd(k) {
+  if (!_nw || _nw.busy) return; if (_nw.pics.length >= _NW_MAX) { showToast('עד ' + _NW_MAX + ' תמונות בהערה'); return; }
+  if (k === 'd') _dwOpen({ nw: 1 }); else document.getElementById('nwFile').click();
+}
+function _nwPut(o, at) { if (!_nw) return; if (at != null && _nw.pics[at] && !_nw.pics[at].c) _nw.pics[at] = o; else if (_nw.pics.length < _NW_MAX) _nw.pics.push(o); _nwPaint(); }
+function _nwFiles(inp) {
+  var L = Array.prototype.slice.call(inp.files || []), me = _nw; inp.value = ''; if (!me) return;
+  if (L.length > _NW_MAX - me.pics.length) { showToast('עד ' + _NW_MAX + ' תמונות בהערה'); L = L.slice(0, Math.max(0, _NW_MAX - me.pics.length)); }
+  L.reduce(function(p, f) { return p.then(function() { return Promise.all([_skShrink(f, 1600, 0.82), _skShrink(f, 240, 0.6).then(_skB64)]).then(function(r) { if (_nw === me) _nwPut({ b: r[0], th: r[1], ph: 1 }); }).catch(function(e) { showToast('⚠️ ' + e.message); }); }); }, Promise.resolve());
+}
+function _nwDirty() { return !!_nw && (_nw.del.length > 0 || _nw.pics.some(function(p) { return !p.c; }) || (_nw.row > 0 && document.getElementById('dayNoteInput').value.trim() !== _nw.was)); }
+function _nwX() { if (_nw && _nw.busy) { showToast('⏳ עוד שומר…'); return; } if (_nwDirty() && !confirm('לסגור בלי לשמור את השינויים?')) return; closeDayNote(); }
+function _nwPost(o) { return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) }).then(_skJson).then(function(j) { if (!j || !j.ok) throw new Error(/unknown/i.test((j && j.error) || 'unknown') ? 'צריך לעדכן את Apps Script ל-v295' : j.error); return j; }); }
+function _nwLocal(row, was, t) {   // the new text on this device, until the sheet is read again: journal list, day plans, ✓ marks that still wait
+  _ns.ep++; (_yomanItems || []).forEach(function(n) { if (n.row === row && _nsSame(n.note, was)) n.note = t; });
+  var all = _pdAll(), ch = false; Object.keys(all).forEach(function(d) { ((all[d] && all[d].notes) || []).forEach(function(n) { if (n.row === row && _nsSame(n.t, was)) { n.t = t; ch = true; } }); }); if (ch) _pdPut(all);
+  var Q = _nsQ(); if (Q.some(function(q) { return q.row === row; })) { Q.forEach(function(q) { if (q.row === row) q.t = t.slice(0, 300); }); _nsQPut(Q); }
+}
+function _nwSend() {   // → Promise. Text → pictures taken out → pictures added
+  var w = _nw, text = document.getElementById('dayNoteInput').value.trim(), any = w.pics.length; if (!text) text = w.pics.some(function(p) { return p.ph || p.c; }) ? '📷 תמונה' : '📐 סקיצה';
+  var set = function(row, t) { var was = w.t; w.row = row; w.t = t; w.was = _nkTxt(t).trim(); if (was) _nwLocal(row, was, t); }, P;
+  if (!w.row) {
+    var now = new Date(), ds = now.getDate() + '.' + (now.getMonth() + 1) + '.' + now.getFullYear(), tm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    P = fetch(SHEETS_URL + '?action=addDayNote' + (any ? '&rv=1' : '') + '&note=' + encodeURIComponent(text) + '&date=' + encodeURIComponent(ds) + '&time=' + encodeURIComponent(tm)).then(_svOk).then(function(tx) {
+      if (!any) return; var j = null; try { j = JSON.parse(tx); } catch (e) {} if (!j || !j.row) { w.old = true; throw new Error('הטקסט נשמר, התמונות לא. צריך לעדכן את Apps Script ל-v295'); } set(j.row, text);
+    });
+  } else P = text === w.was ? Promise.resolve() : _nwPost({ action: 'noteEdit', row: w.row, t: w.t, note: text }).then(function(j) { set(j.row, j.note); });
+  var step = function() {
+    if (w.del.length) { var c = w.del[0], x = _nkMap()[c]; return (x ? Promise.resolve(x) : fetch(SHEETS_URL + '?action=noteSketches&codes=' + c + '&_t=' + Date.now()).then(_skJson).then(function(j) { return j && j.ok && j.map && j.map[c]; })).then(function(x) {
+      return x ? _nwPost({ action: 'deleteSketch', id: x.id, keep: 1 }).catch(function(e) { if (!/not found/.test(e.message)) throw e; }) : 0; }).then(function() { w.del.shift(); delete _nkMap()[c]; _nkSave(); set(w.row, w.t.replace(new RegExp('\\s*#SK' + c + '\\b', 'g'), '')); return step(); }); }
+    var p = w.pics.filter(function(q) { return !q.c; })[0]; if (!p) return; var n = w.pics.filter(function(q) { return !q.c; }).length; _nwBtn('⏳ שומר תמונות… נשארו ' + n);
+    return _skB64(p.b).then(function(d) { return _nwPost({ action: 'addSketch', note: 1, noteRow: w.row, noteT: w.t, label: _nkBare(text).replace(/\s+/g, ' ').slice(0, 60), mime: 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: p.th || '' }); }).then(function(j) {
+      _skBlobs[j.sketch.id] = p.b; p.c = _nkPut(j.sketch); if (j.note) set(j.noteRow, j.note); delete p.b; return step(); });
+  };
+  return P.then(step);
 }
 
 function closeDayNote() {
-  document.getElementById('dayNoteOverlay').style.display = 'none';
-  document.getElementById('dayNoteInput').value = '';
+  _nw = null; document.getElementById('dayNoteOverlay').style.display = 'none';
+  document.getElementById('dayNoteInput').value = ''; document.getElementById('nwPics').innerHTML = '';
 }
 
 function submitDayNote() {
-  var input = document.getElementById('dayNoteInput');
-  var text = input.value.trim();
-  if (!text) { showToast('כתוב הערה תחילה'); return; }
-  var btn = document.getElementById('dayNoteSubmitBtn');
-  btn.textContent = '⏳ שומר…'; btn.disabled = true;
-  var now = new Date();
-  var timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-  var dateStr = now.getDate() + '.' + (now.getMonth()+1) + '.' + now.getFullYear();
-  var note = { date: dateStr, time: timeStr, text: text, ts: Date.now() };
-  _dayNotes.unshift(note);
-  try { localStorage.setItem('yb_dayNotes', JSON.stringify(_dayNotes)); } catch(e) {}
-  if (SHEETS_URL) {
-    fetch(SHEETS_URL + '?action=addDayNote&note=' + encodeURIComponent(text) + '&date=' + encodeURIComponent(dateStr) + '&time=' + encodeURIComponent(timeStr))
-      .then(_svOk)
-      .then(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה ביומן'); setTimeout(function() { _nsPull(true); }, 400); })
-      .catch(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('⚠️ ההערה נשמרה רק במכשיר הזה, לא בגיליון'); });
-  } else {
-    btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה');
+  var w = _nw; if (!w || w.busy) return; var text = document.getElementById('dayNoteInput').value.trim(), pics = w.pics.length, isNew = !w.row;
+  if (!text && !pics) { showToast(isNew ? 'כתוב הערה או הוסף תמונה' : 'ההערה ריקה. כדי לסגור אותה, סמן אותה כבוצעה'); return; }
+  if (!isNew && !_nwDirty()) { closeDayNote(); return; }
+  if (isNew && text && !w.kept) { w.kept = true;
+    var now = new Date(); _dayNotes.unshift({ date: now.getDate() + '.' + (now.getMonth() + 1) + '.' + now.getFullYear(), time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), text: text, ts: Date.now() });
+    try { localStorage.setItem('yb_dayNotes', JSON.stringify(_dayNotes)); } catch (e) {}
   }
+  if (!SHEETS_URL) { closeDayNote(); showToast('✓ הערה נשמרה'); return; }
+  w.busy = true; _nwErr(''); _nwBtn('⏳ שומר…');
+  var redraw = function() { _dnRender(); if (!_nsJBusy()) _ynRenderList(_yomanItems); setTimeout(function() { _nsPull(true); }, 400); };
+  _nwSend().then(function() { closeDayNote(); showToast(isNew ? '✓ הערה נשמרה ביומן' : '✓ ההערה עודכנה'); redraw(); }).catch(function(e) {
+    w.busy = false; if (_nw !== w) return; if (e.name === 'TypeError') e = new Error('אין חיבור לשרת');
+    if (isNew && !pics) { closeDayNote(); showToast('⚠️ ההערה נשמרה רק במכשיר הזה, לא בגיליון'); return; }
+    if (w.old) { _nwBtn('הטקסט נשמר'); _nwErr('⚠️ ' + e.message); redraw(); return; }   // pressing again would write the text a second time
+    _nwBtn(); if (w.row && isNew) document.getElementById('dayNoteTitle').textContent = '✏️ עריכת הערה'; _nwErr('⚠️ ' + (w.row && isNew ? 'הטקסט נשמר, חלק מהתמונות לא: ' : 'לא נשמר: ') + e.message + '. לחץ שוב על שמור.'); if (w.row) redraw();
+  });
 }
 
 // ── quicknote URL trigger (for Siri) ──────────────────
@@ -13836,7 +13904,10 @@ function _quoteFromNote(idx) {
   openQuotationWithSurvey();   // renders the briefing body synchronously
   var first = document.querySelector('#qsLinesList .qs-line');
   if (first) { first.value = text; _guessQsCategory(); }   // same as the user typing it
-  if (skc && _nkMap()[skc]) _dqPut([Object.assign({}, _nkMap()[skc], { line: text })]);   // v1147: its sketch goes with the quotation
+  // v1171: the note and all its pictures go with the quotation (v1147: one sketch)
+  var qn = { ts: Date.now(), row: n.row || 0, t: String(n.note || ''), p: skc ? 1 : 0 }, C = _nkCodes(n.note); try { localStorage.setItem('yb_qNote', JSON.stringify(qn)); } catch (e) {}
+  var add = function() { var q = _dqNote(); if (!q || q.ts !== qn.ts) return; var l = _dqGet(); C.forEach(function(c) { var x = _nkMap()[c]; if (x && x.kind === 'note' && !_dqOut[x.id] && !l.some(function(y) { return y.id === x.id; })) l.push(Object.assign({}, x, { line: text })); }); if (l.length) _dqPut(l); };
+  if (C.length) { add(); C.forEach(function(c) { if (!_nkMap()[c]) delete _nk.ask[c]; }); _nkNeed([n.note], add); }
 }
 // v936: copy a journal note's FULL text to the clipboard — the on-screen note is clamped to 3 lines.
 function _copyNote(idx) {
@@ -13879,7 +13950,7 @@ function _renderYomanEntry(n, idx) {
       '<div style="font-size:10.5px;font-weight:700;margin-bottom:3px;"><span style="color:#0d47a1;">' + _escNote(n.date||'') + '</span><span style="color:#e65100;margin-right:6px;">' + _escNote(n.time||'') + '</span><span class="yntag">' + _ynTag(n) + '</span></div>' +   // v1101
       '<div class="ybody" style="font-size:13px;color:#222;line-height:1.5;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">' + _escNote(_nkTxt(n.note||'')) + '</div>' +
     '</div>' +
-    '<button class="yplus" onclick="event.stopPropagation();_ynMenu(' + idx + ',this)" aria-label="פעולות להערה" title="העתק · הצעה · ליום" style="flex-shrink:0;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #b0bec5;background:#f5f7f9;color:#37474f;font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s;">+</button>' +   // v1101: one + opens 📋 העתק · 💰 הצעה · 📅 ליום
+    '<button class="yplus" onclick="event.stopPropagation();_ynMenu(' + idx + ',this)" aria-label="פעולות להערה" title="ערוך · העתק · הצעה · ליום" style="flex-shrink:0;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #b0bec5;background:#f5f7f9;color:#37474f;font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0;font-family:Heebo,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s;">+</button>' +   // v1101: one + opens 📋 העתק · 💰 הצעה · 📅 ליום
   '</div>';
 }
 // v925: accordion — reveal / hide journal entries 6–10
@@ -14388,7 +14459,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 285;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 295;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -14552,7 +14623,7 @@ function _skUpload() {
   _skBusy = true;
   _skB64(job.blob).then(function(d) {
     return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'addSketch', jobId: job.jobId || '', client: job.client || '', label: label || (job.quote ? 'סקיצה להצעת מחיר' : job.timer ? 'תמונה משעון העצר' : ''),
-      mime: job.pdf ? 'application/pdf' : 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: job.thumb || '', kind: job.kind || '', note: job.note || job.quote || (job.timer && !job.jobId) ? 1 : '' }) });
+      mime: job.pdf ? 'application/pdf' : 'image/jpeg', b64: d.slice(d.indexOf(',') + 1), thumb: job.thumb || '', kind: job.kind || '', note: job.note || job.quote || (job.timer && !job.jobId) ? 1 : '', noteRow: job.nr || '', noteT: job.nt || '' }) });
   }).then(_skJson).then(function(j) {
     _skBusy = false;
     if (!j || !j.ok) throw new Error((j && j.error) || 'לא נשמר — Apps Script v' + (job.kind ? 262 : 258) + ' נדרש');
@@ -14570,7 +14641,7 @@ function _skUpload() {
     _skWhy(e).then(function(m) { showToast('⚠️ הסקיצה לא נשמרה: ' + m); var er = document.getElementById('skErr'); if (er) { er.textContent = '⚠️ ' + m; er.style.display = 'block'; } }); });
 }
 function _skRenderAll(k) {
-  if (k === 'note#Q') { _dqPut((_skLists[k] || []).slice()); _nkRefresh(); return; } if (k.indexOf('note#') === 0) { delete _nkMap()[k.slice(5)]; _nkSave(); if ((_preTimer.sk || []).some(function(x) { return x.c === k.slice(5) && !x.j; })) { _preTimer.sk = _preTimer.sk.filter(function(x) { return x.c !== k.slice(5) || x.j; }); _savePreTimer(); } _nkRefresh(); return; }   // v1147: deleted from the viewer
+  if (k === 'note#Q') { _dqPut((_skLists[k] || []).slice()); _nkRefresh(); return; } if (k.indexOf('note#') === 0) { var m = _nkMap(), L = _skLists[k] || [], gone = k.slice(5).split(',').filter(function(c) { return m[c] && !L.some(function(y) { return y.id === m[c].id; }); }); gone.forEach(function(c) { delete m[c]; }); _nkSave(); if ((_preTimer.sk || []).some(function(x) { return gone.indexOf(x.c) !== -1 && !x.j; })) { _preTimer.sk = _preTimer.sk.filter(function(x) { return gone.indexOf(x.c) === -1 || x.j; }); _savePreTimer(); } _nkRefresh(); return; }   // v1147: deleted from the viewer
   Array.prototype.forEach.call(document.querySelectorAll('[data-sk]'), function(el) { if (el.getAttribute('data-sk') === k && el.id) _skRender(el.id); });
   try { if (typeof renderProjectBtns === 'function' && document.getElementById('screen-day') && document.getElementById('screen-day').classList.contains('active')) renderProjectBtns(); } catch (e) {}
 }
@@ -14602,9 +14673,9 @@ function _skViewRender() {
     '<div id="skViewBody" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px;">⏳ טוען…</div>' +
     '<div style="display:flex;gap:8px;padding:10px 12px max(env(safe-area-inset-bottom,12px),12px);">' +
       (l.length > 1 ? '<button onclick="_skStep(-1)" aria-label="הקודם" style="' + nb + '">›</button>' : '') +
-      (x.kind !== 'subq' && x.mime !== 'application/pdf' ? '<button onclick="_dwOnSketch()" style="' + nb + 'flex:1;">✏️ צייר</button>' : '') +   // v1147
+      (!v.ro && x.kind !== 'subq' && x.mime !== 'application/pdf' ? '<button onclick="_dwOnSketch()" style="' + nb + 'flex:1;">✏️ צייר</button>' : '') +   // v1147
       '<button onclick="_skShare()" style="' + nb + 'flex:1;">📤 שתף</button>' +
-      (v.k === 'sqtmp' ? '' : '<button id="skDelBtn" onclick="_skDelete()" style="' + nb + 'flex:1;' + (v.del ? 'background:#c62828;' : '') + '">' + (v.del ? 'לחץ שוב למחיקה' : '🗑 מחק') + '</button>') +
+      (v.k === 'sqtmp' || v.ro ? '' : '<button id="skDelBtn" onclick="_skDelete()" style="' + nb + 'flex:1;' + (v.del ? 'background:#c62828;' : '') + '">' + (v.del ? 'לחץ שוב למחיקה' : '🗑 מחק') + '</button>') +
       (l.length > 1 ? '<button onclick="_skStep(1)" aria-label="הבא" style="' + nb + '">‹</button>' : '') + '</div>';
   ov.style.display = 'flex';
   _skFetch(x).then(function(b) {
@@ -14702,7 +14773,7 @@ function _dwOpen(target, photo) {   // target: {boxId, jobId, client} | {note:1}
   if (photo) { _dwSetPhoto(photo); return; }
   var d = _dwDraft(); if (d) _dwBar('יש ציור שלא נשמר (' + _geEsc(d.when) + (d.name ? ' · ' + _geEsc(d.name) : '') + ')', [['המשך אותו', '_dwResume()', 1], ['התחל חדש', '_dwDraftDel();_dwBarX()', 0]]);
 }
-function _dwName(t) { return t.timer ? 'סקיצה לשעון עצר' : t.note ? 'סקיצה להערות' : t.quote ? 'סקיצה להצעת מחיר' : 'סקיצה · ' + t.jobId; }
+function _dwName(t) { return t.nw ? 'ציור להערה' : t.timer ? 'סקיצה לשעון עצר' : t.note ? 'סקיצה להערות' : t.quote ? 'סקיצה להצעת מחיר' : 'סקיצה · ' + t.jobId; }
 // ── the unsaved drawing survives a page reload ──
 function _dwDraftPut() { if (!_dw) return; try { if (!_dw.ops.length && !_dw.bg) { localStorage.removeItem('yb_dwDraft'); return; } localStorage.setItem('yb_dwDraft', JSON.stringify({ ts: Date.now(), name: _dwName(_dw.target), W: _dw.W, H: _dw.H, px: _dw.px, grid: _dw.grid, bg: _dw.bgUrl || '', ops: _dw.ops })); } catch (e) { try { localStorage.removeItem('yb_dwDraft'); } catch (e2) {} } }
 function _dwDraftDel() { try { localStorage.removeItem('yb_dwDraft'); } catch (e) {} }
@@ -14873,41 +14944,48 @@ function _dwExport() {   // → Promise<Blob>. A blank page is cut to the drawin
 }
 function _dwSave() {
   if (!_dw) return; _dwAskX(); _dwBarX(); if (!_dw.ops.length) { showToast(_dw.bg ? 'עוד לא ציירת על התמונה' : 'הדף ריק'); return; } var t = _dw.target;
-  _dwExport().then(function(b) { return _skShrink(b, 240, 0.6).then(_skB64).then(function(th) { _skLabelBox(Object.assign({ after: null, pdf: false, kind: '' }, t, { blob: b, thumb: th, dw: 1 })); }); }).catch(function(e) { showToast('⚠️ ' + e.message); });
+  _dwExport().then(function(b) { return _skShrink(b, 240, 0.6).then(_skB64).then(function(th) { if (t.nw) { _nwPut({ b: b, th: th }, t.at); _dwClose(); return; } _skLabelBox(Object.assign({ after: null, pdf: false, kind: '' }, t, { blob: b, thumb: th, dw: 1 })); }); }).catch(function(e) { showToast('⚠️ ' + e.message); });
 }
 function _dwJob(boxId) { var el = _dwEl(boxId); if (el) _dwOpen({ boxId: boxId, jobId: el.getAttribute('data-job'), client: el.getAttribute('data-client') }); }
 function _dwOnSketch() {   // ✏️ in the viewer: draws on a copy
   var v = _skView; if (!v) return; var x = (_skLists[v.k] || [])[v.i], b = x && _skBlobs[x.id]; if (!b) { showToast('⏳ עוד טוען…'); return; }
-  _skViewClose(); _dwOpen(v.k === 'note#Q' ? { quote: 1 } : x.kind === 'note' ? { note: 1 } : { boxId: v.boxId, jobId: x.jobId, client: x.client }, b);
+  _skViewClose(); _dwOpen(v.k === 'note#Q' ? { quote: 1 } : x.kind === 'note' ? _nkOf(x) : { boxId: v.boxId, jobId: x.jobId, client: x.client }, b);
 }
 // ── a sketch in a journal note ──
 var _nk = { ask: {} };
-function _nkCode(t) { var m = /#SK([0-9A-Z]{6})\b/.exec(String(t || '')); return m ? m[1] : ''; }
+function _nkCodes(t) { return (String(t || '').match(/#SK[0-9A-Z]{6}\b/g) || []).map(function(x) { return x.slice(3); }).filter(function(x, i, a) { return a.indexOf(x) === i; }); }   // v1171: a note can have several
+function _nkCode(t) { return _nkCodes(t)[0] || ''; }
+function _nkOf(x) {   // v1171: the target of a drawing made on a note's picture: the same note
+  var c = (/^NOTE-([0-9A-Z]{6})-/.exec(x.name || '') || [])[1], n = c && (_yomanItems || []).filter(function(y) { return y.row && _nkCodes(y.note).indexOf(c) !== -1; })[0];
+  return n ? { note: 1, nr: n.row, nt: n.note } : { note: 1 };
+}
 function _nkTxt(t) { return String(t == null ? '' : t).replace(/\s*#SK[0-9A-Z]{6}\b/g, ''); }
-function _nkBare(t) { t = _nkTxt(t).replace(/^\s*📐\s*/, '').trim(); return /^סקיצה( להצעת מחיר)?$/.test(t) ? '' : t; }   // only the name he gave
+function _nkBare(t) { t = _nkTxt(t).replace(/^\s*(📐|📷)\s*/, '').trim(); return /^(תמונה|סקיצה( להצעת מחיר)?)$/.test(t) ? '' : t; }   // only the name he gave
 function _nkMap() { if (!_nk.m) { try { _nk.m = JSON.parse(localStorage.getItem('yb_nSk') || '{}') || {}; } catch (e) { _nk.m = {}; } } return _nk.m; }
-function _nkSave() { var m = _nkMap(), k = Object.keys(m); if (k.length > 40) k.sort(function(a, b) { return (m[a].at || 0) - (m[b].at || 0); }).slice(0, k.length - 40).forEach(function(c) { delete m[c]; }); try { localStorage.setItem('yb_nSk', JSON.stringify(m)); } catch (e) {} }
+function _nkSave() { var m = _nkMap(), k = Object.keys(m); if (k.length > 70) k.sort(function(a, b) { return (m[a].at || 0) - (m[b].at || 0); }).slice(0, k.length - 70).forEach(function(c) { delete m[c]; }); try { localStorage.setItem('yb_nSk', JSON.stringify(m)); } catch (e) {} }
 function _nkPut(s) { var c = /^NOTE-([0-9A-Z]{6})-/.exec(s.name || ''); if (!c) return ''; _nkMap()[c[1]] = Object.assign({ at: Date.now() }, s); _nkSave(); return c[1]; }
 function _nkNeed(texts, then) {   // loads the pictures that this device does not have yet
-  var m = _nkMap(), want = texts.map(_nkCode).filter(function(c, i, a) { return c && !m[c] && !(_nk.ask[c] > Date.now() - 6e4) && a.indexOf(c) === i; }); if (!want.length || !SHEETS_URL) return; want.forEach(function(c) { _nk.ask[c] = Date.now(); });
+  var m = _nkMap(), want = [].concat.apply([], texts.map(_nkCodes)).filter(function(c, i, a) { return c && !m[c] && !(_nk.ask[c] > Date.now() - 6e4) && a.indexOf(c) === i; }); if (!want.length || !SHEETS_URL) return; want.forEach(function(c) { _nk.ask[c] = Date.now(); });
   fetch(SHEETS_URL + '?action=noteSketches&codes=' + want.join(',') + '&_t=' + Date.now()).then(_skJson).then(function(j) { if (!j || !j.ok || !j.map) return; var n = 0; Object.keys(j.map).forEach(function(c) { if (_nkPut(j.map[c])) n++; }); if (n) then(); }).catch(function() {});
 }
-function _nkOpen(c) {
-  var x = _nkMap()[c]; if (!x) { delete _nk.ask[c]; _nkNeed(['#SK' + c], function() { _nkOpen(c); }); showToast('⏳ טוען את הסקיצה…'); return; }
-  _skLists['note#' + c] = [x]; _skView = { k: 'note#' + c, i: 0, boxId: '', del: false }; _skViewRender();
+function _nkOpen(cs, at, ro) {   // cs = 'A,B': all the pictures of the note; at = the one to show first; ro = only look
+  var C = cs.split(','), m = _nkMap(), have = C.filter(function(c) { return m[c]; });
+  if (!have.length || (at && !m[at])) { C.forEach(function(c) { if (!m[c]) delete _nk.ask[c]; }); _nkNeed(C.map(function(c) { return '#SK' + c; }), function() { _nkOpen(have.concat(C.filter(function(c) { return have.indexOf(c) === -1 && _nkMap()[c]; })).join(',') || cs, at && _nkMap()[at] ? at : '', ro); }); showToast('⏳ טוען את הסקיצה…'); return; }
+  var k = 'note#' + have.join(','); _skLists[k] = have.map(function(c) { return m[c]; }); _skView = { k: k, i: Math.max(0, have.indexOf(at)), boxId: '', del: false, ro: !!ro }; _skViewRender();
 }
 function _nkThumb(t, size) {   // the picture in the note, or an icon until it is loaded
-  var c = _nkCode(t); if (!c) return ''; var x = _nkMap()[c]; size = size || 52;
-  return '<button type="button" onclick="event.stopPropagation();_nkOpen(\'' + c + '\')" aria-label="פתח סקיצה" style="flex:none;width:' + size + 'px;height:' + size + 'px;border:1px solid #cfd8dc;border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:pointer;">' + (x && x.thumb ? '<img src="' + _geEsc(x.thumb) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : '<span style="font-size:' + Math.round(size * 0.45) + 'px;">📐</span>') + '</button>';
+  var C = _nkCodes(t); if (!C.length) return ''; var m = _nkMap(), c = C.filter(function(y) { return m[y]; })[0] || C[0], x = m[c]; size = size || 52;
+  return '<button type="button" onclick="event.stopPropagation();_nkOpen(\'' + C.join(',') + '\')" aria-label="פתח סקיצה" style="position:relative;flex:none;width:' + size + 'px;height:' + size + 'px;border:1px solid #cfd8dc;border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:pointer;">' + (x && x.thumb ? '<img src="' + _geEsc(x.thumb) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : '<span style="font-size:' + Math.round(size * 0.45) + 'px;">📐</span>') + '' + (C.length > 1 ? '<span style="position:absolute;bottom:0;left:0;background:rgba(13,71,161,0.92);color:#fff;font-size:11px;font-weight:900;border-radius:0 8px 0 0;padding:0 5px;line-height:17px;">' + C.length + '</span>' : '') + '</button>';
 }
 function _nkRefresh() { try { loadLatestNotes(true); } catch (e) {} try { _nsPull(true); } catch (e2) {} }
 // ── a note's sketch → a job ──
 function _nkAttach(idx) {
-  var n = (_yomanItems || [])[idx], c = n && _nkCode(n.note), x = c && _nkMap()[c]; _ynMenuClose(); if (!x) { showToast('⏳ הסקיצה עוד נטענת — נסה שוב'); if (c) { delete _nk.ask[c]; _nkNeed([n.note], function() { _nkRefresh(); }); } return; }
-  _nk.at = x; _nk.q = ''; var ov = _dwEl('nkOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'nkOverlay'; document.body.appendChild(ov); }
+  var n = (_yomanItems || [])[idx], C = n ? _nkCodes(n.note) : [], c = C[0]; _ynMenuClose(); if (!C.length) return; var L = C.map(function(y) { return _nkMap()[y]; }), miss = C.filter(function(y, i) { return !L[i]; }); L = L.filter(function(y) { return y && y.kind === 'note'; });
+  if (!L.length || miss.some(function(y) { return !(_nk.ask[y] > Date.now() - 6e4); })) { showToast('⏳ הסקיצה עוד נטענת — נסה שוב'); if (!L.length) miss.forEach(function(y) { delete _nk.ask[y]; }); _nkNeed([n.note], function() { _nkRefresh(); }); return; }
+  _nk.at = L; _nk.q = ''; var ov = _dwEl('nkOverlay'); if (!ov) { ov = document.createElement('div'); ov.id = 'nkOverlay'; document.body.appendChild(ov); }
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:20070;display:flex;align-items:flex-end;justify-content:center;font-family:Heebo,sans-serif;';
   ov.innerHTML = '<div style="background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:480px;height:80vh;display:flex;flex-direction:column;direction:rtl;padding:14px 16px max(env(safe-area-inset-bottom,12px),12px);box-sizing:border-box;">' +
-    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' + _nkThumb('#SK' + c, 46) + '<div style="flex:1;font-size:15.5px;font-weight:900;color:#0d47a1;">לאיזו עבודה לצרף?</div><button onclick="_dwEl(\'nkOverlay\').style.display=\'none\'" aria-label="סגור" style="background:#f0f0f0;border:none;border-radius:10px;width:42px;height:40px;font-size:15px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' + _nkThumb(n.note, 46) + '<div style="flex:1;font-size:15.5px;font-weight:900;color:#0d47a1;">לאיזו עבודה לצרף' + (L.length > 1 ? ' ' + L.length + ' תמונות' : '') + '?</div><button onclick="_dwEl(\'nkOverlay\').style.display=\'none\'" aria-label="סגור" style="background:#f0f0f0;border:none;border-radius:10px;width:42px;height:40px;font-size:15px;cursor:pointer;">✕</button></div>' +
     '<input id="nkQ" placeholder="חיפוש: מספר, לקוח או תיאור" oninput="_nk.q=this.value;_nkJobs()" style="height:44px;border:1.5px solid #b0bec5;border-radius:11px;padding:0 12px;font-size:16px;font-family:Heebo,sans-serif;box-sizing:border-box;width:100%;flex:none;"><div id="nkErr" style="font-size:12.5px;color:#c62828;"></div><div id="nkList" style="flex:1;min-height:0;overflow-y:auto;margin-top:8px;"></div></div>';
   _nkJobs(); fetch(SHEETS_URL + '?action=sketchJobs&_t=' + Date.now()).then(_skJson).then(function(j) { if (!j || !j.ok) throw new Error((j && j.error) || 'לא נטען'); _nk.jobs = j.jobs; _nkJobs(); }).catch(function(e) { _skWhy(e).then(function(m) { var el = _dwEl('nkErr'); if (el && !_nk.jobs) { el.textContent = '⚠️ ' + m; _dwEl('nkList').innerHTML = ''; } }); });
 }
@@ -14918,13 +14996,17 @@ function _nkJobs() {
 }
 function _nkGo(i) {
   var j = (_nk.show || [])[i], x = _nk.at; if (!j || !x || _nk.busy) return; _nk.busy = 1; var er = _dwEl('nkErr'); er.style.color = '#546e7a'; er.textContent = '⏳ מצרף ל-' + j[0] + '…';
-  _nkSend(x, j[0], j[1]).then(function() { _nk.busy = 0; _dwEl('nkOverlay').style.display = 'none'; showToast('✓ הסקיצה עברה ל-' + j[0] + ' וההערה נסגרה'); _nkRefresh(); }).catch(function(e) { _nk.busy = 0; _skWhy(e).then(function(m) { er.style.color = '#c62828'; er.textContent = '⚠️ ' + m; }); });
+  var n = x.length, next = function() { return x.length ? _nkSend(x[0], j[0], j[1]).then(function() { x.shift(); return next(); }) : null; };   // v1171: one after another; what has moved is not sent again
+  next().then(function() { _nk.busy = 0; _dwEl('nkOverlay').style.display = 'none'; showToast('✓ ' + (n > 1 ? n + ' תמונות עברו' : 'הסקיצה עברה') + ' ל-' + j[0] + ' וההערה נסגרה'); _nkRefresh(); }).catch(function(e) { _nk.busy = 0; _skWhy(e).then(function(m) { er.style.color = '#c62828'; er.textContent = '⚠️ ' + m; }); });
 }
 function _nkSend(x, jobId, client) {   // → Promise
   return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'attachSketch', id: x.id, jobId: jobId, client: client }) }).then(_skJson).then(function(r) {
     if (!r || !r.ok) throw new Error((r && r.error) || 'לא צורף'); _nkPut(r.sketch); var k = _skKey(client, jobId); if (_skLists[k]) { _skLists[k] = _skLists[k].filter(function(y) { return y.id !== x.id; }).concat([r.sketch]); _skIdxSet(k, _skLists[k].length); } else _skIdxSet(k, (_skIdx()[k] || 0) + 1); _skRenderAll(k); return r.sketch; });
 }
 // ── sketches of a quotation that is being prepared: journal notes until the quotation is saved, then they move to its job ──
+var _dqOut = {};   // v1171: pictures he took off this quotation
+function _dqNote() { try { var d = JSON.parse(localStorage.getItem('yb_qNote') || 'null'); return d && Date.now() - d.ts < 12 * 36e5 ? d : null; } catch (e) { return null; } }   // the note that this quotation was made from
+function _dqNoteX() { try { localStorage.removeItem('yb_qNote'); } catch (e) {} }
 function _dqGet() { try { var d = JSON.parse(localStorage.getItem('yb_qSk') || 'null'); return d && Date.now() - d.ts < 12 * 36e5 && Array.isArray(d.l) ? d.l : []; } catch (e) { return []; } }
 function _dqPut(l) { try { if (l.length) localStorage.setItem('yb_qSk', JSON.stringify({ ts: Date.now(), l: l })); else localStorage.removeItem('yb_qSk'); } catch (e) {} _skLists['note#Q'] = l; _dqRender(); }
 function _dqLines() { return _dwEl('qsLinesList') ? _getQsLines() : ((_preSurveyPendingJob && _preSurveyPendingJob._lines) || []); }
@@ -14933,9 +15015,11 @@ function _dqRender() {
     el.innerHTML = '<div style="background:#f5f9fc;border:1px solid #dbe7ef;border-radius:12px;padding:10px 12px;margin:0 0 10px;direction:rtl;font-family:Heebo,sans-serif;"><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;font-size:13px;font-weight:900;color:#6a1b9a;">📐 ' + (q ? 'Sketches of this quotation' : 'סקיצות להצעה') + (l.length ? ' (' + l.length + ')' : '') + '</div>' + (q ? '' : '<button type="button" onclick="_dwOpen({quote:1})" style="min-height:40px;padding:0 16px;border:none;border-radius:10px;background:#6a1b9a;color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✏️ צייר</button>') + '</div>' +
       (l.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px;">' + l.map(function(x, i) { return '<div style="position:relative;flex:none;">' + _skThumbHtml(x, "_skOpen('" + id + "'," + i + ")") + '<button type="button" onclick="_dqDrop(' + i + ')" aria-label="הסר מההצעה" style="position:absolute;top:-2px;left:-2px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#546e7a;color:#fff;font-size:11px;font-weight:900;padding:0;cursor:pointer;">✕</button></div>'; }).join('') + '</div><div style="font-size:11px;color:#78909c;margin-top:4px;">' + (q ? 'They join the job when the quotation is saved. Until then they are in the notes.' : 'כשההצעה תישמר, הסקיצות יצורפו לעבודה. עד אז הן ביומן.') + '</div>' : '') + '</div>'; });
 }
-function _dqDrop(i) { var l = _dqGet(); l.splice(i, 1); _dqPut(l); showToast('הוסר מההצעה — הסקיצה נשארת ביומן'); }
+function _dqDrop(i) { var l = _dqGet(), x = l.splice(i, 1)[0]; if (x) _dqOut[x.id] = 1; _dqPut(l); showToast('הוסר מההצעה — הסקיצה נשארת ביומן'); }
 function _dqAttach(jobIds, descs, client) {   // the quotation was saved in the sheet
-  var l = _dqGet(); if (!l.length) return; var ok = jobIds.map(function(j) { j = String(j || '').trim(); return j && j.indexOf('Error') === -1 ? j : ''; }), first = ok.filter(Boolean)[0]; if (!first) return; _dqPut([]); var bad = 0, n = l.length;
+  var l = _dqGet(), ok = jobIds.map(function(j) { j = String(j || '').trim(); return j && j.indexOf('Error') === -1 ? j : ''; }), first = ok.filter(Boolean)[0]; if (!first) return;
+  var qn = _dqNote(); _dqNoteX(); if (qn && qn.row && !qn.p) { _nsDone({ row: qn.row, t: qn.t, done: true }); setTimeout(_nkRefresh, 1500); }   // v1171: the note is a job now. A note with pictures closes on the server, with its last picture
+  if (!l.length) return; _dqPut([]); var bad = 0, n = l.length;
   var next = function() { var x = l.shift(); if (!x) { showToast(bad ? '⚠️ ' + bad + ' סקיצות לא צורפו — הן ביומן' : '📐 ' + (n > 1 ? n + ' סקיצות צורפו' : 'הסקיצה צורפה') + ' להצעה'); _nkRefresh(); return; }
     var i = descs.map(_efLoose).indexOf(_efLoose(x.line || '')); _nkSend(x, (i >= 0 && ok[i]) || first, client).catch(function() { bad++; }).then(next); };
   next();
@@ -17283,7 +17367,7 @@ function openQuotationWithSurvey() {
   _loadQsCategories('');
   _qo = _qoNew(); _qoPaint();   // v1153: a new quotation starts without a subcontractor
   _pgWatch();   // v1142
-  _dqPut([]);   // v1147: a new quotation starts without sketches (older ones are in the journal)
+  _dqPut([]); _dqNoteX(); _dqOut = {};   // v1147: a new quotation starts without sketches (older ones are in the journal)
 }
 
 function _loadQsClients(_isRetry) {
