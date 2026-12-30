@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1167</title>
+<title>י.ב.אחזקות — v1169</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -600,6 +600,8 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
         <span style="font-size:24px;flex-shrink:0;">📊</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Accounts</div><div style="font-size:11px;color:#888;margin-top:1px;">Goal per hour · hours · workers</div></div></div>
       <div onclick="openProfile('data');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🗂</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Data</div><div style="font-size:11px;color:#888;margin-top:1px;">Invoices · sketches · Google Sheet</div></div></div>
+      <div onclick="openProfile('errors');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1168 -->
+        <span style="font-size:24px;flex-shrink:0;">⚠️</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Error log</div><div style="font-size:11px;color:#888;margin-top:1px;">Saves that failed on this device</div></div></div>
       <div onclick="openSubDir();" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1109 -->
         <span style="font-size:24px;flex-shrink:0;">👷</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Subcontractors</div><div style="font-size:11px;color:#888;margin-top:1px;">קבלנים · איש קשר · עבודות · הצעות</div></div></div>
       </div>
@@ -620,10 +622,10 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1167
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1169
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v293 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v294 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v34 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
@@ -631,6 +633,20 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v34 · app1.caspit.biz)
 ─────────────────
 CHANGELOG (recent)
 ─────────────────
+v1169 · 30/12/2026 · דורש Apps Script v294 (v1169 כולל את v1037–v1168)
+• עבודה גמורה נספרת לפי תאריך הסיום
+• ניהול עבודות: סינון התאריכים והתאריך בשורה — עבודה גמורה לפי תאריך הסיום, עבודה פתוחה לפי תאריך ההתחלה.
+• עבודה גמורה בלי תאריך סיום: נספרת לפי תאריך ההתחלה ומסומנת. כפתור "מלא תאריכים" רושם את תאריך ההתחלה כתאריך סיום, עם הערה בעבודה.
+• שמירת עבודה גמורה בלי תאריך סיום ממלאת אותו באותה דרך, עם הערה.
+• סימון "בוצע" רושם את היום רק כשתאריך הסיום ריק. תאריך שכבר קיים לא נדרס.
+• חשבוניות: תאריך הסיום מופיע בכל עבודה, ובכל לקוח העבודה שהסתיימה ראשונה מופיעה ראשונה.
+─────────────────
+v1168 · 30/12/2026 · Apps Script נשאר v293 (v1168 כולל את v1037–v1167)
+• ⚠️ שמירה שנכשלה לא עוברת יותר בשקט: פס אדום מראה מה לא נשמר ובאיזו עבודה, ונשאר עד שסוגרים אותו או עד שהשמירה מצליחה
+• אם לא הגיעה תשובה מהגיליון, האפליקציה מבקשת לבדוק לפני שמזינים שוב, כדי שהוצאה או עבודה לא יירשמו פעמיים
+• מסכים שכתבו ✓ גם כשהגיליון ענה בשגיאה תוקנו: עריכת עבודה גמורה, הוצאות, הערות, סטטוס והשלמת פרטים
+• יומן שגיאות חדש ב-Profile › Error log. הוא נשמר רק במכשיר הזה, בלי מחירים ובלי שמות לקוחות
+
 v1167 · 30/12/2026 · דורש Apps Script v293 ו-Worker v34 (v1167 כולל את v1037–v1166)
 • 📍 המייל על כניסה, ועל ניסיונות כניסה שגויים, מראה מאיפה: עיר, מדינה וספק אינטרנט. המיקום נקרא מהחיבור עצמו ולא מה-GPS, ולכן הוא משוער
 • כניסה בלי מיקום לא נחסמת, אבל במייל כתוב באדום Unknown
@@ -2592,7 +2608,7 @@ SHEET SYNC
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1167</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1169</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -3125,9 +3141,10 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
           <div style="flex:1;"></div>
         </div>
         <div style="display:flex;gap:8px;">
-          <div style="flex:1;"><div style="font-size:10.5px;color:#90a4ae;font-weight:700;margin-bottom:3px;">מתאריך התחלה</div><input id="mjFFrom" type="date" onchange="mjApplyFilter()" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;"></div>
-          <div style="flex:1;"><div style="font-size:10.5px;color:#90a4ae;font-weight:700;margin-bottom:3px;">עד תאריך התחלה</div><input id="mjFTo" type="date" onchange="mjApplyFilter()" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;"></div>
+          <div style="flex:1;"><div style="font-size:10.5px;color:#90a4ae;font-weight:700;margin-bottom:3px;">מתאריך</div><input id="mjFFrom" type="date" onchange="mjApplyFilter()" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;"></div>
+          <div style="flex:1;"><div style="font-size:10.5px;color:#90a4ae;font-weight:700;margin-bottom:3px;">עד תאריך</div><input id="mjFTo" type="date" onchange="mjApplyFilter()" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:9px;font-size:13px;font-family:Heebo,sans-serif;"></div>
         </div>
+        <div style="font-size:11.5px;color:#607d8b;margin-top:5px;">עבודה גמורה נספרת לפי תאריך הסיום, עבודה פתוחה לפי תאריך ההתחלה.</div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
         <span id="mjCount" style="font-size:11.5px;color:#607d8b;font-weight:700;"></span>
@@ -3516,6 +3533,109 @@ input.cp-in[type=date],input.cp-in[type=month]{-webkit-appearance:none;appearanc
   setTimeout(keep, 6000); setInterval(keep, 1800000);
   document.addEventListener('visibilitychange', function () { setTimeout(keep, 4000); });
 })();
+</script>
+<script>
+// ── v1168: SAVES THAT FAIL ── every important save is checked here, in one place. The sheet can answer "Not found" or an error page with status 200, and
+// several screens said ✓ without reading the answer. A failed save → a red bar that stays until it is closed or the same save works, and a line in Profile › Error log.
+// The log is only on this device: time, action, job number, reason. No prices, names or texts. fetch(url, { ybQ: 1 }) = this caller tries again by itself: log only.
+var _SV = {   // action: [name, how it answers: t = "OK" or {ok:true}, id = the new number, j = JSON without an error, entering it twice makes a second one]
+  addJob: ['עבודה חדשה', 'id', 1], addPONewRow: ['עבודה מהזמנת רכש', 'id', 1], addJobsBulk: ['עבודות חדשות', 'j', 1], updateJob: ['שעות העבודה', 't'], updateJobFields: ['פרטי העבודה', 't'], updateJobFull: ['פרטי העבודה', 't'],
+  endDateFill: ['תאריכי סיום', 'j'], setStatus: ['סטטוס העבודה', 't'], setInvoiceStatus: ['סטטוס חשבונית', 't'], moveJob: ['העברת עבודה', 'j'], deleteJob: ['מחיקת עבודה', 't'], setJobSub: ['קבלן משנה', 't'], setJobTags: ['תגיות', 't'],
+  addExpense: ['הוצאה', 't', 1], deleteExpense: ['מחיקת הוצאה', 't'], updateExpenseReceipt: ['צילום חשבונית', 't'], createExpenseRow: ['שורת הוצאות לחיוב', 't', 1], recalcJobCosts: ['עלות העבודה', 't'], setExpOn: ['על מי ההוצאות', 't'],
+  setSubPaid: ['תשלום לקבלן', 't'], setSubClientPaid: ['תשלום מהלקוח', 't'], addNote: ['הערה', 't', 1], deleteNote: ['מחיקת הערה', 't'], addDayNote: ['הערה ליומן', 't', 1], saveWorkLog: ['סיכום היום', 't', 1],
+  createClient: ['לקוח חדש', 'j'], saveCaspitDocument: ['רישום מסמך בגיליון', 't']
+};
+var _svOpen = [], _svWarnAt = 0, _svGone = false;
+function _svBad(kind, text) {   // → '' = saved; else why not. 'PAGE' = an error page: it may have been saved
+  var t = String(text == null ? '' : text).trim(), j;
+  if (!t) return 'the sheet sent an empty answer'; if (t.charAt(0) === '<') return 'PAGE';
+  try { j = JSON.parse(t); } catch (e) {}
+  if (j && typeof j === 'object') {
+    if (Array.isArray(j)) return kind !== 'j' ? 'unexpected answer' : j.length ? '' : 'the sheet added no rows';
+    if (j.ok === false || j.error) return String(j.error || 'the sheet said no');
+    return j.ok === true || j.status === 'OK' || j.status === 'exists' || kind === 'j' ? '' : 'unexpected answer';
+  }
+  if (kind === 'id') return /\s/.test(t) || t.length > 40 || /^err/i.test(t) || !/\d/.test(t) ? t : '';
+  return /^OK/.test(t) ? '' : t;
+}
+function _svOk(r) { return r.text().then(function(t) { var w = _svBad('t', t); if (w) throw new Error(w === 'PAGE' ? 'error page' : w); return t; }); }   // for .then(): goes on only when the sheet really said OK
+function _svHe(w) {   // the reasons a person can do something about
+  if (/^AUTH$/.test(w)) return 'צריך להתחבר שוב.'; if (/busy/i.test(w)) return 'השרת עמוס כרגע. נסה שוב בעוד רגע.';
+  if (/^(Not found|expense row not found)/i.test(w)) return 'השורה לא נמצאה בגיליון. ייתכן שהיא נמחקה או הועברה.'; if (/belongs to another job/.test(w)) return 'הרשימה השתנתה. טען אותה מחדש ונסה שוב.';
+  if (/^Sheet not found/i.test(w)) return 'הלשונית של הלקוח לא נמצאה בגיליון.'; return 'הגיליון ענה: ' + w.slice(0, 120);
+}
+function _svLog(a, job, w) {
+  try { var l = JSON.parse(localStorage.getItem('yb_errLog') || '[]'), x = l[0]; if (!Array.isArray(l)) l = []; w = String(w).replace(/((sheet|header) not found).*/i, '$1').replace(/([?&](token|yt)=)[^&\s]+/g, '$1…').slice(0, 200);
+    if (x && x.a === a && x.j === job && x.w === w && Date.now() - x.t < 3600000) { x.n = (x.n || 1) + 1; x.t = Date.now(); } else l.unshift({ t: Date.now(), a: a, j: job, w: w });
+    localStorage.setItem('yb_errLog', JSON.stringify(l.slice(0, 60))); } catch (e) {}
+}
+function _svBar() {
+  var el = document.getElementById('svBar'), x = _svOpen[_svOpen.length - 1]; if (!x) { if (el) el.remove(); return; }
+  if (!document.body) return;
+  if (!el) { el = document.createElement('div'); el.id = 'svBar'; el.setAttribute('role', 'alert'); document.body.appendChild(el);
+    el.style.cssText = 'position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;max-width:520px;margin:0 auto;z-index:100000;direction:rtl;text-align:right;background:#c62828;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:Heebo,sans-serif;'; }
+  var mk = function(tag, css, txt) { var e = document.createElement(tag); e.style.cssText = css; e.textContent = txt; return e; }, B = 'min-height:40px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:800;font-family:Heebo,sans-serif;cursor:pointer;';
+  el.textContent = '';
+  el.appendChild(mk('div', 'font-size:15.5px;font-weight:900;line-height:1.35;', '⚠️ ' + (x.sure ? 'לא נשמר: ' : 'אולי לא נשמר: ') + x.name + (x.job ? ' · ' + x.job : '')));
+  el.appendChild(mk('div', 'font-size:13.5px;line-height:1.45;margin-top:3px;', x.sure ? _svHe(x.why) : 'לא הגיעה תשובה מהגיליון. ' + (x.twice ? 'בדוק אם זה מופיע לפני שתזין שוב, כדי שלא יירשם פעמיים.' : 'בדוק את העבודה ונסה שוב אם צריך.')));
+  if (_svOpen.length > 1) el.appendChild(mk('div', 'font-size:12.5px;margin-top:3px;', _svOpen.length === 2 ? 'ועוד שמירה אחת שנכשלה' : 'ועוד ' + (_svOpen.length - 1) + ' שמירות שנכשלו'));
+  var row = mk('div', 'display:flex;gap:8px;margin-top:10px;', ''), a = mk('button', B + 'background:#fff;color:#c62828;border:none;', 'הבנתי'), b = mk('button', B + 'background:transparent;color:#fff;border:1.5px solid #fff;', 'פרטים');
+  a.onclick = function() { _svOpen = []; _svBar(); }; b.onclick = function() { _svOpen = []; _svBar(); openProfile('errors'); };
+  row.appendChild(a); if (typeof openProfile === 'function') row.appendChild(b); el.appendChild(row);
+}
+function _svFail(a, job, why, sure, quiet, at) {   // at = when the answer came: the screen may warn a moment before this runs
+  _svLog(a, job, why); if (quiet) return;
+  var s = _SV[a], x = { k: a + '|' + job, name: s[0], job: job, why: why, sure: sure, twice: !!s[2], at: at };
+  setTimeout(function() {   // the screen gave its own warning → no second message. "Maybe saved" of something that can be entered twice is always shown
+    if (x.done || (_svWarnAt >= at && (sure || !x.twice))) return;
+    _svOpen = _svOpen.filter(function(o) { return o.k !== x.k; }).concat([x]); _svBar();
+  }, 700); _svWait.push(x); if (_svWait.length > 20) _svWait.shift();
+}
+var _svWait = [];
+function _svGood(a, job) {   // the same save worked later → its warning goes
+  var k = a + '|' + job; _svWait.forEach(function(x) { if (x.k === k) x.done = true; });
+  if (_svOpen.some(function(x) { return x.k === k; })) { _svOpen = _svOpen.filter(function(x) { return x.k !== k; }); _svBar(); }
+}
+(function() {
+  var f0 = window.fetch;
+  window.addEventListener('pagehide', function() { _svGone = true; }); window.addEventListener('pageshow', function() { _svGone = false; });
+  window.fetch = function(u, o) {
+    var pr = f0.apply(this, arguments), s = typeof u === 'string' ? u : '', a = '', job = '', quiet = !!(o && o.ybQ), doc = false;
+    try {
+      if (typeof SHEETS_URL === 'string' && SHEETS_URL && s.indexOf(SHEETS_URL) === 0) {
+        var q = new URLSearchParams(s.split('?')[1] || ''), b = {}; a = q.get('action') || ''; job = q.get('jobId') || '';
+        if (!a && o && typeof o.body === 'string' && o.body.length < 200000) { b = JSON.parse(o.body) || {}; a = String(b.action || ''); job = String(b.jobId || ''); }
+      } else if (typeof CASPIT_PROXY_URL === 'string' && CASPIT_PROXY_URL && s.indexOf(CASPIT_PROXY_URL) === 0) { a = (s.match(/[?&]action=(createDocument|updateDocument)(&|$)/) || [])[1] || ''; doc = !!a; }
+    } catch (e) { a = ''; }
+    if (!a || !(doc || Object.prototype.hasOwnProperty.call(_SV, a))) return pr;
+    job = job.slice(0, 30);
+    var at = 0; pr.then(function(r) { at = Date.now();
+      return r.clone().text().then(function(t) {
+        if (doc) { var d = null; try { d = JSON.parse(t); } catch (e) {} if (!r.ok || !_docOk(d)) _svLog('Caspit ' + a, '', (r.ok ? '' : 'HTTP ' + r.status + ' ') + (d ? _docWhy(d) : 'no document')); return; }   // these screens tell it themselves
+        var w = r.ok ? _svBad(_SV[a][1], t) : 'PAGE'; if (!w) return _svGood(a, job);
+        _svFail(a, job, w === 'PAGE' ? 'error page from Apps Script' + (r.ok ? '' : ' (' + r.status + ')') : w, w !== 'PAGE', quiet, at);
+      });
+    }).catch(function(e) {
+      if (_svGone) return; var w = String((e && e.message) || e);   // the app was closed: nobody to tell
+      if (doc) _svLog('Caspit ' + a, '', w); else _svFail(a, job, w === 'AUTH' ? 'AUTH' : 'no answer: ' + w, w === 'AUTH', quiet, at || Date.now() - 50);
+    });
+    return pr;
+  };
+  var bug = function(m, at) { m = String(m || ''); if (m && !/^Script error|Load failed|Failed to fetch|NetworkError|AUTH|ResizeObserver|aborted/i.test(m)) _svLog('app', '', m + (at ? ' · ' + at : '')); };
+  window.addEventListener('error', function(e) { if (e && e.message) bug(e.message, e.lineno ? 'line ' + e.lineno : ''); });
+  window.addEventListener('unhandledrejection', function(e) { bug(e && e.reason && (e.reason.message || e.reason), 'promise'); });
+})();
+function _errLoad() {   // Profile › Error log
+  var body = document.getElementById('profileBody'), l = []; if (!body) return; try { l = JSON.parse(localStorage.getItem('yb_errLog') || '[]') || []; } catch (e) {}
+  var line = function(x) { return new Date(x.t).toLocaleString('en-GB') + ' · ' + x.a + (x.j ? ' · ' + x.j : '') + ' · ' + x.w + (x.n > 1 ? ' (×' + x.n + ')' : ''); };
+  body.innerHTML = '<div style="direction:ltr;text-align:left;"><div style="font-size:12.5px;color:#666;line-height:1.5;margin-bottom:12px;">Saves that failed on this device, newest first. No prices, client names or notes are kept here.</div>' +
+    (l.length ? l.map(function(x) { return '<div style="background:#fff;border:1px solid #f3c6d6;border-radius:12px;padding:11px 14px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800;color:#333;"><span>' + _profEsc(x.a) + (x.j ? ' · ' + _profEsc(x.j) : '') + (x.n > 1 ? ' ×' + (+x.n) : '') + '</span><span style="font-weight:600;color:#777;white-space:nowrap;font-size:12px;">' + _profEsc(new Date(x.t).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</span></div><div dir="auto" style="font-size:13px;color:#c62828;margin-top:3px;word-break:break-word;">' + _profEsc(x.w) + '</div></div>'; }).join('') +
+      '<button id="errCopy" style="' + _PF_BTN + '">Copy the log</button><button id="errClear" style="' + _PF_BTN2 + '">Clear the log</button>'
+    : '<div style="background:#e8f5e9;color:#2e7d32;border-radius:12px;padding:18px;font-size:14px;font-weight:800;text-align:center;">✓ No errors</div>') + '</div>';
+  var c = document.getElementById('errCopy'), d = document.getElementById('errClear'); if (!c) return;
+  c.onclick = function() { var t = 'YB Tracker ' + ((document.title.match(/v\d+/) || [''])[0]) + '\n' + l.map(line).join('\n'), ask = function() { prompt('Copy the log:', t); }; try { navigator.clipboard.writeText(t).then(function() { showToast('✓ Log copied'); }, ask); } catch (e) { ask(); } };
+  d.onclick = function() { if (d.dataset.sure) { localStorage.removeItem('yb_errLog'); _errLoad(); } else { d.dataset.sure = 1; d.textContent = 'Tap again to clear'; } };
+}
 </script>
 <script>
 // ── Global loading bar ────────────────────────────────
@@ -5099,12 +5219,12 @@ function saveCompleteForm(idx, newStatus) {
     fetch(SHEETS_URL + '?action=updateJobFields&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client) +
       '&po=' + encodeURIComponent(po) + '&category=' + encodeURIComponent(category) +
       '&price=' + encodeURIComponent(price) + '&qty=' + encodeURIComponent(qty) +
-      '&hours=' + encodeURIComponent(hours)).then(function(r){return r.text();})
+      '&hours=' + encodeURIComponent(hours)).then(_svOk)
   ];
   // Persist expense attribution: recalc costs in sheet + sync to local project if present
   if (expensesOn) {
     calls.push(fetch(SHEETS_URL + '?action=recalcJobCosts&jobId=' + encodeURIComponent(j.id) +
-      '&client=' + encodeURIComponent(j.client) + '&expensesOn=' + encodeURIComponent(expensesOn)).then(function(r){return r.text();}));
+      '&client=' + encodeURIComponent(j.client) + '&expensesOn=' + encodeURIComponent(expensesOn)).then(_svOk));
     try {
       var lp = projects.find(function(p){ return p.jobId === j.id; });
       if (lp) { lp._expensesOn = expensesOn; saveState(); }
@@ -5112,7 +5232,7 @@ function saveCompleteForm(idx, newStatus) {
   }
   if (newStatus) {
     calls.push(fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(j.id) +
-      '&client=' + encodeURIComponent(j.client) + '&status=' + encodeURIComponent(newStatus)).then(function(r){return r.text();}));
+      '&client=' + encodeURIComponent(j.client) + '&status=' + encodeURIComponent(newStatus)).then(_svOk));
   }
 
   Promise.all(calls).then(function() {
@@ -5247,12 +5367,12 @@ function savePQEdit(idx, jobId, client, oldDocNumber) {
     showToast('Error: ' + (err.message||''));
   });
 }
-function setJobStatusFromPicker(idx, status) { var job = pendingQuoteJobs[idx]; fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&status=' + encodeURIComponent(status)).then(function() { showToast('✓ ' + job.id + ' → ' + status); document.getElementById('pendingQuoteOverlay').style.display = 'none'; }).catch(function() { showToast('Failed to update status'); }); }
+function setJobStatusFromPicker(idx, status) { var job = pendingQuoteJobs[idx]; fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&status=' + encodeURIComponent(status)).then(_svOk).then(function() { showToast('✓ ' + job.id + ' → ' + status); document.getElementById('pendingQuoteOverlay').style.display = 'none'; }).catch(function() { showToast('Failed to update status'); }); }
 
 var _currentCompleteJob = null;
 function openCompleteJobModal(job, details, queue, idx) { _currentCompleteJob = { job: job, queue: queue, idx: idx }; document.getElementById('completeJobName').textContent = job.id + ' — ' + job.desc + ' (' + job.client + ')'; document.getElementById('cjCategory').value = details.category || ''; document.getElementById('cjPrice').value = details.price || ''; document.getElementById('cjQty').value = details.qty || ''; document.getElementById('cjHours').value = details.hours || ''; document.getElementById('cjPO').value = details.po || ''; updateCompleteJobBtn(); document.getElementById('completeJobOverlay').style.display = 'flex'; }
 function updateCompleteJobBtn() { var cat = document.getElementById('cjCategory').value; var price = document.getElementById('cjPrice').value; var qty = document.getElementById('cjQty').value; var hours = document.getElementById('cjHours').value; var po = document.getElementById('cjPO').value.trim(); var btn = document.getElementById('completeJobBtn'); var all = cat && price && qty && hours && po; btn.disabled = !all; btn.style.opacity = all ? '1' : '0.5'; btn.style.background = all ? '#111' : '#555'; btn.textContent = all ? '✓ Save Update — Ready for Execution' : '💾 Save Update'; }
-function submitCompleteJob() { if (!_currentCompleteJob) return; var job = _currentCompleteJob.job; var cat = document.getElementById('cjCategory').value; var price = document.getElementById('cjPrice').value; var qty = document.getElementById('cjQty').value; var hours = document.getElementById('cjHours').value; var po = document.getElementById('cjPO').value.trim(); var btn = document.getElementById('completeJobBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var params = '?action=updateJobFields&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&category=' + encodeURIComponent(cat) + '&price=' + encodeURIComponent(price) + '&qty=' + encodeURIComponent(qty) + '&hours=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po); fetch(SHEETS_URL + params).then(function(r) { return r.text(); }).then(function() { var all = cat && price && qty && hours && po; if (all) { return fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&status=' + encodeURIComponent('ממתין לביצוע')).then(function() { document.getElementById('completeJobOverlay').style.display = 'none'; showToast('✓ ' + job.id + ' → Ready for Execution'); fetchPendingQuote(); }); } else { document.getElementById('completeJobOverlay').style.display = 'none'; showToast('💾 ' + job.id + ' — Updated in Sheet'); fetchPendingQuote(); } }).catch(function() { btn.textContent = '💾 Save Update'; btn.disabled = false; showToast('Failed to save'); }); }
+function submitCompleteJob() { if (!_currentCompleteJob) return; var job = _currentCompleteJob.job; var cat = document.getElementById('cjCategory').value; var price = document.getElementById('cjPrice').value; var qty = document.getElementById('cjQty').value; var hours = document.getElementById('cjHours').value; var po = document.getElementById('cjPO').value.trim(); var btn = document.getElementById('completeJobBtn'); btn.textContent = '⏳ שומר…'; btn.disabled = true; var params = '?action=updateJobFields&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&category=' + encodeURIComponent(cat) + '&price=' + encodeURIComponent(price) + '&qty=' + encodeURIComponent(qty) + '&hours=' + encodeURIComponent(hours) + '&po=' + encodeURIComponent(po); fetch(SHEETS_URL + params).then(_svOk).then(function() { var all = cat && price && qty && hours && po; if (all) { return fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(job.id) + '&client=' + encodeURIComponent(job.client) + '&status=' + encodeURIComponent('ממתין לביצוע')).then(_svOk).then(function() { document.getElementById('completeJobOverlay').style.display = 'none'; showToast('✓ ' + job.id + ' → Ready for Execution'); fetchPendingQuote(); }); } else { document.getElementById('completeJobOverlay').style.display = 'none'; showToast('💾 ' + job.id + ' — Updated in Sheet'); fetchPendingQuote(); } }).catch(function() { btn.textContent = '💾 Save Update'; btn.disabled = false; showToast('Failed to save'); }); }
 // ── Manage Jobs ─────────────────────────────────────
 var _mjClient = null, _mjJobs = [], _mjIdx = -1;
 var _MJ_CATS = ['אחר','איטום','אינסטלציה','אספקת חומרים','הובלות','הנדימן','מסגרות','נגרות','עיצוב','פיקוח','פיתוח מוצר','צבע','קבלנות'];
@@ -5358,6 +5478,43 @@ function _mjDateISO(s) {
   var dt = new Date(s); if (!isNaN(dt.getTime())) return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
   return '';
 }
+// ── v1169: a finished job counts by its END date ── no end date: the start date, and it says so. A job that is not finished: the start date.
+function _jDay(j, st) {   // → { t: the date as text, end: it is the end date, miss: finished, with no end date }
+  var done = _YB_DONE_ST.indexOf(String(st == null ? (j.status || '') : st).trim()) !== -1, e = String(j.dateEnd || '').trim(), s = String(j.dateStart || '').trim();
+  return done && e ? { t: e, end: true, miss: false } : { t: s, end: false, miss: done };
+}
+function _mjDayISO(j) { return _mjDateISO(_jDay(j).t) || _mjDateISO(j.dateStart); }
+function _mjDayTxt(j) {
+  var d = _jDay(j); if (d.miss) return ' · ' + (d.t ? _mjEsc(d.t) + ' ' : '') + '<span style="color:#c43e00;font-weight:800;">⚠️ בלי תאריך סיום</span>';
+  return d.t ? ' · ' + (d.end ? 'סיום ' : '') + _mjEsc(d.t) : '';
+}
+function _mjNoEnd() {   // finished jobs on this list with no end date: fix = there is a start date to use
+  var o = { fix: [], none: [] };
+  _mjJobs.forEach(function(j) { if (!_mjIsEmpty(j) && _jDay(j).miss) (_mjDateISO(j.dateStart) ? o.fix : o.none).push(j); });
+  return o;
+}
+function _mjNoEndBar() {
+  var o = _mjNoEnd(), n = o.fix.length, m = o.none.length; if (!n && !m) return '';
+  return '<div id="mjNoEnd" style="background:#fff8e1;border:1.5px solid #ffb300;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.5;color:#5d4037;">' +
+    (n ? '<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;">⚠️ <b>' + n + '</b> עבודות גמורות בלי תאריך סיום. בינתיים הן נספרות לפי תאריך ההתחלה.</div>' +
+      '<button type="button" id="mjNoEndBtn" onclick="mjFillEnd()" style="flex-shrink:0;min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#00695c;color:#fff;font-size:13px;font-weight:900;font-family:Heebo,sans-serif;cursor:pointer;">מלא תאריכים</button></div>' : '') +
+    (m ? '<div' + (n ? ' style="margin-top:6px;"' : '') + '>📅 <b>' + m + '</b> עבודות גמורות בלי שום תאריך: ' + m_ids(o.none) + '. צריך להקליד תאריך בכל אחת.</div>' : '') + '</div>';
+}
+function m_ids(a) { return a.slice(0, 6).map(function(j) { return '<bdi>' + _mjEsc(j.id) + '</bdi>'; }).join(', ') + (a.length > 6 ? ' ועוד ' + (a.length - 6) : ''); }
+function mjFillEnd() {
+  var L = _mjNoEnd().fix; if (!L.length) return;
+  if (!confirm('למלא תאריך סיום ב-' + L.length + ' עבודות גמורות?\n\nתאריך הסיום יהיה תאריך ההתחלה, ובהערות של כל עבודה יירשם שהתאריך מולא כך.\n\n' + L.slice(0, 8).map(function(j) { return j.id + ' · ' + j.dateStart; }).join('\n') + (L.length > 8 ? '\nועוד ' + (L.length - 8) : ''))) return;
+  var by = {}, calls = [], done = 0, fail = 0, sel = _mjClient, b = document.getElementById('mjNoEndBtn'); if (b) { b.disabled = true; b.textContent = '⏳ ממלא…'; }
+  L.forEach(function(j) { var c = j.client || _mjClient; (by[c] = by[c] || []).push(j.id); });
+  Object.keys(by).forEach(function(c) { for (var i = 0; i < by[c].length; i += 25) calls.push([c, by[c].slice(i, i + 25)]); });
+  calls.reduce(function(p, x) {   // one after the other: the sheet handles one at a time
+    return p.then(function() { return fetch(SHEETS_URL + '?action=endDateFill&client=' + encodeURIComponent(x[0]) + '&ids=' + encodeURIComponent(x[1].join(','))).then(function(r) { return r.json(); }); })
+      .then(function(d) { if (!d || !d.ok || !Array.isArray(d.done)) throw new Error('no'); done += d.done.length; fail += x[1].length - d.done.length; }).catch(function() { fail += x[1].length; });
+  }, Promise.resolve()).then(function() {
+    showToast(fail ? '⚠️ מולאו ' + done + ' תאריכים, ' + fail + ' לא מולאו' : '✓ מולאו ' + done + ' תאריכי סיום', 5000);
+    if (_mjClient === sel) mjRenderList();
+  });
+}
 function _mjIsEmpty(j) {
   return !(j.desc || '').trim();   // hide any row without a description
 }
@@ -5381,7 +5538,7 @@ function mjApplyFilter() {
     if (cat && (j.category || '') !== cat) return;
     if (_tagF && (_tagsByJob[j.id]||[]).indexOf(_tagF) < 0) return;
     if (inv === '__none') { if (j.invoice) return; } else if (inv !== '__all') { if ((j.invoice || '') !== inv) return; }
-    if (from || to) { var ds = _mjDateISO(j.dateStart); if (!ds) return; if (from && ds < from) return; if (to && ds > to) return; }
+    if (from || to) { var ds = _mjDayISO(j); if (!ds) return; if (from && ds < from) return; if (to && ds > to) return; }
     shown++;
     if (isAll && j.client !== lastClient) { html += clientGroupHeader(j.client); lastClient = j.client; }
     var _sel = !!_mjSelected[j.id];
@@ -5391,7 +5548,7 @@ function mjApplyFilter() {
       _check +
       '<div style="flex:1;min-width:0;"><div style="font-size:10px;font-weight:700;color:#90a4ae;">' + j.id + '</div>' +
       '<div style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (j.desc || '—') + '</div>' +
-      '<div style="font-size:11px;color:#78909c;margin-top:2px;">' + (j.category || '—') + ' · ₪' + (j.price || 0) + ' × ' + (j.qty || 0) + (j.dateStart ? (' · ' + j.dateStart) : '') + (j.invoice ? (' · ' + j.invoice) : '') + _mjSubBadge(j) + _supBadge(j.client || _mjClient, j.id) + '</div>' + _supListLine(j.client || _mjClient, j.id) + '</div>' +   // v1109 👷
+      '<div style="font-size:11px;color:#78909c;margin-top:2px;">' + (j.category || '—') + ' · ₪' + (j.price || 0) + ' × ' + (j.qty || 0) + _mjDayTxt(j) + (j.invoice ? (' · ' + j.invoice) : '') + _mjSubBadge(j) + _supBadge(j.client || _mjClient, j.id) + '</div>' + _supListLine(j.client || _mjClient, j.id) + '</div>' +   // v1109 👷
       _mjBadge(j.status) + (_selMode ? '' : '<span style="color:#cfd8dc;font-size:18px;flex-shrink:0;">‹</span>') + '</div>';
   });
   document.getElementById('mjCount').textContent = shown + ' מתוך ' + base;
@@ -5405,7 +5562,7 @@ function mjApplyFilter() {
   if (inv === '__none') ch.push('ללא חשבונית'); else if (inv !== '__all') ch.push(inv);
   if (from || to) ch.push('📅 ' + (from || '…') + ' → ' + (to || '…'));
   document.getElementById('mjChips').innerHTML = ch.map(function(c){ return '<span style="font-size:10px;font-weight:700;background:#e0f2f1;color:#00695c;border-radius:20px;padding:3px 10px;">' + c + '</span>'; }).join('');
-  list.innerHTML = shown ? html : '<div style="text-align:center;color:#90a4ae;padding:30px;">אין עבודות שתואמות לסינון</div>';
+  list.innerHTML = _mjNoEndBar() + (shown ? html : '<div style="text-align:center;color:#90a4ae;padding:30px;">אין עבודות שתואמות לסינון</div>');   // v1169
 }
 function _mjEsc(v) { return v == null ? '' : String(v).replace(/"/g, '&quot;'); }
 function _mjInput(label, id, val, type) { return '<div style="flex:1;margin-bottom:13px;"><div style="font-size:12px;color:#888;margin-bottom:5px;font-weight:700;">'+label+'</div><input id="'+id+'" type="'+(type||'text')+'" value="'+_mjEsc(val)+'" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:14.5px;font-family:Heebo,sans-serif;box-sizing:border-box;"></div>'; }
@@ -7331,7 +7488,7 @@ function mjSave() {
     _mjOk = res === 'OK';
     if (res === 'OK' && _dc) { try { _dcApplyToCard(_dc, params); } catch (_eDc) {} }
     if (res === 'OK') { try { _finStatus(j.id, j.client || _mjClient, params.status, j.status); } catch (_eFin) {} }   // v1159
-    if (pr.ok && pr.reopen) _ybReopenShow(j.id, pr.reopen); else showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' : 'שמירה: ' + res);
+    if (pr.ok && pr.reopen) _ybReopenShow(j.id, pr.reopen); else showToast(res === 'OK' ? '💾 ' + j.id + ' — נשמר' + (_jDay(params).miss && _mjDateISO(params.dateStart) ? ' · תאריך הסיום מולא לפי ההתחלה' : '') : 'שמירה: ' + res);
     // v1017: the subcontractor is saved AFTER the job (the server handles one request at a time; its cost sync reads the new status)
     if (res === 'OK' && _subQs) {
       return fetch(SHEETS_URL + '?action=setJobSub&jobId=' + encodeURIComponent(j.id) + '&client=' + encodeURIComponent(j.client || _mjClient) + _subQs)
@@ -7999,7 +8156,7 @@ function _hrMerge(p, ex) {   // ex = the sheet's hours → fixes prevMs; returns
   p._prevOk = true; p._sheetH = ex; return _hrLocal(p);
 }
 function _hrWrite(jobId, client, h, o) {
-  return fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&hours=' + h.toFixed(4) + '&dateStart=' + encodeURIComponent(o.start) + (o.done ? '&dateDone=' + encodeURIComponent(o.done) : '')).then(function(r) { return r.text(); });
+  return fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&hours=' + h.toFixed(4) + '&dateStart=' + encodeURIComponent(o.start) + (o.done ? '&dateDone=' + encodeURIComponent(o.done) : ''), { ybQ: 1 }).then(function(r) { return r.text(); });
 }
 function _hrQ() { var q = []; try { q = JSON.parse(localStorage.getItem('yb_hrQ') || '[]'); } catch (e) {} return Array.isArray(q) ? q : []; }
 function _hrQPut(q) { try { localStorage.setItem('yb_hrQ', JSON.stringify(q.slice(-30))); } catch (e) {} }
@@ -11613,9 +11770,9 @@ function _setProjectExpensesOn(i, val) {
       '&jobId=' + encodeURIComponent(p.jobId) +
       '&client=' + encodeURIComponent(p.jobClient || p.client || '') +
       '&expensesOn=' + encodeURIComponent(val))
-      .then(function(r){ return r.text(); })
+      .then(_svOk)
       .then(function(){ showToast(val==='client' ? '🏢 הוצאות → על הלקוח' : '👤 הוצאות → עלי'); })
-      .catch(function(){ showToast(val==='client' ? '🏢 הוצאות → על הלקוח' : '👤 הוצאות → עלי'); });
+      .catch(function(){ showToast('⚠️ השינוי לא נשמר בגיליון'); });
   } else {
     showToast(val==='client' ? '🏢 הוצאות → על הלקוח' : '👤 הוצאות → עלי');
   }
@@ -12162,7 +12319,7 @@ function _xpSetOn(v) {
   try { projects.forEach(function(p) { if (String(p.jobId) === String(mj.jobId) && (p.jobClient || p.client) === mj.client) { p._expensesOn = v; } }); saveState(); } catch (e) {}
   try { if (_expCache) _expCache[mj.jobId] = null; } catch (e2) {}
   fetch(SHEETS_URL + '?action=recalcJobCosts&jobId=' + encodeURIComponent(mj.jobId) + '&client=' + encodeURIComponent(mj.client) + '&expensesOn=' + encodeURIComponent(v))
-    .then(function(r) { return r.text(); }).then(function() { showToast(v === 'client' ? '🏢 הוצאות → על הלקוח' : '👤 הוצאות → עלי'); }).catch(function() { showToast('⚠️ שגיאת חיבור'); });
+    .then(_svOk).then(function() { showToast(v === 'client' ? '🏢 הוצאות → על הלקוח' : '👤 הוצאות → עלי'); }).catch(function() { showToast('⚠️ השינוי לא נשמר בגיליון'); });
 }
 function _xpAdd() {
   var mj = _xpMj; if (!mj) return;
@@ -12198,10 +12355,10 @@ function _xpDel(row) {
 function deleteExpense(i, row) {
   var p = projects[i]; if (!p) return;
   fetch(SHEETS_URL + '?action=deleteExpense&row=' + row)
-  .then(function(r){return r.json();}).then(function(){
+  .then(_svOk).then(function(){
     _expCache[p.jobId] = null;
     _loadExpenses(i);
-  });
+  }).catch(function() { showToast('⚠️ ההוצאה לא נמחקה'); _expCache[p.jobId] = null; _loadExpenses(i); });
 }
 // ── End Project Expenses ──────────────────────────────────────────────────
 
@@ -12861,7 +13018,7 @@ function _addExpenseToDoneJob() {
     '&link=' + encodeURIComponent(link) +
     '&receipt=' + encodeURIComponent(receipt) +
     (expOn ? '&expensesOn=' + encodeURIComponent(expOn) : ''))
-    .then(function(r){ return r.text(); })
+    .then(_svOk)
     .then(function(){
       var de = document.getElementById('editExpDesc'); if (de) de.value = '';
       var ae = document.getElementById('editExpAmt');  if (ae) ae.value = '';
@@ -12870,14 +13027,14 @@ function _addExpenseToDoneJob() {
       showToast('✓ הוצאה נוספה');
       _loadExpensesForEdit();
     })
-    .catch(function(){ showToast('שמירת הוצאה נכשלה'); });
+    .catch(function(){ showToast('⚠️ שמירת ההוצאה נכשלה'); });
 }
 
 function _deleteExpenseFromEdit(row) {
   if (!_editDoneJob) return;
   fetch(SHEETS_URL + '?action=deleteExpense&jobId=' + encodeURIComponent(_editDoneJob.id) +
     '&client=' + encodeURIComponent(_editDoneJob.client) + '&row=' + encodeURIComponent(row))
-    .then(function(r){ return r.text(); })
+    .then(_svOk)
     .then(function(){ showToast('✓ הוצאה נמחקה'); _loadExpensesForEdit(); })
     .catch(function(){ showToast('מחיקה נכשלה'); });
 }
@@ -12975,15 +13132,15 @@ function confirmSaveDoneJob() {
     '&hours=' + encodeURIComponent(hours) +
     '&po=' + encodeURIComponent(po);
 
-  var promises = [fetch(SHEETS_URL + params)];
+  var promises = [fetch(SHEETS_URL + params).then(_svOk)];
   // Update status separately if changed
   if (status !== (_editDoneJob.status||'')) {
     promises.push(fetch(SHEETS_URL + '?action=setStatus&rv=1&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent(status))
-      .then(function(r){ return r.text(); }).then(function(t){ var pr = _ybParseRv(t); if (pr.reopen) setTimeout(function(){ _ybReopenShow(jobId, pr.reopen); }, 600); if (pr.ok) _finStatus(jobId, client, status, 'בוצע'); }));   // v1037 · v1159
+      .then(function(r){ return r.text(); }).then(function(t){ var pr = _ybParseRv(t); if (!pr.ok) throw new Error(pr.err); if (pr.reopen) setTimeout(function(){ _ybReopenShow(jobId, pr.reopen); }, 600); if (pr.ok) _finStatus(jobId, client, status, 'בוצע'); }));   // v1037 · v1159
   }
   // Update hours separately
   if (hoursActual !== (_editDoneJob.hoursActual||'')) {
-    promises.push(fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&hours=' + encodeURIComponent(hoursActual)));
+    promises.push(fetch(SHEETS_URL + '?action=updateJob&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&hours=' + encodeURIComponent(hoursActual)).then(_svOk));
   }
 
   Promise.all(promises)
@@ -13106,7 +13263,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 293 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 293 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 293 ? '' : ' — האפליקציה מצפה ל-v293'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 294 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 294 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 294 ? '' : ' — האפליקציה מצפה ל-v294'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -13554,9 +13711,9 @@ function submitDayNote() {
   try { localStorage.setItem('yb_dayNotes', JSON.stringify(_dayNotes)); } catch(e) {}
   if (SHEETS_URL) {
     fetch(SHEETS_URL + '?action=addDayNote&note=' + encodeURIComponent(text) + '&date=' + encodeURIComponent(dateStr) + '&time=' + encodeURIComponent(timeStr))
-      .then(function(r) { return r.text(); })
+      .then(_svOk)
       .then(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה ביומן'); setTimeout(function() { _nsPull(true); }, 400); })
-      .catch(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ נשמר מקומית'); });
+      .catch(function() { btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('⚠️ ההערה נשמרה רק במכשיר הזה, לא בגיליון'); });
   } else {
     btn.textContent = '💾 שמור הערה'; btn.disabled = false; closeDayNote(); showToast('✓ הערה נשמרה');
   }
@@ -14186,7 +14343,7 @@ function _caspitLoadData() {
       return { id: j.jobId||j.id||'', client: j.client||'', desc: j.description||j.desc||'',
                grossProfit: parseFloat(j.grossProfit)||0,
                income: (function(){ var inc=parseFloat(j.income)||0; var pr=parseFloat(j.price)||0; var qty=parseFloat(j.qty)||1; return inc||(pr*qty)||0; })(),
-               po: j.poNumber||j.po||'', hours: j.hours||0 };
+               po: j.poNumber||j.po||'', hours: j.hours||0, dateStart: j.dateStart||'', dateEnd: j.dateEnd||'', st: j.jobStatus||(j.id?j.status:'')||'' };   // v1169
     });
   };
   _cpGet(SHEETS_URL + '?action=getInvoiceReadyJobs&_t=' + Date.now()).then(toJobs)
@@ -14587,7 +14744,7 @@ function _renderCaspitInvoiceTab() {
   }
 
   _caspitJobList = _caspitInvoiceJobs.map(function(j) {
-    return { id: j.id, client: j.client, gp: parseFloat(j.grossProfit)||0, income: parseFloat(j.income)||parseFloat(j.price)||parseFloat(j.grossProfit)||0, price: parseFloat(j.price)||0, qty: parseFloat(j.qty)||1, desc: j.desc||'', po: j.poNumber||j.po||'', dateEnd: j.dateEnd||'' };
+    return { id: j.id, client: j.client, gp: parseFloat(j.grossProfit)||0, income: parseFloat(j.income)||parseFloat(j.price)||parseFloat(j.grossProfit)||0, price: parseFloat(j.price)||0, qty: parseFloat(j.qty)||1, desc: j.desc||'', po: j.poNumber||j.po||'', dateEnd: j.dateEnd||'', dateStart: j.dateStart||'', st: j.st||'' };
   }).map(_cjApplyEdit);   // v1060
 
   var gm = function(m, l) { var on = (_caspitGroupMode === 'job') === (m === 'job'); return '<button type="button" id="cgrp-' + m + '" onclick="_caspitSetGroupMode(\'' + m + '\')" aria-pressed="' + on + '"' + (on ? ' class="on"' : '') + '>' + l + '</button>'; };
@@ -14599,6 +14756,9 @@ function _renderCaspitInvoiceTab() {
     if (_caspitSelected[_cjKey(job)]) _caspitSelected[_cjKey(job)] = job;   // v1151: the selection follows the list on the screen (row number, price)
     if (!groups[job.client]) { groups[job.client] = []; order.push(job.client); }
     groups[job.client].push(job);
+  });
+  order.forEach(function(c) {   // v1169: the job that ended first is first; no date = last
+    groups[c].sort(function(a, b) { var x = _cjDayISO(a), y = _cjDayISO(b); return x === y ? a._idx - b._idx : !x ? 1 : !y ? -1 : x < y ? -1 : 1; });
   });
   var sortedC = _caspitContacts.slice().sort(function(a,b){return (a.Name||'').localeCompare(b.Name||'');});
 
@@ -14646,6 +14806,11 @@ function _cjApplyEdit(job) {
 }
 function _cjMoney(n) { return '₪' + (Math.round((+n || 0) * 100) / 100).toLocaleString('he-IL'); }
 function _cjPct(orig, now) { if (!(orig > 0)) return ''; var p = Math.round((now - orig) / orig * 1000) / 10; return (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p) + '%'; }
+function _cjDayISO(job) { return _mjDateISO(job.dateEnd) || _mjDateISO(job.dateStart); }
+function _cjDayTxt(job) {   // v1169
+  if (job.dateEnd) return ' · <bdi>Ended ' + _cpE(job.dateEnd) + '</bdi>'; if (!job.dateStart) return '';
+  return ' · <bdi>Started ' + _cpE(job.dateStart) + '</bdi>' + (_jDay(job, job.st).miss ? ' <span style="color:#c43e00;font-weight:800;">no end date</span>' : '');
+}
 function _cjRowInner(job, sel) {
   var ed = job._ed, inc = job.income || 0, price;
   if (ed) {
@@ -14654,7 +14819,7 @@ function _cjRowInner(job, sel) {
   } else if (inc > 0) price = _cjMoney(inc);
   else price = '<input id="cprice' + job._idx + '" class="cp-in" type="number" inputmode="decimal" onclick="event.stopPropagation()" oninput="_cpBar()" dir="ltr" placeholder="₪ price" aria-label="Price" style="width:92px;border-color:#e53935;background:#fff5f5;">';
   return '<div id="cdot' + job._idx + '" class="cp-cb">' + (sel?'✓':'') + '</div>' +
-    '<div class="cp-t"><b>' + _cpE(job.desc||job.id) + '</b><small><bdi>' + _cpE(job.id) + '</bdi>' + (job.po ? ' · <bdi>PO ' + _cpE(job.po) + '</bdi>' : '') + (ed ? ' · <span style="color:#6a1b9a;font-weight:800;">edited</span>' : '') + '</small></div>' +
+    '<div class="cp-t"><b>' + _cpE(job.desc||job.id) + '</b><small><bdi>' + _cpE(job.id) + '</bdi>' + (job.po ? ' · <bdi>PO ' + _cpE(job.po) + '</bdi>' : '') + _cjDayTxt(job) + (ed ? ' · <span style="color:#6a1b9a;font-weight:800;">edited</span>' : '') + '</small></div>' +
     '<div class="cp-p">' + price + '</div>' +
     '<button type="button" class="cp-ed" onclick="event.stopPropagation();_cjEditOpen(' + job._idx + ')" aria-label="Edit price and description">✏️</button>';
 }
@@ -14831,7 +14996,7 @@ function _djFind(x) {   // → {yes: result} | {no: 1} | {unsure: 1}
 function _djSheet(x) {   // tell the sheet → Promise<bool>
   return fetch(SHEETS_URL + '?action=saveCaspitDocument&jobId=' + encodeURIComponent(x.jobs[0] ? x.jobs[0].id : '') + '&client=' + encodeURIComponent(x.client) +
     '&jobIds=' + encodeURIComponent(x.jobs.map(function(j) { return j.id; }).join(',')) + '&docId=' + encodeURIComponent(x.docId) + '&docNumber=' + encodeURIComponent(x.num || '') +
-    '&trxTypeId=' + x.trx + '&total=' + encodeURIComponent(x.total) + '&pdfLink=' + encodeURIComponent(x.pdf || '') + '&createdAt=' + encodeURIComponent(x.day) + (x.note ? '&note=' + encodeURIComponent(x.note) : ''))
+    '&trxTypeId=' + x.trx + '&total=' + encodeURIComponent(x.total) + '&pdfLink=' + encodeURIComponent(x.pdf || '') + '&createdAt=' + encodeURIComponent(x.day) + (x.note ? '&note=' + encodeURIComponent(x.note) : ''), { ybQ: 1 })
   .then(function(r) { return r.text(); }).then(function(t) {
     t = String(t).trim(); if (!/^OK/.test(t)) throw new Error(t);
     _djDrop(x); if (t !== 'OK') showToast('⚠️ Document ' + x.num + ' exists in Caspit. In the sheet: ' + t.slice(3), 9000);
@@ -15721,7 +15886,7 @@ function _addJobNote(key) {
   var note = (inp.value||'').trim(); if (!note) return;
   inp.disabled = true;
   fetch(SHEETS_URL + '?action=addNote&jobId=' + encodeURIComponent(ctx.jobId) + '&client=' + encodeURIComponent(ctx.client) + '&note=' + encodeURIComponent(note))
-    .then(function(r){ return r.text(); })
+    .then(_svOk)
     .then(function(){ inp.value = ''; inp.disabled = false; _loadJobNotes(key); showToast('✓ הערה נוספה'); })
     .catch(function(e){ inp.disabled = false; showToast('⚠️ ' + e.message); });
 }
@@ -15894,7 +16059,7 @@ function toggleLatestNotes() {
 function markNoteJobDone(jobId, client, idx) {
   var row = document.getElementById('lnote_' + idx); if (!row) return;
   var cb = row.querySelector('.lnoteCb'); if (cb) { cb.style.background = '#2e7d32'; cb.style.borderColor = '#2e7d32'; cb.textContent = '✓'; }
-  fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent('בוצע'))
+  fetch(SHEETS_URL + '?action=setStatus&jobId=' + encodeURIComponent(jobId) + '&client=' + encodeURIComponent(client) + '&status=' + encodeURIComponent('בוצע')).then(_svOk)
     .then(function(){
       showToast('✓ ' + jobId + ' → בוצע');
       setTimeout(function(){ if (row) { row.style.transition = 'opacity .3s'; row.style.opacity = '0'; setTimeout(function(){ if (row && row.parentNode) row.parentNode.removeChild(row); }, 300); } }, 400);
@@ -20360,7 +20525,7 @@ function _ybLoadProfile() {
     return false;
   }).catch(function() { return false; });
 }
-var _PROF_TITLES = { personal: ['👤', 'Personal Info', 'Name · mail · country · phone'], business: ['🏢', 'Business Info', 'Title · role · what you do · address'],
+var _PROF_TITLES = { errors: ['⚠️', 'Error log', 'Saves that failed on this device'], personal: ['👤', 'Personal Info', 'Name · mail · country · phone'], business: ['🏢', 'Business Info', 'Title · role · what you do · address'],
                      security: ['🔐', 'Security', 'Password · 2-step verification'], accounts: ['📊', 'Accounts', 'Goal per hour · hours · workers'], data: ['🗂', 'Data', 'Invoices · sketches · Google Sheet'] };
 function openProfile(section) {
   try { closeSetupDrawer(); } catch (e) {}
@@ -20372,6 +20537,7 @@ function openProfile(section) {
   document.getElementById('profileOverlay').style.display = 'flex';
   var body = document.getElementById('profileBody');
   body.innerHTML = '<div style="text-align:center;color:#aaa;padding:40px 0;">Loading…</div>';
+  if (_profSection === 'errors') { _errLoad(); return; }   // v1168
   if (_profSection === 'data') { _dataLoad(); return; }   // v1081: no profile needed
   _ybLoadProfile().then(function() { _profRender(); });
 }
@@ -21282,12 +21448,13 @@ function _fParseDate(str) {
   if (y < 100) y += 2000;
   return new Date(y, mo, d);
 }
+function _fDay(job, key) { return ((key === 'done' || key === 'invoices') && _fParseDate(job.dateEnd)) || _fParseDate(job.dateStart); }   // v1169
 function _fApply(jobs, key) {
   var f = _fGet(key);
   var result = jobs.filter(function(job) {
     if (f.clients.length > 0 && f.clients.indexOf(job.client) === -1) return false;
     if (!f.time && !f.waiting) return true;
-    var d = _fParseDate(job.dateStart);
+    var d = _fDay(job, key);
     if (!d) return !(f.time || f.waiting); // no date: exclude if time/waiting filter active
     var age = Date.now() - d.getTime();
     if (f.waiting && age < 14*86400000) return false;
@@ -21314,7 +21481,7 @@ function _fApply(jobs, key) {
       });
     } else {
       result.sort(function(a, b) {
-        var da = _fParseDate(a.dateStart), db = _fParseDate(b.dateStart);
+        var da = _fDay(a, key), db = _fDay(b, key);
         if (!da && !db) return 0;
         if (!da) return 1; if (!db) return -1;
         return f.sort === 'asc' ? da - db : db - da;
@@ -21377,7 +21544,7 @@ function _fClearAndRender(key) { _fClear(key); if (_fRerenders[key]) _fRerenders
 
 var toastTimer = null;
 function showToast(msg, ms) {   // v1163: long messages wrap, and the time asked for is kept
-  const t = document.getElementById('toast');
+  const t = document.getElementById('toast'); if (/⚠|נכשל|Failed|^Error|^שמירה: |^Invoice status: |^Delete note: /.test(String(msg))) { _svWarnAt = Date.now(); ms = Math.max(+ms || 0, 6000); }   // v1168
   t.textContent = msg; t.style.display = 'block';
   t.style.transform = 'translateX(-50%) translateY(0)';
   clearTimeout(toastTimer);
@@ -22026,7 +22193,7 @@ function _ajPut(st, x) {   // x = {desc, date, amt, pic: () → Promise<{blob, t
       return _xrUploadP({ jobId: j.id, client: j.client }, p).then(function(u) { st.url = u; return u; });
     }).then(function(url) {
       st.last = { job: j, desc: x.desc, amt: x.amt, url: url, uniq: !!st.url && url === st.url, t: Date.now(), pd: pd };
-      return fetch(SHEETS_URL + '?action=addExpense' + q + '&date=' + enc(x.date) + '&category=' + enc(st.cat) + '&desc=' + enc(x.desc) + '&amount=' + x.amt + '&receipt=' + enc(url) + '&expensesOn=' + st.on).then(_skJson)
+      return fetch(SHEETS_URL + '?action=addExpense' + q + '&date=' + enc(x.date) + '&category=' + enc(st.cat) + '&desc=' + enc(x.desc) + '&amount=' + x.amt + '&receipt=' + enc(url) + '&expensesOn=' + st.on, { ybQ: 1 }).then(_skJson)
         .then(function(d) { if (!d || !d.ok) throw new Error((d && d.error) || 'ההוצאה לא נשמרה'); })
         .catch(function(e) { return _ajSeen(st).catch(function() { return false; }).then(function(ok) { if (!ok) throw e; }); });
     }).then(function() { return st.last; });
