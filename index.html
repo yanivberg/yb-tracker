@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1171</title>
+<title>י.ב.אחזקות — v1173</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -622,7 +622,7 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1171
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1173
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
 Apps Script: AKfycbxqbXK…exec (v295 expected — see the status line below)
@@ -632,6 +632,16 @@ Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v34 · app1.caspit.biz)
 
 ─────────────────
 CHANGELOG (recent)
+─────────────────
+v1173 · 31/12/2026 · Apps Script נשאר v295 (v1173 כולל את v1037–v1172)
+• סטופר: ✏️ ליד הזמן, כמו בכרטיס העבודה: 15− 5− 5+ 15+ או הקלדת זמן. עובד כשהשעון רץ וגם בהשהיה
+• אי אפשר לרדת מתחת לזמן שכבר נשמר בגיליון
+• בשמירה נרשמת בעבודה הערה עם הזמן לפני ואחרי התיקון
+─────────────────
+v1172 · 31/12/2026 · Apps Script נשאר v295 (v1172 כולל את v1037–v1171)
+• הצעת מחיר חדשה, חלון המייל: אי אפשר ללחוץ "שלח" בלי מייל לקוח תקין ובלי כותרת עבודה. מה שחסר מסומן באדום
+• "דלג" שואל קודם, אם חסר משהו. הצעה בלי מייל מסומנת "חסר מייל לקוח"
+• מייל שלא נשמר עדיין באפליקציה נלקח מאיש הקשר בכספית, ואפשר לשנות אותו
 ─────────────────
 v1171 · 31/12/2026 · דורש Apps Script v295 (v1171 כולל את v1037–v1170)
 • יומן: אפשר לערוך הערה. לחיצה על + ליד ההערה ← ✏️ ערוך. גם בכרטיס "הערות להיום". הטקסט משתנה גם בתכנית היום
@@ -718,7 +728,7 @@ v1161 · 29/12/2026 · דורש Apps Script v286 (v1161 כולל את v1037–v1
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1171</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1173</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -2663,7 +2673,7 @@ function _vsRestore() {
     if (has('ptTimer') && _preTimer.jobId) openPreTimerOverlay();
     var pr = has('profile'); if (pr) { openProfile(pr.st.section); _vsApply(pr.f); }
     var ie = has('invExp'); if (ie && ie.st.client) { window._lastInvoiceClient = ie.st.client; window._lastInvoiceJobs = ie.st.jobs || []; window._lastInvoiceNums = ie.st.nums || []; _showInvoiceExpenseStep(); }
-    var qm = has('qMail'); if (qm && qm.st.ctx) { var c = qm.st.ctx; _composeAndEmailQuote(c.docId, c.docNum, c.client, ''); _qmSubjDirty = !!qm.st.sd; _qmBodyDirty = !!qm.st.bd; _vsApply(qm.f); }
+    var qm = has('qMail'); if (qm && qm.st.ctx) { var c = qm.st.ctx; _composeAndEmailQuote(c.docId, c.docNum, c.client, ''); _qmSubjDirty = !!qm.st.sd; _qmBodyDirty = !!qm.st.bd; _vsApply(qm.f); _qmBtn(); }
     var qs = has('qSend'); if (qs && qs.st.ctx) { _qsOpen(qs.st.ctx); _vsApply(qs.f); }
     if (v.length) showToast('↩️ חזרת למקום שהיית בו');
   } catch (e) { _vsRestoring = false; }
@@ -3445,7 +3455,7 @@ function savePQEdit(idx, jobId, client, oldDocNumber) {
     var docNumber  = result.number || result.DocumentNumber || (result.rawResponse && result.rawResponse.Number) || '';
     var docId      = result.documentId || result.Id || (result.rawResponse && result.rawResponse.DocumentId) || '';
     // v923: strip Caspit's auto-filled line Details, THEN email the cleaned PDF via Gmail (AS emailQuote).
-    _clearCaspitLineDetails(result).then(function(){ _composeAndEmailQuote(docId, docNumber, client, desc); });  // v982: desc = the quote line description, prefills כותרת העבודה
+    _clearCaspitLineDetails(result).then(function(){ _composeAndEmailQuote(docId, docNumber, client, desc, _caspitContacts.filter(function(c) { var k = c.Id || c.ContactId; return k && k === _caspitMatchMap[client]; })[0]); });  // v982: desc = the quote line description, prefills כותרת העבודה
     var note       = oldDocNumber ? 'Updated quote — replaces ' + oldDocNumber : 'Updated quote';
 
     // Step 3: Write back to sheet + log to Caspit Documents
@@ -6880,7 +6890,7 @@ function tick() {
 var _teProj = null, _teDraft = 0;
 function _teOpen() { return !!(_teProj && projects.indexOf(_teProj) !== -1 && !_teProj.done); }
 function _teTodayMs(p) { var ms = p.totalMs || 0; if (p.active && p.activeStart) ms += Date.now() - p.activeStart; return ms; }
-function _teParse(str) {
+function _teParse(str, max) {   // v1173: max = the longest time allowed (24 hours, the stopwatch: 100)
   var s = String(str == null ? '' : str).replace(/[\u200e\u200f\u202a-\u202e\s]/g, '');
   if (!s) return null;
   var h, mi, m = s.match(/^(\d{1,2})[:.,](\d{1,2})$/);
@@ -6889,7 +6899,7 @@ function _teParse(str) {
   else if (/^\d{3,4}$/.test(s)) { h = parseInt(s.slice(0, -2), 10); mi = parseInt(s.slice(-2), 10); if (mi > 59) return null; }
   else return null;
   var ms = (h * 60 + mi) * 60000;
-  return ms > 24 * 3600000 ? null : ms;
+  return ms > (max || 24 * 3600000) ? null : ms;
 }
 function _tePreviewText(valid) {
   if (!_teProj) return '';
@@ -14191,7 +14201,7 @@ function _quoteMailBody(greeting, name, orderedBy, jobTitle){
          'תודה\n' +
          'יניב';
 }
-function _composeAndEmailQuote(docId, docNum, client, jobTitle) {
+function _composeAndEmailQuote(docId, docNum, client, jobTitle, contact) {   // v1172: contact = the Caspit contact, for his email
   var tpl = _quoteMailTemplateFor(client);
   var greeting = tpl ? tpl.greeting : '';
   var name     = tpl ? tpl.name : String(client || '').trim();
@@ -14216,19 +14226,19 @@ function _composeAndEmailQuote(docId, docNum, client, jobTitle) {
           '<input id="qmGreeting" value="' + _qmEsc(greeting) + '" oninput="_qmRefresh()" placeholder="ריקי" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">עבור (בגוף ובכותרת)</div>' +
           '<input id="qmName" value="' + _qmEsc(name) + '" oninput="_qmRefresh()" placeholder="גולמט" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
-        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">כותרת העבודה <span style="font-weight:400;color:#aaa;">(רשות — ריק = בלי השורה)</span></div>' +
-          '<input id="qmJobTitle" value="' + _qmEsc(jobT) + '" oninput="_qmRefresh()" placeholder="לקיבוע מכסה ביוב מבטון..." style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
+        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">כותרת העבודה <span style="font-weight:400;color:#c62828;">(חובה)</span></div>' +
+          '<input id="qmJobTitle" value="' + _qmEsc(jobT) + '" oninput="_qmRefresh()" placeholder="לקיבוע מכסה ביוב מבטון..." style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"><div id="qmJobTitleErr" style="display:none;font-size:12px;color:#c62828;margin-top:4px;">צריך כותרת עבודה</div></div>' +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">ההצעה הוזמנה על ידי <span style="font-weight:400;color:#aaa;">(רשות — ריק = בלי השורה)</span></div>' +
           '<input id="qmOrderedBy" value="" oninput="_qmRefresh()" placeholder="שם המזמין..." style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
-        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">📤 מייל הלקוח <span style="font-weight:400;color:#aaa;">(לשליחה אחרי שבדקת — נשמר ללקוח)</span></div>' +
-          '<input id="qmTo" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + _qmEsc(_qsToFor(client)) + '" placeholder="name@company.co.il" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:ltr;text-align:left;"></div>' +
+        '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">📤 מייל הלקוח <span style="font-weight:400;color:#aaa;">(<span style="color:#c62828;">חובה</span> · לשליחה אחרי שבדקת, נשמר ללקוח)</span></div>' +
+          '<input id="qmTo" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + _qmEsc(_qsToFor(client) || _qmCaspitMail(contact)) + '" oninput="_qmBtn()" placeholder="name@company.co.il" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:ltr;text-align:left;"><div id="qmToErr" style="display:none;font-size:12px;color:#c62828;margin-top:4px;">צריך מייל לקוח תקין</div></div>' +
         '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">נושא</div>' +
           '<input id="qmSubject" oninput="_qmSubjDirty=true" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;"></div>' +
         '<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:#555;margin-bottom:4px;">תוכן המייל</div>' +
           '<textarea id="qmBody" oninput="_qmBodyDirty=true" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;font-family:Heebo,sans-serif;box-sizing:border-box;direction:rtl;line-height:1.6;resize:vertical;"></textarea></div>' +
         '<div style="font-size:11px;color:#999;margin-bottom:12px;line-height:1.6;">📎 מצורפת הצעת המחיר (PDF) · נשלח קודם אליך לבדיקה: yanivberg@icloud.com<br>אחרי הבדיקה: <b>📤 שלח ללקוח</b> בכרטיס במסך הראשי — בלי העברה (Forward).</div>' +
         '<div style="display:flex;gap:8px;">' +
-          '<button onclick="_sendQuoteMail()" style="flex:1;padding:13px;background:#6a1b9a;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✉️ שלח</button>' +
+          '<button id="qmSendBtn" onclick="_sendQuoteMail()" style="flex:1;padding:13px;background:#6a1b9a;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:Heebo,sans-serif;">✉️ שלח</button>' +
           '<button onclick="_skipQuoteMail()" style="padding:13px 16px;background:#f0f0f0;color:#555;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">דלג</button>' +
         '</div>' +
       '</div>' +
@@ -14236,7 +14246,18 @@ function _composeAndEmailQuote(docId, docNum, client, jobTitle) {
   ov.style.display = 'flex';
   _qmRefresh();
 }
+function _qmCaspitMail(c) { return String((c && c.Email) || '').split(/[;,\s]+/).filter(_qsValid)[0] || ''; }   // v1172: the first good address of the Caspit contact
+function _qmMiss() {   // v1172: the fields that must be filled → ids of those that are not
+  var v = function(id) { return ((document.getElementById(id) || {}).value || '').trim(); }, m = [];
+  if (!v('qmJobTitle')) m.push('qmJobTitle'); if (!_qsValid(v('qmTo'))) m.push('qmTo'); return m;
+}
+function _qmBtn(show) {   // the button looks off until all is filled; red marks come on a tap and go as soon as a field is right
+  var m = _qmMiss(), b = document.getElementById('qmSendBtn'); if (b) b.style.opacity = m.length ? '0.5' : '1';
+  ['qmJobTitle', 'qmTo'].forEach(function(id) { var i = document.getElementById(id), e = document.getElementById(id + 'Err'), bad = m.indexOf(id) !== -1; if (!i || !e || (bad && !show)) return; i.style.borderColor = bad ? '#c62828' : '#ddd'; e.style.display = bad ? 'block' : 'none'; });
+  return m;
+}
 function _qmRefresh(){
+  _qmBtn();
   var g = (document.getElementById('qmGreeting') || {}).value || '';
   var n = (document.getElementById('qmName') || {}).value || '';
   var subj = document.getElementById('qmSubject');
@@ -14249,6 +14270,7 @@ function _qmRefresh(){
 }
 function _sendQuoteMail(){
   if (!_quoteMailCtx) return;
+  var miss = _qmBtn(true); if (miss.length) { var fi = document.getElementById(miss[0]); fi.scrollIntoView({ block: 'center' }); fi.focus(); return; }   // v1172
   var ctx = _quoteMailCtx;
   var g = ((document.getElementById('qmGreeting') || {}).value || '').trim();
   var n = ((document.getElementById('qmName') || {}).value || '').trim();
@@ -14269,6 +14291,8 @@ function _sendQuoteMail(){
   _qsAdd({ docId: ctx.docId, docNum: ctx.docNum, client: ctx.client, to: _qsValid(toC) ? toC : '', subject: subject, body: body });   // v1075
 }
 function _skipQuoteMail(){
+  var miss = _quoteMailCtx ? _qmMiss() : [];   // v1172
+  if (miss.length && !confirm('להמשיך בלי ' + miss.map(function(k) { return k === 'qmTo' ? 'מייל לקוח' : 'כותרת עבודה'; }).join(' ובלי ') + '?')) { _qmBtn(true); return; }
   var ctx = _quoteMailCtx; _quoteMailCtx = null;
   // v1075: keep what the box showed for the client email (the review copy still uses the old default)
   var subjS = ((document.getElementById('qmSubject') || {}).value || '').trim();
@@ -15647,7 +15671,7 @@ function _doCreateCaspitQuote(rowData, contactId, sheetClient) {
         // have no single "job title", so the first line is the sensible default and stays editable.
         var _eqTitle = '';
         try { _eqTitle = (lines && lines[0] && (lines[0].ProductName || '')) || ''; } catch (_e) { _eqTitle = ''; }
-        _composeAndEmailQuote(_eqId, _eqNum, sheetClient, _eqTitle);
+        _composeAndEmailQuote(_eqId, _eqNum, sheetClient, _eqTitle, selectedContact);
       });
       // Update status on the saved/updated rows. In the reuse path jobIds ARE the original
       // pending rows, so this one block covers them — the separate _pendingQuoteIds pass that
@@ -18759,7 +18783,7 @@ function _ptJobHtml() {   // the job it belongs to
   return '<div style="background:#f5f7f8;border-radius:11px;padding:9px 11px;"><div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;"><span style="font-size:12px;font-weight:900;color:#fff;background:' + ((cc && cc.solid) || '#546e7a') + ';border-radius:6px;padding:2px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + e(t.client || '—') + '</span><span style="flex:none;font-size:12.5px;font-weight:700;color:#546e7a;">' + (t.isNew ? 'New project' : '<bdi>' + e(t.jobId) + '</bdi>') + '</span></div><div style="font-size:16.5px;font-weight:900;color:#17242b;line-height:1.35;overflow-wrap:anywhere;">' + e(t.desc || t.jobId || '') + '</div></div>';
 }
 function _ptCardHtml(k) {   // k: 'setup' | 'day' = the card on the page · 'win' (v1156) = the timer window, the same details + reset
-  var w = k === 'win', t = _preTimer, on = !!t.active, min = !w && _ptMin(), e = _geEsc, quick = !!t.isQuick, sv = _ptAllSaved(), L = t.sk || [], F = 'font-family:Heebo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;', nm = quick ? 'Unnamed' : (t.desc || t.jobId || '');
+  var w = k === 'win', t = _preTimer, on = !!t.active, min = !w && _ptMin(), e = _geEsc, quick = !!t.isQuick, sv = _ptAllSaved() && !_ptEdNote(), L = t.sk || [], F = 'font-family:Heebo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;', nm = quick ? 'Unnamed' : (t.desc || t.jobId || '');
   var ic = function(s, js, lab) { return '<button type="button" onclick="event.stopPropagation();' + js + '" aria-label="' + lab + '" style="flex:none;width:40px;height:34px;border:none;border-radius:9px;background:#eceff1;color:#455a64;font-size:13px;font-weight:800;' + F + '">' + s + '</button>'; };
   var dot = '<i aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:' + (on ? '#00a383' : '#b0bec5') + ';' + (on ? 'animation:blink 1.2s infinite;' : '') + '"></i>';
   var bt = function(s, js, main, dis) { return '<button type="button" onclick="' + js + '"' + (dis ? ' disabled' : '') + ' style="flex:' + (main ? 1.3 : 1) + ';min-width:0;min-height:48px;border-radius:12px;padding:0 3px;font-size:min(15px,4vw);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + F + (main ? 'background:#f0c020;color:#111;border:none;' : 'background:#fff;color:#263238;border:1.5px solid #b0bec5;') + (dis ? 'opacity:.6;' : '') + '">' + s + '</button>'; };
@@ -18771,8 +18795,10 @@ function _ptCardHtml(k) {   // k: 'setup' | 'day' = the card on the page · 'win
   var job = quick ? '<div style="font-size:17px;font-weight:900;color:#607d8b;">' + nm + '</div>' : _ptJobHtml();
   var sb = document.getElementById('preTimerSaveBtn'), busy = !!(sb && sb.disabled), since = _ptSince(), wait = L.filter(function(x) { return !x.j; }).length;
   return head + '<div style="padding:2px 14px 14px;">' + job +
-    (w ? '<div style="text-align:center;margin:8px 0 12px;direction:ltr;"><div data-ptt style="font-size:min(62px,16vw);line-height:1.1;font-weight:900;color:#17242b;font-variant-numeric:tabular-nums;"></div><div style="font-size:12.5px;font-weight:700;color:#607d8b;">' + since + '</div></div>' :
-    '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:5px 0 8px;"><button type="button" onclick="openPreTimerOverlay()" aria-label="Open the timer window" data-ptt style="border:none;background:none;padding:0;font-size:min(44px,11.4vw);line-height:1.15;font-weight:900;color:#17242b;direction:ltr;font-variant-numeric:tabular-nums;' + F + '"></button><span style="flex:none;font-size:12.5px;font-weight:700;color:#607d8b;direction:ltr;">' + since + '</span></div>') +
+    (w ? '<div style="text-align:center;margin:8px 0 12px;direction:ltr;"><div data-ptt style="font-size:min(62px,16vw);line-height:1.1;font-weight:900;color:#17242b;font-variant-numeric:tabular-nums;"></div><div style="font-size:12.5px;font-weight:700;color:#607d8b;">' + since + '</div>' + (_ptEdOn(k) ? '' : '<button type="button" onclick="_ptEdOpen(\'win\')" style="min-height:40px;margin-top:6px;border:none;border-radius:10px;background:#eceff1;color:#37474f;font-size:13.5px;font-weight:800;padding:0 16px;' + F + '">✏️ Edit time</button>') + '</div>' :
+    '<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:5px 0 8px;"><button type="button" onclick="openPreTimerOverlay()" aria-label="Open the timer window" data-ptt style="border:none;background:none;padding:0;font-size:min(44px,11.4vw);line-height:1.15;font-weight:900;color:#17242b;direction:ltr;font-variant-numeric:tabular-nums;' + F + '"></button><button type="button" onclick="_ptEdOpen(\'' + k + '\')" aria-label="Edit the time" style="flex:none;align-self:center;width:42px;height:40px;margin-right:auto;border:none;border-radius:10px;background:#eceff1;font-size:15px;padding:0;' + F + '">✏️</button><span style="flex:none;font-size:12.5px;font-weight:700;color:#607d8b;direction:ltr;">' + since + '</span></div>') +
+    (_ptEdOn(k) ? _ptEdHtml(k) : '') +
+    (t.ed && t.ed.length ? '<div style="font-size:12.5px;font-weight:700;color:#607d8b;margin:-4px 0 8px;direction:ltr;overflow-wrap:anywhere;">✏️ Edited by hand: ' + t.ed.map(function(x) { return formatMsHHMM(x[0]) + ' → ' + formatMsHHMM(x[1]); }).join(', ') + '</div>' : '') +
     (+t.savedMs > 0 ? '<div style="font-size:12.5px;font-weight:800;color:#2e7d32;margin:-4px 0 8px;direction:ltr;">✓ ' + _formatPreTimer(+t.savedMs) + ' saved to ' + e(t.jobId) + '</div>' : '') +
     '<textarea id="ptN-' + k + '" rows="2" dir="auto" aria-label="Notes" placeholder="📝 Notes…" oninput="_ptNotesInput(this.value)" style="width:100%;box-sizing:border-box;display:block;padding:10px 12px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:Heebo,sans-serif;line-height:1.45;resize:vertical;background:#fff;color:#17242b;"></textarea>' +
     '<div style="display:flex;gap:9px;align-items:center;margin:9px 0 11px;direction:rtl;overflow-x:auto;padding:' + (L.length ? '6px 6px 2px' : '0') + ';">' + L.map(_ptPic).join('') +
@@ -18781,16 +18807,67 @@ function _ptCardHtml(k) {   // k: 'setup' | 'day' = the card on the page · 'win
     '<div style="display:flex;gap:8px;direction:ltr;">' + bt(on ? '⏸ Pause' : '▶ ' + (_preTimerMs() ? 'Resume' : 'Start'), 'togglePreTimer()', true) + (w ? '<button type="button" onclick="resetPreTimer()" aria-label="Reset to 00:00:00" style="flex:0 0 54px;min-height:48px;border:1.5px solid #b0bec5;border-radius:12px;background:#fff;color:#263238;font-size:18px;font-weight:900;' + F + '">↺</button></div><div style="display:flex;gap:8px;direction:ltr;margin-top:8px;">' : '') + (quick ? bt('⏹ Stop', '_ptQuickStop()') + bt('🔗 Attach', '_ptAttach(false)') : bt(busy ? '⏳ Saving…' : sv ? '✓ Saved' : '💾 Save', 'savePreTimerToSheet()', false, busy || sv)) + '</div>' + (w ? '<button type="button" onclick="clearPreTimer()" style="display:block;margin:10px auto 0;min-height:40px;border:none;background:none;color:#b71c1c;font-size:13.5px;font-weight:800;padding:0 14px;' + F + '">Remove the stopwatch</button>' : '') + '</div>';
 }
 function _ptCards(force) {   // from the half-second tick: draws only when something other than the clock changed
-  var t = _preTimer, sb = document.getElementById('preTimerSaveBtn'), sig = !t.jobId ? '' : JSON.stringify([t.jobId, t.client, t.desc, !!t.isNew, !!t.isQuick, !!t.active, !!_preTimerMs(), _ptMin(), _ptSince(), +t.savedMs || 0, _ptAllSaved(), !!(sb && sb.disabled), (t.sk || []).map(function(x) { return [x.id, x.j, !!_nkMap()[x.c || '#' + x.id]]; })]);
+  var t = _preTimer, sb = document.getElementById('preTimerSaveBtn'), sig = !t.jobId ? '' : JSON.stringify([t.jobId, t.client, t.desc, !!t.isNew, !!t.isQuick, !!t.active, !!_preTimerMs(), _ptMin(), _ptSince(), +t.savedMs || 0, _ptAllSaved(), !!(sb && sb.disabled), t.ed || 0, _pte && _ptEdOn(_pte.k) ? _pte.k : '', (t.sk || []).map(function(x) { return [x.id, x.j, !!_nkMap()[x.c || '#' + x.id]]; })]);
   ['setup', 'day', 'win'].forEach(function(k) {
     var el = document.getElementById('ptCard-' + k); if (!el) return;
     if (force || _ptc.sig[k] !== sig) {
-      _ptc.sig[k] = sig; var a = document.activeElement, sel = a && a.id === 'ptN-' + k ? [a.selectionStart, a.selectionEnd] : null;
+      _ptc.sig[k] = sig; var a = document.activeElement, sel = a && a.id === 'ptN-' + k ? [a.selectionStart, a.selectionEnd] : null, inE = a && a.id === 'ptE-' + k;
       el.style.display = sig ? 'block' : 'none'; el.innerHTML = sig ? _ptCardHtml(k) : ''; var n = document.getElementById('ptN-' + k);
+      if (inE && (inE = document.getElementById('ptE-' + k))) inE.focus({ preventScroll: true });
       if (n) { n.value = t.notes || ''; if (sel) { n.focus({ preventScroll: true }); try { n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
     }
     if (sig) { var c = el.querySelector('[data-ptt]'), s = _formatPreTimer(_preTimerMs()); if (c && c.textContent !== s) c.textContent = s; }
   });
+  _ptEdPrev();
+}
+// ── v1173: edit the stopwatch's time by hand, like the job card (✏️ → −15 −5 +5 +15 or a typed time). _pte = the open editor: k = its card, d = the new time, s = the text in the box.
+// Never below what the sheet already has. _preTimer.ed = [[before, after]] since the last save → one line in the job's notes at the save.
+var _pte = null, _PT_MAX = 100 * 3600000 - 60000;
+function _ptEdOn(k) { return !!(_pte && _pte.k === k && _pte.id === _preTimer.jobId); }
+function _ptEdMin() { return Math.floor((+_preTimer.savedMs || 0) / 60000) * 60000; }
+function _ptEdBusy() { var b = document.getElementById('preTimerSaveBtn'); if (!_ptPriceBusy && !(b && b.disabled)) return false; showToast('⏳ Saving now, try again in a moment'); return true; }
+function _ptEdOpen(k) {
+  if (!_preTimer.jobId || _ptEdOn(k)) { _ptEdClose(); return; }
+  if (_ptEdBusy()) return;
+  var d = Math.min(Math.floor(_preTimerMs() / 60000) * 60000, _PT_MAX); _pte = { k: k, id: _preTimer.jobId, d: d, s: formatMsHHMM(d) }; _ptCards(true);
+}
+function _ptEdClose() { _pte = null; _ptCards(true); }
+function _ptEdType(v) { if (!_pte) return; _pte.s = v; _pte.d = _teParse(v, _PT_MAX); _ptEdPrev(); }   // d = null: not a time
+function _ptEdNudge(m) {
+  if (!_pte) return; var d = _pte.d === null ? Math.floor(_preTimerMs() / 60000) * 60000 : _pte.d;
+  _pte.d = Math.max(_ptEdMin(), Math.min(d + m * 60000, _PT_MAX)); _pte.s = formatMsHHMM(_pte.d);
+  var i = document.getElementById('ptE-' + _pte.k); if (i) i.value = _pte.s; _ptEdPrev();
+}
+function _ptEdPrev() {   // "00:40 → 01:10 (+30 min)", or what is wrong
+  var el = _pte && document.getElementById('ptEP-' + _pte.k); if (!el) return;
+  var b = Math.floor(_preTimerMs() / 60000) * 60000, d = _pte.d, n = d === null ? 0 : Math.round((d - b) / 60000), bad = d === null ? 'Not a time' : d < _ptEdMin() ? formatMsHHMM(_ptEdMin()) + ' is already saved' : '';
+  var s = bad ? '⚠️ ' + bad : formatMsHHMM(b) + ' → ' + formatMsHHMM(d) + (n ? ' (' + (n > 0 ? '+' : '−') + Math.abs(n) + ' min)' : '');
+  if (el.textContent !== s) { el.textContent = s; el.style.color = bad ? '#c62828' : '#37474f'; }
+}
+function _ptEdSave() {
+  if (!_pte || _pte.id !== _preTimer.jobId) { _ptEdClose(); return; }
+  if (_ptEdBusy()) return;
+  if (_pte.d === null || _pte.d < _ptEdMin()) { _ptEdPrev(); showToast(_pte.d === null ? '⚠️ Not a time. For example 01:40' : '⚠️ ' + formatMsHHMM(_ptEdMin()) + ' is already saved to ' + _preTimer.jobId + '. The time cannot be less.'); return; }
+  var t = _preTimer, now = Date.now(), was = _preTimerMs(), d = _pte.d;
+  if (Math.floor(was / 60000) * 60000 === d) { _ptEdClose(); return; }
+  t.ms = Math.max(d, +t.savedMs || 0); t.start = t.active ? now : null;   // the saved time has seconds, the typed one has not
+  (t.ed = t.ed || []).push([was, d]);
+  _pte = null; _savePreTimer(); _ptCards(true);
+  showToast('✓ ' + formatMsHHMM(was) + ' → ' + formatMsHHMM(d));
+}
+function _ptEdOpenNow() {   // a save with the editor still open → finish the edit first
+  if (!_pte || _pte.id !== _preTimer.jobId) return false;
+  showToast('✏️ Save or cancel the time edit first'); var i = document.getElementById('ptE-' + _pte.k); if (i) i.scrollIntoView({ block: 'center' }); return true;
+}
+function _ptEdNote() { var l = _preTimer.ed || []; return l.length ? '⏱ זמן השעון תוקן ידנית: ' + l.map(function(x) { return 'מ-' + formatMsHHMM(x[0]) + ' ל-' + formatMsHHMM(x[1]); }).join(', ') : ''; }
+function _ptEdHtml(k) {
+  var F = 'font-family:Heebo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;';
+  var nb = function(m) { return '<button type="button" onclick="_ptEdNudge(' + m + ')" aria-label="' + (m > 0 ? 'Add ' : 'Take off ') + Math.abs(m) + ' minutes" style="flex:1;min-width:0;min-height:44px;border:1.5px solid #b0bec5;border-radius:10px;background:#fff;color:#17242b;font-size:15px;font-weight:900;padding:0;' + F + '">' + (m > 0 ? '+' : '−') + Math.abs(m) + '</button>'; };
+  return '<div style="background:#f5f7f8;border:1.5px solid #cfd8dc;border-radius:12px;padding:10px;margin:0 0 10px;direction:ltr;text-align:left;"><div style="font-size:12.5px;font-weight:800;color:#546e7a;margin-bottom:7px;">✏️ Edit time (minutes)</div>' +
+    '<div style="display:flex;gap:6px;margin-bottom:8px;">' + nb(-15) + nb(-5) + nb(5) + nb(15) + '</div>' +
+    '<div style="display:flex;gap:9px;align-items:center;"><input id="ptE-' + k + '" type="text" inputmode="numeric" autocomplete="off" aria-label="The new time" value="' + _geEsc(_pte.s) + '" onfocus="this.select()" oninput="_ptEdType(this.value)" onkeydown="if(event.key===\'Enter\')_ptEdSave()" style="flex:none;width:92px;height:44px;box-sizing:border-box;border:1.5px solid #b0bec5;border-radius:10px;font-size:18px;font-weight:900;font-family:Heebo,sans-serif;text-align:center;background:#fff;color:#17242b;"><span id="ptEP-' + k + '" style="flex:1;min-width:0;font-size:13px;font-weight:700;color:#37474f;"></span></div>' +
+    '<div style="font-size:12px;color:#607d8b;margin:6px 0 9px;">You can type 140 for 01:40</div>' +
+    '<div style="display:flex;gap:6px;"><button type="button" onclick="_ptEdSave()" style="flex:2;min-height:44px;border:none;border-radius:10px;background:#1b5e20;color:#fff;font-size:15px;font-weight:900;' + F + '">Set time</button><button type="button" onclick="_ptEdClose()" style="flex:1;min-height:44px;border:1.5px solid #b0bec5;border-radius:10px;background:#fff;color:#37474f;font-size:14px;font-weight:800;' + F + '">Cancel</button></div></div>';
 }
 // ── its pictures ──
 function _ptTarget() { return _ptReal() ? { timer: 1, jobId: _preTimer.jobId, client: _preTimer.client } : { timer: 1 }; }
@@ -18961,6 +19038,7 @@ function _ptAttach(fromStop) {
   }
 }
 function _ptQuickStop() {
+  if (_ptEdOpenNow()) return;   // v1173
   if (_preTimer.active) { _preTimer.ms += Date.now() - _preTimer.start; _preTimer.start = null; _preTimer.active = false; _savePreTimer(); }
   _updatePreTimerUI();
   _ptAttach(true);
@@ -19089,7 +19167,7 @@ function togglePreTimer() {
 function resetPreTimer() {
   if (!confirm('Reset timer to 00:00:00?')) return;
   _preTimer.ms = 0;
-  _preTimer.start = _preTimer.active ? Date.now() : null; _preTimer.savedMs = 0; _preTimer.first = _preTimer.start;   // v1155
+  _preTimer.start = _preTimer.active ? Date.now() : null; _preTimer.savedMs = 0; _preTimer.first = _preTimer.start; delete _preTimer.ed; _pte = null;   // v1155 · v1173
   _savePreTimer();
   _updatePreTimerUI();
 }
@@ -19125,9 +19203,10 @@ function _ptClearNow(ask) {
 // v1033: Save to Sheet first asks for price × quantity when the job has none yet (new project: always; existing: checked in the sheet).
 var _ptPriceBusy = false;
 function savePreTimerToSheet() {
+  if (_ptEdOpenNow()) return;   // v1173
   if (_preTimer.isQuick) { _ptQuickStop(); return; }   // v1085: no details yet → ⏹ Stop asks New / Existing / discard
   if (!_preTimer.jobId || !SHEETS_URL || _ptPriceBusy) return;
-  if (_ptAllSaved() && !String(_preTimer.notes || '').trim()) { _ptSkFlush(); showToast('✓ Already saved to ' + _preTimer.jobId); return; }   // v1155
+  if (_ptAllSaved() && !String(_preTimer.notes || '').trim() && !_ptEdNote()) { _ptSkFlush(); showToast('✓ Already saved to ' + _preTimer.jobId); return; }   // v1155
   if (_preTimer.isNew) { _ptPriceOpen(); return; }
   var btn = document.getElementById('preTimerSaveBtn');
   _ptPriceBusy = true; btn.textContent = '⏳ בודק מחיר…'; btn.disabled = true;
@@ -19230,7 +19309,7 @@ function _ptDoSave(pq) {
                 .then(function(t) { if (String(t).trim() !== 'OK') throw new Error(t); });
             });
           }, Promise.resolve()); }).then(function() {
-            _preTimer.notes = ''; _savePreTimer(); _updatePreTimerUI(); extra.push('הערות נשמרו');
+            _preTimer.notes = ''; delete _preTimer.ed; _savePreTimer(); _updatePreTimerUI(); extra.push('הערות נשמרו');
           }).catch(function() { warn.push('ההערות לא נשמרו — הן נשארו בתיבה'); });
         }
         if (opts.setWaiting) {
@@ -19257,14 +19336,14 @@ function _ptDoSave(pq) {
 
   if (_preTimer.isNew) {
     // Create the job first, then save hours
-    var _ptSt = _preTimer.st || 'ממתין להצעה';
+    var _ptSt = _preTimer.st || 'ממתין להצעה', _ptNt = [String(_preTimer.notes || '').trim(), _ptEdNote()].filter(Boolean).join('\n');   // v1173: + the time edited by hand
     fetch(SHEETS_URL + '?action=addJob&client=' + encodeURIComponent(_preTimer.client) +
       '&desc=' + encodeURIComponent(_preTimer.desc) +
       '&st=' + encodeURIComponent(_ptSt) +
       '&ca=' + encodeURIComponent(_preTimer.cat || '') +
       '&po=' + encodeURIComponent(_preTimer.req || '') +
       (pq ? '&pr=' + encodeURIComponent(pq.pr) + '&qt=' + encodeURIComponent(pq.qt) : '') +   // v1033
-      (String(_preTimer.notes || '').trim() ? '&notes=' + encodeURIComponent(String(_preTimer.notes).trim()) : ''))   // v1032: the notes go in with the new job
+      (_ptNt ? '&notes=' + encodeURIComponent(_ptNt) : ''))   // v1032: the notes go in with the new job
       .then(function(r) { return r.text(); })
       .then(function(newId) {
         newId = newId.trim();
@@ -19272,6 +19351,7 @@ function _ptDoSave(pq) {
         _preTimer.jobId = newId;
         _preTimer.isNew = false;
         if (String(_preTimer.notes || '').trim()) _preTimer.notes = '';   // already written with the job
+        delete _preTimer.ed;   // v1173
         _savePreTimer();
         _updatePreTimerUI();
         // v1020: tags first, then the hours — the server handles one request at a time
@@ -19285,6 +19365,7 @@ function _ptDoSave(pq) {
       });
   } else {
     var _ptNoteLines = String(_preTimer.notes || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+    if (_ptEdNote()) _ptNoteLines.push(_ptEdNote());   // v1173
     doSaveHours(_preTimer.jobId, _preTimer.client, null, { notes: _ptNoteLines, setWaiting: true, pq: pq });   // v1032: ending → ממתין להצעה
   }
 }
