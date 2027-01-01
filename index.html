@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>י.ב.אחזקות — v1173</title>
+<title>י.ב.אחזקות — v1174</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -594,6 +594,8 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
         <span style="font-size:24px;flex-shrink:0;">👤</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Personal Info</div><div style="font-size:11px;color:#888;margin-top:1px;">Name · mail · country · phone</div></div></div>
       <div onclick="openProfile('business');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🏢</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Business Info</div><div style="font-size:11px;color:#888;margin-top:1px;">Title · role · what you do · address</div></div></div>
+      <div onclick="openProfile('clients');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">   <!-- v1174 -->
+        <span style="font-size:24px;flex-shrink:0;">🏭</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Clients</div><div style="font-size:11px;color:#888;margin-top:1px;">History · company research · people · notes</div></div></div>
       <div onclick="openProfile('security');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
         <span style="font-size:24px;flex-shrink:0;">🔐</span><div><div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c2185b;">Security</div><div style="font-size:11px;color:#888;margin-top:1px;">Password · 2-step verification</div></div></div>
       <div onclick="openProfile('accounts');" style="background:#fce4ec;border:1px solid #c2185b99;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:8px;cursor:pointer;direction:ltr;">
@@ -622,16 +624,21 @@ body:has(#screen-setup.active), body:has(#screen-day.active) { background:#efeae
           <button onclick="document.getElementById('appInfoOverlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
         </div>
       </div>
-      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1173
+      <div style="overflow-y:auto;flex:1;padding:18px 20px;font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;" id="appInfoText">Version: v1174
 Deployed: 01/12/2026
 URL: https://yanivberg.github.io/yb-tracker
-Apps Script: AKfycbxqbXK…exec (v295 expected — see the status line below)
+Apps Script: AKfycbxqbXK…exec (v296 expected — see the status line below)
 Worker: yb-caspit-proxy.sunroof-dictate-39.workers.dev (v34 · app1.caspit.biz)
 
 ⚠️ CASPIT: כל קריאות ה-API עוברות דרך app1.caspit.biz (לא app.caspit.biz) — חומת האש/LB של כספית חוסמת את כתובות ה-IP של Cloudflare. ראה תקלה 240174 ופירוט בלוג למטה.
 
 ─────────────────
 CHANGELOG (recent)
+─────────────────
+v1174 · 02/01/2027 · דורש Apps Script v296 (v1174 כולל את v1037–v1173)
+• פרופיל ← Clients: כרטיס לכל לקוח עם ההיסטוריה שלו, אנשי קשר והערות שלך
+• כפתור Research מחפש ברשת מידע על החברה: מה היא עושה, גודל, אתרים, פרטים רשמיים, חדשות, חוסן כספי, מנהלים וצרכים. ל-Google נשלחים רק שם החברה והעיר
+• רענון המחקר לא מוחק את ההערות שלך
 ─────────────────
 v1173 · 31/12/2026 · Apps Script נשאר v295 (v1173 כולל את v1037–v1172)
 • סטופר: ✏️ ליד הזמן, כמו בכרטיס העבודה: 15− 5− 5+ 15+ או הקלדת זמן. עובד כשהשעון רץ וגם בהשהיה
@@ -728,7 +735,7 @@ v1161 · 29/12/2026 · דורש Apps Script v286 (v1161 כולל את v1037–v1
           <span style="font-size:22px;font-weight:900;color:#111;" id="clock">--:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1173</span>
+          <span style="font-size:13px;font-weight:700;color:#bbb;" id="heroVersion">v1174</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDay">Tue</span>
           <span style="font-size:22px;font-weight:900;color:#111;" id="heroDate">5/5/26</span>
         </div>
@@ -11258,7 +11265,7 @@ function _asProbe() {
     .then(function(t){
       if (seq !== _asProbeSeq) return null;
       var j = null; try { j = JSON.parse(t); } catch (e) {}
-      if (j && j.ok && j.v) { el.style.color = j.v >= 295 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 295 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 295 ? '' : ' — האפליקציה מצפה ל-v295'); return null; }
+      if (j && j.ok && j.v) { el.style.color = j.v >= 296 ? '#2e7d32' : '#c62828'; el.textContent = (j.v >= 296 ? '✓' : '⚠️') + ' Apps Script ב-Google: v' + j.v + (j.v >= 296 ? '' : ' — האפליקציה מצפה ל-v296'); return null; }
       return 'old';
     })
     .then(function(x){ if (x === 'old') _asProbeOld(seq, el); })
@@ -14483,7 +14490,7 @@ var _skLists = {}, _skBlobs = {}, _skBusy = false, _skView = null;
 function _skKey(client, jobId) { return String(client || '').trim() + '|' + String(jobId || '').trim(); }
 // v1079: read the server's answer as text first — a non-JSON answer used to surface as WebKit's English
 // "The string did not match the expected pattern". Now the error says what came back and which Apps Script version is live.
-var YB_AS_NEED = 295;   // v1081: the Apps Script version this app needs (used in error messages)
+var YB_AS_NEED = 296;   // v1081: the Apps Script version this app needs (used in error messages)
 function _skJson(r) {
   return r.text().then(function(t) {
     try { return JSON.parse(t); } catch (e) {
@@ -18420,7 +18427,7 @@ function _ybLoadProfile() {
     return false;
   }).catch(function() { return false; });
 }
-var _PROF_TITLES = { errors: ['⚠️', 'Error log', 'Saves that failed on this device'], personal: ['👤', 'Personal Info', 'Name · mail · country · phone'], business: ['🏢', 'Business Info', 'Title · role · what you do · address'],
+var _PROF_TITLES = { clients: ['🏭', 'Clients', 'History · company research · people · notes'], errors: ['⚠️', 'Error log', 'Saves that failed on this device'], personal: ['👤', 'Personal Info', 'Name · mail · country · phone'], business: ['🏢', 'Business Info', 'Title · role · what you do · address'],
                      security: ['🔐', 'Security', 'Password · 2-step verification'], accounts: ['📊', 'Accounts', 'Goal per hour · hours · workers'], data: ['🗂', 'Data', 'Invoices · sketches · Google Sheet'] };
 function openProfile(section) {
   try { closeSetupDrawer(); } catch (e) {}
@@ -18433,8 +18440,125 @@ function openProfile(section) {
   var body = document.getElementById('profileBody');
   body.innerHTML = '<div style="text-align:center;color:#aaa;padding:40px 0;">Loading…</div>';
   if (_profSection === 'errors') { _errLoad(); return; }   // v1168
+  if (_profSection === 'clients') { _clLoad(); return; }   // v1174
   if (_profSection === 'data') { _dataLoad(); return; }   // v1081: no profile needed
   _ybLoadProfile().then(function() { _profRender(); });
+}
+// ── v1174 Profile → Clients: history from the sheet, people, own notes, and a web research about the company (Apps Script v296) ──
+// What was typed and not saved stays on this device (yb_clDraft) until it is saved.
+var _cl = { list: null, cur: '', busy: {}, err: {}, links: {}, ct: {}, pe: -1, q: {} };
+var _CL_CARD = 'background:#fff;border:1px solid #f3c6d6;border-radius:14px;padding:14px 16px;margin-bottom:12px;', _CL_H = 'font-size:15px;font-weight:900;color:#c2185b;', _CL_S = 'font-size:12px;color:#777;line-height:1.5;';
+var _CL_SEC = [['About', ['WHAT', 'CUSTOMERS']], ['Size and age', ['SIZE', 'FOUNDED', 'OWNER']], ['Sites and addresses', ['SITE']], ['Official details', ['LEGAL', 'REGNO', 'WEBSITE', 'PHONE', 'EMAIL']], ['News', ['NEWS']], ['Money strength', ['MONEY']], ['Managers', ['MANAGER']], ['What they may need', ['NEED']], ['How to serve them better', ['TIP']]];
+var _CL_LBL = { CUSTOMERS: 'Customers', SIZE: 'Size', FOUNDED: 'Founded', OWNER: 'Owner', LEGAL: 'Legal name', REGNO: 'Company no.', WEBSITE: 'Website', PHONE: 'Phone', EMAIL: 'Email' };
+function _clM(n) { return '₪' + Math.round(n || 0).toLocaleString('en-US'); }
+function _clD(s) { var m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function _clGet(n) { return (_cl.list || []).filter(function(c) { return c.client === n; })[0] || null; }
+function _clDrafts(d) { if (d) { try { localStorage.setItem('yb_clDraft', JSON.stringify(d)); } catch (e) {} return d; } try { return JSON.parse(localStorage.getItem('yb_clDraft') || '{}') || {}; } catch (e2) { return {}; } }
+function _clOn() { return _profSection === 'clients' && document.getElementById('profileOverlay').style.display !== 'none'; }
+function _clPost(o) { return fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) }).then(function(r) { return r.text(); }).then(function(t) {
+  var j = null; try { j = JSON.parse(t); } catch (e) {} if (!j) { var x = new Error(/^(OK|Unknown)/i.test(t.trim()) ? 'This needs Apps Script v296' : 'The server gave an unexpected answer'); throw x; } return j; }); }
+function _clLoad() {
+  _cl.cur = ''; _cl.pe = -1; if (_cl.list) _clRender();
+  return _clPost({ action: 'clientCards' }).then(function(j) { if (!j.ok) throw new Error(j.error === 'AUTH' ? 'Sign in again' : j.error || 'Could not load'); _cl.list = j.clients; if (_clOn() && !_clTyping()) _clRender(); })
+    .catch(function(e) { if (!_clOn() || _cl.list) return; document.getElementById('profileBody').innerHTML = '<div style="background:#fce4ec;border-radius:14px;padding:18px;direction:ltr;text-align:left;font-size:13px;color:#c62828;line-height:1.6;">⚠️ ' + _geEsc(e.message) + '</div><button onclick="_clLoad()" style="' + _PF_BTN2 + '">Try again</button>'; });
+}
+function _clTyping() { var a = document.activeElement; return !!(a && /INPUT|TEXTAREA/.test(a.tagName) && a.closest('#profileBody')); }
+function _clOpen(i) { _cl.cur = (_cl.list[i] || {}).client || ''; _cl.pe = -1; _clRender(); document.getElementById('profileBody').scrollTop = 0; _clContact(_cl.cur); }
+function _clBack() { _cl.cur = ''; _cl.pe = -1; _clRender(); document.getElementById('profileBody').scrollTop = 0; }
+function _clContact(n) {   // the client's contact in Caspit
+  if (_cl.ct[n] !== undefined) return; _cl.ct[n] = null;
+  _mjCaspitContactFor(n).then(function(c) { if (!c && !_caspitContacts.length) { delete _cl.ct[n]; _cl.ctErr = 1; } else { _cl.ct[n] = c || false; _cl.ctErr = 0; }
+    if (!_clOn() || _cl.cur !== n) return; var p = document.getElementById('clPeople'), a = document.getElementById('clName'), b = document.getElementById('clCity'); if (p && _cl.pe < 0) p.innerHTML = _clPeopleHtml(_clGet(n));
+    if (c && a && !_cl.q[n] && document.activeElement !== a && !(_clGet(n).res || {}).name) { a.value = c.Name || a.value; if (b && !b.value) b.value = c.City || ''; } });
+}
+function _clRender() {
+  var b = document.getElementById('profileBody'); if (!b) return; var y = b.scrollTop, c = _cl.cur && _clGet(_cl.cur);
+  document.getElementById('profTitle').textContent = c ? c.client : 'Clients'; document.getElementById('profSub').textContent = c ? 'History · people · company · notes' : _PROF_TITLES.clients[2];
+  b.innerHTML = '<div style="direction:ltr;text-align:left;padding-top:8px;">' + (c ? _clPage(c) : _clListHtml()) + '</div>'; b.scrollTop = y;
+}
+function _clListHtml() {
+  var D = _clDrafts(), L = _cl.list || []; if (!L.length) return '<div style="' + _CL_CARD + _CL_S + '">No clients yet.</div>';
+  return L.map(function(c, i) { var h = c.h; return '<button type="button" onclick="_clOpen(' + i + ')" style="display:flex;width:100%;align-items:center;gap:10px;text-align:left;cursor:pointer;font-family:Heebo,sans-serif;' + _CL_CARD + '"><span style="flex:1;min-width:0;"><span dir="auto" style="display:block;' + _CL_H + '">' + _geEsc(c.client) + '</span>' +
+    '<span style="display:block;font-size:13px;color:#333;margin-top:2px;">' + h.jobs + ' jobs · ' + _clM(h.profit) + ' profit</span><span style="display:block;' + _CL_S + '">' + (_cl.busy[c.client] ? '🔎 Researching…' : c.at ? 'Researched ' + _clD(c.at) : 'Not researched yet') + (D[c.client] !== undefined ? ' · <b style="color:#b23c00;">notes not saved</b>' : '') + '</span></span><span style="color:#c2185b;font-size:20px;">›</span></button>'; }).join('');
+}
+function _clPage(c) {
+  var n = c.client, D = _clDrafts(), nt = D[n] !== undefined ? D[n].t : c.notes;
+  return '<button type="button" onclick="_clBack()" style="background:none;border:none;color:#c2185b;font-size:14px;font-weight:800;padding:10px 10px 10px 0;min-height:44px;cursor:pointer;font-family:Heebo,sans-serif;">‹ All clients</button>' +
+    '<div style="' + _CL_CARD + '">' + _clHistHtml(c.h) + '</div><div id="clRes" style="' + _CL_CARD + '">' + _clResHtml(c) + '</div><div id="clPeople" style="' + _CL_CARD + '">' + _clPeopleHtml(c) + '</div>' +
+    '<div style="' + _CL_CARD + '"><div style="' + _CL_H + '">My notes</div><textarea id="clNotes" dir="auto" rows="5" maxlength="8000" aria-label="My notes" placeholder="Gate code, parking, who decides, what they like…" oninput="_clType(this.value)" style="' + _PF_INPUT.replace('direction:ltr;text-align:left;', '') + 'font-size:16px;margin-top:8px;resize:vertical;">' + _geEsc(nt) + '</textarea>' +
+    '<div id="clNoteMsg" role="status" style="' + _CL_S + 'min-height:18px;margin-top:4px;">' + (D[n] !== undefined ? 'Not saved yet' : '') + '</div><button type="button" id="clNoteBtn" onclick="_clSaveNotes()" style="' + _PF_BTN + 'margin-top:6px;">Save notes</button></div>';
+}
+function _clHistHtml(h) {
+  var tile = function(v, l) { return '<div style="flex:1 1 42%;"><div style="font-size:19px;font-weight:900;color:#222;">' + v + '</div><div style="' + _CL_S + '">' + l + '</div></div>'; };
+  var ys = Object.keys(h.years).filter(function(y) { return y !== 'none'; }).sort().reverse(), nd = h.years.none, td = 'padding:5px 0;border-top:1px solid #f0f0f0;text-align:right;';
+  return '<div style="' + _CL_H + 'margin-bottom:8px;">Your history</div><div style="display:flex;flex-wrap:wrap;gap:10px 14px;">' + tile(_clM(h.inc), 'income, all years') + tile(_clM(h.profit), 'profit, all years') + tile(h.hours ? _clM(h.hp / h.hours) : '–', 'profit per hour' + (h.hours ? ' (' + Math.round(h.hours) + ' h recorded)' : '')) + tile(h.jobs, 'finished jobs' + (h.last ? ', last ' + _clD(h.last) : '')) + '</div>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;color:#333;"><tr style="color:#777;font-size:12px;"><td></td><td style="text-align:right;">Jobs</td><td style="text-align:right;">Income</td><td style="text-align:right;">Profit</td></tr>' + ys.concat(nd ? ['none'] : []).map(function(y) { var v = h.years[y]; return '<tr><td style="' + td + 'text-align:left;">' + (y === 'none' ? 'No date' : _geEsc(y)) + '</td><td style="' + td + '">' + v[0] + '</td><td style="' + td + '">' + _clM(v[1]) + '</td><td style="' + td + 'font-weight:800;">' + _clM(v[2]) + '</td></tr>'; }).join('') + '</table>' +
+    (h.cats.length ? '<div style="font-size:13px;color:#333;margin-top:10px;line-height:1.7;"><b>Main work:</b> ' + h.cats.slice(0, 4).map(function(x) { return '<span style="white-space:nowrap;"><bdi>' + (x[0] === '—' ? 'no type' : _geEsc(x[0])) + '</bdi> ' + _clM(x[2]) + '</span>'; }).join(' · ') + '</div>' : '') +
+    (h.quotes[0] ? '<div style="font-size:13px;color:#333;margin-top:6px;">📄 ' + h.quotes[0] + ' quotation' + (h.quotes[0] > 1 ? 's' : '') + ' waiting: <b>' + _clM(h.quotes[1]) + '</b></div>' : '') + (h.toInv[0] ? '<div style="font-size:13px;color:#333;margin-top:6px;">🧾 ' + h.toInv[0] + ' job' + (h.toInv[0] > 1 ? 's' : '') + ' to invoice: <b>' + _clM(h.toInv[1]) + '</b></div>' : '');
+}
+function _clTel(p) { var d = String(p || '').replace(/[^\d+]/g, ''); return d.length > 6 ? '<a href="tel:' + d + '" style="color:#1565c0;text-decoration:none;display:inline-block;padding:6px 0;">📞 ' + _geEsc(p) + '</a>' : _geEsc(p); }
+function _clMail(m) { return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(m || '') ? '<a href="mailto:' + _geEsc(m) + '" style="color:#1565c0;text-decoration:none;display:inline-block;padding:6px 0;word-break:break-all;">✉️ ' + _geEsc(m) + '</a>' : _geEsc(m); }
+function _clPeopleHtml(c) {
+  var k = _cl.ct[c.client], row = function(t, s, l, b) { return '<div style="border-top:1px solid #f0f0f0;padding:8px 0;font-size:13.5px;color:#333;display:flex;gap:8px;"><div style="flex:1;min-width:0;"><div dir="auto" style="font-weight:800;text-align:left;">' + t + '</div>' + (s ? '<div dir="auto" style="' + _CL_S + 'text-align:left;">' + s + '</div>' : '') + '<div style="display:flex;flex-wrap:wrap;gap:0 16px;">' + l + '</div></div>' + (b || '') + '</div>'; };
+  var f = function(id, ph, v, t) { return '<input id="clP_' + id + '" dir="auto" type="' + (t || 'text') + '" placeholder="' + ph + '" aria-label="' + ph + '" value="' + _geEsc(v) + '" style="' + _PF_INPUT.replace('direction:ltr;text-align:left;', '') + 'font-size:16px;margin-top:8px;">'; }, p = _cl.pe >= 0 ? c.people[_cl.pe] || {} : null;
+  return '<div style="' + _CL_H + 'margin-bottom:6px;">People and contacts</div>' +
+    (k ? row(_geEsc(k.Name || c.client), 'From Caspit' + ([k.Address, k.City].filter(Boolean).length ? ' · ' + _geEsc([k.Address, k.City].filter(Boolean).join(', ')) : ''), (k.Phone ? _clTel(k.Phone) : '') + (k.Email ? _clMail(k.Email) : '')) : k === false ? '<div style="' + _CL_S + '">This client has no contact in Caspit.</div>' : '<div style="' + _CL_S + '">' + (_cl.ctErr ? 'Caspit did not answer.' : 'Loading the Caspit contact…') + '</div>') +
+    c.people.map(function(x, i) { return i === _cl.pe ? '' : row(_geEsc(x.n || '–'), _geEsc(x.r), (x.p ? _clTel(x.p) : '') + (x.m ? _clMail(x.m) : ''), '<button type="button" onclick="_clPerson(' + i + ')" aria-label="Edit ' + _geEsc(x.n) + '" style="width:44px;height:44px;border:none;background:none;font-size:16px;cursor:pointer;">✏️</button>'); }).join('') +
+    (p ? '<div style="border-top:1px solid #f0f0f0;padding-top:4px;">' + f('n', 'Name', p.n) + f('r', 'Role', p.r) + f('p', 'Phone', p.p, 'tel') + f('m', 'Email', p.m, 'email') + '<div id="clPMsg" role="status" style="font-size:12.5px;color:#c62828;min-height:18px;margin-top:4px;"></div><div style="display:flex;gap:8px;"><button type="button" id="clPSave" onclick="_clPersonSave()" style="' + _PF_BTN + 'margin-top:4px;flex:2;">Save</button><button type="button" onclick="_clPerson(-1)" style="' + _PF_BTN2 + 'margin-top:4px;flex:1;">Cancel</button></div>' + (_cl.pe < c.people.length ? '<button type="button" id="clPDel" onclick="_clPersonSave(1)" style="width:100%;min-height:44px;background:none;border:none;color:#c62828;font-size:13px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">Remove this person</button>' : '') + '</div>'
+      : '<button type="button" onclick="_clPerson(' + c.people.length + ')" style="' + _PF_BTN2 + '">+ Add a person</button>');
+}
+function _clPerson(i) { _cl.pe = i; document.getElementById('clPeople').innerHTML = _clPeopleHtml(_clGet(_cl.cur)); if (i >= 0) document.getElementById('clP_n').focus(); }
+function _clPersonSave(del) {
+  var c = _clGet(_cl.cur), i = _cl.pe, L = c.people.slice(), v = function(k) { return document.getElementById('clP_' + k).value.trim(); }, msg = function(t) { var e = document.getElementById('clPMsg'); if (e) e.textContent = t; }, b = document.getElementById(del ? 'clPDel' : 'clPSave');
+  if (del) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; } L.splice(i, 1); }
+  else { var p = { n: v('n'), r: v('r'), p: v('p'), m: v('m') }; if (!p.n) { msg('Write a name'); return; } L[i] = p; }
+  b.disabled = true; msg('');
+  _clPost({ action: 'clientSave', client: c.client, people: L }).then(function(j) { if (!j.ok) throw new Error(j.error); var x = _clGet(c.client); if (x) x.people = j.people; if (_cl.cur === c.client && _cl.pe === i) { _cl.pe = -1; if (_clOn()) document.getElementById('clPeople').innerHTML = _clPeopleHtml(x); } showToast('✓ Saved'); })
+    .catch(function(e) { b.disabled = false; msg('⚠️ Not saved: ' + e.message); });
+}
+function _clType(t) { var c = _clGet(_cl.cur), D = _clDrafts(); if (!c) return; if (t === c.notes) delete D[c.client]; else D[c.client] = { t: t, was: D[c.client] ? D[c.client].was : c.notes }; _clDrafts(D); var m = document.getElementById('clNoteMsg'); if (m) { m.style.color = '#777'; m.textContent = D[c.client] ? 'Not saved yet' : ''; } }
+function _clSaveNotes() {
+  var n = _cl.cur, c = _clGet(n), D = _clDrafts(), d = D[n], m = document.getElementById('clNoteMsg'), b = document.getElementById('clNoteBtn'); if (!d) { m.textContent = 'Nothing new to save'; return; }
+  b.disabled = true; m.style.color = '#777'; m.textContent = 'Saving…'; var say = function(t, col) { if (_clOn() && _cl.cur === n) { var e = document.getElementById('clNoteMsg'), q = document.getElementById('clNoteBtn'); if (e) { e.textContent = t; e.style.color = col; } if (q) q.disabled = false; } };
+  _clPost({ action: 'clientSave', client: n, notes: d.t, was: d.was }).then(function(j) {
+    if (j.changed) { var x = _clDrafts(); if (x[n] && confirm('These notes were changed on another device:\n\n' + String(j.notes).slice(0, 400) + '\n\nReplace them with yours?')) { x[n].was = j.notes; _clDrafts(x); _clSaveNotes(); } else say('Not saved. Your text is kept on this device', '#c62828'); return; }
+    if (!j.ok) throw new Error(j.error); var cc = _clGet(n); if (cc) cc.notes = j.notes; var E = _clDrafts(); if (E[n] && E[n].t === d.t) delete E[n]; else if (E[n]) E[n].was = j.notes; _clDrafts(E); say(E[n] ? 'Not saved yet' : '✓ Saved', E[n] ? '#777' : '#2e7d32');
+  }).catch(function(e) { say('⚠️ Not saved: ' + e.message + '. Your text is kept on this device', '#c62828'); });
+}
+function _clResHtml(c) {
+  var n = c.client, r = c.res, k = _cl.ct[n], q = _cl.q[n] || { n: (r && r.name) || (k && k.Name) || n, c: (r ? r.city : k && k.City) || '' }, busy = _cl.busy[n], er = _cl.err[n], h = '<div style="' + _CL_H + '">The company</div>';
+  if (r) {
+    var all = []; r.parts.forEach(function(p) { p.facts.forEach(function(f) { all.push(f); }); });
+    var reg = all.filter(function(f) { return f.k === 'REGNO'; })[0], ours = k && String(k.OsekMorshe || '').replace(/\D/g, ''), got = reg && reg.t.replace(/\D/g, '');
+    h += '<div style="' + _CL_S + 'margin-top:2px;">Found: <bdi>' + _geEsc(r.match) + '</bdi><br>Researched ' + _clD(c.at) + ' by AI from the web. It can be wrong, so check what matters.</div>';
+    if (got && got.length > 7 && ours && ours.length > 7 && got !== ours) h += '<div role="alert" style="background:#fce4ec;color:#b71c1c;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:8px;">⚠️ <b>This may be another company.</b> Company number found: ' + got + '. In Caspit: ' + ours + '.</div>';
+    r.parts.forEach(function(p, i) { if (p.old || p.miss) h += '<div style="background:#fff8e1;color:#7a4b00;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:8px;">' + (i ? 'News, money, managers and needs' : 'Company details') + (p.old ? ' are from ' + _clD(p.at) + '. The last refresh did not reach them.' : ' did not arrive. Press Refresh to try again.') + '</div>'; });
+    _CL_SEC.forEach(function(s) {
+      var F = all.filter(function(f) { return s[1].indexOf(f.k) !== -1; }).sort(function(a, b) { return s[1].indexOf(a.k) - s[1].indexOf(b.k); }), ai = s[1][0] === 'NEED' || s[1][0] === 'TIP', pi = _CL_SEC.indexOf(s) > 3 ? 1 : 0; if (r.parts[pi].miss) return;
+      h += '<div style="font-size:13.5px;font-weight:900;color:#333;margin:14px 0 2px;">' + s[0] + (ai && F.length ? ' <span style="font-weight:400;font-size:12px;color:#777;">general advice from the AI</span>' : '') + '</div>';
+      h += F.length ? F.map(function(f) { var t = f.k === 'WEBSITE' ? _clSite(f.t) : f.k === 'PHONE' ? _clTel(f.t) : f.k === 'EMAIL' ? _clMail(f.t) : _geEsc(f.t);
+        return '<div dir="auto" style="text-align:left;font-size:13.5px;color:#333;line-height:1.55;padding:3px 0;word-break:break-word;">' + (_CL_LBL[f.k] ? '<span style="color:#777;">' + _CL_LBL[f.k] + ':</span> ' : '') + t + (ai ? '' : ' <span style="font-size:11.5px;color:' + (f.s.length ? '#777' : '#b23c00') + ';">(' + (f.s.length ? _geEsc(f.s.join(', ')) : 'no source, check') + ')</span>') + '</div>'; }).join('') : '<div style="' + _CL_S + '">Nothing public found.</div>';
+    });
+    var L = _cl.links[n] || [], sites = {}; all.forEach(function(f) { f.s.forEach(function(s) { sites[s] = 1; }); });
+    if (L.length) h += '<div style="font-size:13.5px;font-weight:900;color:#333;margin:14px 0 2px;">Sources</div>' + L.map(function(x) { return '<a href="' + _geEsc(x[1]) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 14px 6px 0;color:#1565c0;font-size:13px;">' + _geEsc(x[0]) + ' ↗</a>'; }).join('');
+    else if (Object.keys(sites).length) h += '<div style="font-size:13.5px;font-weight:900;color:#333;margin:14px 0 2px;">Sources</div>' + Object.keys(sites).map(function(s) { return /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(s) ? '<a href="https://' + s + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 14px 6px 0;color:#1565c0;font-size:13px;">' + s + ' ↗</a>' : '<span style="font-size:13px;padding-right:14px;">' + _geEsc(s) + '</span>'; }).join('');
+    h += (c.sug || []).map(function(s) { return '<iframe title="Google search suggestions" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="' + _geEsc('<base target="_blank">' + s) + '" style="width:100%;height:64px;border:0;margin-top:8px;"></iframe>'; }).join('');   // Google asks to show these with the result
+  } else h += '<div style="' + _CL_S + 'margin-top:2px;">Searches the web for what they do, size, sites, official details, news, money strength, managers and needs. Only the name and city below are sent to Google.</div>';
+  var inp = function(id, l, v) { return '<label style="display:block;' + _PF_LABEL + '">' + l + '<input id="' + id + '" dir="auto" type="text" maxlength="100" value="' + _geEsc(v) + '" oninput="_clQ()"' + (busy ? ' disabled' : '') + ' style="' + _PF_INPUT.replace('direction:ltr;text-align:left;', '') + 'font-size:16px;margin-top:5px;font-weight:400;"></label>'; };
+  return h + (r ? '<div style="border-top:1px solid #f0f0f0;margin-top:14px;"></div>' : '') + inp('clName', 'Company name, as registered', q.n) + inp('clCity', 'City', q.c) + (er ? '<div role="alert" style="background:#fce4ec;color:#b71c1c;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:10px;">⚠️ ' + _geEsc(er) + '</div>' : '') +
+    '<button type="button" id="clGo" onclick="_clGo()"' + (busy ? ' disabled' : '') + ' style="' + (r ? _PF_BTN2 : _PF_BTN) + 'margin-top:14px;' + (busy ? 'opacity:.6;' : '') + '">' + (busy ? '🔎 Researching… up to a minute' : r ? '🔄 Refresh the research' : '🔎 Research this company') + '</button>';
+}
+function _clSite(t) { var m = String(t).match(/^(?:https?:\/\/)?([a-z0-9.-]+\.[a-z]{2,})(\/[^\s"'<>]*)?$/i); return m ? '<a href="https://' + _geEsc(m[1] + (m[2] || '')) + '" target="_blank" rel="noopener noreferrer" style="color:#1565c0;">' + _geEsc(t) + '</a>' : _geEsc(t); }
+function _clQ() { _cl.q[_cl.cur] = { n: document.getElementById('clName').value, c: document.getElementById('clCity').value }; }
+function _clGo() {
+  var n = _cl.cur, c = _clGet(n), nm = document.getElementById('clName').value.trim(), ci = document.getElementById('clCity').value.trim(), was = c.at; if (_cl.busy[n]) return; if (nm.length < 2) { document.getElementById('clName').focus(); return; }
+  _clQ(); _cl.busy[n] = 1; delete _cl.err[n]; var show = function() { if (!_clOn()) return; if (!_cl.cur) _clRender(); else if (_cl.cur === n) { var b = document.getElementById('clRes'); if (b) b.innerHTML = _clResHtml(_clGet(n)); } }; show();
+  var put = function(j) { var x = _clGet(n); if (x) { x.at = j.at; x.res = j.res; x.sug = j.sug || []; } _cl.links[n] = j.links || []; delete _cl.q[n]; }, end = function(t) { delete _cl.busy[n]; if (t) _cl.err[n] = t; show(); };
+  _clPost({ action: 'clientResearch', client: n, name: nm, city: ci }).then(function(j) {
+    if (!j.ok) { end(j.quota ? 'Google did not allow the web search with your AI key. It may need billing turned on, or today\'s free searches are used up. (' + j.error + ')' : j.error || 'It did not work'); return; } put(j); end(); showToast('✓ ' + n + ': research saved');
+  }).catch(function(e) {   // the phone may stop waiting before the server is done: look for the result
+    if (/v296/.test(e.message)) { end(e.message); return; } var k = 0, look = function() { _clPost({ action: 'clientCards' }).then(function(j) { var x = ((j.ok && j.clients) || []).filter(function(y) { return y.client === n; })[0]; if (x && x.at && (x.at !== was)) { put(x); end(); showToast('✓ ' + n + ': research saved'); } else again(); }).catch(again); }, again = function() { if (++k > 5) end('No answer arrived. Check the connection and try again'); else setTimeout(look, 10000); }; setTimeout(look, 5000);
+  });
 }
 // ── v1081 Profile → Data: where the invoices, sketches and the sheet live (Apps Script v260 getDataFolders) ──
 var _dataInfo = null;
